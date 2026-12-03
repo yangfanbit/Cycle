@@ -407,7 +407,8 @@ describe('G · 可解释性门槛与默认页/档案分离', () => {
       expect(html).not.toContain('data-excluded-row=');
     }
     // ★ v0.88：BK881179 的 research 内容只在当期候选里出现该板块时渲染
-    const has179 = frontier.items.some((x) => x.board_series === 'BK881179');
+    // FrontierItem 无 board_series 字段；id 形如 SEAS-BK881179-M11，用 id 判定
+    const has179 = frontier.items.some((x) => x.id.includes('BK881179'));
     if (has179) {
       expect(html).toContain('data-board-research="BK881179"');
       expect(html).toContain('检验检测认证');
