@@ -193,8 +193,45 @@ def project(cc, rounds=None):
     return list(by_id.values())
 
 
-def assemble(cc, declarations):
+def _tracking_events(cc, rounds):
+    """设计 THEME_POOL_LIFECYCLE_v0_1 §4：跟踪状态变更的追加式事件流。
+
+    ★ 与 `declarations` 分开：阶段声明（产业机制）与跟踪状态（研究资源）是两条轴，
+      旧声明不改，跟踪变更只追加。
+    """
+    cc_by_id = {c["candidate_id"]: c for c in (cc.get("candidates") or [])}
+    out = []
+    for rd, _fname in rounds:
+        phase = {r["candidate_id"]: r.get("declared_phase")
+                 for r in (rd.get("theme_reviews") or [])}
+        for r in (rd.get("tracking_reviews") or []):
+            if r.get("to_state") == r.get("from_state"):
+                continue
+            cid = r["candidate_id"]
+            c = cc_by_id.get(cid) or {}
+            out.append({
+                "event_id": "TE-%s-%s" % (cid, rd["as_of"]),
+                "changed_at": rd["as_of"],
+                "candidate_id": cid,
+                "display_name": c.get("display_name") or cid,
+                "from_state": r.get("from_state"),
+                "to_state": r.get("to_state"),
+                # ★ 键名不能叫 verdict：它在 SETTLEMENT_FORBIDDEN 里（结算字段隔离）
+                "tracking_verdict": r.get("verdict"),
+                "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+                "criteria_result": r.get("criteria_result"),
+                "evidence": r.get("evidence"),
+                "basis": r.get("basis"),
+                "review_round": rd.get("round_id"),
+                "declared_phase_unchanged": phase.get(cid) or c.get("attention_state"),
+                "note": "只改研究跟踪状态，不改产业机制阶段；RETIRED ≠ 机制结束 ≠ 看空",
+            })
+    return sorted(out, key=lambda x: (x["changed_at"], x["candidate_id"]))
+
+
+def assemble(cc, declarations, tracking_events=None):
     declarations = sorted(declarations, key=lambda d: (d["declared_at"], d["declaration_id"]))
+    te = tracking_events or []
     return {
         "artifact": "phase_declaration_log",
         "artifact_version": "0.1",
@@ -221,7 +258,11 @@ def assemble(cc, declarations):
             "review_rounds": len({d["review_round"] for d in declarations}),
             "with_settlement_fields": 0,
             "superseded_links": sum(1 for d in declarations if d.get("supersedes")),
+            "tracking_events": len(te),
+            "retired_tracking": sum(1 for e in te if e.get("to_state") == "RETIRED"),
         },
+        "tracking_contract": "THEME_POOL_LIFECYCLE_v0_1",
+        "tracking_events": te,
         "declarations": declarations,
         "known_gaps": KNOWN_GAPS,
         "limits": LIMITS,
@@ -286,7 +327,7 @@ def write():
             if old not in merged:
                 print("FAIL 历史声明被丢弃：%s" % old["declaration_id"])
                 return 1
-    doc = assemble(cc, merged)
+    doc = assemble(cc, merged, _tracking_events(cc, _load_rounds()))
     bad = _forbidden_keys(doc)
     if bad:
         print("FAIL 出现结算字段：%s" % ", ".join(bad))
@@ -313,7 +354,8 @@ def check():
     cc = _load(CC)
 
     # 1 · 元数据与 declarations 自洽（无 generated_at，完全确定性）
-    rebuilt = assemble(cc, doc["declarations"])
+    rebuilt = assemble(cc, doc["declarations"],
+                       _tracking_events(cc, _load_rounds()))
     if json.dumps(rebuilt, ensure_ascii=False, sort_keys=True) != \
        json.dumps(doc, ensure_ascii=False, sort_keys=True):
         errs.append("产物元数据与 declarations 不自洽（或源 sha256 已变）")

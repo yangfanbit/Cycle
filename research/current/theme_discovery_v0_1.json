@@ -1,34 +1,34 @@
 {
  "artifact": "theme_discovery",
  "artifact_version": "0.1",
- "as_of": "2026-11-06",
+ "as_of": "2026-12-03",
  "counts": {
-  "board_link_entries": 8,
+  "board_link_entries": 1,
   "by_section": {
-   "G1": 1,
-   "G2": 103,
-   "G3": 4,
-   "G4": 296
+   "G1": 0,
+   "G2": 164,
+   "G3": 1,
+   "G4": 241
   },
   "dropped_mappings": 0,
-  "events_in_window": 22,
-  "events_with_board_link": 5,
-  "excluded_fuzzy_gate_hit": 10,
+  "events_in_window": 12,
+  "events_with_board_link": 1,
+  "excluded_fuzzy_gate_hit": 8,
   "fuzzy_boards_excluded": 27,
   "historical_role_families": 8,
-  "market_gate_hit": 114,
+  "market_gate_hit": 172,
   "no_link_reasons": {
-   "BACKGROUND_OR_UNCLASSIFIED": 11,
-   "GENERIC_POLICY_NO_TITLE_KEYWORD": 6
+   "BACKGROUND_OR_UNCLASSIFIED": 2,
+   "GENERIC_POLICY_NO_TITLE_KEYWORD": 9
   },
   "scanned_series": 414,
   "series_with_market_structure": 399,
-  "theme_candidates": 5
+  "theme_candidates": 1
  },
  "dropped_mappings": [],
  "feed_window": [
-  "2026-10-30",
-  "2026-11-06"
+  "2026-11-26",
+  "2026-12-03"
  ],
  "feed_window_source": "frontier_board_v0_1.json:tracks.mechanism.feed_window（同源，不另算）",
  "historical_role_archive": {
@@ -504,7 +504,7 @@
   "★ 个股层只给历史同类事件里的 PIT 角色记录（带来源与识别日），不给当前标的判断、不给推荐标签。",
   "★ 不可解释的杂项桶（board_semantics.interpretable=false）不进 G1/G3，单列规模与原因。"
  ],
- "market_as_of": "2026-11-06",
+ "market_as_of": "2026-12-03",
  "observation_windows": [
   {
    "candidate_id": "CAND-ZODIAC-2027",
@@ -556,348 +556,397 @@
  },
  "sections": {
   "G1": {
-   "items": [
-    {
-     "board_kind": "industry_board",
-     "board_name": "文化传媒",
-     "board_series": "BK881164",
-     "caveat": "标题/日期/URL 为可核事实；与板块的关联是显式词表映射，不证明因果；行情量是历史描述统计，不是预测。",
-     "constituent_availability": {
-      "reason": "行业板块是编制指数，库内无历史成分名单（ACCESS_GATED）；如实标注，不编造代表股",
-      "status": "NO_HISTORICAL_CONSTITUENTS"
-     },
-     "gap_reason": null,
-     "historical_roles": {
-      "event_count": 2,
-      "note": "★ 这些是历史同类事件里的 PIT 角色记录（带识别日与来源），不是当前标的判断、不是推荐；事后信息未当事前证据。",
-      "role_count": 3,
-      "roles": [
-       {
-        "event_id": "MEDIA-2018-GAMELICENSE",
-        "evidence_url": "https://www.toutiao.com/article/6637564467888521735/",
-        "identified_date": "2018-12-22",
-        "name": "完美世界",
-        "role": "PIT_MEDIA_NAMED_MOVER",
-        "security_id": "PERFECTWORLD",
-        "source_record": "research/research/c2/point_in_time_media_2018_gamelicense.csv",
-        "support_level": "MEDIA_NAMED_SAME_DAY"
-       },
-       {
-        "event_id": "MEDIA-2018-GAMELICENSE",
-        "evidence_url": "https://www.nbd.com.cn/articles/1284167",
-        "identified_date": "2018-12-22",
-        "name": "三七互娱",
-        "role": "PIT_MEDIA_NAMED_MOVER",
-        "security_id": "SANQI",
-        "source_record": "research/research/c2/point_in_time_media_2018_gamelicense.csv",
-        "support_level": "MEDIA_NAMED_SAME_DAY"
-       },
-       {
-        "event_id": "MEDIA-2021-METAVERSE",
-        "evidence_url": null,
-        "identified_date": "2021-09-08",
-        "name": "中青宝",
-        "role": "PIT_MARKET_OBSERVED",
-        "security_id": "ZHONGQINGBAO",
-        "source_record": "research/database/market_data.db（market_daily.raw / .adjusted）",
-        "support_level": "AUTO_RULE_MET"
-       }
-      ],
-      "status": "PIT_SAFE_ROLES",
-      "theme_id": "MEDIA"
-     },
-     "information_side": {
-      "event_count": 2,
-      "events": [
-       {
-        "doc_class": "STANDARD_PROCEDURE",
-        "event_date": "2026-11-02",
-        "event_id": "EVT-MIIT_KJS-5e88e56b5f49",
-        "first_seen": null,
-        "keyword": "元宇宙",
-        "nature_kind": "NEW_CATALYST",
-        "publisher": "工业和信息化部 · 科技司",
-        "rationale": "数字内容管理要求属文化传媒/数字内容监管范围，为代理关联",
-        "relation": "PROXY",
-        "title": "关于公开征求《元宇宙 通用服务 数字内容管理要求》等7项行业标准报批意见的公示",
-        "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_dbf4f2bb9759468a8a9707f7a5f97b7b.html"
-       },
-       {
-        "doc_class": "STANDARD_PROCEDURE",
-        "event_date": "2026-11-02",
-        "event_id": "EVT-MIIT_KJS-5e88e56b5f49",
-        "first_seen": null,
-        "keyword": "数字内容",
-        "nature_kind": "NEW_CATALYST",
-        "publisher": "工业和信息化部 · 科技司",
-        "rationale": "数字内容管理要求属文化传媒/数字内容监管范围，为代理关联",
-        "relation": "PROXY",
-        "title": "关于公开征求《元宇宙 通用服务 数字内容管理要求》等7项行业标准报批意见的公示",
-        "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_dbf4f2bb9759468a8a9707f7a5f97b7b.html"
-       }
-      ],
-      "first_seen_in_window": false,
-      "independent_publishers": 1,
-      "independent_urls": 1
-     },
-     "interpretable": true,
-     "market_gate_hit": true,
-     "market_side": {
-      "amount_ratio_20_over_prev20": 1.441,
-      "as_of": "2026-11-06",
-      "board_kind": "industry_board",
-      "board_name": "文化传媒",
-      "common_trading_days": 280,
-      "excess_10_pp": 5.18,
-      "excess_20_pp": 9.31,
-      "excess_5_pp": 12.09,
-      "market_gate_hit": true,
-      "volatility_20_pct": 3.26
-     },
-     "section": "G1",
-     "theme_id": "TD-BK881164-e412b022",
-     "theme_tag": "数字内容管理",
-     "time_position": "IN_WINDOW",
-     "why_now": "本周 2 条官方文件标题命中「数字内容管理」，映射 BK881164（文化传媒，PROXY）；行情结构已命中门槛，属双轨并列"
-    }
-   ],
+   "items": [],
    "label": "双轨命中：有可核信息侧关联 + 行情结构命中门槛"
   },
   "G2": {
    "items": [
     {
-     "amount_ratio_20_over_prev20": 0.462,
+     "amount_ratio_20_over_prev20": 1.586,
      "board_kind": "industry_board",
-     "board_name": "种植业与林业",
-     "board_series": "BK881101",
-     "excess_20_pp": -10.34,
+     "board_name": "养殖业",
+     "board_series": "BK881102",
+     "excess_20_pp": -1.66,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.05
-    },
-    {
-     "amount_ratio_20_over_prev20": 0.793,
-     "board_kind": "industry_board",
-     "board_name": "煤炭开采加工",
-     "board_series": "BK881105",
-     "excess_20_pp": -6.32,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.57
+     "volatility_20_pct": 1.33
     },
     {
      "amount_ratio_20_over_prev20": 0.743,
      "board_kind": "industry_board",
-     "board_name": "化学原料",
-     "board_series": "BK881108",
-     "excess_20_pp": -6.49,
+     "board_name": "油气开采及服务",
+     "board_series": "BK881107",
+     "excess_20_pp": -6.29,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.55
+     "volatility_20_pct": 1.5
     },
     {
-     "amount_ratio_20_over_prev20": 0.879,
+     "amount_ratio_20_over_prev20": 0.93,
      "board_kind": "industry_board",
-     "board_name": "化学制品",
-     "board_series": "BK881109",
-     "excess_20_pp": -6.33,
+     "board_name": "钢铁",
+     "board_series": "BK881112",
+     "excess_20_pp": -6.74,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.05
+     "volatility_20_pct": 1.2
     },
     {
-     "amount_ratio_20_over_prev20": 0.872,
+     "amount_ratio_20_over_prev20": 0.915,
      "board_kind": "industry_board",
-     "board_name": "半导体",
-     "board_series": "BK881121",
-     "excess_20_pp": -8.53,
+     "board_name": "建筑材料",
+     "board_series": "BK881115",
+     "excess_20_pp": -6.92,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 4.16
+     "volatility_20_pct": 2.2
     },
     {
-     "amount_ratio_20_over_prev20": 0.625,
+     "amount_ratio_20_over_prev20": 0.739,
+     "board_kind": "industry_board",
+     "board_name": "汽车整车",
+     "board_series": "BK881125",
+     "excess_20_pp": -8.22,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.32
+    },
+    {
+     "amount_ratio_20_over_prev20": 1.068,
      "board_kind": "industry_board",
      "board_name": "通信设备",
      "board_series": "BK881129",
-     "excess_20_pp": -13.52,
+     "excess_20_pp": 5.24,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 3.3
+     "volatility_20_pct": 4.33
     },
     {
-     "amount_ratio_20_over_prev20": 0.767,
+     "amount_ratio_20_over_prev20": 2.16,
+     "board_kind": "industry_board",
+     "board_name": "黑色家电",
+     "board_series": "BK881132",
+     "excess_20_pp": 9.8,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.09
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.756,
+     "board_kind": "industry_board",
+     "board_name": "饮料制造",
+     "board_series": "BK881133",
+     "excess_20_pp": -5.06,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.67
+    },
+    {
+     "amount_ratio_20_over_prev20": 1.866,
+     "board_kind": "industry_board",
+     "board_name": "纺织制造",
+     "board_series": "BK881135",
+     "excess_20_pp": -2.39,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.24
+    },
+    {
+     "amount_ratio_20_over_prev20": 1.839,
      "board_kind": "industry_board",
      "board_name": "造纸",
      "board_series": "BK881137",
-     "excess_20_pp": -5.4,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.4
-    },
-    {
-     "amount_ratio_20_over_prev20": 1.409,
-     "board_kind": "industry_board",
-     "board_name": "公路铁路运输",
-     "board_series": "BK881149",
-     "excess_20_pp": 7.01,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.0
-    },
-    {
-     "amount_ratio_20_over_prev20": 1.064,
-     "board_kind": "industry_board",
-     "board_name": "机场航运",
-     "board_series": "BK881151",
-     "excess_20_pp": 10.74,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.17
-    },
-    {
-     "amount_ratio_20_over_prev20": 0.583,
-     "board_kind": "industry_board",
-     "board_name": "房地产",
-     "board_series": "BK881153",
-     "excess_20_pp": -7.59,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.78
-    },
-    {
-     "amount_ratio_20_over_prev20": 1.385,
-     "board_kind": "industry_board",
-     "board_name": "银行",
-     "board_series": "BK881155",
-     "excess_20_pp": 8.65,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 0.99
-    },
-    {
-     "amount_ratio_20_over_prev20": 0.699,
-     "board_kind": "industry_board",
-     "board_name": "工业金属",
-     "board_series": "BK881168",
-     "excess_20_pp": -5.65,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.83
-    },
-    {
-     "amount_ratio_20_over_prev20": 0.813,
-     "board_kind": "industry_board",
-     "board_name": "贵金属",
-     "board_series": "BK881169",
-     "excess_20_pp": -5.79,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 3.34
-    },
-    {
-     "amount_ratio_20_over_prev20": 0.582,
-     "board_kind": "industry_board",
-     "board_name": "电子化学品",
-     "board_series": "BK881172",
-     "excess_20_pp": -11.18,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 3.73
-    },
-    {
-     "amount_ratio_20_over_prev20": 0.819,
-     "board_kind": "industry_board",
-     "board_name": "教育",
-     "board_series": "BK881178",
-     "excess_20_pp": -6.23,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.53
-    },
-    {
-     "amount_ratio_20_over_prev20": 0.538,
-     "board_kind": "industry_board",
-     "board_name": "橡胶制品",
-     "board_series": "BK881266",
-     "excess_20_pp": -6.15,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.91
-    },
-    {
-     "amount_ratio_20_over_prev20": 1.035,
-     "board_kind": "industry_board",
-     "board_name": "能源金属",
-     "board_series": "BK881267",
-     "excess_20_pp": -8.88,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.4
-    },
-    {
-     "amount_ratio_20_over_prev20": 0.991,
-     "board_kind": "industry_board",
-     "board_name": "工程机械",
-     "board_series": "BK881268",
-     "excess_20_pp": 5.52,
+     "excess_20_pp": -4.78,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
      "volatility_20_pct": 1.95
     },
     {
-     "amount_ratio_20_over_prev20": 0.713,
+     "amount_ratio_20_over_prev20": 0.675,
      "board_kind": "industry_board",
-     "board_name": "元件",
-     "board_series": "BK881270",
-     "excess_20_pp": -17.03,
+     "board_name": "化学制药",
+     "board_series": "BK881140",
+     "excess_20_pp": -7.89,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 3.88
+     "volatility_20_pct": 2.17
     },
     {
-     "amount_ratio_20_over_prev20": 2.093,
+     "amount_ratio_20_over_prev20": 0.753,
      "board_kind": "industry_board",
-     "board_name": "白酒",
-     "board_series": "BK881273",
-     "excess_20_pp": 15.49,
+     "board_name": "中药",
+     "board_series": "BK881141",
+     "excess_20_pp": -5.92,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.32
-    },
-    {
-     "amount_ratio_20_over_prev20": 1.925,
-     "board_kind": "industry_board",
-     "board_name": "影视院线",
-     "board_series": "BK881274",
-     "excess_20_pp": 16.91,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 3.73
-    },
-    {
-     "amount_ratio_20_over_prev20": 1.625,
-     "board_kind": "industry_board",
-     "board_name": "游戏",
-     "board_series": "BK881275",
-     "excess_20_pp": 11.64,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 3.42
-    },
-    {
-     "amount_ratio_20_over_prev20": 2.257,
-     "board_kind": "industry_board",
-     "board_name": "电机",
-     "board_series": "BK881277",
-     "excess_20_pp": 4.33,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.91
-    },
-    {
-     "amount_ratio_20_over_prev20": 1.181,
-     "board_kind": "industry_board",
-     "board_name": "光伏设备",
-     "board_series": "BK881279",
-     "excess_20_pp": 7.19,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.84
-    },
-    {
-     "amount_ratio_20_over_prev20": 1.149,
-     "board_kind": "industry_board",
-     "board_name": "电池",
-     "board_series": "BK881281",
-     "excess_20_pp": -7.73,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.62
+     "volatility_20_pct": 1.44
     },
     {
      "amount_ratio_20_over_prev20": 0.79,
      "board_kind": "industry_board",
-     "board_name": "环保设备",
-     "board_series": "BK881284",
+     "board_name": "生物制品",
+     "board_series": "BK881142",
+     "excess_20_pp": -9.46,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.66
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.865,
+     "board_kind": "industry_board",
+     "board_name": "医药商业",
+     "board_series": "BK881143",
+     "excess_20_pp": -7.25,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.89
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.765,
+     "board_kind": "industry_board",
+     "board_name": "医疗器械",
+     "board_series": "BK881144",
+     "excess_20_pp": -7.64,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.5
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.935,
+     "board_kind": "industry_board",
+     "board_name": "机场航运",
+     "board_series": "BK881151",
+     "excess_20_pp": -5.41,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.1
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.801,
+     "board_kind": "industry_board",
+     "board_name": "房地产",
+     "board_series": "BK881153",
+     "excess_20_pp": -6.95,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.89
+    },
+    {
+     "amount_ratio_20_over_prev20": 1.097,
+     "board_kind": "industry_board",
+     "board_name": "零售",
+     "board_series": "BK881158",
+     "excess_20_pp": -5.74,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.09
+    },
+    {
+     "amount_ratio_20_over_prev20": 1.03,
+     "board_kind": "industry_board",
+     "board_name": "贸易",
+     "board_series": "BK881159",
+     "excess_20_pp": -5.87,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.0
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.923,
+     "board_kind": "industry_board",
+     "board_name": "旅游及酒店",
+     "board_series": "BK881160",
+     "excess_20_pp": -7.79,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.63
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.963,
+     "board_kind": "industry_board",
+     "board_name": "文化传媒",
+     "board_series": "BK881164",
+     "excess_20_pp": -8.55,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.14
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.773,
+     "board_kind": "industry_board",
+     "board_name": "军工装备",
+     "board_series": "BK881166",
      "excess_20_pp": -6.15,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.31
+     "volatility_20_pct": 2.93
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.748,
+     "board_kind": "industry_board",
+     "board_name": "非金属材料",
+     "board_series": "BK881167",
+     "excess_20_pp": -7.71,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.76
+    },
+    {
+     "amount_ratio_20_over_prev20": 1.007,
+     "board_kind": "industry_board",
+     "board_name": "工业金属",
+     "board_series": "BK881168",
+     "excess_20_pp": -8.15,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.35
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.988,
+     "board_kind": "industry_board",
+     "board_name": "贵金属",
+     "board_series": "BK881169",
+     "excess_20_pp": -7.81,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.33
+    },
+    {
+     "amount_ratio_20_over_prev20": 1.032,
+     "board_kind": "industry_board",
+     "board_name": "小金属",
+     "board_series": "BK881170",
+     "excess_20_pp": -7.65,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.25
+    },
+    {
+     "amount_ratio_20_over_prev20": 1.197,
+     "board_kind": "industry_board",
+     "board_name": "电子化学品",
+     "board_series": "BK881172",
+     "excess_20_pp": 6.55,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 4.96
+    },
+    {
+     "amount_ratio_20_over_prev20": 1.507,
+     "board_kind": "industry_board",
+     "board_name": "厨卫电器",
+     "board_series": "BK881174",
+     "excess_20_pp": -6.04,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.64
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.867,
+     "board_kind": "industry_board",
+     "board_name": "医疗服务",
+     "board_series": "BK881175",
+     "excess_20_pp": -10.33,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.28
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.624,
+     "board_kind": "industry_board",
+     "board_name": "互联网电商",
+     "board_series": "BK881177",
+     "excess_20_pp": -9.84,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.78
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.83,
+     "board_kind": "industry_board",
+     "board_name": "石油加工贸易",
+     "board_series": "BK881180",
+     "excess_20_pp": -6.14,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.52
+    },
+    {
+     "amount_ratio_20_over_prev20": 1.09,
+     "board_kind": "industry_board",
+     "board_name": "环境治理",
+     "board_series": "BK881181",
+     "excess_20_pp": -5.13,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.33
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.809,
+     "board_kind": "industry_board",
+     "board_name": "美容护理",
+     "board_series": "BK881182",
+     "excess_20_pp": -5.3,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.97
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.741,
+     "board_kind": "industry_board",
+     "board_name": "化学纤维",
+     "board_series": "BK881264",
+     "excess_20_pp": -5.76,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.28
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.838,
+     "board_kind": "industry_board",
+     "board_name": "能源金属",
+     "board_series": "BK881267",
+     "excess_20_pp": -5.88,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.14
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.982,
+     "board_kind": "industry_board",
+     "board_name": "元件",
+     "board_series": "BK881270",
+     "excess_20_pp": 8.36,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 4.43
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.829,
+     "board_kind": "industry_board",
+     "board_name": "白酒",
+     "board_series": "BK881273",
+     "excess_20_pp": -5.19,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.71
+    },
+    {
+     "amount_ratio_20_over_prev20": 1.265,
+     "board_kind": "industry_board",
+     "board_name": "影视院线",
+     "board_series": "BK881274",
+     "excess_20_pp": -8.36,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 4.79
+    },
+    {
+     "amount_ratio_20_over_prev20": 1.035,
+     "board_kind": "industry_board",
+     "board_name": "游戏",
+     "board_series": "BK881275",
+     "excess_20_pp": -13.09,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.55
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.76,
+     "board_kind": "industry_board",
+     "board_name": "电机",
+     "board_series": "BK881277",
+     "excess_20_pp": -6.94,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.62
+    },
+    {
+     "amount_ratio_20_over_prev20": 1.261,
+     "board_kind": "industry_board",
+     "board_name": "光伏设备",
+     "board_series": "BK881279",
+     "excess_20_pp": -14.63,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.09
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.573,
+     "board_kind": "industry_board",
+     "board_name": "风电设备",
+     "board_series": "BK881280",
+     "excess_20_pp": -11.06,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.77
+    },
+    {
+     "amount_ratio_20_over_prev20": 0.647,
+     "board_kind": "industry_board",
+     "board_name": "电池",
+     "board_series": "BK881281",
+     "excess_20_pp": -8.92,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.3
     },
     {
      "amount_ratio_20_over_prev20": 0.383,
@@ -1379,218 +1428,614 @@
     {
      "amount_ratio_20_over_prev20": null,
      "board_kind": "concept_basket",
-     "board_name": "QFII重仓",
-     "board_series": "CPT_QFIIzc",
-     "excess_20_pp": 5.56,
+     "board_name": "BC电池",
+     "board_series": "CPT_BCdc",
+     "excess_20_pp": -9.9,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 0.97
+     "volatility_20_pct": 3.67
     },
     {
      "amount_ratio_20_over_prev20": null,
      "board_kind": "concept_basket",
-     "board_name": "白酒概念",
-     "board_series": "CPT_bjgn",
-     "excess_20_pp": 8.69,
+     "board_name": "CRO概念",
+     "board_series": "CPT_CROgn",
+     "excess_20_pp": -8.8,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.65
+     "volatility_20_pct": 3.29
     },
     {
      "amount_ratio_20_over_prev20": null,
      "board_kind": "concept_basket",
-     "board_name": "保险重仓",
-     "board_series": "CPT_bxzc",
-     "excess_20_pp": 6.06,
+     "board_name": "CXO概念",
+     "board_series": "CPT_CXOgn",
+     "excess_20_pp": -9.37,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 0.81
+     "volatility_20_pct": 3.24
     },
     {
      "amount_ratio_20_over_prev20": null,
      "board_kind": "concept_basket",
-     "board_name": "超大盘",
-     "board_series": "CPT_cdp",
-     "excess_20_pp": 7.96,
+     "board_name": "HIT电池",
+     "board_series": "CPT_HITdc",
+     "excess_20_pp": -11.59,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 0.72
+     "volatility_20_pct": 3.33
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "TOPCon",
+     "board_series": "CPT_TOPCon",
+     "excess_20_pp": -8.9,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.1
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "百度概念",
+     "board_series": "CPT_bdgn",
+     "excess_20_pp": -7.24,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.01
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "超导概念",
+     "board_series": "CPT_cdgn",
+     "excess_20_pp": -5.09,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.73
     },
     {
      "amount_ratio_20_over_prev20": null,
      "board_kind": "concept_basket",
      "board_name": "超级细菌",
      "board_series": "CPT_cjxj",
-     "excess_20_pp": 5.72,
+     "excess_20_pp": -7.86,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
      "volatility_20_pct": 1.62
     },
     {
      "amount_ratio_20_over_prev20": null,
      "board_kind": "concept_basket",
-     "board_name": "触摸屏",
-     "board_series": "CPT_cmp",
-     "excess_20_pp": -5.31,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.53
-    },
-    {
-     "amount_ratio_20_over_prev20": null,
-     "board_kind": "concept_basket",
-     "board_name": "电解液",
-     "board_series": "CPT_djy",
-     "excess_20_pp": -9.64,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.18
-    },
-    {
-     "amount_ratio_20_over_prev20": null,
-     "board_kind": "concept_basket",
-     "board_name": "钒电池",
-     "board_series": "CPT_fdc",
-     "excess_20_pp": -6.29,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.81
-    },
-    {
-     "amount_ratio_20_over_prev20": null,
-     "board_kind": "concept_basket",
-     "board_name": "仿制药",
-     "board_series": "CPT_fzy",
-     "excess_20_pp": 5.18,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.23
-    },
-    {
-     "amount_ratio_20_over_prev20": null,
-     "board_kind": "concept_basket",
-     "board_name": "高校背景",
-     "board_series": "CPT_gxbj",
-     "excess_20_pp": -7.13,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.81
-    },
-    {
-     "amount_ratio_20_over_prev20": null,
-     "board_kind": "concept_basket",
-     "board_name": "华为概念",
-     "board_series": "CPT_hwgn",
-     "excess_20_pp": -6.58,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.88
-    },
-    {
-     "amount_ratio_20_over_prev20": null,
-     "board_kind": "concept_basket",
-     "board_name": "基金重仓",
-     "board_series": "CPT_jjzc",
-     "excess_20_pp": 6.69,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 0.8
-    },
-    {
-     "amount_ratio_20_over_prev20": null,
-     "board_kind": "concept_basket",
-     "board_name": "宽带提速",
-     "board_series": "CPT_kdts",
-     "excess_20_pp": -11.11,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 3.16
-    },
-    {
-     "amount_ratio_20_over_prev20": null,
-     "board_kind": "concept_basket",
-     "board_name": "锂矿",
-     "board_series": "CPT_lk",
-     "excess_20_pp": -5.47,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.01
-    },
-    {
-     "amount_ratio_20_over_prev20": null,
-     "board_kind": "concept_basket",
-     "board_name": "民营医院",
-     "board_series": "CPT_myyy",
-     "excess_20_pp": 5.04,
-     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.43
-    },
-    {
-     "amount_ratio_20_over_prev20": null,
-     "board_kind": "concept_basket",
-     "board_name": "前海概念",
-     "board_series": "CPT_qhgn",
-     "excess_20_pp": -5.06,
+     "board_name": "出口退税",
+     "board_series": "CPT_ckts",
+     "excess_20_pp": -6.09,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
      "volatility_20_pct": 1.74
     },
     {
      "amount_ratio_20_over_prev20": null,
      "board_kind": "concept_basket",
-     "board_name": "氢能源",
-     "board_series": "CPT_qny",
-     "excess_20_pp": -5.85,
+     "board_name": "创新药",
+     "board_series": "CPT_cxy",
+     "excess_20_pp": -7.72,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.87
+     "volatility_20_pct": 2.21
     },
     {
      "amount_ratio_20_over_prev20": null,
      "board_kind": "concept_basket",
-     "board_name": "水产品",
-     "board_series": "CPT_scp1",
-     "excess_20_pp": 7.12,
+     "board_name": "电解液",
+     "board_series": "CPT_djy",
+     "excess_20_pp": -5.94,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.23
+     "volatility_20_pct": 2.68
     },
     {
      "amount_ratio_20_over_prev20": null,
      "board_kind": "concept_basket",
-     "board_name": "石墨烯",
-     "board_series": "CPT_smx",
-     "excess_20_pp": -7.92,
+     "board_name": "迪士尼",
+     "board_series": "CPT_dsn",
+     "excess_20_pp": -5.21,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.0
+     "volatility_20_pct": 1.38
     },
     {
      "amount_ratio_20_over_prev20": null,
      "board_kind": "concept_basket",
-     "board_name": "三沙概念",
-     "board_series": "CPT_ssgn",
-     "excess_20_pp": -6.92,
+     "board_name": "低碳经济",
+     "board_series": "CPT_dtjj",
+     "excess_20_pp": -6.08,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 1.89
+     "volatility_20_pct": 1.57
     },
     {
      "amount_ratio_20_over_prev20": null,
      "board_kind": "concept_basket",
-     "board_name": "水域改革",
-     "board_series": "CPT_sygg",
-     "excess_20_pp": 11.99,
+     "board_name": "东亚自贸",
+     "board_series": "CPT_dyzm",
+     "excess_20_pp": -6.12,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.28
+     "volatility_20_pct": 1.7
     },
     {
      "amount_ratio_20_over_prev20": null,
      "board_kind": "concept_basket",
-     "board_name": "小米概念",
-     "board_series": "CPT_xmgn",
-     "excess_20_pp": -5.12,
+     "board_name": "仿制药",
+     "board_series": "CPT_fzy",
+     "excess_20_pp": -5.69,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 2.58
+     "volatility_20_pct": 1.4
     },
     {
      "amount_ratio_20_over_prev20": null,
      "board_kind": "concept_basket",
-     "board_name": "稀缺资源",
-     "board_series": "CPT_xqzy",
-     "excess_20_pp": -6.81,
+     "board_name": "光伏",
+     "board_series": "CPT_gf",
+     "excess_20_pp": -5.94,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.41
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "固废处理",
+     "board_series": "CPT_gfcl",
+     "excess_20_pp": -7.71,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.63
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "光伏概念",
+     "board_series": "CPT_gfgn",
+     "excess_20_pp": -6.41,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.46
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "固态电池",
+     "board_series": "CPT_gtdc",
+     "excess_20_pp": -8.83,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.39
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "钙钛矿",
+     "board_series": "CPT_gtk",
+     "excess_20_pp": -5.53,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.51
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "黄金概念",
+     "board_series": "CPT_hjgn",
+     "excess_20_pp": -6.18,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.32
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "鸿蒙概念",
+     "board_series": "CPT_hmgn",
+     "excess_20_pp": 5.74,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.75
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "海水淡化",
+     "board_series": "CPT_hsdh",
+     "excess_20_pp": -5.76,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.9
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "华为海思",
+     "board_series": "CPT_hwhs",
+     "excess_20_pp": 6.53,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 4.13
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "海峡西岸",
+     "board_series": "CPT_hxxa",
+     "excess_20_pp": -5.82,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.35
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "京津冀",
+     "board_series": "CPT_jjj",
+     "excess_20_pp": -5.03,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
      "volatility_20_pct": 1.75
     },
     {
      "amount_ratio_20_over_prev20": null,
      "board_kind": "concept_basket",
-     "board_name": "央企50",
-     "board_series": "CPT_yq50",
-     "excess_20_pp": 5.88,
+     "board_name": "节能环保",
+     "board_series": "CPT_jnhb",
+     "excess_20_pp": -5.81,
      "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
-     "volatility_20_pct": 0.77
+     "volatility_20_pct": 2.18
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "鸡肉",
+     "board_series": "CPT_jr",
+     "excess_20_pp": -6.64,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.45
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "甲型流感",
+     "board_series": "CPT_jxlg",
+     "excess_20_pp": -7.0,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.22
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "建筑节能",
+     "board_series": "CPT_jzjn",
+     "excess_20_pp": -7.97,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.34
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "抗癌",
+     "board_series": "CPT_ka",
+     "excess_20_pp": -5.25,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.37
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "科创50",
+     "board_series": "CPT_kc50",
+     "excess_20_pp": -5.46,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.62
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "锂电池",
+     "board_series": "CPT_ldc",
+     "excess_20_pp": -6.29,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.53
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "垃圾分类",
+     "board_series": "CPT_ljfl",
+     "excess_20_pp": -6.98,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.21
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "锂矿",
+     "board_series": "CPT_lk",
+     "excess_20_pp": -7.19,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.44
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "天津自贸",
+     "board_series": "CPT_mtjzm",
+     "excess_20_pp": -6.52,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.6
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "免疫治疗",
+     "board_series": "CPT_myzl",
+     "excess_20_pp": -7.98,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.89
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "钠电池",
+     "board_series": "CPT_ndc",
+     "excess_20_pp": -7.4,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.28
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "内贸规划",
+     "board_series": "CPT_nmgh",
+     "excess_20_pp": -5.07,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.98
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "前海概念",
+     "board_series": "CPT_qhgn",
+     "excess_20_pp": -8.85,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.98
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "氢能源",
+     "board_series": "CPT_qny",
+     "excess_20_pp": -5.47,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.29
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "日韩贸易",
+     "board_series": "CPT_rhmy",
+     "excess_20_pp": -5.48,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.56
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "陕甘宁",
+     "board_series": "CPT_sgn",
+     "excess_20_pp": -5.15,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.85
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "涉矿概念",
+     "board_series": "CPT_skgn",
+     "excess_20_pp": -5.65,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.88
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "水利建设",
+     "board_series": "CPT_sljs",
+     "excess_20_pp": -6.22,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.49
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "赛马概念",
+     "board_series": "CPT_smgn",
+     "excess_20_pp": -5.17,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.71
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "石墨烯",
+     "board_series": "CPT_smx",
+     "excess_20_pp": -5.69,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.45
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "三沙概念",
+     "board_series": "CPT_ssgn",
+     "excess_20_pp": -5.93,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.71
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "生物疫苗",
+     "board_series": "CPT_swym",
+     "excess_20_pp": -6.04,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.51
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "水域改革",
+     "board_series": "CPT_sygg",
+     "excess_20_pp": 5.46,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.45
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "送转潜力",
+     "board_series": "CPT_szql",
+     "excess_20_pp": -6.46,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.7
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "碳交易",
+     "board_series": "CPT_tjy",
+     "excess_20_pp": -5.12,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.8
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "特斯拉",
+     "board_series": "CPT_tsl",
+     "excess_20_pp": -5.2,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.62
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "碳纤维",
+     "board_series": "CPT_txw",
+     "excess_20_pp": -8.19,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.25
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "体育概念",
+     "board_series": "CPT_tygn",
+     "excess_20_pp": -5.34,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.14
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "未股改",
+     "board_series": "CPT_wgg",
+     "excess_20_pp": -6.31,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.93
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "文化振兴",
+     "board_series": "CPT_whzx",
+     "excess_20_pp": -7.45,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.56
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "污水处理",
+     "board_series": "CPT_wscl",
+     "excess_20_pp": -6.75,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.71
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "维生素",
+     "board_series": "CPT_wss",
+     "excess_20_pp": -7.79,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.58
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "循环经济",
+     "board_series": "CPT_xhjj",
+     "excess_20_pp": -5.38,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.63
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "稀缺资源",
+     "board_series": "CPT_xqzy",
+     "excess_20_pp": -6.98,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.14
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "信息安全",
+     "board_series": "CPT_xxaq",
+     "excess_20_pp": 10.2,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 3.6
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "盐湖提锂",
+     "board_series": "CPT_yhtl",
+     "excess_20_pp": -6.3,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.18
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "油气改革",
+     "board_series": "CPT_yqgg",
+     "excess_20_pp": -5.65,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.72
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "婴童概念",
+     "board_series": "CPT_ytgn",
+     "excess_20_pp": -5.59,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.59
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "页岩气",
+     "board_series": "CPT_yyq",
+     "excess_20_pp": -6.27,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.97
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "自贸区",
+     "board_series": "CPT_zmq",
+     "excess_20_pp": -6.24,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 1.56
+    },
+    {
+     "amount_ratio_20_over_prev20": null,
+     "board_kind": "concept_basket",
+     "board_name": "智能电网",
+     "board_series": "CPT_zndw",
+     "excess_20_pp": -5.97,
+     "note": "行情结构命中，但本周采集范围未发现可核的标题关键词关联 → 无可核理由，只作观察起点",
+     "volatility_20_pct": 2.35
     }
    ],
    "label": "仅行情结构：无可核信息侧理由，只给规模与紧凑列表（默认折叠）"
@@ -1598,38 +2043,59 @@
   "G3": {
    "items": [
     {
-     "board_kind": "industry_board",
-     "board_name": "钢铁",
-     "board_series": "BK881112",
+     "board_kind": "concept_basket",
+     "board_name": "机器人概念",
+     "board_series": "CPT_zjqrgn",
      "caveat": "标题/日期/URL 为可核事实；与板块的关联是显式词表映射，不证明因果；行情量是历史描述统计，不是预测。",
      "constituent_availability": {
-      "reason": "行业板块是编制指数，库内无历史成分名单（ACCESS_GATED）；如实标注，不编造代表股",
-      "status": "NO_HISTORICAL_CONSTITUENTS"
+      "reason": "概念篮子成员是建库当时成分的等权合成，不是历史成分；当前成分回溯有幸存者偏差",
+      "status": "CURRENT_SNAPSHOT_ONLY"
      },
      "gap_reason": null,
      "historical_roles": {
-      "event_count": 0,
-      "reason": "库内有 33 个历史题材事件 / 84 条 PIT 角色，但没有与该标签精确同轴的 theme_id；相邻不同轴的族不做模糊关联（宁缺不编）",
-      "role_count": 0,
-      "roles": [],
-      "status": "NO_MAPPED_HISTORY_THEME",
-      "theme_id": null
+      "event_count": 1,
+      "note": "★ 这些是历史同类事件里的 PIT 角色记录（带识别日与来源），不是当前标的判断、不是推荐；事后信息未当事前证据。",
+      "role_count": 2,
+      "roles": [
+       {
+        "event_id": "ROBOTICS-2023-HUMANOID",
+        "evidence_url": "https://m.hx168.com.cn/article/edbe84159b1a7195fd545e0e36d8d79c.html",
+        "identified_date": "2023-08-29",
+        "name": "步科股份",
+        "role": "PIT_MEDIA_NAMED_MOVER",
+        "security_id": "KINCO",
+        "source_record": "research/research/c2/point_in_time_robotics_2023_humanoid.csv",
+        "support_level": "MEDIA_NAMED_SAME_DAY"
+       },
+       {
+        "event_id": "ROBOTICS-2023-HUMANOID",
+        "evidence_url": "https://m.gelonghui.com/p/638819",
+        "identified_date": "2023-08-29",
+        "name": "绿的谐波",
+        "role": "PIT_MEDIA_NAMED_MOVER",
+        "security_id": "LEADERDRIVE",
+        "source_record": "research/research/c2/point_in_time_robotics_2023_humanoid.csv",
+        "support_level": "MEDIA_NAMED_SAME_DAY"
+       }
+      ],
+      "status": "PIT_SAFE_ROLES",
+      "theme_id": "ROBOTICS"
      },
      "information_side": {
       "event_count": 1,
       "events": [
        {
         "doc_class": "STANDARD_PROCEDURE",
-        "event_date": "2026-11-04",
-        "event_id": "EVT-MIIT_KJS-8e89f995def8",
-        "first_seen": "2026-11-05T22:27:46",
-        "keyword": "石墨化增碳剂",
+        "event_date": "2026-12-02",
+        "event_id": "EVT-MIIT_KJS-33087bf6df99",
+        "first_seen": "2026-12-03T23:36:56",
+        "keyword": "机器人",
         "nature_kind": "NEW_CATALYST",
         "publisher": "工业和信息化部 · 科技司",
-        "rationale": "增碳剂用于炼钢环节，属钢铁上游辅料，为代理关联",
-        "relation": "PROXY",
-        "title": "关于公开征求《石墨化增碳剂》等98项行业标准报批意见的公示",
-        "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_185cbe30ae39463494bf771964b0ea53.html"
+        "rationale": "标题直接指向机器人概念",
+        "relation": "DIRECT",
+        "title": "关于公开征求《人形机器人 电气安全要求》等9项强制性国家标准制修订计划项目意见的公示",
+        "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e6808e5ec55a46578b6992e7836c4e78.html"
        }
       ],
       "first_seen_in_window": true,
@@ -1639,245 +2105,42 @@
      "interpretable": true,
      "market_gate_hit": false,
      "market_side": {
-      "amount_ratio_20_over_prev20": 0.837,
-      "as_of": "2026-11-06",
-      "board_kind": "industry_board",
-      "board_name": "钢铁",
+      "amount_ratio_20_over_prev20": null,
+      "as_of": "2026-12-03",
+      "board_kind": "concept_basket",
+      "board_name": "机器人概念",
       "common_trading_days": 280,
-      "excess_10_pp": -0.53,
-      "excess_20_pp": -1.16,
-      "excess_5_pp": 2.08,
+      "excess_10_pp": 6.92,
+      "excess_20_pp": -0.47,
+      "excess_5_pp": 10.76,
       "market_gate_hit": false,
-      "volatility_20_pct": 1.24
+      "volatility_20_pct": 3.39
      },
      "section": "G3",
-     "theme_id": "TD-BK881112-6e50380d",
-     "theme_tag": "钢铁上游辅料",
+     "theme_id": "TD-CPT_zjqrgn-fd6f6626",
+     "theme_tag": "机器人与具身智能",
      "time_position": "PRE_OBSERVATION",
-     "why_now": "本周 1 条官方文件标题命中「钢铁上游辅料」，映射 BK881112（钢铁，PROXY）；行情结构未命中门槛，属前置观察窗口，行情未启动不等于无效"
-    },
-    {
-     "board_kind": "industry_board",
-     "board_name": "汽车零部件",
-     "board_series": "BK881126",
-     "caveat": "标题/日期/URL 为可核事实；与板块的关联是显式词表映射，不证明因果；行情量是历史描述统计，不是预测。",
-     "constituent_availability": {
-      "reason": "行业板块是编制指数，库内无历史成分名单（ACCESS_GATED）；如实标注，不编造代表股",
-      "status": "NO_HISTORICAL_CONSTITUENTS"
-     },
-     "gap_reason": null,
-     "historical_roles": {
-      "event_count": 0,
-      "reason": "库内有 33 个历史题材事件 / 84 条 PIT 角色，但没有与该标签精确同轴的 theme_id；相邻不同轴的族不做模糊关联（宁缺不编）",
-      "role_count": 0,
-      "roles": [],
-      "status": "NO_MAPPED_HISTORY_THEME",
-      "theme_id": null
-     },
-     "information_side": {
-      "event_count": 2,
-      "events": [
-       {
-        "doc_class": "STANDARD_PROCEDURE",
-        "event_date": "2026-11-02",
-        "event_id": "EVT-MIIT_KJS-3f8d6ddd5ce8",
-        "first_seen": null,
-        "keyword": "汽车座椅",
-        "nature_kind": "NEW_CATALYST",
-        "publisher": "工业和信息化部 · 科技司",
-        "rationale": "座椅及头枕强度标准直接作用于汽车零部件环节",
-        "relation": "DIRECT",
-        "title": "关于公开征求《汽车座椅、座椅固定装置及头枕强度要求和试验方法》等5项强制性国家标准（报批稿）意见的公示",
-        "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_a2734913366e490caa6a74f276c8cb6d.html"
-       },
-       {
-        "doc_class": "STANDARD_PROCEDURE",
-        "event_date": "2026-11-02",
-        "event_id": "EVT-MIIT_KJS-3f8d6ddd5ce8",
-        "first_seen": null,
-        "keyword": "头枕强度",
-        "nature_kind": "NEW_CATALYST",
-        "publisher": "工业和信息化部 · 科技司",
-        "rationale": "头枕强度强制性国家标准直接作用于汽车零部件环节",
-        "relation": "DIRECT",
-        "title": "关于公开征求《汽车座椅、座椅固定装置及头枕强度要求和试验方法》等5项强制性国家标准（报批稿）意见的公示",
-        "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_a2734913366e490caa6a74f276c8cb6d.html"
-       }
-      ],
-      "first_seen_in_window": false,
-      "independent_publishers": 1,
-      "independent_urls": 1
-     },
-     "interpretable": true,
-     "market_gate_hit": false,
-     "market_side": {
-      "amount_ratio_20_over_prev20": 1.061,
-      "as_of": "2026-11-06",
-      "board_kind": "industry_board",
-      "board_name": "汽车零部件",
-      "common_trading_days": 280,
-      "excess_10_pp": -1.69,
-      "excess_20_pp": 0.68,
-      "excess_5_pp": 1.39,
-      "market_gate_hit": false,
-      "volatility_20_pct": 2.34
-     },
-     "section": "G3",
-     "theme_id": "TD-BK881126-368521c5",
-     "theme_tag": "汽车零部件标准",
-     "time_position": "WATCH_ONLY",
-     "why_now": "本周 2 条官方文件标题命中「汽车零部件标准」，映射 BK881126（汽车零部件，DIRECT）；行情结构未命中门槛，属前置观察窗口，行情未启动不等于无效"
-    },
-    {
-     "board_kind": "industry_board",
-     "board_name": "医疗器械",
-     "board_series": "BK881144",
-     "caveat": "标题/日期/URL 为可核事实；与板块的关联是显式词表映射，不证明因果；行情量是历史描述统计，不是预测。",
-     "constituent_availability": {
-      "reason": "行业板块是编制指数，库内无历史成分名单（ACCESS_GATED）；如实标注，不编造代表股",
-      "status": "NO_HISTORICAL_CONSTITUENTS"
-     },
-     "gap_reason": null,
-     "historical_roles": {
-      "event_count": 0,
-      "reason": "库内有 33 个历史题材事件 / 84 条 PIT 角色，但没有与该标签精确同轴的 theme_id；相邻不同轴的族不做模糊关联（宁缺不编）",
-      "role_count": 0,
-      "roles": [],
-      "status": "NO_MAPPED_HISTORY_THEME",
-      "theme_id": null
-     },
-     "information_side": {
-      "event_count": 2,
-      "events": [
-       {
-        "doc_class": "POLICY_ACTION",
-        "event_date": "2026-11-04",
-        "event_id": "EVT-NHSA_NOTICE-6cf82015f053",
-        "first_seen": "2026-11-05T22:27:46",
-        "keyword": "医用耗材",
-        "nature_kind": "NEW_CATALYST",
-        "publisher": "国家医疗保障局 · 通知公告",
-        "rationale": "耗材分类与代码属医疗器械监管范围，直接作用于该板块",
-        "relation": "DIRECT",
-        "title": "关于调整神经介入与神经外科植入材料等7类医保医用耗材分类与代码的通知",
-        "url": "https://www.nhsa.gov.cn/art/2026/11/4/art_109_23295.html"
-       },
-       {
-        "doc_class": "POLICY_ACTION",
-        "event_date": "2026-11-04",
-        "event_id": "EVT-NHSA_NOTICE-6cf82015f053",
-        "first_seen": "2026-11-05T22:27:46",
-        "keyword": "神经介入",
-        "nature_kind": "NEW_CATALYST",
-        "publisher": "国家医疗保障局 · 通知公告",
-        "rationale": "神经介入植入材料属医疗器械监管范围",
-        "relation": "DIRECT",
-        "title": "关于调整神经介入与神经外科植入材料等7类医保医用耗材分类与代码的通知",
-        "url": "https://www.nhsa.gov.cn/art/2026/11/4/art_109_23295.html"
-       }
-      ],
-      "first_seen_in_window": true,
-      "independent_publishers": 1,
-      "independent_urls": 1
-     },
-     "interpretable": true,
-     "market_gate_hit": false,
-     "market_side": {
-      "amount_ratio_20_over_prev20": 1.071,
-      "as_of": "2026-11-06",
-      "board_kind": "industry_board",
-      "board_name": "医疗器械",
-      "common_trading_days": 280,
-      "excess_10_pp": 0.26,
-      "excess_20_pp": 0.06,
-      "excess_5_pp": 0.62,
-      "market_gate_hit": false,
-      "volatility_20_pct": 1.82
-     },
-     "section": "G3",
-     "theme_id": "TD-BK881144-a81c6672",
-     "theme_tag": "医用耗材分类与价格",
-     "time_position": "PRE_OBSERVATION",
-     "why_now": "本周 2 条官方文件标题命中「医用耗材分类与价格」，映射 BK881144（医疗器械，DIRECT）；行情结构未命中门槛，属前置观察窗口，行情未启动不等于无效"
-    },
-    {
-     "board_kind": "industry_board",
-     "board_name": "军工电子",
-     "board_series": "BK881276",
-     "caveat": "标题/日期/URL 为可核事实；与板块的关联是显式词表映射，不证明因果；行情量是历史描述统计，不是预测。",
-     "constituent_availability": {
-      "reason": "行业板块是编制指数，库内无历史成分名单（ACCESS_GATED）；如实标注，不编造代表股",
-      "status": "NO_HISTORICAL_CONSTITUENTS"
-     },
-     "gap_reason": null,
-     "historical_roles": {
-      "event_count": 0,
-      "reason": "库内有 33 个历史题材事件 / 84 条 PIT 角色，但没有与该标签精确同轴的 theme_id；相邻不同轴的族不做模糊关联（宁缺不编）",
-      "role_count": 0,
-      "roles": [],
-      "status": "NO_MAPPED_HISTORY_THEME",
-      "theme_id": null
-     },
-     "information_side": {
-      "event_count": 1,
-      "events": [
-       {
-        "doc_class": "OTHER",
-        "event_date": "2026-11-02",
-        "event_id": "EVT-XWFB-20261102-1408489",
-        "first_seen": null,
-        "keyword": "北斗卫星",
-        "nature_kind": "UNCLASSIFIED",
-        "publisher": "国家发展改革委 · 新闻发布",
-        "rationale": "北斗卫星合作文件涉及卫星导航应用，军工电子为代理关联",
-        "relation": "PROXY",
-        "title": "国家发展改革委与阿曼有关部门签署北斗卫星等合作文件",
-        "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261102_1408489.html"
-       }
-      ],
-      "first_seen_in_window": false,
-      "independent_publishers": 1,
-      "independent_urls": 1
-     },
-     "interpretable": true,
-     "market_gate_hit": false,
-     "market_side": {
-      "amount_ratio_20_over_prev20": 0.935,
-      "as_of": "2026-11-06",
-      "board_kind": "industry_board",
-      "board_name": "军工电子",
-      "common_trading_days": 280,
-      "excess_10_pp": -3.42,
-      "excess_20_pp": -0.36,
-      "excess_5_pp": 2.54,
-      "market_gate_hit": false,
-      "volatility_20_pct": 2.64
-     },
-     "section": "G3",
-     "theme_id": "TD-BK881276-d52bb5d5",
-     "theme_tag": "卫星导航",
-     "time_position": "WATCH_ONLY",
-     "why_now": "本周 1 条官方文件标题命中「卫星导航」，映射 BK881276（军工电子，PROXY）；行情结构未命中门槛，属前置观察窗口，行情未启动不等于无效"
+     "why_now": "本周 1 条官方文件标题命中「机器人与具身智能」，映射 CPT_zjqrgn（机器人概念，DIRECT）；行情结构未命中门槛，属前置观察窗口，行情未启动不等于无效"
     }
    ],
    "label": "仅信息侧：有可核官方文件关联但行情未命中 —— 提前观察的重点"
   },
   "G4": {
    "excluded_interpretable_false": {
-    "count": 10,
-    "reason": "名称含「其他/综合」的兜底桶没有单一产业对象；其中行情结构命中的 10 条按可解释性门槛排除，不计入 G2/G4，也不单列为主题"
+    "count": 8,
+    "reason": "名称含「其他/综合」的兜底桶没有单一产业对象；其中行情结构命中的 8 条按可解释性门槛排除，不计入 G2/G4，也不单列为主题"
    },
    "items": [],
    "label": "证据不足：两侧都不命中，只给规模与原因，不逐条铺开",
    "reason": "两轨都不命中门槛的序列只给规模，不逐条铺开（避免用数量决定可见性）",
-   "total": 296
+   "total": 241
   }
  },
  "source_sha256_16": {
-  "board_semantics_v0_1.json": "d564abe667d69bed",
-  "event_calendar_v0_1.json": "89caab1d5b917e46",
-  "frontier_board_v0_1.json": "942090143f9b0829",
+  "board_semantics_v0_1.json": "246f40038ed2301a",
+  "event_calendar_v0_1.json": "4b51fbb0c325c616",
+  "frontier_board_v0_1.json": "bf60e704fee6fda7",
   "historical_market_roles_v0_13.json": "d429f863c2c70acc",
-  "new_theme_radar_v0_10_view.json": "682b879e7d6cec9e"
+  "new_theme_radar_v0_11_view.json": "15597ef0b3a87942"
  }
 }

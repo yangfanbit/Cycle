@@ -1,13 +1,13 @@
 {
  "artifact": "historical_replay",
  "artifact_version": "0.3",
- "as_of": "2026-11-06",
+ "as_of": "2026-12-03",
  "benchmark": {
   "first_date": "2014-06-20",
-  "last_date": "2026-11-06",
+  "last_date": "2026-12-03",
   "price_type": "raw",
   "series_id": "CSI300",
-  "trading_days": 3010
+  "trading_days": 3029
  },
  "beta_neutralization": {
   "criterion": "主轨极差 <= 0.02 且敏感性轨极差更大",
@@ -21,8 +21,9 @@
   "exclusions": {
    "INCOMPLETE_SERIES_WINDOW": 12,
    "INSUFFICIENT_PRE_WINDOW": 187,
-   "NOT_INTERPRETABLE": 1323,
-   "NO_CLOSE_AT_T": 2555
+   "NOT_INTERPRETABLE": 1350,
+   "NO_CLOSE_AT_T": 2555,
+   "NO_SERIES_AT_HORIZON": 114
   },
   "observation_window": "事前 T-60..T；结算 T+1..T+20；信息侧另回看 365 自然日",
   "sample_scope": "history_scan.db 的 241 行业板块 + 173 概念篮子；CSI300 日历；冻结点从基准第 61 个交易日起、步长 60、窗口 20",
@@ -47,14 +48,14 @@
    {
     "bin": "2/5",
     "mean_predicted": 0.4986,
-    "n": 15210,
-    "observed_frequency": 0.499
+    "n": 15466,
+    "observed_frequency": 0.4991
    },
    {
     "bin": "3/5",
-    "mean_predicted": 0.6886,
-    "n": 17,
-    "observed_frequency": 0.5294
+    "mean_predicted": 0.6959,
+    "n": 19,
+    "observed_frequency": 0.4737
    },
    {
     "bin": "4/5",
@@ -81,44 +82,44 @@
   "pbo": "NOT_ESTIMABLE",
   "pbo_reason": "PBO/CSCV 需多个候选配置的排名分布；本轮只预先注册 2 个检验、3 个预测器，试验次数不足以估计，显式不计算",
   "resample_unit": "冻结日整簇（簇内观察不独立）",
-  "scored_clusters": 48,
+  "scored_clusters": 49,
   "seed": 20261113,
   "tests": [
    {
     "ci95": [
-     -7.1e-05,
-     0.000304
+     -3.8e-05,
+     0.000408
     ],
     "ci975_holm": [
-     -9.8e-05,
-     0.000336
+     -5.5e-05,
+     0.000452
     ],
     "conclusion": "未通过：区间跨 0 或 Holm 未拒绝 → 无可分辨改善",
-    "delta_brier_point": 0.000113,
-    "holm_alpha": 0.05,
+    "delta_brier_point": 0.000181,
+    "holm_alpha": 0.025,
     "holm_reject": false,
     "holm_upper_lt_zero": false,
     "name": "H1_3F_VS_BASELINE",
-    "p_empirical": 0.247,
+    "p_empirical": 0.111,
     "passes": false,
     "reference": "BASELINE"
    },
    {
     "ci95": [
-     -0.001337,
-     8.3e-05
+     -0.001275,
+     0.000124
     ],
     "ci975_holm": [
-     -0.001458,
-     0.000165
+     -0.00138,
+     0.000227
     ],
     "conclusion": "未通过：区间跨 0 或 Holm 未拒绝 → 无可分辨改善",
-    "delta_brier_point": -0.000579,
-    "holm_alpha": 0.025,
+    "delta_brier_point": -0.000507,
+    "holm_alpha": 0.05,
     "holm_reject": false,
     "holm_upper_lt_zero": false,
     "name": "H2_3F_VS_GATE",
-    "p_empirical": 0.092,
+    "p_empirical": 0.14,
     "passes": false,
     "reference": "EX_ANTE_GATE"
    }
@@ -958,6 +959,23 @@
     "EX_ANTE_GATE_MISS": 0.5062350119904077
    },
    "train_pool_size": 15102
+  },
+  {
+   "cluster_excluded": false,
+   "comparable_observations": 258,
+   "cross_sectional_hit_rate": 0.5,
+   "embargo_trading_days": 20,
+   "f3_no_coverage": 246,
+   "f3_one": 5,
+   "f3_zero": 7,
+   "freeze_date": "2026-10-26",
+   "outcome_k": 129,
+   "predictors": {
+    "BASELINE": 0.4990306320279178,
+    "EX_ANTE_GATE_HIT": 0.4917278089483528,
+    "EX_ANTE_GATE_MISS": 0.5049865070984395
+   },
+   "train_pool_size": 15474
   }
  ],
  "constants_inherited_from_v0_2": {
@@ -977,10 +995,10 @@
   "trial_count": 2
  },
  "denominator_reconciliation": {
-  "comparable": 15474,
-  "excluded": 4077,
-  "freeze_points": 49,
-  "gross_observations": 19551,
+  "comparable": 15732,
+  "excluded": 4218,
+  "freeze_points": 50,
+  "gross_observations": 19950,
   "identity": "gross = comparable + excluded（杂项桶按每冻结点重复排除）",
   "universe_series": 399
  },
@@ -1001,29 +1019,29 @@
    "C1_coverage_ge_5pct": {
     "passes": false,
     "required": 0.05,
-    "value": 0.007303
+    "value": 0.007501
    },
    "C2_clusters_with_both_ge_20": {
     "passes": true,
     "required": 20,
-    "value": 38
+    "value": 39
    },
    "C3_distinct_series_ge_5": {
     "passes": true,
     "required": 5,
-    "value": 8
+    "value": 9
    }
   },
   "note": "判定只由覆盖率与分布计算，不看任何收益结果；不足时有效特征数仍按 2 计",
   "verdict": "INSUFFICIENT_VARIATION"
  },
  "f3_ext_sensitivity": {
-  "clusters": 49,
-  "coverage_rate": 0.012602,
+  "clusters": 50,
+  "coverage_rate": 0.012777,
   "effective_features_if_used": 2,
-  "f3_no_coverage": 2279,
-  "f3_one": 195,
-  "f3_zero": 13000,
+  "f3_no_coverage": 2304,
+  "f3_one": 201,
+  "f3_zero": 13227,
   "label": "SENSITIVITY_ONLY",
   "mapping": {
    "evidence_grade": "WEAK",
@@ -1036,75 +1054,75 @@
    "C1_coverage_ge_5pct": {
     "passes": false,
     "required": 0.05,
-    "value": 0.012602
+    "value": 0.012777
    },
    "C2_clusters_with_both_ge_20": {
     "passes": true,
     "required": 20,
-    "value": 38
+    "value": 39
    },
    "C3_distinct_series_ge_5": {
     "passes": true,
     "required": 5,
-    "value": 18
+    "value": 19
    }
   },
   "note": "L3 名称自匹配为 WEAK 检索线索，不等于事件关联该板块；不参与 bootstrap / Holm / ③层判定",
-  "observations_total": 15474,
+  "observations_total": 15732,
   "status": "COMPUTED"
  },
  "freeze_schedule": {
   "embargo_trading_days": 20,
   "first": "2014-09-15",
-  "freeze_points": 49,
+  "freeze_points": 50,
   "horizon_trading_days": 20,
   "info_lookback_days": 365,
-  "last": "2026-07-24",
+  "last": "2026-10-26",
   "min_cross_section": 30,
   "min_training_observations": 20,
   "pre_days": 60,
   "step_trading_days": 60
  },
  "historical_statistics": {
-  "comparable_observations": 15474,
+  "comparable_observations": 15732,
   "cross_sectional_hit_rate_by_cluster": {
    "max": 0.5,
-   "mean": 0.4989,
+   "mean": 0.499,
    "min": 0.498
   },
   "description": "① 层历史统计描述；主统计按冻结日聚簇",
-  "excluded_observations": 4077,
-  "independent_clusters": 49
+  "excluded_observations": 4218,
+  "independent_clusters": 50
  },
  "information_coverage": {
-  "clusters_with_both_f3_values": 38,
-  "distinct_series_with_f3_one": 8,
-  "f3_fallback_to_baseline": 14811,
-  "f3_no_coverage": 14886,
-  "f3_no_coverage_fallback": 14653,
-  "f3_one": 113,
-  "f3_zero": 475,
+  "clusters_with_both_f3_values": 39,
+  "distinct_series_with_f3_one": 9,
+  "f3_fallback_to_baseline": 15059,
+  "f3_no_coverage": 15132,
+  "f3_no_coverage_fallback": 14899,
+  "f3_one": 118,
+  "f3_zero": 482,
   "gate_fallback_to_baseline": 0,
   "identity": "OBSERVATIONS = F3_ONE + F3_ZERO + F3_NO_COVERAGE",
-  "observations_total": 15474
+  "observations_total": 15732
  },
  "information_side": {
   "data_source": "historical_info_events_v0_1.json（60 页历史列表页快照）",
   "historical_by_year": {
-   "2017": 34,
+   "2017": 29,
    "2018": 163,
-   "2019": 133,
+   "2019": 132,
    "2020": 123,
-   "2021": 238,
+   "2021": 235,
    "2022": 142,
    "2023": 109,
    "2024": 92,
    "2025": 108,
-   "2026": 132
+   "2026": 139
   },
-  "historical_date_max": "2026-11-13",
-  "historical_date_min": "2017-12-18",
-  "historical_events": 1274,
+  "historical_date_max": "2026-11-30",
+  "historical_date_min": "2017-12-19",
+  "historical_events": 1272,
   "historical_l1_pairs": 13,
   "historical_pages": 60,
   "keyword_count": 15,
@@ -1143,7 +1161,7 @@
  "inherited_design": "docs/HISTORICAL_REPLAY_DESIGN_v0_2.md",
  "layer3_gate": {
   "actual_effective_ex_ante_features": 2,
-  "actual_steps": 49,
+  "actual_steps": 50,
   "conditions": {
    "1_steps_ge_30": true,
    "2_effective_features_ge_3": false,
@@ -1180,39 +1198,39 @@
  "scores": {
   "BASELINE": {
    "brier_mean_by_cluster": 0.249999,
-   "independent_clusters": 48,
+   "independent_clusters": 49,
    "logloss_mean_by_cluster": 0.693145,
-   "scored_observations": 15229
+   "scored_observations": 15487
   },
   "EX_ANTE_3F": {
-   "brier_mean_by_cluster": 0.250112,
-   "independent_clusters": 48,
-   "logloss_mean_by_cluster": 0.693386,
-   "scored_observations": 15229
+   "brier_mean_by_cluster": 0.25018,
+   "independent_clusters": 49,
+   "logloss_mean_by_cluster": 0.693533,
+   "scored_observations": 15487
   },
   "EX_ANTE_GATE": {
-   "brier_mean_by_cluster": 0.250692,
-   "independent_clusters": 48,
-   "logloss_mean_by_cluster": 0.694542,
-   "scored_observations": 15229
+   "brier_mean_by_cluster": 0.250687,
+   "independent_clusters": 49,
+   "logloss_mean_by_cluster": 0.694532,
+   "scored_observations": 15487
   }
  },
  "sensitivity_track": {
   "brier_mean_by_cluster": {
-   "BASELINE": 0.263493,
-   "EX_ANTE_GATE": 0.271872
+   "BASELINE": 0.264433,
+   "EX_ANTE_GATE": 0.273019
   },
   "calendar": "全库归一交易日（不依赖 CSI300），按设计 §6 截断到声明起点",
-  "calendar_days": 4089,
+  "calendar_days": 4108,
   "calendar_first": "2010-01-04",
-  "calendar_last": "2026-11-06",
+  "calendar_last": "2026-12-03",
   "calendar_start_declared": "2010-01-01",
   "cross_sectional_hit_rate_max": 1.0,
   "cross_sectional_hit_rate_min": 0.0,
   "cross_sectional_hit_rate_range": 1.0,
   "freeze_points_skipped_below_min_cross_section": 1,
-  "freeze_points_total": 67,
-  "freeze_points_used": 66,
+  "freeze_points_total": 68,
+  "freeze_points_used": 67,
   "label": "SENSITIVITY_ONLY",
   "note": "β 更重、样本更长更脏；只用于对照横截面中性化是否压掉市场共同因子，不参与 bootstrap / Holm / ③ 层判定，不作推断",
   "target": "FORWARD_ABSOLUTE_POSITIVE（板块绝对收益 > 0，不减基准、不减横截面中位数）"
@@ -1220,12 +1238,12 @@
  "source_sha256_16": {
   "HISTORICAL_INFO_SOURCES_DESIGN_v0_1.md": "74928a7191bebf26",
   "HISTORICAL_REPLAY_DESIGN_v0_2.md": "32ad700f0e0a2692",
-  "board_semantics_v0_1.json": "d564abe667d69bed",
+  "board_semantics_v0_1.json": "246f40038ed2301a",
   "build_theme_discovery_v0_1.py": "ef0200eca849f254",
-  "historical_info_events_v0_1.json": "276fa022c3d88cdc",
+  "historical_info_events_v0_1.json": "b8c4c9de834d7659",
   "historical_market_roles_v0_13.json": "d429f863c2c70acc",
   "new_theme_radar_v0_10_view.json": "682b879e7d6cec9e",
-  "theme_discovery_v0_1.json": "cf707027d254826e"
+  "theme_discovery_v0_1.json": "ae9f3b4acd01eb71"
  },
  "supersedes": "historical_replay_v0_2.json（逐字节保留，未覆盖）",
  "v0_1_baseline_sha256_16": {

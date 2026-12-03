@@ -18,9 +18,14 @@ ROUND = os.path.join(CURRENT, "research_round_2026-11-08_v0_1.json")
 CC = os.path.join(CURRENT, "current_candidates.json")
 
 VERDICTS = {
+    # 阶段复查（declared_phase 不变）
     "MAINTAINED_WITH_NEW_LEAD", "MAINTAINED_ADJACENT_EVIDENCE",
     "MAINTAINED_COVERAGE_GAP",
+    # ★ v0.88：主题池新陈代谢（设计 docs/THEME_POOL_LIFECYCLE_v0_1.md）
+    "PROPOSED_NEW", "PROPOSED_RETIRE", "PROPOSED_DROP", "PHASE_CHANGE",
 }
+TRACKING_STATES = {"ACTIVE", "RETIRED"}
+TRACKING_VERDICTS = {"PROPOSED_RETIRE", "KEEP_ACTIVE"}
 TIERS = {"T1_OFFICIAL_ORIGINAL", "T1_OFFICIAL_LIST_PAGE", "T3_MEDIA_TRANSCRIPT"}
 BANNED = ("买入", "卖出", "目标价", "仓位", "胜率", "评分",
           "TODO", "TBD", "PLACEHOLDER", "待回填")
@@ -31,12 +36,20 @@ def load(p):
         return json.load(f)
 
 
-def check():
+def latest_round():
+    """默认校验**最新**轮次；旧轮次仍可用 --round 显式指定逐份复核。"""
+    import glob
+    fs = sorted(glob.glob(os.path.join(CURRENT, "research_round_*.json")))
+    return fs[-1] if fs else ROUND
+
+
+def check(round_path=None):
     errs = []
-    if not os.path.exists(ROUND):
-        print("FAIL 研究轮次产物不存在：%s" % ROUND)
+    rp = round_path or latest_round()
+    if not os.path.exists(rp):
+        print("FAIL 研究轮次产物不存在：%s" % rp)
         return 1
-    d = load(ROUND)
+    d = load(rp)
     cc = load(CC)
     as_of = d.get("as_of")
 
@@ -76,13 +89,17 @@ def check():
         if cid in seen:
             errs.append("重复的 candidate_id：%s" % cid)
         seen.add(cid)
-        if cid not in cc_ids:
+        if cid not in cc_ids and r.get("verdict") != "PROPOSED_NEW":
             errs.append("复查对象不在 current_candidates：%s" % cid)
         if r.get("verdict") not in VERDICTS:
             errs.append("非法 verdict：%s / %s" % (cid, r.get("verdict")))
         verdict_counts[r.get("verdict")] = verdict_counts.get(r.get("verdict"), 0) + 1
-        if r.get("declared_phase") != cc_phase.get(cid):
-            errs.append("阶段漂移（本轮应维持）：%s" % cid)
+        # ★ v0.88：只有 PHASE_CHANGE 允许改产业机制阶段；PROPOSED_NEW 无既有阶段可比
+        if r.get("verdict") not in ("PHASE_CHANGE", "PROPOSED_NEW") and \
+           r.get("declared_phase") != cc_phase.get(cid):
+            errs.append("阶段漂移（未声明 PHASE_CHANGE）：%s" % cid)
+        if r.get("verdict") == "PHASE_CHANGE" and not r.get("phase_change_basis"):
+            errs.append("PHASE_CHANGE 缺变更依据：%s" % cid)
         if not r.get("basis") or not r.get("next_research_question"):
             errs.append("复查缺 basis / 下一步问题：%s" % cid)
         n = r.get("new_evidence_count")
@@ -94,9 +111,44 @@ def check():
         if a.get("as_of") != as_of or \
            a.get("basis") != "DECLARATION_DATE_AS_PIT_UPPER_BOUND":
             errs.append("PIT 锚点不等于声明日 / 口径被改：%s" % cid)
-    if seen != cc_ids:
+    # ★ v0.88：允许新增（PROPOSED_NEW），但既有对象必须全部复查
+    if cc_ids - seen:
         errs.append("复查对象集合与 current_candidates 不一致：缺 %s"
                     % ", ".join(sorted(cc_ids - seen)))
+
+    # ②b 研究跟踪状态复查（设计 THEME_POOL_LIFECYCLE_v0_1 §2）
+    tr_list = d.get("tracking_reviews") or []
+    tr_seen = set()
+    for r in tr_list:
+        cid = r.get("candidate_id")
+        tr_seen.add(cid)
+        if cid not in cc_ids:
+            errs.append("跟踪复查对象不在 current_candidates：%s" % cid)
+        if r.get("verdict") not in TRACKING_VERDICTS:
+            errs.append("非法 tracking verdict：%s / %s" % (cid, r.get("verdict")))
+        if r.get("to_state") not in TRACKING_STATES:
+            errs.append("非法 tracking_state：%s" % cid)
+        cr = r.get("criteria_result") or {}
+        keys = ("C1_peak_drawdown_le_-40", "C2_excess_60d_le_-15", "C3_no_t1_new_evidence")
+        if any(k not in cr for k in keys):
+            errs.append("跟踪复查缺三判据结果：%s" % cid)
+            continue
+        all_pass = all(bool(cr[k]) for k in keys)
+        if r.get("to_state") == "RETIRED" and not all_pass:
+            errs.append("RETIRED 但未同时满足三判据：%s" % cid)
+        if r.get("to_state") == "ACTIVE" and all_pass and not r.get("keep_active_reason"):
+            errs.append("三判据全过却保持 ACTIVE，缺人工理由：%s" % cid)
+        if not r.get("basis"):
+            errs.append("跟踪复查缺依据：%s" % cid)
+        ev = r.get("evidence") or {}
+        if r.get("to_state") == "RETIRED":
+            for k in ("peak_drawdown_pct", "excess_60d_pp"):
+                if not isinstance(ev.get(k), (int, float)):
+                    errs.append("RETIRED 缺可核证据 %s：%s" % (k, cid))
+            if ev.get("t1_new_evidence_count") != 0:
+                errs.append("RETIRED 但本轮有 T1 新增证据：%s" % cid)
+    if tr_list and (cc_ids - tr_seen):
+        errs.append("跟踪复查未覆盖全部对象：缺 %s" % ", ".join(sorted(cc_ids - tr_seen)))
 
     # ③ 新增观察方向：映射状态与板块一致、事件可核
     for w in d.get("new_watch_directions") or []:
@@ -129,6 +181,11 @@ def check():
     if c.get("tier3_media_only") != sum(1 for s in d.get("sources") or []
                                         if s.get("tier") == "T3_MEDIA_TRANSCRIPT"):
         errs.append("counts.tier3_media_only 与实际不一致")
+    if "tracking_reviews" in d and c.get("tracking_reviews") != len(d.get("tracking_reviews") or []):
+        errs.append("counts.tracking_reviews 与列表不一致")
+    if "tracking_reviews" in d and c.get("retired") != sum(
+            1 for r in d["tracking_reviews"] if r.get("to_state") == "RETIRED"):
+        errs.append("counts.retired 与实际不一致")
 
     # ⑤ 引用产物存在
     for f in d.get("referenced_artifacts") or []:
@@ -146,18 +203,23 @@ def check():
             print("FAIL " + e)
         print("--check：%d 项 FAIL" % len(errs))
         return 1
-    print("--check PASS · 范围：形状 / 分级 / 日期 / 主题覆盖 / 阶段维持 / PIT 锚点 /"
-          " 计数 / 映射状态 / 禁用词（不联网核实外部网页）"
-          " · 复查 %d 主题 · 新增观察方向 %d 条 · 来源 %d 条"
-          % (len(d["theme_reviews"]), len(d["new_watch_directions"]), len(d["sources"])))
+    print("--check PASS · 轮次 %s（as_of %s）· 范围：形状 / 分级 / 日期 / 主题覆盖 /"
+          " 阶段维持或显式 PHASE_CHANGE / 跟踪状态三判据 / PIT 锚点 / 计数 / 映射状态 /"
+          " 禁用词（不联网核实外部网页）"
+          " · 复查 %d 主题 · 跟踪复查 %d（RETIRED %d）· 新增观察方向 %d 条 · 来源 %d 条"
+          % (os.path.basename(rp), as_of,
+             len(d["theme_reviews"]), len(d.get("tracking_reviews") or []),
+             sum(1 for r in (d.get("tracking_reviews") or []) if r.get("to_state") == "RETIRED"),
+             len(d["new_watch_directions"]), len(d["sources"])))
     return 0
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", required=True)
-    ap.parse_args()
-    return check()
+    ap.add_argument("--round", default=None, help="指定轮次文件；默认取最新")
+    a = ap.parse_args()
+    return check(a.round)
 
 
 if __name__ == "__main__":

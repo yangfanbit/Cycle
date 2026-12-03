@@ -187,6 +187,24 @@ export function ArchiveView({ doc, weekly, onRecord }: {
                 10 日 <strong>{t.equal_weight['10']?.equal_weight_excess_pp ?? '—'} pp</strong> ·
                 20 日 <strong>{t.equal_weight['20']?.equal_weight_excess_pp ?? '—'} pp</strong>
               </p>
+              {t.tracking && (
+                <p className="fb-track-state" data-tracking-state={t.tracking.state}
+                   data-tracking-candidate={t.candidate_id}>
+                  研究跟踪：
+                  <strong>{t.tracking.state === 'RETIRED' ? '已退出跟踪' : '跟踪中'}</strong>
+                  {t.tracking.state === 'RETIRED' && t.decay_metrics && (
+                    <>
+                      （峰值 {t.decay_metrics.peak_date ?? '—'} 回撤{' '}
+                      <strong>{t.decay_metrics.peak_drawdown_pct ?? '—'}%</strong> · 60 日超额{' '}
+                      <strong>{t.decay_metrics.excess_60d_pp ?? '—'} pp</strong>；
+                      产业机制阶段<strong>未改</strong>，仍为 {t.phase_label}）
+                    </>
+                  )}
+                  {t.tracking.basis && (
+                    <span className="fb-caveat"><RichText text={t.tracking.basis} /></span>
+                  )}
+                </p>
+              )}
               {t.signals.map((sg) => (
                 <p key={sg.id} className="fb-signal" data-signal={sg.id}>
                   <strong>{sg.id}</strong>：{sg.detail}

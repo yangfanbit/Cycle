@@ -1,8 +1,8 @@
 {
  "artifact": "event_calendar",
  "artifact_version": "0.1",
- "generated_at": "2026-11-08T18:56:12+08:00",
- "as_of": "2026-11-05",
+ "generated_at": "2026-12-03T23:49:35+08:00",
+ "as_of": "2026-12-03",
  "track": "MECHANISM",
  "cadence": "WEEKLY",
  "scope_note": "本版只登记库内可核的日历事实与既有观察窗口；不含任何推测、编造或未来政策日程。周更时由可核来源逐条补入。",
@@ -14,7 +14,7 @@
    "animal": "猴",
    "name_matches_in_current_snapshot": 0,
    "testable_in_existing_artifact": false,
-   "source": "forward_observation_v0_6.json:patterns[ZODIAC_NAME].years",
+   "source": "forward_observation_v0_7.json:patterns[ZODIAC_NAME].years",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "FACT"
   },
@@ -25,7 +25,7 @@
    "animal": "鸡",
    "name_matches_in_current_snapshot": 1,
    "testable_in_existing_artifact": false,
-   "source": "forward_observation_v0_6.json:patterns[ZODIAC_NAME].years",
+   "source": "forward_observation_v0_7.json:patterns[ZODIAC_NAME].years",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "FACT"
   },
@@ -36,7 +36,7 @@
    "animal": "狗",
    "name_matches_in_current_snapshot": 0,
    "testable_in_existing_artifact": false,
-   "source": "forward_observation_v0_6.json:patterns[ZODIAC_NAME].years",
+   "source": "forward_observation_v0_7.json:patterns[ZODIAC_NAME].years",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "FACT"
   },
@@ -47,7 +47,7 @@
    "animal": "猪",
    "name_matches_in_current_snapshot": 0,
    "testable_in_existing_artifact": false,
-   "source": "forward_observation_v0_6.json:patterns[ZODIAC_NAME].years",
+   "source": "forward_observation_v0_7.json:patterns[ZODIAC_NAME].years",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "FACT"
   },
@@ -58,7 +58,7 @@
    "animal": "鼠",
    "name_matches_in_current_snapshot": 1,
    "testable_in_existing_artifact": false,
-   "source": "forward_observation_v0_6.json:patterns[ZODIAC_NAME].years",
+   "source": "forward_observation_v0_7.json:patterns[ZODIAC_NAME].years",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "FACT"
   },
@@ -69,7 +69,7 @@
    "animal": "牛",
    "name_matches_in_current_snapshot": 4,
    "testable_in_existing_artifact": false,
-   "source": "forward_observation_v0_6.json:patterns[ZODIAC_NAME].years",
+   "source": "forward_observation_v0_7.json:patterns[ZODIAC_NAME].years",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "FACT"
   },
@@ -80,7 +80,7 @@
    "animal": "虎",
    "name_matches_in_current_snapshot": 0,
    "testable_in_existing_artifact": false,
-   "source": "forward_observation_v0_6.json:patterns[ZODIAC_NAME].years",
+   "source": "forward_observation_v0_7.json:patterns[ZODIAC_NAME].years",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "FACT"
   },
@@ -91,7 +91,7 @@
    "animal": "兔",
    "name_matches_in_current_snapshot": 1,
    "testable_in_existing_artifact": false,
-   "source": "forward_observation_v0_6.json:patterns[ZODIAC_NAME].years",
+   "source": "forward_observation_v0_7.json:patterns[ZODIAC_NAME].years",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "FACT"
   },
@@ -102,7 +102,7 @@
    "animal": "龙",
    "name_matches_in_current_snapshot": 90,
    "testable_in_existing_artifact": true,
-   "source": "forward_observation_v0_6.json:patterns[ZODIAC_NAME].years",
+   "source": "forward_observation_v0_7.json:patterns[ZODIAC_NAME].years",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "FACT"
   },
@@ -113,7 +113,7 @@
    "animal": "蛇",
    "name_matches_in_current_snapshot": 1,
    "testable_in_existing_artifact": false,
-   "source": "forward_observation_v0_6.json:patterns[ZODIAC_NAME].years",
+   "source": "forward_observation_v0_7.json:patterns[ZODIAC_NAME].years",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "FACT"
   },
@@ -124,7 +124,7 @@
    "animal": "马",
    "name_matches_in_current_snapshot": 31,
    "testable_in_existing_artifact": true,
-   "source": "forward_observation_v0_6.json:patterns[ZODIAC_NAME].years",
+   "source": "forward_observation_v0_7.json:patterns[ZODIAC_NAME].years",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "FACT"
   },
@@ -133,7 +133,7 @@
    "kind": "OBSERVATION_WINDOW",
    "label": "前置观察窗口开始",
    "candidate_id": "CAND-ZODIAC-2027",
-   "source": "forward_observation_v0_6.json:candidates[CAND-ZODIAC-2027].window",
+   "source": "forward_observation_v0_7.json:candidates[CAND-ZODIAC-2027].window",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "ASSUMPTION（窗口为人工设定的观察起点，不是行情启动日）"
   },
@@ -144,7 +144,7 @@
    "animal": "羊",
    "name_matches_in_current_snapshot": 2,
    "testable_in_existing_artifact": false,
-   "source": "forward_observation_v0_6.json:patterns[ZODIAC_NAME].years",
+   "source": "forward_observation_v0_7.json:patterns[ZODIAC_NAME].years",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "FACT"
   },
@@ -153,7 +153,7 @@
    "kind": "OBSERVATION_WINDOW",
    "label": "农历新年 / 峰值",
    "candidate_id": "CAND-ZODIAC-2027",
-   "source": "forward_observation_v0_6.json:candidates[CAND-ZODIAC-2027].window",
+   "source": "forward_observation_v0_7.json:candidates[CAND-ZODIAC-2027].window",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "ASSUMPTION（窗口为人工设定的观察起点，不是行情启动日）"
   },
@@ -162,7 +162,7 @@
    "kind": "OBSERVATION_WINDOW",
    "label": "前置观察窗口结束",
    "candidate_id": "CAND-ZODIAC-2027",
-   "source": "forward_observation_v0_6.json:candidates[CAND-ZODIAC-2027].window",
+   "source": "forward_observation_v0_7.json:candidates[CAND-ZODIAC-2027].window",
    "verification": "DERIVED_FROM_EXISTING_ARTIFACT",
    "fact_vs_assumption": "ASSUMPTION（窗口为人工设定的观察起点，不是行情启动日）"
   }
@@ -231,6 +231,6 @@
   }
  ],
  "source_sha256_16": {
-  "forward_observation_v0_6.json": "333d1cbe758c371a"
+  "forward_observation_v0_7.json": "cffaef53b6c56445"
  }
 }

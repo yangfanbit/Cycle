@@ -1,0 +1,480 @@
+{
+ "artifact": "research_round",
+ "artifact_version": 0.1,
+ "as_of": "2026-12-03",
+ "cadence": "WEEKLY",
+ "checked_by": "research/scripts/check_research_round_v0_1.py --check",
+ "counts": {
+  "new_watch_directions": 2,
+  "retired": 1,
+  "sources": 11,
+  "theme_reviews": 6,
+  "tier3_media_only": 1,
+  "tracking_reviews": 6,
+  "verdicts": {
+   "MAINTAINED_ADJACENT_EVIDENCE": 2,
+   "MAINTAINED_COVERAGE_GAP": 2,
+   "MAINTAINED_WITH_NEW_LEAD": 2
+  }
+ },
+ "generated_by": "ai-offline",
+ "limits": [
+  "★ 只用部委官网列表页/原文可核文件与公司公告；媒体转述单列 Tier 3，不单独承担结论。",
+  "★ 正文不可解析的文件（储能方案、“六张网”会议、产业技术基础平台公示）只记标题与来源，**不推断内容**。",
+  "★ 本轮所有主题阶段维持，未改档；阶段是产业机制层的人工声明，不由行情涨跌推导。",
+  "★ 行情数据只作事后附注，不参与阶段判定；as_of 与声明日一致，回测起点须严格晚于此日。",
+  "★ 新增观察方向中的未映射项已写明原因，不做个股映射、不硬贴板块。",
+  "★ 本产物不含任何量化打分、排序、概率或交易建议。"
+ ],
+ "new_watch_directions": [
+  {
+   "board_mapping_reason": "标题与正文均指向电力市场机制，直接对应行业板块「电力」(BK881145)；不映射到电力设备，因文件作用于交易机制而非设备需求",
+   "board_mapping_status": "EXACT_TITLE_KEYWORD_MATCH",
+   "board_series": "BK881145",
+   "caveat": "机制落地不等于电价方向；不推断发电侧或用电侧收益变化",
+   "direction_id": "WD-2026-12-03-POWER-MARKET",
+   "event": {
+    "date": "2026-10-28",
+    "publisher": "国家发展改革委",
+    "title": "关于同意南方区域电力市场转入正式运行的复函（发改办体改〔2026〕715号）",
+    "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202610/t20261028_1408423.html"
+   },
+   "reason": "发改委 10-28 复函同意转入正式运行，正文明确要求修订交易细则、升级技术平台、加强信息披露与监测。这是电力侧机制从「试运行」到「正式运行」的可核状态变化，属算电协同主题的电力侧前置条件。",
+   "time_position": "政策已发布，机制进入正式运行；观察起点为文件发布后的首个交易日",
+   "title": "南方区域电力市场转入正式运行（电力市场化机制落地）",
+   "window_hint": "观察南方区域首次跨省现货结算与信息披露节奏"
+  },
+  {
+   "board_mapping_reason": "库内行业板块与概念篮子中没有「储能」序列（仅有个股「南网储能 sh600995」），按纪律不做个股映射、不硬贴到电力设备；故标未映射",
+   "board_mapping_status": "NOT_MAPPED",
+   "board_series": null,
+   "caveat": "未取得正文，不引用任何条款、目标或补贴机制；未映射板块不构成对任何标的的判断",
+   "direction_id": "WD-2026-12-03-STORAGE-PLAN",
+   "event": {
+    "date": "2026-11-13",
+    "publisher": "国家发展改革委",
+    "title": "关于印发《“十五五”新型储能实施方案》的通知（发改能源〔2026〕1565号）",
+    "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261113_1408810.html"
+   },
+   "reason": "发改委 11-13 印发该方案（文号可核）。储能是新能源消纳与电力系统灵活性的配套环节，与海上风电、算电协同两条主题都相关，属跨主题的共性前置条件。",
+   "time_position": "规划文件已印发；正文未取得，具体目标与配套待核",
+   "title": "《“十五五”新型储能实施方案》印发（储能配套进入规划期）",
+   "window_hint": "待取得正文后再定观察窗口；当前只登记文件事实"
+  }
+ ],
+ "purpose": "新一轮离线研究复查：逐主题重审 2026-10-24 以来的可核官方文件，并推出值得提前观察的方向与理由；结论由证据驱动，不由行情涨跌推导",
+ "referenced_artifacts": [
+  "current_candidates.json",
+  "new_theme_radar_v0_10_view.json"
+ ],
+ "round_id": "RR-2026-12-03-01",
+ "scope": {
+  "from": "2026-10-24",
+  "market_data_as_of": "2026-12-03",
+  "market_data_role": "仅作事后附注，不参与阶段判定；阶段是产业机制层的人工声明",
+  "note": "只采用部委官网列表页/原文可核文件与公司公告；媒体转述单列 Tier 3，不单独承担结论；正文不可解析的文件只记标题与来源，不推断内容",
+  "to": "2026-12-03"
+ },
+ "sources": [
+  {
+   "date": "2026-10-28",
+   "facts": [
+    "同意南方区域电力市场转入正式运行",
+    "要求持续修订完善交易细则、升级技术平台功能、加强信息披露与市场监测",
+    "南方能源监管局会同派出机构加强批发交易监管"
+   ],
+   "not_claimed": [
+    "不推断具体受益主体或交易规模",
+    "不把电力市场化等同于电价方向",
+    "不构成任何交易建议"
+   ],
+   "publisher": "国家发展改革委",
+   "source_id": "NDRC-2026-715",
+   "tier": "T1_OFFICIAL_ORIGINAL",
+   "title": "关于同意南方区域电力市场转入正式运行的复函（发改办体改〔2026〕715号）",
+   "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202610/t20261028_1408423.html",
+   "verification": "详情页正文可解析（约 1.1 千字），引述跨电网经营区常态化电力交易机制、交易细则修订、技术平台升级、南方能源监管局监管职责"
+  },
+  {
+   "date": "2026-11-13",
+   "facts": [
+    "2026-11-13 发布《“十五五”新型储能实施方案》，文号发改能源〔2026〕1565号"
+   ],
+   "not_claimed": [
+    "不推断装机目标、补贴机制或具体技术路线",
+    "未取得正文，不引用任何条款内容"
+   ],
+   "publisher": "国家发展改革委",
+   "source_id": "NDRC-2026-1565",
+   "tier": "T1_OFFICIAL_LIST_PAGE",
+   "title": "关于印发《“十五五”新型储能实施方案》的通知（发改能源〔2026〕1565号）",
+   "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261113_1408810.html",
+   "verification": "列表页标题、文号、发布日期可核；详情页正文区未解析出实质段落（仅标题与导航）→ 不推断方案内容"
+  },
+  {
+   "date": "2026-11-06",
+   "facts": [
+    "2026-11-06 召开“六张网”重大项目建设总体调度会议，来源标注投资司"
+   ],
+   "not_claimed": [
+    "不推断“六张网”是否包含算力网或电力网",
+    "未取得正文，不引用任何表述"
+   ],
+   "publisher": "国家发展改革委（投资司）",
+   "source_id": "NDRC-2026-11-06-LIULANG",
+   "tier": "T1_OFFICIAL_LIST_PAGE",
+   "title": "国家发展改革委召开“六张网”重大项目建设总体调度会议",
+   "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261106_1408663.html",
+   "verification": "列表页标题与来源（投资司）可核；正文区仅约 460 字且未解析出实质段落 → 不推断“六张网”具体所指"
+  },
+  {
+   "date": "2026-11-04",
+   "facts": [
+    "调整神经介入与神经外科植入材料等 7 类医用耗材的分类与代码、材质特征及医保通用名",
+    "2026-12-01 起调整范围内产品的旧医保编码全部停用",
+    "企业须在国家医保信息业务编码标准数据库动态维护平台维护产品信息"
+   ],
+   "not_claimed": [
+    "不推断对具体企业收入或中标的影响",
+    "不把耗材编码调整等同于脑机接口产品获批"
+   ],
+   "publisher": "国家医疗保障局",
+   "source_id": "NHSA-2026-11-04-7LEI",
+   "tier": "T1_OFFICIAL_ORIGINAL",
+   "title": "关于调整神经介入与神经外科植入材料等7类医保医用耗材分类与代码的通知",
+   "url": "https://www.nhsa.gov.cn/art/2026/11/4/art_109_23295.html",
+   "verification": "详情页正文可解析（约 940 字），明确调整分类与代码、材质特征及医保通用名，并要求企业在编码数据库维护"
+  },
+  {
+   "date": "2026-11-16",
+   "facts": [
+    "2026-11-16 发布第 40 号通告，全面开展医疗器械临床试验方案前置咨询服务"
+   ],
+   "not_claimed": [
+    "不推断对具体产品审批时长的影响",
+    "不把前置咨询等同于任何产品获批"
+   ],
+   "publisher": "国家药品监督管理局",
+   "source_id": "NMPA-2026-40",
+   "tier": "T1_OFFICIAL_LIST_PAGE",
+   "title": "国家药监局关于全面开展医疗器械临床试验方案前置咨询服务的通告（2026年第40号）",
+   "url": "https://www.nmpa.gov.cn/ylqx/ylqxggtg/index.html",
+   "verification": "公告通告列表页标题与日期可核；未逐条抓取该通告正文"
+  },
+  {
+   "date": "2026-09-14",
+   "facts": [
+    "2026-09-14 发布 YY/T 2029—2026，规定脑机接口医疗器械用于人工智能算法的脑电数据集质量要求与评价方法"
+   ],
+   "not_claimed": [
+    "不计入本轮新增证据（早于 2026-10-24）",
+    "不推断标准实施后的市场空间"
+   ],
+   "publisher": "国家药品监督管理局",
+   "source_id": "NMPA-BCI-2026-79",
+   "tier": "T1_OFFICIAL_LIST_PAGE",
+   "title": "国家药监局关于发布YY/T 2029—2026《脑机接口医疗器械 用于人工智能算法的脑电数据集质量要求与评价方法》医疗器械行业标准的公告（2026年第79号）",
+   "url": "https://www.nmpa.gov.cn/xxgk/ggtg/ylqxggtg/ylqxhybzhgg/20260914094604138.html",
+   "verification": "列表页标题与日期可核；★ 该文件早于本轮窗口（2026-09-14），作为背景基线登记，不计入本轮新增证据"
+  },
+  {
+   "date": "2026-11-18",
+   "facts": [
+    "2026-11-18 发布《关于加快推动流域水风光一体化发展的指导意见》",
+    "同日发布有关负责同志答记者问"
+   ],
+   "not_claimed": [
+    "不推断海上风电装机目标或整机价格",
+    "流域水风光一体化不等于海上风电专项政策"
+   ],
+   "publisher": "国家能源局",
+   "source_id": "NEA-2026-SHUIFENGGUANG",
+   "tier": "T1_OFFICIAL_LIST_PAGE",
+   "title": "国家能源局关于加快推动流域水风光一体化发展的指导意见",
+   "url": "https://www.nea.gov.cn/sjzz/xny/index.htm",
+   "verification": "新能源和可再生能源司列表页标题与日期可核；同日配发答记者问条目"
+  },
+  {
+   "date": "2026-10-26",
+   "facts": [
+    "2026-10-26 发布：我国风电、光伏累计装机容量突破 20 亿千瓦"
+   ],
+   "not_claimed": [
+    "不拆分风电与光伏各自占比（列表页未给）",
+    "不推断整机价格或盈利变化"
+   ],
+   "publisher": "国家能源局",
+   "source_id": "NEA-2026-10-26-20YI",
+   "tier": "T1_OFFICIAL_LIST_PAGE",
+   "title": "我国风光累计装机容量突破20亿千瓦",
+   "url": "https://www.nea.gov.cn/sjzz/xny/index.htm",
+   "verification": "新能源和可再生能源司列表页标题与日期可核"
+  },
+  {
+   "date": "2026-11-16",
+   "facts": [
+    "批准《人工智能 赋能应用 钢铁企业污染物排放监测系统技术要求》等 796 项行业标准",
+    "行业分布含机械 96 项、汽车 38 项、通信 266 项、电子 36 项等",
+    "另批准 15 项行业标准外文版"
+   ],
+   "not_claimed": [
+    "不推断 796 项标准中包含机器人或智能驾驶专项标准",
+    "未取得标准清单附件，不逐项归类"
+   ],
+   "publisher": "工业和信息化部（科技司）",
+   "source_id": "MIIT-2026-29",
+   "tier": "T1_OFFICIAL_ORIGINAL",
+   "title": "中华人民共和国工业和信息化部公告（2026年 第29号）",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_ff0f437b6a1c4e4ab2483d1d5c41389c.html",
+   "verification": "详情页正文可解析，列出批准 796 项行业标准的行业分布"
+  },
+  {
+   "date": "2026-11-18",
+   "facts": [
+    "媒体称某光模块厂商 11-11 在投资者互动平台表示订单交付正常、1.6T 进入持续放量阶段"
+   ],
+   "not_claimed": [
+    "不单独承担结论",
+    "不作为阶段判定依据",
+    "不引用任何具体订单量或收入数字"
+   ],
+   "publisher": "百家号（转载）",
+   "source_id": "MEDIA-2026-11-18-OPTICAL",
+   "tier": "T3_MEDIA_TRANSCRIPT",
+   "title": "媒体转述：光模块厂商称 1.6T 产品持续放量、订单交付正常（百家号转载）",
+   "url": "http://baijiahao.baidu.com/s?id=1882172588648590602&wfr=spider&for=pc",
+   "verification": "二手转述；未取得公司公告原文；同批搜索结果含明显不可核内容（如管理层变动），整体不采信"
+  },
+  {
+   "date": "2026-12-02",
+   "facts": [
+    "2026-12-02 就《人形机器人 电气安全要求》等 9 项强制性国家标准制修订计划项目公开征求意见"
+   ],
+   "not_claimed": [
+    "不推断标准通过时间",
+    "不推断对具体整机厂的影响",
+    "不把征求意见等同于标准发布"
+   ],
+   "publisher": "工业和信息化部（科技司）",
+   "source_id": "MIIT-2026-12-02-ROBOT",
+   "tier": "T1_OFFICIAL_LIST_PAGE",
+   "title": "关于公开征求《人形机器人 电气安全要求》等9项强制性国家标准制修订计划项目意见的公示",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e6808e5ec55a46578b6992e7836c4e78.html",
+   "verification": "列表页标题、日期与链接可核；详情页未逐条抓取正文"
+  }
+ ],
+ "theme_reviews": [
+  {
+   "basis": "本轮窗口内无脑机接口直接新文件（最近的 BCI 行业标准为 2026-09-14 YY/T 2029—2026，早于窗口）。相邻机制有两处实质进展：① 医保局 11-04 调整神经介入与神经外科植入材料等 7 类耗材分类与代码，12-01 起旧码停用（属神经外科植入材料，非脑机接口本身）；② 药监局 11-16 全面开展医疗器械临床试验方案前置咨询，作用于「临床」环节。两者都落在本主题的「分类—临床」链条上，但都不是 BCI 产品获批或标准发布。",
+   "candidate_id": "CC-2026-BCI-MEDTECH",
+   "declared_phase": "THEME_FORMING",
+   "display_name": "脑机接口医疗器械（标准—分类—临床—商业化）",
+   "market_anchor": {
+    "as_of": "2026-12-03",
+    "basis": "DECLARATION_DATE_AS_PIT_UPPER_BOUND",
+    "note": "声明日作为当时可知信息的上界，不是行情数据日期；回测窗口起点必须严格晚于此日。",
+    "price_data_available_at_declaration": "RECORDED_IN_REPLAY_ARTIFACTS"
+   },
+   "new_evidence_count": 2,
+   "next_research_question": "YY/T 2029—2026 于 2027-09-01 实施前，是否出现第二批 BCI 行业标准立项或创新医疗器械特别审查名单新增？",
+   "verdict": "MAINTAINED_ADJACENT_EVIDENCE"
+  },
+  {
+   "basis": "三条可核新文件：① 10-28 发改委复函同意南方区域电力市场转入正式运行（正文可核，明确交易细则、技术平台与监管安排）；② 11-13 印发《“十五五”新型储能实施方案》（标题与文号可核，正文未解析，不引条款）；③ 11-06 召开“六张网”重大项目建设总体调度会议（标题与来源投资司可核，正文未解析，不推断“六张网”是否含算力网）。电力侧机制落地是可核的，但「算力—电力」的耦合仍缺直接文件。",
+   "candidate_id": "CC-2026-COMPUTE-POWER",
+   "declared_phase": "BROAD_CONFIRMATION",
+   "display_name": "算电协同（算力网与新型电力系统协同）",
+   "market_anchor": {
+    "as_of": "2026-12-03",
+    "basis": "DECLARATION_DATE_AS_PIT_UPPER_BOUND",
+    "note": "声明日作为当时可知信息的上界，不是行情数据日期；回测窗口起点必须严格晚于此日。",
+    "price_data_available_at_declaration": "RECORDED_IN_REPLAY_ARTIFACTS"
+   },
+   "new_evidence_count": 3,
+   "next_research_question": "南方区域电力市场正式运行后，首个跨省现货结算周期是否出现可核的负荷侧/储能侧价格信号？",
+   "verdict": "MAINTAINED_WITH_NEW_LEAD"
+  },
+  {
+   "basis": "本轮抓到 1 条直接可核证据：工信部 2026-12-02 就《人形机器人 电气安全要求》等 9 项强制性国家标准制修订计划项目公开征求意见（列表页标题/日期/链接可核，雷达标 NEW_CATALYST、精确关联 CPT_zjqrgn）。这是「标准」环节从部委规划落到**强制性国标立项**的可核一步；但仍是征求意见阶段，未发布、未实施，且未取得正文 → 维持 EXPANSION，不改档。",
+   "candidate_id": "CC-2026-EMBODIED-AI",
+   "declared_phase": "EXPANSION",
+   "display_name": "具身智能与人形机器人（标准—实训—供应链）",
+   "market_anchor": {
+    "as_of": "2026-12-03",
+    "basis": "DECLARATION_DATE_AS_PIT_UPPER_BOUND",
+    "note": "声明日作为当时可知信息的上界，不是行情数据日期；回测窗口起点必须严格晚于此日。",
+    "price_data_available_at_declaration": "RECORDED_IN_REPLAY_ARTIFACTS"
+   },
+   "new_evidence_count": 1,
+   "next_research_question": "9 项强制性国标的报批与发布时点？以及是否覆盖整机电气安全之外的关节/电池环节？",
+   "verdict": "MAINTAINED_WITH_NEW_LEAD"
+  },
+  {
+   "basis": "部委列表页无光模块直接文件；检索仅得二手转述（百家号转载），未取得公司公告原文，且同批结果含明显不可核内容，按 Tier 3 纪律不采信、不计入新增证据。本主题本轮为覆盖缺口。",
+   "candidate_id": "CC-2026-OPTICAL-LINK",
+   "declared_phase": "EXPANSION",
+   "display_name": "高速光互联（1.6T / NPO / CPO 结构迁移）",
+   "market_anchor": {
+    "as_of": "2026-12-03",
+    "basis": "DECLARATION_DATE_AS_PIT_UPPER_BOUND",
+    "note": "声明日作为当时可知信息的上界，不是行情数据日期；回测窗口起点必须严格晚于此日。",
+    "price_data_available_at_declaration": "RECORDED_IN_REPLAY_ARTIFACTS"
+   },
+   "new_evidence_count": 0,
+   "next_research_question": "能否取得 1.6T 光模块厂商的交易所公告原文（而非媒体转述）以核对交付节奏与客户结构？",
+   "verdict": "MAINTAINED_COVERAGE_GAP"
+  },
+  {
+   "basis": "两条相邻证据：① 能源局 10-26 发布风光累计装机突破 20 亿千瓦（行业总量事实，未拆分海风）；② 11-18 发布《关于加快推动流域水风光一体化发展的指导意见》并配发答记者问（流域水风光一体化，含风电但非海上风电专项）。本轮无海上风电专项政策或整机价格数据。",
+   "candidate_id": "CC-2026-OFFSHORE-WIND",
+   "declared_phase": "THEME_FORMING",
+   "display_name": "海上风电与整机价格修复（『十五五』规模化 + 出海）",
+   "market_anchor": {
+    "as_of": "2026-12-03",
+    "basis": "DECLARATION_DATE_AS_PIT_UPPER_BOUND",
+    "note": "声明日作为当时可知信息的上界，不是行情数据日期；回测窗口起点必须严格晚于此日。",
+    "price_data_available_at_declaration": "RECORDED_IN_REPLAY_ARTIFACTS"
+   },
+   "new_evidence_count": 2,
+   "next_research_question": "沿海各省“十五五”海上风电规划是否在 12 月至次年 1 月集中发布？需逐省核对发改委/能源局文件。",
+   "verdict": "MAINTAINED_ADJACENT_EVIDENCE"
+  },
+  {
+   "basis": "本轮窗口内未取得 L3/L4 强制国标或准入直接文件。工信部 11-16 公告第 29 号含汽车行业 38 项标准，但未明示智能驾驶专项；11-26 全国汽车标准化技术委员会发动机等 2 个分技术委员会委员调整公示属组织程序，不构成标准进展。",
+   "candidate_id": "CC-2026-AUTO-SMARTDRIVE",
+   "declared_phase": "THEME_FORMING",
+   "display_name": "智能驾驶合规化（L3/L4 强制国标—责任划分—量产准入）",
+   "market_anchor": {
+    "as_of": "2026-12-03",
+    "basis": "DECLARATION_DATE_AS_PIT_UPPER_BOUND",
+    "note": "声明日作为当时可知信息的上界，不是行情数据日期；回测窗口起点必须严格晚于此日。",
+    "price_data_available_at_declaration": "RECORDED_IN_REPLAY_ARTIFACTS"
+   },
+   "new_evidence_count": 0,
+   "next_research_question": "L3 强制国标报批稿是否已进入公示或发布流程？需核对全国标准信息公共服务平台的项目状态。",
+   "verdict": "MAINTAINED_COVERAGE_GAP"
+  }
+ ],
+ "tracking_reviews": [
+  {
+   "basis": "未同时满足三判据（未通过：C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
+   "candidate_id": "CC-2026-BCI-MEDTECH",
+   "criteria_result": {
+    "C1_peak_drawdown_le_-40": true,
+    "C2_excess_60d_le_-15": false,
+    "C3_no_t1_new_evidence": false
+   },
+   "evidence": {
+    "amount_ratio_20_over_prev20": 0.7829,
+    "as_of": null,
+    "excess_60d_pp": -3.39,
+    "peak_date": "20260106",
+    "peak_drawdown_pct": -58.54,
+    "t1_new_evidence_count": null
+   },
+   "from_state": "ACTIVE",
+   "to_state": "ACTIVE",
+   "verdict": "KEEP_ACTIVE"
+  },
+  {
+   "basis": "未同时满足三判据（未通过：C1_peak_drawdown_le_-40、C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
+   "candidate_id": "CC-2026-COMPUTE-POWER",
+   "criteria_result": {
+    "C1_peak_drawdown_le_-40": false,
+    "C2_excess_60d_le_-15": false,
+    "C3_no_t1_new_evidence": false
+   },
+   "evidence": {
+    "amount_ratio_20_over_prev20": 1.0938,
+    "as_of": null,
+    "excess_60d_pp": 13.24,
+    "peak_date": "20261126",
+    "peak_drawdown_pct": -5.79,
+    "t1_new_evidence_count": null
+   },
+   "from_state": "ACTIVE",
+   "to_state": "ACTIVE",
+   "verdict": "KEEP_ACTIVE"
+  },
+  {
+   "basis": "未同时满足三判据（C1 回撤 −33.67% 未达 −40%；C2 60 日超额 +21.96pp）→ 保持跟踪",
+   "candidate_id": "CC-2026-EMBODIED-AI",
+   "criteria_result": {
+    "C1_peak_drawdown_le_-40": false,
+    "C2_excess_60d_le_-15": false,
+    "C3_no_t1_new_evidence": false
+   },
+   "evidence": {
+    "amount_ratio_20_over_prev20": 1.1101,
+    "as_of": null,
+    "excess_60d_pp": 21.96,
+    "peak_date": "20260703",
+    "peak_drawdown_pct": -33.67,
+    "t1_new_evidence_count": 1
+   },
+   "from_state": "ACTIVE",
+   "to_state": "ACTIVE",
+   "verdict": "KEEP_ACTIVE"
+  },
+  {
+   "basis": "峰值回撤 −60.92%（≤−40%）+ 60 日超额 −26.23pp（≤−15pp）+ 本轮无 T1 光模块新增证据（仅 Tier 3）→ 研究价值耗尽；产业机制阶段仍为 EXPANSION，不改档",
+   "candidate_id": "CC-2026-OPTICAL-LINK",
+   "criteria_result": {
+    "C1_peak_drawdown_le_-40": true,
+    "C2_excess_60d_le_-15": true,
+    "C3_no_t1_new_evidence": true
+   },
+   "evidence": {
+    "amount_ratio_20_over_prev20": 1.1443,
+    "as_of": null,
+    "excess_60d_pp": -26.23,
+    "peak_date": "20260603",
+    "peak_drawdown_pct": -60.92,
+    "t1_new_evidence_count": 0
+   },
+   "from_state": "ACTIVE",
+   "to_state": "RETIRED",
+   "verdict": "PROPOSED_RETIRE"
+  },
+  {
+   "basis": "未同时满足三判据（未通过：C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
+   "candidate_id": "CC-2026-OFFSHORE-WIND",
+   "criteria_result": {
+    "C1_peak_drawdown_le_-40": true,
+    "C2_excess_60d_le_-15": false,
+    "C3_no_t1_new_evidence": false
+   },
+   "evidence": {
+    "amount_ratio_20_over_prev20": 0.45,
+    "as_of": null,
+    "excess_60d_pp": -2.86,
+    "peak_date": "20260313",
+    "peak_drawdown_pct": -53.38,
+    "t1_new_evidence_count": null
+   },
+   "from_state": "ACTIVE",
+   "to_state": "ACTIVE",
+   "verdict": "KEEP_ACTIVE"
+  },
+  {
+   "basis": "未同时满足三判据（未通过：C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
+   "candidate_id": "CC-2026-AUTO-SMARTDRIVE",
+   "criteria_result": {
+    "C1_peak_drawdown_le_-40": true,
+    "C2_excess_60d_le_-15": false,
+    "C3_no_t1_new_evidence": false
+   },
+   "evidence": {
+    "amount_ratio_20_over_prev20": 0.9643,
+    "as_of": null,
+    "excess_60d_pp": -4.75,
+    "peak_date": "20260112",
+    "peak_drawdown_pct": -42.91,
+    "t1_new_evidence_count": null
+   },
+   "from_state": "ACTIVE",
+   "to_state": "ACTIVE",
+   "verdict": "KEEP_ACTIVE"
+  }
+ ]
+}

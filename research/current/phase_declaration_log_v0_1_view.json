@@ -2,7 +2,7 @@
  "append_only": true,
  "artifact": "phase_declaration_log_view",
  "artifact_version": "0.1",
- "as_of": "2026-11-08",
+ "as_of": "2026-12-03",
  "caliber": {
   "append_only": "只增不改；取代关系写在新条的 supersedes，旧条永不修改",
   "not": [
@@ -17,9 +17,11 @@
  },
  "counts": {
   "candidates": 6,
-  "declarations": 12,
-  "review_rounds": 2,
-  "superseded_links": 6,
+  "declarations": 18,
+  "retired_tracking": 1,
+  "review_rounds": 3,
+  "superseded_links": 12,
+  "tracking_events": 1,
   "with_settlement_fields": 0
  },
  "declarations": [
@@ -244,6 +246,120 @@
    "review_status": "MAINTAINED_WITH_NEW_LEAD",
    "source_ref": "research_round_2026-11-08_v0_1.json:theme_reviews[CC-2026-OPTICAL-LINK]",
    "supersedes": "PD-CC-2026-OPTICAL-LINK-2026-10-23"
+  },
+  {
+   "attention_state": "THEME_FORMING",
+   "basis": "本轮窗口内未取得 L3/L4 强制国标或准入直接文件。工信部 11-16 公告第 29 号含汽车行业 38 项标准，但未明示智能驾驶专项；11-26 全国汽车标准化技术委员会发动机等 2 个分技术委员会委员调整公示属组织程序，不构成标准进展。",
+   "candidate_id": "CC-2026-AUTO-SMARTDRIVE",
+   "declaration_id": "PD-CC-2026-AUTO-SMARTDRIVE-2026-12-03",
+   "declared_at": "2026-12-03",
+   "declared_phase": "THEME_FORMING",
+   "display_name": "智能驾驶合规化（L3/L4 强制国标—责任划分—量产准入）",
+   "market_anchor": {
+    "as_of": "2026-12-03",
+    "basis": "DECLARATION_DATE_AS_PIT_UPPER_BOUND",
+    "note": "声明日作为当时可知信息的上界，不是行情数据日期；回测窗口起点必须严格晚于此日。",
+    "price_data_available_at_declaration": "RECORDED_IN_REPLAY_ARTIFACTS"
+   },
+   "review_round": "RR-2026-12-03-01",
+   "review_status": "MAINTAINED_COVERAGE_GAP",
+   "source_ref": "research_round_2026-12-03_v0_1.json:theme_reviews[CC-2026-AUTO-SMARTDRIVE]",
+   "supersedes": "PD-CC-2026-AUTO-SMARTDRIVE-2026-11-08"
+  },
+  {
+   "attention_state": "THEME_FORMING",
+   "basis": "本轮窗口内无脑机接口直接新文件（最近的 BCI 行业标准为 2026-09-14 YY/T 2029—2026，早于窗口）。相邻机制有两处实质进展：① 医保局 11-04 调整神经介入与神经外科植入材料等 7 类耗材分类与代码，12-01 起旧码停用（属神经外科植入材料，非脑机接口本身）；② 药监局 11-16 全面开展医疗器械临床试验方案前置咨询，作用于「临床」环节。两者都落在本主题的「分类—临床」链条上，但都不是 BCI 产品获批或标准发布。",
+   "candidate_id": "CC-2026-BCI-MEDTECH",
+   "declaration_id": "PD-CC-2026-BCI-MEDTECH-2026-12-03",
+   "declared_at": "2026-12-03",
+   "declared_phase": "THEME_FORMING",
+   "display_name": "脑机接口医疗器械（标准—分类—临床—商业化）",
+   "market_anchor": {
+    "as_of": "2026-12-03",
+    "basis": "DECLARATION_DATE_AS_PIT_UPPER_BOUND",
+    "note": "声明日作为当时可知信息的上界，不是行情数据日期；回测窗口起点必须严格晚于此日。",
+    "price_data_available_at_declaration": "RECORDED_IN_REPLAY_ARTIFACTS"
+   },
+   "review_round": "RR-2026-12-03-01",
+   "review_status": "MAINTAINED_ADJACENT_EVIDENCE",
+   "source_ref": "research_round_2026-12-03_v0_1.json:theme_reviews[CC-2026-BCI-MEDTECH]",
+   "supersedes": "PD-CC-2026-BCI-MEDTECH-2026-11-08"
+  },
+  {
+   "attention_state": "BROAD_CONFIRMATION",
+   "basis": "三条可核新文件：① 10-28 发改委复函同意南方区域电力市场转入正式运行（正文可核，明确交易细则、技术平台与监管安排）；② 11-13 印发《“十五五”新型储能实施方案》（标题与文号可核，正文未解析，不引条款）；③ 11-06 召开“六张网”重大项目建设总体调度会议（标题与来源投资司可核，正文未解析，不推断“六张网”是否含算力网）。电力侧机制落地是可核的，但「算力—电力」的耦合仍缺直接文件。",
+   "candidate_id": "CC-2026-COMPUTE-POWER",
+   "declaration_id": "PD-CC-2026-COMPUTE-POWER-2026-12-03",
+   "declared_at": "2026-12-03",
+   "declared_phase": "BROAD_CONFIRMATION",
+   "display_name": "算电协同（算力网与新型电力系统协同）",
+   "market_anchor": {
+    "as_of": "2026-12-03",
+    "basis": "DECLARATION_DATE_AS_PIT_UPPER_BOUND",
+    "note": "声明日作为当时可知信息的上界，不是行情数据日期；回测窗口起点必须严格晚于此日。",
+    "price_data_available_at_declaration": "RECORDED_IN_REPLAY_ARTIFACTS"
+   },
+   "review_round": "RR-2026-12-03-01",
+   "review_status": "MAINTAINED_WITH_NEW_LEAD",
+   "source_ref": "research_round_2026-12-03_v0_1.json:theme_reviews[CC-2026-COMPUTE-POWER]",
+   "supersedes": "PD-CC-2026-COMPUTE-POWER-2026-11-08"
+  },
+  {
+   "attention_state": "EXPANSION",
+   "basis": "本轮抓到 1 条直接可核证据：工信部 2026-12-02 就《人形机器人 电气安全要求》等 9 项强制性国家标准制修订计划项目公开征求意见（列表页标题/日期/链接可核，雷达标 NEW_CATALYST、精确关联 CPT_zjqrgn）。这是「标准」环节从部委规划落到**强制性国标立项**的可核一步；但仍是征求意见阶段，未发布、未实施，且未取得正文 → 维持 EXPANSION，不改档。",
+   "candidate_id": "CC-2026-EMBODIED-AI",
+   "declaration_id": "PD-CC-2026-EMBODIED-AI-2026-12-03",
+   "declared_at": "2026-12-03",
+   "declared_phase": "EXPANSION",
+   "display_name": "具身智能与人形机器人（标准—实训—供应链）",
+   "market_anchor": {
+    "as_of": "2026-12-03",
+    "basis": "DECLARATION_DATE_AS_PIT_UPPER_BOUND",
+    "note": "声明日作为当时可知信息的上界，不是行情数据日期；回测窗口起点必须严格晚于此日。",
+    "price_data_available_at_declaration": "RECORDED_IN_REPLAY_ARTIFACTS"
+   },
+   "review_round": "RR-2026-12-03-01",
+   "review_status": "MAINTAINED_WITH_NEW_LEAD",
+   "source_ref": "research_round_2026-12-03_v0_1.json:theme_reviews[CC-2026-EMBODIED-AI]",
+   "supersedes": "PD-CC-2026-EMBODIED-AI-2026-11-08"
+  },
+  {
+   "attention_state": "THEME_FORMING",
+   "basis": "两条相邻证据：① 能源局 10-26 发布风光累计装机突破 20 亿千瓦（行业总量事实，未拆分海风）；② 11-18 发布《关于加快推动流域水风光一体化发展的指导意见》并配发答记者问（流域水风光一体化，含风电但非海上风电专项）。本轮无海上风电专项政策或整机价格数据。",
+   "candidate_id": "CC-2026-OFFSHORE-WIND",
+   "declaration_id": "PD-CC-2026-OFFSHORE-WIND-2026-12-03",
+   "declared_at": "2026-12-03",
+   "declared_phase": "THEME_FORMING",
+   "display_name": "海上风电与整机价格修复（『十五五』规模化 + 出海）",
+   "market_anchor": {
+    "as_of": "2026-12-03",
+    "basis": "DECLARATION_DATE_AS_PIT_UPPER_BOUND",
+    "note": "声明日作为当时可知信息的上界，不是行情数据日期；回测窗口起点必须严格晚于此日。",
+    "price_data_available_at_declaration": "RECORDED_IN_REPLAY_ARTIFACTS"
+   },
+   "review_round": "RR-2026-12-03-01",
+   "review_status": "MAINTAINED_ADJACENT_EVIDENCE",
+   "source_ref": "research_round_2026-12-03_v0_1.json:theme_reviews[CC-2026-OFFSHORE-WIND]",
+   "supersedes": "PD-CC-2026-OFFSHORE-WIND-2026-11-08"
+  },
+  {
+   "attention_state": "EXPANSION",
+   "basis": "部委列表页无光模块直接文件；检索仅得二手转述（百家号转载），未取得公司公告原文，且同批结果含明显不可核内容，按 Tier 3 纪律不采信、不计入新增证据。本主题本轮为覆盖缺口。",
+   "candidate_id": "CC-2026-OPTICAL-LINK",
+   "declaration_id": "PD-CC-2026-OPTICAL-LINK-2026-12-03",
+   "declared_at": "2026-12-03",
+   "declared_phase": "EXPANSION",
+   "display_name": "高速光互联（1.6T / NPO / CPO 结构迁移）",
+   "market_anchor": {
+    "as_of": "2026-12-03",
+    "basis": "DECLARATION_DATE_AS_PIT_UPPER_BOUND",
+    "note": "声明日作为当时可知信息的上界，不是行情数据日期；回测窗口起点必须严格晚于此日。",
+    "price_data_available_at_declaration": "RECORDED_IN_REPLAY_ARTIFACTS"
+   },
+   "review_round": "RR-2026-12-03-01",
+   "review_status": "MAINTAINED_COVERAGE_GAP",
+   "source_ref": "research_round_2026-12-03_v0_1.json:theme_reviews[CC-2026-OPTICAL-LINK]",
+   "supersedes": "PD-CC-2026-OPTICAL-LINK-2026-11-08"
   }
  ],
  "known_gaps": [
@@ -272,6 +388,6 @@
  ],
  "source": {
   "file": "phase_declaration_log_v0_1.json",
-  "sha256_16": "cf10bc35890c7941"
+  "sha256_16": "9c57c6a525c5b3e2"
  }
 }

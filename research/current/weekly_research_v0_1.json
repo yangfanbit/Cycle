@@ -1,16 +1,16 @@
 {
  "artifact": "weekly_research",
  "artifact_version": "0.1",
- "as_of": "2026-11-06",
+ "as_of": "2026-12-03",
  "cadence": "WEEKLY",
  "counts": {
   "directions": 5,
   "directions_with_match": 1,
   "dropped_mappings": 0,
-  "events_in_window": 22,
+  "events_in_window": 12,
   "linked_to_direction": 1,
   "observation_windows": 3,
-  "other_verifiable_documents": 21
+  "other_verifiable_documents": 11
  },
  "directions": [
   {
@@ -18,8 +18,42 @@
     "CC-2026-EMBODIED-AI"
    ],
    "direction": "具身智能与人形机器人",
-   "matched_events": [],
-   "no_match_reason": "本周窗口（2026-10-30 → 2026-11-06）未发现标题关键词命中该方向的可核文件；机器人概念篮子；★ 当前采集范围内**未发现**命中「机器人 / 人形机器人」关键词的事件（工信部装备工业司栏目 404、机器人相关司局为 JS 外壳）→ 属采集覆盖缺口",
+   "matched_events": [
+    {
+     "boards": [
+      {
+       "board_name": "机器人概念",
+       "board_series": "CPT_zjqrgn",
+       "rationale": "人形机器人政策/项目直接作用于机器人概念篮子",
+       "relation": "DIRECT"
+      },
+      {
+       "board_name": "机器人概念",
+       "board_series": "CPT_zjqrgn",
+       "rationale": "机器人产业政策/标准直接作用于机器人概念篮子",
+       "relation": "DIRECT"
+      }
+     ],
+     "caveat": "标题 / 日期 / URL 为可核事实；与板块的关联是关键词映射，不证明因果。观察起点按保守可用时点规则，事件日当天不计入反应。",
+     "doc_class": "STANDARD_PROCEDURE",
+     "event_date": "2026-12-02",
+     "event_id": "EVT-MIIT_KJS-33087bf6df99",
+     "nature_kind": "NEW_CATALYST",
+     "observation_status": [
+      "OBSERVED"
+     ],
+     "observe_from": "2026-12-03",
+     "publisher": "工业和信息化部 · 科技司",
+     "status": "PENDING_MARKET",
+     "theme_tags": [
+      "人形机器人",
+      "机器人产业"
+     ],
+     "title": "关于公开征求《人形机器人 电气安全要求》等9项强制性国家标准制修订计划项目意见的公示",
+     "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e6808e5ec55a46578b6992e7836c4e78.html"
+    }
+   ],
+   "no_match_reason": null,
    "scope_note": "机器人概念篮子；★ 当前采集范围内**未发现**命中「机器人 / 人形机器人」关键词的事件（工信部装备工业司栏目 404、机器人相关司局为 JS 外壳）→ 属采集覆盖缺口",
    "series": [
     "CPT_zjqrgn"
@@ -30,35 +64,8 @@
     "CC-2026-BCI-MEDTECH"
    ],
    "direction": "医疗器械与脑机接口",
-   "matched_events": [
-    {
-     "boards": [
-      {
-       "board_name": "医疗器械",
-       "board_series": "BK881144",
-       "rationale": "耗材分类与代码属医疗器械监管范围，直接作用于该板块",
-       "relation": "DIRECT"
-      }
-     ],
-     "caveat": "标题 / 日期 / URL 为可核事实；与板块的关联是关键词映射，不证明因果。观察起点按保守可用时点规则，事件日当天不计入反应。",
-     "doc_class": "POLICY_ACTION",
-     "event_date": "2026-11-04",
-     "event_id": "EVT-NHSA_NOTICE-6cf82015f053",
-     "nature_kind": "NEW_CATALYST",
-     "observation_status": [
-      "OBSERVED"
-     ],
-     "observe_from": "2026-11-05",
-     "publisher": "国家医疗保障局 · 通知公告",
-     "status": "PENDING_MARKET",
-     "theme_tags": [
-      "医用耗材分类与价格"
-     ],
-     "title": "关于调整神经介入与神经外科植入材料等7类医保医用耗材分类与代码的通知",
-     "url": "https://www.nhsa.gov.cn/art/2026/11/4/art_109_23295.html"
-    }
-   ],
-   "no_match_reason": null,
+   "matched_events": [],
+   "no_match_reason": "本周窗口（2026-11-26 → 2026-12-03）未发现标题关键词命中该方向的可核文件；★ 该序列同时承载「医疗器械监管 / 医用耗材分类与价格 / 脑机接口」三个**不同主题** —— 按序列反推会把它们合并，故必须看事件上的「主题：」标签",
    "scope_note": "★ 该序列同时承载「医疗器械监管 / 医用耗材分类与价格 / 脑机接口」三个**不同主题** —— 按序列反推会把它们合并，故必须看事件上的「主题：」标签",
    "series": [
     "BK881144"
@@ -70,7 +77,7 @@
    ],
    "direction": "智能驾驶与汽车产业",
    "matched_events": [],
-   "no_match_reason": "本周窗口（2026-10-30 → 2026-11-06）未发现标题关键词命中该方向的可核文件；整车（DIRECT）与汽车电子（PROXY）分开；智驾相关多为汽车电子代理",
+   "no_match_reason": "本周窗口（2026-11-26 → 2026-12-03）未发现标题关键词命中该方向的可核文件；整车（DIRECT）与汽车电子（PROXY）分开；智驾相关多为汽车电子代理",
    "scope_note": "整车（DIRECT）与汽车电子（PROXY）分开；智驾相关多为汽车电子代理",
    "series": [
     "BK881125",
@@ -83,7 +90,7 @@
    ],
    "direction": "海上风电与风电设备",
    "matched_events": [],
-   "no_match_reason": "本周窗口（2026-10-30 → 2026-11-06）未发现标题关键词命中该方向的可核文件；覆盖风电设备环节；具体主题可能是「风电」或「风光装机统计」，**不都是海上风电** —— 看事件上的「主题：」标签",
+   "no_match_reason": "本周窗口（2026-11-26 → 2026-12-03）未发现标题关键词命中该方向的可核文件；覆盖风电设备环节；具体主题可能是「风电」或「风光装机统计」，**不都是海上风电** —— 看事件上的「主题：」标签",
    "scope_note": "覆盖风电设备环节；具体主题可能是「风电」或「风光装机统计」，**不都是海上风电** —— 看事件上的「主题：」标签",
    "series": [
     "BK881280",
@@ -97,7 +104,7 @@
    ],
    "direction": "算电协同 / 算力与光互联",
    "matched_events": [],
-   "no_match_reason": "本周窗口（2026-10-30 → 2026-11-06）未发现标题关键词命中该方向的可核文件；算力走通信服务（PROXY）、光互联走通信设备（DIRECT）；两条序列是**不同环节**，具体主题见「主题：」标签",
+   "no_match_reason": "本周窗口（2026-11-26 → 2026-12-03）未发现标题关键词命中该方向的可核文件；算力走通信服务（PROXY）、光互联走通信设备（DIRECT）；两条序列是**不同环节**，具体主题见「主题：」标签",
    "scope_note": "算力走通信服务（PROXY）、光互联走通信设备（DIRECT）；两条序列是**不同环节**，具体主题见「主题：」标签",
    "series": [
     "BK881162",
@@ -107,8 +114,8 @@
  ],
  "dropped_mappings": [],
  "feed_window": [
-  "2026-10-30",
-  "2026-11-06"
+  "2026-11-26",
+  "2026-12-03"
  ],
  "feed_window_source": "frontier_board_v0_1.json:tracks.mechanism.feed_window",
  "limits": [
@@ -125,132 +132,135 @@
    "date": "2026-12-15",
    "fact_vs_assumption": "ASSUMPTION（窗口为人工设定的观察起点，不是行情启动日）",
    "label": "前置观察窗口开始",
-   "source": "forward_observation_v0_6.json:candidates[CAND-ZODIAC-2027].window"
+   "source": "forward_observation_v0_7.json:candidates[CAND-ZODIAC-2027].window"
   },
   {
    "candidate_id": "CAND-ZODIAC-2027",
    "date": "2027-02-06",
    "fact_vs_assumption": "ASSUMPTION（窗口为人工设定的观察起点，不是行情启动日）",
    "label": "农历新年 / 峰值",
-   "source": "forward_observation_v0_6.json:candidates[CAND-ZODIAC-2027].window"
+   "source": "forward_observation_v0_7.json:candidates[CAND-ZODIAC-2027].window"
   },
   {
    "candidate_id": "CAND-ZODIAC-2027",
    "date": "2027-03-05",
    "fact_vs_assumption": "ASSUMPTION（窗口为人工设定的观察起点，不是行情启动日）",
    "label": "前置观察窗口结束",
-   "source": "forward_observation_v0_6.json:candidates[CAND-ZODIAC-2027].window"
+   "source": "forward_observation_v0_7.json:candidates[CAND-ZODIAC-2027].window"
   }
  ],
  "other_verifiable_documents": {
   "by_nature": {
-   "BACKGROUND": 7,
-   "NEW_CATALYST": 9,
-   "UNCLASSIFIED": 5
+   "BACKGROUND": 2,
+   "NEW_CATALYST": 8,
+   "ROUTINE_RECURRING": 1
   },
-  "count": 21,
+  "count": 11,
   "note": "本周窗口内未与已映射研究方向建立关联的可核文件；标题 / 日期 / URL 见「近 7 日可核事件」区，本产物不重复列一遍。"
  },
  "purpose": "本周新增可核证据 + 对应板块 + 前置观察窗口；替代默认页里的静态阶段声明",
  "research_round": {
-  "as_of": "2026-11-08",
+  "as_of": "2026-12-03",
   "counts": {
    "new_watch_directions": 2,
-   "sources": 4,
+   "retired": 1,
+   "sources": 11,
    "theme_reviews": 6,
    "tier3_media_only": 1,
+   "tracking_reviews": 6,
    "verdicts": {
-    "MAINTAINED_ADJACENT_EVIDENCE": 1,
-    "MAINTAINED_COVERAGE_GAP": 4,
-    "MAINTAINED_WITH_NEW_LEAD": 1
+    "MAINTAINED_ADJACENT_EVIDENCE": 2,
+    "MAINTAINED_COVERAGE_GAP": 2,
+    "MAINTAINED_WITH_NEW_LEAD": 2
    }
   },
   "limits": [
-   "★ 本轮结论由**可核产业证据**驱动，不由行情涨跌推导；市场层不参与定档。",
-   "★ Tier 3 媒体转述只登记为线索，不单独承担结论；未取得公告原文前不升档、不写进统计分母。",
-   "★ 「采集范围未发现」≠「已核实没有」；逐条写明覆盖缺口与下一步，不补造证据。",
-   "★ 新增观察方向是**研究起点 / 前置观察窗口**，不是买卖点，也不构成具体标的名单。",
-   "★ 初步名单公示、分类调整通知都不等于政策生效或订单落地；不据此推断收益。",
-   "★ 本产物不覆盖既有阶段判定；声明按追加式日志另立一条，旧声明逐字保留。"
+   "★ 只用部委官网列表页/原文可核文件与公司公告；媒体转述单列 Tier 3，不单独承担结论。",
+   "★ 正文不可解析的文件（储能方案、“六张网”会议、产业技术基础平台公示）只记标题与来源，**不推断内容**。",
+   "★ 本轮所有主题阶段维持，未改档；阶段是产业机制层的人工声明，不由行情涨跌推导。",
+   "★ 行情数据只作事后附注，不参与阶段判定；as_of 与声明日一致，回测起点须严格晚于此日。",
+   "★ 新增观察方向中的未映射项已写明原因，不做个股映射、不硬贴板块。",
+   "★ 本产物不含任何量化打分、排序、概率或交易建议。"
   ],
   "new_watch_directions": [
    {
-    "board_mapping_reason": "公示原文只给名单附件，未取得逐平台名单与对应上市公司；★ 不做关键词硬贴板块，宁缺不编",
+    "board_mapping_reason": "标题与正文均指向电力市场机制，直接对应行业板块「电力」(BK881145)；不映射到电力设备，因文件作用于交易机制而非设备需求",
+    "board_mapping_status": "EXACT_TITLE_KEYWORD_MATCH",
+    "board_series": "BK881145",
+    "caveat": "机制落地不等于电价方向；不推断发电侧或用电侧收益变化",
+    "direction_id": "WD-2026-12-03-POWER-MARKET",
+    "event": {
+     "date": "2026-10-28",
+     "publisher": "国家发展改革委",
+     "title": "关于同意南方区域电力市场转入正式运行的复函（发改办体改〔2026〕715号）",
+     "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202610/t20261028_1408423.html"
+    },
+    "reason": "发改委 10-28 复函同意转入正式运行，正文明确要求修订交易细则、升级技术平台、加强信息披露与监测。这是电力侧机制从「试运行」到「正式运行」的可核状态变化，属算电协同主题的电力侧前置条件。",
+    "time_position": "政策已发布，机制进入正式运行；观察起点为文件发布后的首个交易日",
+    "title": "南方区域电力市场转入正式运行（电力市场化机制落地）",
+    "window_hint": "观察南方区域首次跨省现货结算与信息披露节奏"
+   },
+   {
+    "board_mapping_reason": "库内行业板块与概念篮子中没有「储能」序列（仅有个股「南网储能 sh600995」），按纪律不做个股映射、不硬贴到电力设备；故标未映射",
     "board_mapping_status": "NOT_MAPPED",
     "board_series": null,
-    "caveat": "初步名单公示 ≠ 政策生效、≠ 订单、≠ 板块成分；未取得名单明细前不建板块关联",
-    "direction_id": "WD-2026-11-08-01",
+    "caveat": "未取得正文，不引用任何条款、目标或补贴机制；未映射板块不构成对任何标的的判断",
+    "direction_id": "WD-2026-12-03-STORAGE-PLAN",
     "event": {
-     "date": "2026-11-05",
-     "title": "第三批工业和信息化部重点培育中试平台初步名单公示",
-     "url": "https://www.miit.gov.cn/jgsj/kjs/gzdt/art/2026/art_a8782a3554114d579470aa783145e530.html"
+     "date": "2026-11-13",
+     "publisher": "国家发展改革委",
+     "title": "关于印发《“十五五”新型储能实施方案》的通知（发改能源〔2026〕1565号）",
+     "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261113_1408810.html"
     },
-    "reason": "S1 官方原文已核实：工信部科技司 2026-11-05 公示第三批重点培育中试平台初步名单，公示期 11-06～11-12。中试平台处在产业化验证环节，名单落地后的设备 / 检测 / 材料环节值得提前观察；这是一个有明确时间窗口的研究起点，不是行情判断。",
-    "time_position": "PRE_OBSERVATION",
-    "title": "制造业中试平台体系化布局（第三批名单公示）",
-    "window_hint": "公示期 2026-11-06 → 2026-11-12（观察起点，不是行情启动日）"
-   },
-   {
-    "board_mapping_reason": "来自 new_theme_radar theme_links（关键词「医用耗材」命中标题），不是正文匹配、不是模糊关联",
-    "board_mapping_status": "EXACT_TITLE_KEYWORD_MATCH",
-    "board_name": "医疗器械",
-    "board_series": "BK881144",
-    "caveat": "只作市场观察与后续研究起点；分类调整属监管口径，不证明因果、不构成产业催化的完成态",
-    "direction_id": "WD-2026-11-08-02",
-    "event": {
-     "date": "2026-11-04",
-     "title": "关于调整神经介入与神经外科植入材料等7类医保医用耗材分类与代码的通知",
-     "url": "https://www.nhsa.gov.cn/art/2026/11/4/art_109_23295.html"
-    },
-    "reason": "S2 已在新题材雷达按标题关键词精确关联 BK881144 医疗器械（relation=DIRECT）；7 类耗材分类与代码调整属医疗器械监管链条延续，值得观察后续注册证与定价口径是否跟进。",
-    "time_position": "IN_WINDOW",
-    "title": "神经介入 / 神经外科植入材料分类与代码调整",
-    "window_hint": "事件后观察期 2 个交易日（< 3），雷达状态 PENDING_MARKET，未形成行情结论"
+    "reason": "发改委 11-13 印发该方案（文号可核）。储能是新能源消纳与电力系统灵活性的配套环节，与海上风电、算电协同两条主题都相关，属跨主题的共性前置条件。",
+    "time_position": "规划文件已印发；正文未取得，具体目标与配套待核",
+    "title": "《“十五五”新型储能实施方案》印发（储能配套进入规划期）",
+    "window_hint": "待取得正文后再定观察窗口；当前只登记文件事实"
    }
   ],
-  "round_id": "RR-2026-11-08-01",
-  "source_file": "research_round_2026-11-08_v0_1.json",
+  "round_id": "RR-2026-12-03-01",
+  "source_file": "research_round_2026-12-03_v0_1.json",
   "theme_reviews": [
-   {
-    "candidate_id": "CC-2026-OPTICAL-LINK",
-    "display_name": "高速光互联（1.6T / NPO / CPO 结构迁移）",
-    "new_evidence_count": 1,
-    "next_research_question": "取得三家公司 11-06 公告原文，核对订单覆盖口径、1.6T 放量与 NPO/XPO 时间表述是否为公司自述；再判断是否需要新开一轮人工改档",
-    "verdict": "MAINTAINED_WITH_NEW_LEAD"
-   },
    {
     "candidate_id": "CC-2026-BCI-MEDTECH",
     "display_name": "脑机接口医疗器械（标准—分类—临床—商业化）",
-    "new_evidence_count": 1,
-    "next_research_question": "耗材分类与代码调整后，神经介入 / 神经外科植入类的注册证与定价口径是否出现可核更新",
+    "new_evidence_count": 2,
+    "next_research_question": "YY/T 2029—2026 于 2027-09-01 实施前，是否出现第二批 BCI 行业标准立项或创新医疗器械特别审查名单新增？",
     "verdict": "MAINTAINED_ADJACENT_EVIDENCE"
    },
    {
-    "candidate_id": "CC-2026-EMBODIED-AI",
-    "display_name": "具身智能与人形机器人（量产—交付—在岗）",
-    "new_evidence_count": 0,
-    "next_research_question": "寻找可核的在岗规模 / 订单转化口径，以检验「出货放量 ≠ 规模作业」这一未闭环判断",
-    "verdict": "MAINTAINED_COVERAGE_GAP"
+    "candidate_id": "CC-2026-COMPUTE-POWER",
+    "display_name": "算电协同（算力网与新型电力系统协同）",
+    "new_evidence_count": 3,
+    "next_research_question": "南方区域电力市场正式运行后，首个跨省现货结算周期是否出现可核的负荷侧/储能侧价格信号？",
+    "verdict": "MAINTAINED_WITH_NEW_LEAD"
    },
    {
-    "candidate_id": "CC-2026-COMPUTE-POWER",
-    "display_name": "算电协同 / 算力基础设施",
+    "candidate_id": "CC-2026-EMBODIED-AI",
+    "display_name": "具身智能与人形机器人（标准—实训—供应链）",
+    "new_evidence_count": 1,
+    "next_research_question": "9 项强制性国标的报批与发布时点？以及是否覆盖整机电气安全之外的关节/电池环节？",
+    "verdict": "MAINTAINED_WITH_NEW_LEAD"
+   },
+   {
+    "candidate_id": "CC-2026-OPTICAL-LINK",
+    "display_name": "高速光互联（1.6T / NPO / CPO 结构迁移）",
     "new_evidence_count": 0,
-    "next_research_question": "中试平台 / 先进制造业集群名单原文中是否列出算力基础设施相关平台，可否建立可核关联",
+    "next_research_question": "能否取得 1.6T 光模块厂商的交易所公告原文（而非媒体转述）以核对交付节奏与客户结构？",
     "verdict": "MAINTAINED_COVERAGE_GAP"
    },
    {
     "candidate_id": "CC-2026-OFFSHORE-WIND",
-    "display_name": "海上风电与风电设备",
-    "new_evidence_count": 0,
-    "next_research_question": "下一轮补入能源局项目核准 / 招标原文，检验是否有可核的订单侧变化",
-    "verdict": "MAINTAINED_COVERAGE_GAP"
+    "display_name": "海上风电与整机价格修复（『十五五』规模化 + 出海）",
+    "new_evidence_count": 2,
+    "next_research_question": "沿海各省“十五五”海上风电规划是否在 12 月至次年 1 月集中发布？需逐省核对发改委/能源局文件。",
+    "verdict": "MAINTAINED_ADJACENT_EVIDENCE"
    },
    {
     "candidate_id": "CC-2026-AUTO-SMARTDRIVE",
-    "display_name": "智能驾驶与汽车产业",
+    "display_name": "智能驾驶合规化（L3/L4 强制国标—责任划分—量产准入）",
     "new_evidence_count": 0,
-    "next_research_question": "核对车辆生产企业及产品公告原文中 L3 / 智能驾驶相关准入表述",
+    "next_research_question": "L3 强制国标报批稿是否已进入公示或发布流程？需核对全国标准信息公共服务平台的项目状态。",
     "verdict": "MAINTAINED_COVERAGE_GAP"
    }
   ]
@@ -263,11 +273,11 @@
   "window_source": "feed_window 取自 frontier_board.tracks.mechanism.feed_window，两处同源"
  },
  "source_sha256_16": {
-  "current_candidates.json": "0a139533e00c99d3",
-  "event_calendar_v0_1.json": "89caab1d5b917e46",
-  "frontier_board_v0_1.json": "942090143f9b0829",
-  "new_theme_radar_v0_10_view.json": "682b879e7d6cec9e",
-  "research_round_2026-11-08_v0_1.json": "2ce6a0bf75be6ec9"
+  "current_candidates.json": "5ad3720133550a01",
+  "event_calendar_v0_1.json": "4b51fbb0c325c616",
+  "frontier_board_v0_1.json": "bf60e704fee6fda7",
+  "new_theme_radar_v0_11_view.json": "15597ef0b3a87942",
+  "research_round_2026-12-03_v0_1.json": "2a39c7e9f17e0da5"
  },
  "theme_index": {
   "CC-2026-AUTO-SMARTDRIVE": {
@@ -276,15 +286,15 @@
    ],
    "direction": "智能驾驶与汽车产业",
    "matched_count": 0,
-   "no_match_reason": "本周窗口（2026-10-30 → 2026-11-06）未发现标题关键词命中该方向的可核文件；整车（DIRECT）与汽车电子（PROXY）分开；智驾相关多为汽车电子代理"
+   "no_match_reason": "本周窗口（2026-11-26 → 2026-12-03）未发现标题关键词命中该方向的可核文件；整车（DIRECT）与汽车电子（PROXY）分开；智驾相关多为汽车电子代理"
   },
   "CC-2026-BCI-MEDTECH": {
    "candidate_ids_in_direction": [
     "CC-2026-BCI-MEDTECH"
    ],
    "direction": "医疗器械与脑机接口",
-   "matched_count": 1,
-   "no_match_reason": null
+   "matched_count": 0,
+   "no_match_reason": "本周窗口（2026-11-26 → 2026-12-03）未发现标题关键词命中该方向的可核文件；★ 该序列同时承载「医疗器械监管 / 医用耗材分类与价格 / 脑机接口」三个**不同主题** —— 按序列反推会把它们合并，故必须看事件上的「主题：」标签"
   },
   "CC-2026-COMPUTE-POWER": {
    "candidate_ids_in_direction": [
@@ -293,15 +303,15 @@
    ],
    "direction": "算电协同 / 算力与光互联",
    "matched_count": 0,
-   "no_match_reason": "本周窗口（2026-10-30 → 2026-11-06）未发现标题关键词命中该方向的可核文件；算力走通信服务（PROXY）、光互联走通信设备（DIRECT）；两条序列是**不同环节**，具体主题见「主题：」标签"
+   "no_match_reason": "本周窗口（2026-11-26 → 2026-12-03）未发现标题关键词命中该方向的可核文件；算力走通信服务（PROXY）、光互联走通信设备（DIRECT）；两条序列是**不同环节**，具体主题见「主题：」标签"
   },
   "CC-2026-EMBODIED-AI": {
    "candidate_ids_in_direction": [
     "CC-2026-EMBODIED-AI"
    ],
    "direction": "具身智能与人形机器人",
-   "matched_count": 0,
-   "no_match_reason": "本周窗口（2026-10-30 → 2026-11-06）未发现标题关键词命中该方向的可核文件；机器人概念篮子；★ 当前采集范围内**未发现**命中「机器人 / 人形机器人」关键词的事件（工信部装备工业司栏目 404、机器人相关司局为 JS 外壳）→ 属采集覆盖缺口"
+   "matched_count": 1,
+   "no_match_reason": null
   },
   "CC-2026-OFFSHORE-WIND": {
    "candidate_ids_in_direction": [
@@ -309,7 +319,7 @@
    ],
    "direction": "海上风电与风电设备",
    "matched_count": 0,
-   "no_match_reason": "本周窗口（2026-10-30 → 2026-11-06）未发现标题关键词命中该方向的可核文件；覆盖风电设备环节；具体主题可能是「风电」或「风光装机统计」，**不都是海上风电** —— 看事件上的「主题：」标签"
+   "no_match_reason": "本周窗口（2026-11-26 → 2026-12-03）未发现标题关键词命中该方向的可核文件；覆盖风电设备环节；具体主题可能是「风电」或「风光装机统计」，**不都是海上风电** —— 看事件上的「主题：」标签"
   },
   "CC-2026-OPTICAL-LINK": {
    "candidate_ids_in_direction": [
@@ -318,7 +328,7 @@
    ],
    "direction": "算电协同 / 算力与光互联",
    "matched_count": 0,
-   "no_match_reason": "本周窗口（2026-10-30 → 2026-11-06）未发现标题关键词命中该方向的可核文件；算力走通信服务（PROXY）、光互联走通信设备（DIRECT）；两条序列是**不同环节**，具体主题见「主题：」标签"
+   "no_match_reason": "本周窗口（2026-11-26 → 2026-12-03）未发现标题关键词命中该方向的可核文件；算力走通信服务（PROXY）、光互联走通信设备（DIRECT）；两条序列是**不同环节**，具体主题见「主题：」标签"
   }
  },
  "track": "MECHANISM"

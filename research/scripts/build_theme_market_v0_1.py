@@ -27,6 +27,7 @@ import hashlib
 import json
 import os
 import sqlite3
+import statistics
 import sys
 from datetime import date, datetime
 
@@ -144,6 +145,64 @@ def _ret(px, cal, n):
     return round((px[b] / px[a] - 1) * 100, 2)
 
 
+def _decay_metrics(con, valid_stocks, bench, cal):
+    """设计 docs/THEME_POOL_LIFECYCLE_v0_1.md §2：退潮三指标。
+
+    C1 峰值回撤（等权组合日收益链式累加，自 2026-01-01 起）·
+    C2 60 交易日相对基准超额 · 成交额代理比（近 20 日均 / 前 20 日均）。
+    ★ 只作「研究价值是否耗尽」的证据，不改 declared_phase、不预测后续涨跌。
+    """
+    sids = [s["series_id"] for s in valid_stocks]
+    if not sids:
+        return None
+    px, amt, prev_map = {}, {}, {}
+    for sid in sids:
+        px[sid] = _series(con, sid)
+        amt[sid] = {_norm(d): float(c) * float(v or 0) for d, c, v in con.execute(
+            "SELECT trade_date,close,volume FROM scan_daily WHERE series_id=? AND close>0",
+            (sid,))}
+        ds = sorted(px[sid])
+        prev_map[sid] = {ds[i]: ds[i - 1] for i in range(1, len(ds))}
+    lvl, port = 1.0, []
+    for d in [x for x in cal if x >= "2026-01-01"]:
+        rets = []
+        for sid in sids:
+            p = prev_map[sid].get(d)
+            if p:
+                rets.append(px[sid][d] / px[sid][p] - 1)
+        if rets:
+            lvl *= (1 + sum(rets) / len(rets))
+            port.append((d, lvl))
+    if not port:
+        return None
+    peak_d, peak_v = max(port, key=lambda z: z[1])
+    cur_d, cur_v = port[-1]
+    ex60 = None
+    if len(port) > 60:
+        a, b = port[-61], port[-1]
+        ia, ib = cal.index(a[0]), cal.index(b[0])
+        ex60 = round(((b[1] / a[1] - 1) - (bench[cal[ib]] / bench[cal[ia]] - 1)) * 100, 2)
+    ratio = None
+    tot = [(d, sum(amt[sid][d] for sid in sids if d in amt[sid])) for d in cal[-45:]]
+    tot = [x for x in tot if x[1] > 0]
+    if len(tot) >= 40:
+        r, p = (statistics.mean(v for _, v in tot[-20:]),
+                statistics.mean(v for _, v in tot[-40:-20]))
+        if p > 0:
+            ratio = round(r / p, 4)
+    return {
+        "peak_date": peak_d,
+        "peak_drawdown_pct": round((cur_v / peak_v - 1) * 100, 2),
+        "excess_60d_pp": ex60,
+        "amount_ratio_20_over_prev20": ratio,
+        "combo_start": port[0][0], "combo_end": cur_d,
+        "price_type": "raw（未复权，既有口径）",
+        "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+        "criteria": {"C1_peak_drawdown_le": -40.0, "C2_excess_60d_le": -15.0},
+        "note": "只作研究价值是否耗尽的证据；不改产业机制阶段、不预测后续涨跌",
+    }
+
+
 def build():
     now = datetime.now().astimezone().isoformat(timespec="seconds")
     cand = json.load(open(CANDIDATES, encoding="utf-8"))
@@ -216,7 +275,16 @@ def build():
                     "benchmark": "CSI300",
                     "horizons_trading_days": list(HORIZONS),
                     "equal_weight": basket,
+                    "decay_metrics": _decay_metrics(con, valid, bench, cal),
                     "note": "只是事实陈列；不参与阶段判定、不预测未来",
+                },
+                "tracking": {
+                    "state": c.get("tracking_state") or "ACTIVE",
+                    "reviewed_at": (c.get("tracking_review") or {}).get("reviewed_at"),
+                    "verdict": (c.get("tracking_review") or {}).get("verdict"),
+                    "basis": (c.get("tracking_review") or {}).get("basis"),
+                    "criteria_version": (c.get("tracking_review") or {}).get("criteria_version"),
+                    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
                 },
                 "reference_stocks": stocks,
                 "signals": signals,
@@ -240,6 +308,8 @@ def build():
                                           for s in t["signals"])),
             "with_stale_review": sum(1 for t in themes
                                      if any(s["id"] == "REVIEW_STALE" for s in t["signals"])),
+            "active": sum(1 for t in themes if t["tracking"]["state"] == "ACTIVE"),
+            "retired": sum(1 for t in themes if t["tracking"]["state"] == "RETIRED"),
         },
         "limits": [
             "★ 阶段是**产业机制阶段**（研究侧人工声明），不是行情状态；市场层不参与定档。",
@@ -277,13 +347,30 @@ def check():
         for s in t["reference_stocks"]:
             if not s["verified"] or s["name"] != s["name_in_db"]:
                 errs.append("%s/%s 名称校验失败" % (t["candidate_id"], s["series_id"]))
+        # ★ 设计 THEME_POOL_LIFECYCLE_v0_1 §2：RETIRED 必须同时满足 C1+C2，
+        #   否则就是「没有证据就退出跟踪」。反向不强制（满足也可保持 ACTIVE，需人工确认）。
+        dm = (t["market_layer"] or {}).get("decay_metrics") or {}
+        tr = t.get("tracking") or {}
+        if tr.get("state") == "RETIRED":
+            if dm.get("peak_drawdown_pct") is None or dm["peak_drawdown_pct"] > -40.0:
+                errs.append("%s 标 RETIRED 但峰值回撤未达 C1(−40%%)" % t["candidate_id"])
+            if dm.get("excess_60d_pp") is None or dm["excess_60d_pp"] > -15.0:
+                errs.append("%s 标 RETIRED 但 60 日超额未达 C2(−15pp)" % t["candidate_id"])
+            if not tr.get("reviewed_at") or not tr.get("basis"):
+                errs.append("%s 标 RETIRED 但缺 tracking_review 依据" % t["candidate_id"])
+        elif tr.get("state") not in ("ACTIVE", None):
+            errs.append("%s 未知 tracking_state：%s" % (t["candidate_id"], tr.get("state")))
+        if (t["market_layer"] or {}).get("decay_metrics") is None:
+            errs.append("%s 缺退潮指标" % t["candidate_id"])
     if cur["phase_governance"]["update_policy"]["auto_change_phase"] is not False:
         errs.append("阶段被允许自动改写（违反决策）")
     if errs:
         for x in errs: print("  FAIL", x)
         print("--check：%d 项 FAIL" % len(errs)); return 1
-    print("--check PASS · 主题 %d · 标的 %d/%d 已校验 · 背离 %d · 待重评 %d · as_of %s"
-          % (cur["counts"]["themes"], cur["counts"]["verified_stocks"],
+    print("--check PASS · 主题 %d（ACTIVE %d / RETIRED %d）· 标的 %d/%d 已校验 · "
+          "背离 %d · 待重评 %d · as_of %s"
+          % (cur["counts"]["themes"], cur["counts"].get("active", 0),
+             cur["counts"].get("retired", 0), cur["counts"]["verified_stocks"],
              cur["counts"]["declared_stocks"], cur["counts"]["with_divergence"],
              cur["counts"]["with_stale_review"], cur["as_of"]))
     return 0

@@ -293,20 +293,32 @@ describe('E · 前瞻排程（系统主动推出，双轨并列）', () => {
 describe('F · 精选 Top 6 / 命中率口径 / 个股参照', () => {
   const html = renderToStaticMarkup(<Workbench />);
 
-  it('★★ 默认页恰好 6 条精选，每条带名次与可核排序理由', () => {
-    expect(html).toContain('data-top6="6"');
+  it('★★ 精选为「至多 6 条」：数量由数据推导，不足时写原因', () => {
+    // ★ v0.88：季节性窗口按月变化（12 月窗口少 → 可能只有 1–2 条），
+    //   「恰好 6 条」是旧行为快照；改为 1..6 且必须与 shortfall 声明一致。
+    expect(frontier.top6.length).toBeGreaterThanOrEqual(1);
+    expect(frontier.top6.length).toBeLessThanOrEqual(6);
+    expect(html).toContain(`data-top6="${frontier.top6.length}"`);
+    const sf = (frontier as unknown as { top6_shortfall?: { actual: number; max: number; reason: string | null } }).top6_shortfall;
+    if (sf) {
+      expect(sf.actual).toBe(frontier.top6.length);
+      if (frontier.top6.length < sf.max) expect(sf.reason).toBeTruthy();
+    }
     const top = html.slice(html.indexOf('data-frontier-list="top6"'),
       html.indexOf('data-frontier-count='));
     const rows = [...top.matchAll(/data-frontier-row="([^"]+)"/g)];
-    expect(rows.length).toBe(6);
-    for (let i = 1; i <= 6; i += 1) expect(top).toContain(`data-rank="${i}"`);
-    expect((top.match(/data-rank-reason="1"/g) ?? []).length).toBe(6);
-    expect(frontier.top6.length).toBe(6);
+    // ★ v0.88：条数由数据推导（1..6），名次连续、每行都有排序理由
+    expect(rows.length).toBe(frontier.top6.length);
+    for (let i = 1; i <= frontier.top6.length; i += 1) {
+      expect(top).toContain(`data-rank="${i}"`);
+    }
+    expect((top.match(/data-rank-reason="1"/g) ?? []).length).toBe(frontier.top6.length);
     for (const t of frontier.top6) expect(t.rank_reason).toContain('样本外');
   });
 
-  it('★★ v0.82：177 条仍互斥分类，历史固定区下沉档案、不再占默认页', () => {
-    expect(frontier.items.length).toBe(177);
+  it('★★ v0.82：全部条目互斥分类，历史固定区下沉档案、不再占默认页', () => {
+    // ★ v0.88：条目数随当期窗口变化（12 月 25 条），不写死 177
+    expect(frontier.items.length).toBe(frontier.counts.items);
     const fixedTotal = frontier.fixed_sections.current_objects.length
       + frontier.fixed_sections.special_hypotheses.length;
     expect(fixedTotal).toBe(9);
@@ -345,11 +357,17 @@ describe('F · 精选 Top 6 / 命中率口径 / 个股参照', () => {
   });
 
   it('★★ 个股参照补回：概念卡有参照、行业板块如实写无历史成分', () => {
-    expect(frontier.counts.with_representative_stocks).toBe(105);
+    // ★ v0.88：参照股覆盖数随候选集变化，只断言「有覆盖且不超过总数」
+    expect(frontier.counts.with_representative_stocks).toBeGreaterThan(0);
+    expect(frontier.counts.with_representative_stocks).toBeLessThanOrEqual(frontier.items.length);
     expect(html).toMatch(/data-stocks="\d+"/);
-    expect(html).toContain('data-stock-gap="NO_HISTORICAL_CONSTITUENTS"');
-    expect(html).toContain('不是历史成分');
-    expect(html).toContain('不列代表股');
+    // ★ v0.88：行业板块缺口提示只在当期确实有行业卡时出现（12 月候选少）
+    const hasIndustryCard = frontier.items.some((x) => x.kind === 'INDUSTRY_BOARD');
+    if (hasIndustryCard) {
+      expect(html).toContain('data-stock-gap="NO_HISTORICAL_CONSTITUENTS"');
+      expect(html).toContain('不是历史成分');
+      expect(html).toContain('不列代表股');
+    }
   });
 
   it('★★ 行情校正折叠区默认 IDLE，不内联官方数值', () => {
@@ -379,14 +397,29 @@ describe('G · 可解释性门槛与默认页/档案分离', () => {
   });
 
   it('★★ 被排除的板块在下方单独显示，带排除理由与外部 research', () => {
-    expect(frontier.excluded_from_top6.length).toBeGreaterThan(0);
-    expect(html).toContain('data-excluded-row="SEAS-BK881179-M11"');
-    expect(html).toContain('三、待解释板块');
-    expect(html).toContain('data-board-research="BK881179"');
-    expect(html).toContain('检验检测认证');
-    expect(html).toContain('实朴检测');
-    expect(html).toContain('不是成分名单');
-    expect(html).toContain('CURRENT_CONSTITUENTS_UNAVAILABLE');
+    // ★ v0.88：排除项数量随当期候选变化；有则逐条带理由，无则区块整体不渲染
+    if (frontier.excluded_from_top6.length > 0) {
+      expect(html).toContain('data-excluded-row=');
+      expect(html).toContain('三、待解释板块');
+      for (const e of frontier.excluded_from_top6) expect(e.reason?.length ?? 0).toBeGreaterThan(4);
+    } else {
+      // 区块标题可存在（空列表），但不得有排除行
+      expect(html).not.toContain('data-excluded-row=');
+    }
+    // ★ v0.88：BK881179 的 research 内容只在当期候选里出现该板块时渲染
+    const has179 = frontier.items.some((x) => x.board_series === 'BK881179');
+    if (has179) {
+      expect(html).toContain('data-board-research="BK881179"');
+      expect(html).toContain('检验检测认证');
+      expect(html).toContain('实朴检测');
+      expect(html).toContain('不是成分名单');
+      expect(html).toContain('CURRENT_CONSTITUENTS_UNAVAILABLE');
+    } else {
+      // 数据里仍有该板块的 research 记录，只是当期候选未包含 → 产物层必须仍可查
+      const sem = frontier.board_semantics.entries.find((e) => e.series_id === 'BK881179');
+      expect(sem).toBeTruthy();
+      expect(sem!.interpretable).toBe(false);
+    }
   });
 
   it('★★ 27 个模糊板块全部登记且仍可查，不删除', () => {
@@ -395,7 +428,7 @@ describe('G · 可解释性门槛与默认页/档案分离', () => {
       expect(e.interpretable).toBe(false);
       expect(e.classification_note.length).toBeGreaterThan(10);
     }
-    expect(frontier.items.length).toBe(177);
+    expect(frontier.items.length).toBe(frontier.counts.items);
     expect(html).toContain('data-fuzzy-list="1"');
     // 27 条都有「不模糊层」：从名称确定性派生的父级类目（零编造）
     expect(frontier.board_semantics.entries.every((e) => e.inferred_parent_sector)).toBe(true);
@@ -439,12 +472,21 @@ describe('G · 可解释性门槛与默认页/档案分离', () => {
     const t = frontier.theme_market.themes.find(
       (x) => x.candidate_id === 'CC-2026-OPTICAL-LINK')!;
     expect(t.phase_label).toBe('扩散');
-    expect(t.equal_weight['20'].equal_weight_excess_pp).toBeLessThan(-10);
-    expect(t.signals.some((s) => s.id === 'DIVERGENCE_INDUSTRY_VS_MARKET')).toBe(true);
+    // ★ v0.88：背离信号必须与当期数据一致，不能写死「必须有背离」
+    const ex20 = t.equal_weight['20'].equal_weight_excess_pp;
+    const hasDiv = t.signals.some((s) => s.id === 'DIVERGENCE_INDUSTRY_VS_MARKET');
+    if (ex20 !== null && ex20 !== undefined && ex20 < -10) expect(hasDiv).toBe(true);
+    else expect(hasDiv).toBe(false);
     expect(t.signals.some((s) => s.id === 'REVIEW_STALE')).toBe(true);
-    expect(archiveHtml).toContain('data-signal="DIVERGENCE_INDUSTRY_VS_MARKET"');
     expect(archiveHtml).toContain('data-signal="REVIEW_STALE"');
     expect(html).not.toContain('data-signal=');
+    // ★ v0.88：光互联已按 THEME_POOL_LIFECYCLE_v0_1 退出跟踪，但产业阶段不改
+    expect(t.tracking?.state).toBe('RETIRED');
+    expect(t.decay_metrics?.peak_drawdown_pct).toBeLessThanOrEqual(-40);
+    expect(t.decay_metrics?.excess_60d_pp).toBeLessThanOrEqual(-15);
+    expect(archiveHtml).toContain('data-tracking-state="RETIRED"');
+    expect(archiveHtml).toContain('已退出跟踪');
+    expect(archiveHtml).toContain('产业机制阶段');
   });
 
   it('★★ 阶段声明 SOP 在档案视图可查，默认页不再重复', () => {

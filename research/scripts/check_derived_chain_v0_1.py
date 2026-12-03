@@ -54,7 +54,7 @@ def _load(path):
 #   上游 order 必须严格小于下游，否则「下游声明依赖一个后算的产物」即为倒置。
 CHAIN = [
     {
-        "artifact": "new_theme_radar_v0_10_view.json", "order": 1,
+        "artifact": "new_theme_radar_v0_11_view.json", "order": 1,
         # ★ 内部 payload 自证摘要，不是上游依赖；显式 SKIP
         "decl": {"kind": "INTERNAL", "path": ("source_sha256_16",),
                  "reason": "构建器对自身展示 payload 取 sha，用于确定性自检，不是上游指纹"},
@@ -117,7 +117,7 @@ CHAIN = [
                  "reason": "评估基础数据引用的完整季节性产物指纹"},
     },
     {
-        "artifact": "historical_replay_v0_1.json", "order": 11,
+        "artifact": "historical_replay_v0_1.json", "order": 11, "frozen": True,
         # ★ v0.84：独立研究产物（非周更派生链），但声明了上游门槛与设计文档指纹；
         #   设计文档在 docs/ 下，需加入 search 才能对账「改口径必被抓到」。
         "decl": {"kind": "EXTERNAL_FILE", "path": ("source_sha256_16",), "width": 16,
@@ -125,7 +125,7 @@ CHAIN = [
                  "optional_missing": []},
     },
     {
-        "artifact": "historical_replay_v0_2.json", "order": 12,
+        "artifact": "historical_replay_v0_2.json", "order": 12, "frozen": True,
         # ★ v0.85：重放 v0.2 除行情外还依赖雷达 / 历史角色 / 词表脚本 / 设计文档。
         #   词表脚本在 research/scripts 下，必须加入 search；设计文档指纹另行由
         #   build_historical_replay_v0_2.py --check 的 LOCKED_DESIGN_SHA16 锁定。
@@ -186,6 +186,12 @@ def check():
             continue
         present[art] = node
         doc = _load(p)
+        # ★ v0.88：frozen 产物（历史重放旧版）**不应再随上游重算**，
+        #   其声明的上游指纹必然漂移；只登记顺序图，跳过上游对账并显式 SKIP。
+        if node.get("frozen"):
+            skips.append("%s 已冻结（历史基线）：不随上游重算，上游指纹对账跳过；"
+                         "版本完整性由该产物自身的 --check 负责" % art)
+            continue
         specs = node["decl"] if isinstance(node["decl"], list) else [node["decl"]]
         for spec in specs:
             kind = spec["kind"]

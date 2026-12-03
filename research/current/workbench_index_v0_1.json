@@ -1,7 +1,7 @@
 {
  "artifact": "workbench_index",
  "artifact_version": "0.1",
- "as_of": "2026-11-06",
+ "as_of": "2026-12-03",
  "caliber": {
   "effectiveness_definition": "研究增量（docs/EVALUATION_FRAMEWORK_v0_1.md），不是行情超额",
   "not": [
@@ -17,14 +17,713 @@
  "counts": {
   "by_kind": {
    "HISTORICAL_OBJECT": 89,
-   "POLICY_EVENT": 283,
+   "POLICY_EVENT": 315,
    "THEME_MAP_EVENT": 33
   },
-  "total": 405,
-  "with_external_url": 283
+  "total": 437,
+  "with_external_url": 315
  },
- "generated_at": "2026-11-08T18:55:50+08:00",
+ "generated_at": "2026-12-03T23:49:35+08:00",
  "items": [
+  {
+   "board_series": null,
+   "date": "2026-12-03",
+   "doc_class": "POLICY_ACTION",
+   "id": "EVT-NHSA_NOTICE-b7ca4e6fc445",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家医疗保障局 · 通知公告",
+    "publisher": "国家医疗保障局",
+    "source_id": "NHSA_NOTICE",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.nhsa.gov.cn/art/2026/12/3/art_109_23586.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "国家医疗保障局办公室关于建立《全民医疗保障“十五五规划”》实施联系点工作机制的通知",
+   "uncertainty": "LOW",
+   "uncertainty_reason": "时点口径已确定（PUBLISHED_BEFORE_OPEN）",
+   "url": "https://www.nhsa.gov.cn/art/2026/12/3/art_109_23586.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-12-03",
+   "doc_class": "ACTIVITY_PROMO",
+   "id": "EVT-MIIT_KJS-96b893fcaa8a",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "工业和信息化部 · 科技司",
+    "publisher": "工业和信息化部",
+    "source_id": "MIIT_KJS",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/gzdt/art/2026/art_50559a716f934fc7914a4c20cbb51bfe.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "工业和信息化部等五部门办公厅关于联合开展制造业中试验证需求征集工作的通知",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/gzdt/art/2026/art_50559a716f934fc7914a4c20cbb51bfe.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": "CPT_zjqrgn",
+   "date": "2026-12-02",
+   "doc_class": "STANDARD_PROCEDURE",
+   "id": "EVT-MIIT_KJS-33087bf6df99",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "工业和信息化部 · 科技司",
+    "publisher": "工业和信息化部",
+    "source_id": "MIIT_KJS",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e6808e5ec55a46578b6992e7836c4e78.html"
+   },
+   "status": "PENDING_MARKET",
+   "themes": [
+    "人形机器人",
+    "机器人产业"
+   ],
+   "title": "关于公开征求《人形机器人 电气安全要求》等9项强制性国家标准制修订计划项目意见的公示",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e6808e5ec55a46578b6992e7836c4e78.html",
+   "why": "标题命中「人形机器人」→ 关联 机器人概念（CPT_zjqrgn，DIRECT）；属显式关键词映射，不是语义判定，也不是因果结论",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-12-01",
+   "doc_class": "STANDARD_PROCEDURE",
+   "id": "EVT-MIIT_KJS-08ed1176939e",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "工业和信息化部 · 科技司",
+    "publisher": "工业和信息化部",
+    "source_id": "MIIT_KJS",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_b1ec92bf5eb844929b01370e40cd9f07.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "关于公开征求《蜂窝式移动通信设备电磁兼容性要求和测量方法 第20部分：小基站及其辅助设备》等51项行业标准和12项行业标准修改单报批意见的公示",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_b1ec92bf5eb844929b01370e40cd9f07.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-30",
+   "doc_class": "ACTIVITY_PROMO",
+   "id": "EVT-XWFB-20261130-1409140",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家发展改革委 · 新闻发布",
+    "publisher": "国家发展改革委",
+    "source_id": "NDRC_XWFB",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261130_1409140.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "周海兵副主任会见巴基斯坦计划发展和特别任务部部长伊克巴尔",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
+   "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261130_1409140.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-27",
+   "doc_class": "STANDARD_PROCEDURE",
+   "id": "EVT-MIIT_KJS-975c24fabc38",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "工业和信息化部 · 科技司",
+    "publisher": "工业和信息化部",
+    "source_id": "MIIT_KJS",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/zscqhcggl/art/2026/art_0b70381496044e94831ecd140040a78b.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "工业和信息化部第八批产业技术基础公共服务平台名单公示",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/zscqhcggl/art/2026/art_0b70381496044e94831ecd140040a78b.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-27",
+   "doc_class": "STANDARD_PROCEDURE",
+   "id": "EVT-MIIT_KJS-89130c0cfbc1",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "工业和信息化部 · 科技司",
+    "publisher": "工业和信息化部",
+    "source_id": "MIIT_KJS",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e3370eb1458e444faa699e29f4f6c34c.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "关于公开征求《焊接气瓶用钢板及钢带》等5项强制性国家标准（报批稿）意见的公示",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e3370eb1458e444faa699e29f4f6c34c.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-27",
+   "doc_class": "STANDARD_PROCEDURE",
+   "id": "EVT-MIIT_KJS-0306a1ef6a04",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "工业和信息化部 · 科技司",
+    "publisher": "工业和信息化部",
+    "source_id": "MIIT_KJS",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e4ba0d760bbc400e8f78e0f68d5b8528.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "关于公开征求《超硬磨料制品 印制电路板刀具加工用砂轮》等62项行业标准计划项目意见的公示",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e4ba0d760bbc400e8f78e0f68d5b8528.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-26",
+   "doc_class": "POLICY_ACTION",
+   "id": "EVT-ZCFB_TZ-20261126-1409083",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家发展改革委 · 政策通知",
+    "publisher": "国家发展改革委",
+    "source_id": "NDRC_ZCFB_TZ",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261126_1409083.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "关于发布对外投资管理办法配套格式文本(2026年版)的通知(发改外资〔2026〕1670号)",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
+   "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261126_1409083.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": "BK881180",
+   "date": "2026-11-26",
+   "doc_class": "OTHER",
+   "id": "EVT-XWFB-20261126-1409082",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家发展改革委 · 新闻发布",
+    "publisher": "国家发展改革委",
+    "source_id": "NDRC_XWFB",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261126_1409082.html"
+   },
+   "status": "CANDIDATE",
+   "themes": [
+    "成品油价格机制"
+   ],
+   "title": "2026年11月26日国内成品油价格调整",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
+   "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261126_1409082.html",
+   "why": "标题命中「成品油价格」→ 关联 石油加工贸易（BK881180，DIRECT）；属显式关键词映射，不是语义判定，也不是因果结论",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-26",
+   "doc_class": "POLICY_ACTION",
+   "id": "EVT-NHSA_NOTICE-c3b072179dc9",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家医疗保障局 · 通知公告",
+    "publisher": "国家医疗保障局",
+    "source_id": "NHSA_NOTICE",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.nhsa.gov.cn/art/2026/11/26/art_109_23534.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "国家医保局发布第二十三批智能监管“两库”规则和知识点",
+   "uncertainty": "LOW",
+   "uncertainty_reason": "时点口径已确定（PUBLISHED_AFTER_CLOSE）",
+   "url": "https://www.nhsa.gov.cn/art/2026/11/26/art_109_23534.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-26",
+   "doc_class": "STANDARD_PROCEDURE",
+   "id": "EVT-MIIT_KJS-bda5a4936f36",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "工业和信息化部 · 科技司",
+    "publisher": "工业和信息化部",
+    "source_id": "MIIT_KJS",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_98aef3553ca14988a9fcccf4b0a94991.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "关于公开征求全国汽车标准化技术委员会发动机等2个分技术委员会委员调整意见的公示",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_98aef3553ca14988a9fcccf4b0a94991.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-25",
+   "doc_class": "POLICY_ACTION",
+   "id": "EVT-XWFB-20261125-1409066",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家发展改革委 · 新闻发布",
+    "publisher": "国家发展改革委",
+    "source_id": "NDRC_XWFB",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261125_1409066.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "王昌林副主任与欧盟委员会经济与金融事务总司长沃威共同主持第十次中欧宏观经济政策对话",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
+   "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261125_1409066.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-25",
+   "doc_class": "ACTIVITY_PROMO",
+   "id": "EVT-XWFB-20261125-1409064",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家发展改革委 · 新闻发布",
+    "publisher": "国家发展改革委",
+    "source_id": "NDRC_XWFB",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261125_1409064.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "国家发展改革委组织召开三峡水运新通道建设有关会议",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
+   "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261125_1409064.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-24",
+   "doc_class": "OTHER",
+   "id": "EVT-NEA_XNY-7bfc85d42ca5",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家能源局 · 新能源和可再生能源司",
+    "publisher": "国家能源局",
+    "source_id": "NEA_XNY",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.nea.gov.cn/20261124/a4cfe5ac7f8440b2a2376b428dffd2da/c.html"
+   },
+   "status": "WATCH",
+   "themes": [
+    "光伏"
+   ],
+   "title": "关于2026年10月全国新增建档立卡新能源发电（不含户用光伏）项目情况的公告",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.nea.gov.cn/20261124/a4cfe5ac7f8440b2a2376b428dffd2da/c.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-23",
+   "doc_class": "ACTIVITY_PROMO",
+   "id": "EVT-XWFB-20261123-1409044",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家发展改革委 · 新闻发布",
+    "publisher": "国家发展改革委",
+    "source_id": "NDRC_XWFB",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261123_1409044.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "国家发展改革委召开视频会议调度督促政府投资资金支付使用和项目储备工作",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
+   "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261123_1409044.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-23",
+   "doc_class": "OTHER",
+   "id": "EVT-MIIT_KJS-a327c157dc4a",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "工业和信息化部 · 科技司",
+    "publisher": "工业和信息化部",
+    "source_id": "MIIT_KJS",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/zscqhcggl/art/2026/art_130578ae3eab4338af2990ecf4aa6fdb.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "科技成果赋智企业“深度行”活动（潍坊站）成功举办",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/zscqhcggl/art/2026/art_130578ae3eab4338af2990ecf4aa6fdb.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-23",
+   "doc_class": "POLICY_ACTION",
+   "id": "EVT-MIIT_KJS-1c19ff15f2f8",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "工业和信息化部 · 科技司",
+    "publisher": "工业和信息化部",
+    "source_id": "MIIT_KJS",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/gzdt/art/2026/art_faa6d3c189df472ebc007026d0db3e66.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "市场监管总局 工业和信息化部联合发布计量支撑产业新质生产力发展2026年度重点项目",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/gzdt/art/2026/art_faa6d3c189df472ebc007026d0db3e66.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-18",
+   "doc_class": "POLICY_ACTION",
+   "id": "EVT-NHSA_NOTICE-5cb248bba881",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家医疗保障局 · 通知公告",
+    "publisher": "国家医疗保障局",
+    "source_id": "NHSA_NOTICE",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.nhsa.gov.cn/art/2026/11/18/art_109_23437.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "关于组织开展2026年第三批参照药预沟通专家论证工作的通知",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（INTRADAY_AMBIGUOUS），采用保守日期口径",
+   "url": "https://www.nhsa.gov.cn/art/2026/11/18/art_109_23437.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": "BK881280",
+   "date": "2026-11-18",
+   "doc_class": "POLICY_ACTION",
+   "id": "EVT-NEA_XNY-b971a60cf385",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家能源局 · 新能源和可再生能源司",
+    "publisher": "国家能源局",
+    "source_id": "NEA_XNY",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.nea.gov.cn/20261118/86aabd24d92d4eeb93dafb535f819650/c.html"
+   },
+   "status": "WATCH",
+   "themes": [
+    "风光装机统计"
+   ],
+   "title": "国家能源局关于加快推动流域水风光一体化发展的指导意见",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.nea.gov.cn/20261118/86aabd24d92d4eeb93dafb535f819650/c.html",
+   "why": "标题命中「风光」→ 关联 风电设备（BK881280，PROXY）；属显式关键词映射，不是语义判定，也不是因果结论",
+   "year": 2026
+  },
+  {
+   "board_series": "BK881280",
+   "date": "2026-11-18",
+   "doc_class": "ACTIVITY_PROMO",
+   "id": "EVT-NEA_XNY-31f9f443074d",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家能源局 · 新能源和可再生能源司",
+    "publisher": "国家能源局",
+    "source_id": "NEA_XNY",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.nea.gov.cn/20261118/54eeeb5a9c654bbb9dfcf228fa96a585/c.html"
+   },
+   "status": "WATCH",
+   "themes": [
+    "风光装机统计"
+   ],
+   "title": "国家能源局有关负责同志就《关于加快推动流域水风光一体化发展的指导意见》答记者问",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.nea.gov.cn/20261118/54eeeb5a9c654bbb9dfcf228fa96a585/c.html",
+   "why": "标题命中「风光」→ 关联 风电设备（BK881280，PROXY）；属显式关键词映射，不是语义判定，也不是因果结论",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-17",
+   "doc_class": "ACTIVITY_PROMO",
+   "id": "EVT-XWFB-20261117-1408916",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家发展改革委 · 新闻发布",
+    "publisher": "国家发展改革委",
+    "source_id": "NDRC_XWFB",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261117_1408916.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "沈竹林副主任会见宝马集团董事长聂科维",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
+   "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261117_1408916.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-17",
+   "doc_class": "OTHER",
+   "id": "EVT-NEA_XNY-6ed310e69d1c",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家能源局 · 新能源和可再生能源司",
+    "publisher": "国家能源局",
+    "source_id": "NEA_XNY",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.nea.gov.cn/20261117/b502690059c94fd79ef8a5c283b98588/c.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "COP31中国角举办“中国能源转型与新能源发展——绿色能源消费实践与合作”主题边会",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.nea.gov.cn/20261117/b502690059c94fd79ef8a5c283b98588/c.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-16",
+   "doc_class": "INDUSTRY_DATA",
+   "id": "EVT-NEA_XNY-1ca782d2f416",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家能源局 · 新能源和可再生能源司",
+    "publisher": "国家能源局",
+    "source_id": "NEA_XNY",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.nea.gov.cn/20261116/f5a85af49499420598ce8e0adfdbba9f/c.html"
+   },
+   "status": "WATCH",
+   "themes": [
+    "光伏"
+   ],
+   "title": "2026年前三季度光伏发电建设情况",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.nea.gov.cn/20261116/f5a85af49499420598ce8e0adfdbba9f/c.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-16",
+   "doc_class": "OTHER",
+   "id": "EVT-MIIT_KJS-d9f0d072d400",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "工业和信息化部 · 科技司",
+    "publisher": "工业和信息化部",
+    "source_id": "MIIT_KJS",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_1ecfcc7030e949c79254b6fafa01f0fa.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "中华人民共和国工业和信息化部公告（2026年 第30号）",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_1ecfcc7030e949c79254b6fafa01f0fa.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-16",
+   "doc_class": "OTHER",
+   "id": "EVT-MIIT_KJS-6157286d0e25",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "工业和信息化部 · 科技司",
+    "publisher": "工业和信息化部",
+    "source_id": "MIIT_KJS",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_ff0f437b6a1c4e4ab2483d1d5c41389c.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "中华人民共和国工业和信息化部公告（2026年 第29号）",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_ff0f437b6a1c4e4ab2483d1d5c41389c.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-13",
+   "doc_class": "POLICY_ACTION",
+   "id": "EVT-ZCFB_TZ-20261113-1408810",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家发展改革委 · 政策通知",
+    "publisher": "国家发展改革委",
+    "source_id": "NDRC_ZCFB_TZ",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261113_1408810.html"
+   },
+   "status": "WATCH",
+   "themes": [
+    "储能"
+   ],
+   "title": "关于印发《“十五五”新型储能实施方案》的通知(发改能源〔2026〕1565号)",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
+   "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261113_1408810.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-12",
+   "doc_class": "OTHER",
+   "id": "EVT-XWFB-20261112-1408795",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家发展改革委 · 新闻发布",
+    "publisher": "国家发展改革委",
+    "source_id": "NDRC_XWFB",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261112_1408795.html"
+   },
+   "status": "WATCH",
+   "themes": [
+    "成品油价格机制"
+   ],
+   "title": "2026年11月12日国内成品油价格调整",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
+   "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261112_1408795.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-11",
+   "doc_class": "ACTIVITY_PROMO",
+   "id": "EVT-XWFB-20261111-1408783",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家发展改革委 · 新闻发布",
+    "publisher": "国家发展改革委",
+    "source_id": "NDRC_XWFB",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261111_1408783.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "国家发展改革委奋进“十五五”系列新闻发布会 介绍共建“一带一路”有关情况",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
+   "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261111_1408783.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-10",
+   "doc_class": "ACTIVITY_PROMO",
+   "id": "EVT-XWFB-20261110-1408749",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家发展改革委 · 新闻发布",
+    "publisher": "国家发展改革委",
+    "source_id": "NDRC_XWFB",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261110_1408749.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "国家发展改革委举行奋进“十五五”系列新闻发布会 介绍增进民生福祉有关情况",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
+   "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261110_1408749.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-11-06",
+   "doc_class": "ACTIVITY_PROMO",
+   "id": "EVT-XWFB-20261109-1408686",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家发展改革委 · 新闻发布",
+    "publisher": "国家发展改革委",
+    "source_id": "NDRC_XWFB",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261109_1408686.html"
+   },
+   "status": "NO_THEME_LINK",
+   "themes": [],
+   "title": "郑栅洁主任主持召开民营企业座谈会 围绕抓好年内经济工作落实、研究明年政策举措听取意见建议",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
+   "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261109_1408686.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
   {
    "board_series": null,
    "date": "2026-11-06",
@@ -236,7 +935,7 @@
     "source_kind": "PUBLIC_POLICY_PAGE",
     "url": "https://www.nhsa.gov.cn/art/2026/11/4/art_109_23295.html"
    },
-   "status": "PENDING_MARKET",
+   "status": "CANDIDATE",
    "themes": [
     "医用耗材分类与价格"
    ],
@@ -1070,7 +1769,7 @@
    "year": 2026
   },
   {
-   "board_series": "BK881180",
+   "board_series": null,
    "date": "2026-10-15",
    "doc_class": "OTHER",
    "id": "EVT-XWFB-20261015-1408170",
@@ -1082,7 +1781,7 @@
     "source_kind": "PUBLIC_POLICY_PAGE",
     "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202610/t20261015_1408170.html"
    },
-   "status": "CANDIDATE",
+   "status": "WATCH",
    "themes": [
     "成品油价格机制"
    ],
@@ -1090,7 +1789,7 @@
    "uncertainty": "MEDIUM",
    "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202610/t20261015_1408170.html",
-   "why": "标题命中「成品油价格」→ 关联 石油加工贸易（BK881180，DIRECT）；属显式关键词映射，不是语义判定，也不是因果结论",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
    "year": 2026
   },
   {
@@ -1250,7 +1949,7 @@
    "year": 2026
   },
   {
-   "board_series": "BK881180",
+   "board_series": null,
    "date": "2026-09-24",
    "doc_class": "OTHER",
    "id": "EVT-XWFB-20260924-1407824",
@@ -1262,7 +1961,7 @@
     "source_kind": "PUBLIC_POLICY_PAGE",
     "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202609/t20260924_1407824.html"
    },
-   "status": "CANDIDATE",
+   "status": "WATCH",
    "themes": [
     "成品油价格机制"
    ],
@@ -1270,7 +1969,7 @@
    "uncertainty": "MEDIUM",
    "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202609/t20260924_1407824.html",
-   "why": "标题命中「成品油价格」→ 关联 石油加工贸易（BK881180，DIRECT）；属显式关键词映射，不是语义判定，也不是因果结论",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
    "year": 2026
   },
   {
@@ -2252,6 +2951,30 @@
    "uncertainty": "MEDIUM",
    "uncertainty_reason": "精确发布时间被拒（PRECISION_UNAVAILABLE），采用保守日期口径",
    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202608/t20260814_1406999.html",
+   "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
+   "year": 2026
+  },
+  {
+   "board_series": null,
+   "date": "2026-08-14",
+   "doc_class": "INDUSTRY_DATA",
+   "id": "EVT-NEA_XNY-f02de59a9b26",
+   "kind": "POLICY_EVENT",
+   "source": {
+    "name": "国家能源局 · 新能源和可再生能源司",
+    "publisher": "国家能源局",
+    "source_id": "NEA_XNY",
+    "source_kind": "PUBLIC_POLICY_PAGE",
+    "url": "https://www.nea.gov.cn/20261113/49ccc766220c42e1a46719120952d1a3/c.html"
+   },
+   "status": "WATCH",
+   "themes": [
+    "光伏"
+   ],
+   "title": "2026年上半年光伏发电建设情况",
+   "uncertainty": "MEDIUM",
+   "uncertainty_reason": "精确发布时间被拒（SEMANTICS_UNTRUSTED），采用保守日期口径",
+   "url": "https://www.nea.gov.cn/20261113/49ccc766220c42e1a46719120952d1a3/c.html",
    "why": "标题未命中显式关键词表 → 未建立板块关联；产业指向可能在正文，需人工核对原始 URL",
    "year": 2026
   },
@@ -9059,12 +9782,12 @@
    "sha256_16": "005dd7f7180383a4"
   },
   {
-   "file": "research/current/new_theme_radar_v0_10_view.json",
-   "sha256_16": "682b879e7d6cec9e"
+   "file": "research/current/new_theme_radar_v0_11_view.json",
+   "sha256_16": "15597ef0b3a87942"
   },
   {
-   "file": "research/current/pattern_discovery_v0_14.json",
-   "sha256_16": "880041d58b30a90d"
+   "file": "research/current/pattern_discovery_v0_15.json",
+   "sha256_16": "b2560b8a1172a880"
   },
   {
    "file": "research/current/historical_event_maps_index.json",

@@ -161,6 +161,25 @@
         "status": "REVIEWED_MAINTAINED"
       },
       "theme_type": "concept",
+      "tracking_review": {
+        "basis": "未同时满足三条判据：C2 未达（60日超额 -3.39pp > -15pp）",
+        "criteria_result": {
+          "C1_peak_drawdown_le_-40": true,
+          "C2_excess_60d_le_-15": false
+        },
+        "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+        "evidence": {
+          "amount_ratio_20_over_prev20": 0.7829,
+          "as_of": "20261203",
+          "excess_60d_pp": -3.39,
+          "peak_date": "20260106",
+          "peak_drawdown_pct": -58.54,
+          "t1_new_evidence_count": null
+        },
+        "reviewed_at": "2026-12-03",
+        "verdict": "KEEP_ACTIVE"
+      },
+      "tracking_state": "ACTIVE",
       "uncertainty_notes": [
         "★【2026-10-08 轮判断 · 原句保留，**未被推翻**，仅需分开陈述】UNKNOWN：截至 2026-10-08 未检索到任何一家企业已实际取得**脑机接口医疗器械**注册证的确认信息；麦澜德披露的『预计 2026 年一季度获证』无法在快照内验证。→ 2026-10-25 校准：2026-10-20 获批的是**听觉脑干植入体（ABI）**，官方原文未称其为脑机接口、未给出分类归属，属**相邻神经假体方向**的产品落地。**「相邻方向已有产品获批」≠「BCI 特定分类下已有注册证」**，因此本条 UNKNOWN **仍然成立**；本轮不把它改写成「已被推翻」。",
         "UNKNOWN：本方向尚无公开的装机量 / 手术量 / 收入口径数据，无法判断商业化程度。",
@@ -366,6 +385,25 @@
         "status": "REVIEWED_MAINTAINED"
       },
       "theme_type": "concept",
+      "tracking_review": {
+        "basis": "未同时满足三条判据：C1 未达（回撤 -5.79% > -40%）；C2 未达（60日超额 13.24pp > -15pp）",
+        "criteria_result": {
+          "C1_peak_drawdown_le_-40": false,
+          "C2_excess_60d_le_-15": false
+        },
+        "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+        "evidence": {
+          "amount_ratio_20_over_prev20": 1.0938,
+          "as_of": "20261203",
+          "excess_60d_pp": 13.24,
+          "peak_date": "20261126",
+          "peak_drawdown_pct": -5.79,
+          "t1_new_evidence_count": null
+        },
+        "reviewed_at": "2026-12-03",
+        "verdict": "KEEP_ACTIVE"
+      },
+      "tracking_state": "ACTIVE",
       "uncertainty_notes": [
         "UNKNOWN：算电协同尚无独立的官方统计口径（如『算电协同项目数』『绿电直连并网容量』），无法直接量化落地进度。",
         "UNKNOWN：电网投资增长中属于算电协同的比例未公开。",
@@ -552,6 +590,25 @@
         "status": "REVIEWED_MAINTAINED"
       },
       "theme_type": "concept",
+      "tracking_review": {
+        "basis": "未同时满足三条判据：C1 未达（回撤 -33.67% > -40%）；C2 未达（60日超额 21.96pp > -15pp）",
+        "criteria_result": {
+          "C1_peak_drawdown_le_-40": false,
+          "C2_excess_60d_le_-15": false
+        },
+        "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+        "evidence": {
+          "amount_ratio_20_over_prev20": 1.1101,
+          "as_of": "20261203",
+          "excess_60d_pp": 21.96,
+          "peak_date": "20260703",
+          "peak_drawdown_pct": -33.67,
+          "t1_new_evidence_count": null
+        },
+        "reviewed_at": "2026-12-03",
+        "verdict": "KEEP_ACTIVE"
+      },
+      "tracking_state": "ACTIVE",
       "uncertainty_notes": [
         "UNKNOWN：行业应用订单占比的最新口径未公开，现有数据仅覆盖 2025 年 1—9 月。",
         "UNKNOWN：无公开的整机可靠运行时长（MTBF）或场景作业效率的横向可比口径。",
@@ -734,6 +791,26 @@
         "status": "REVIEWED_MAINTAINED"
       },
       "theme_type": "concept",
+      "tracking_review": {
+        "basis": "三条判据同时满足：① 峰值回撤 −60.92%（峰值 2026-06-03，≤ −40%）；② 60 交易日相对 CSI300 超额 −26.23pp（≤ −15pp）；③ 本轮窗口（10-24→12-03）无 T1 级光模块新增证据（仅 Tier 3 媒体转述，不承担结论）。主升浪已走完且产业侧无新增可核线索 → 研究价值耗尽，退出当前研究对象池。★ 产业机制阶段仍为 EXPANSION，不改档；RETIRED ≠ 机制结束 ≠ 看空。",
+        "criteria_result": {
+          "C1_peak_drawdown_le_-40": true,
+          "C2_excess_60d_le_-15": true,
+          "C3_no_t1_new_evidence": true
+        },
+        "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+        "evidence": {
+          "amount_ratio_20_over_prev20": 1.1443,
+          "as_of": "20261203",
+          "excess_60d_pp": -26.23,
+          "peak_date": "20260603",
+          "peak_drawdown_pct": -60.92,
+          "t1_new_evidence_count": 0
+        },
+        "reviewed_at": "2026-12-03",
+        "verdict": "PROPOSED_RETIRE_ACCEPTED"
+      },
+      "tracking_state": "RETIRED",
       "uncertainty_notes": [
         "UNKNOWN：CPO/NPO 相对可插拔光模块的实际渗透率无公开分季度口径。",
         "UNKNOWN：上游光芯片供需缺口的具体量级与缓解时点未取得可核验数据。",
@@ -893,6 +970,25 @@
         "status": "REVIEWED_MAINTAINED"
       },
       "theme_type": "concept",
+      "tracking_review": {
+        "basis": "未同时满足三条判据：C2 未达（60日超额 -2.86pp > -15pp）",
+        "criteria_result": {
+          "C1_peak_drawdown_le_-40": true,
+          "C2_excess_60d_le_-15": false
+        },
+        "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+        "evidence": {
+          "amount_ratio_20_over_prev20": 0.45,
+          "as_of": "20261203",
+          "excess_60d_pp": -2.86,
+          "peak_date": "20260313",
+          "peak_drawdown_pct": -53.38,
+          "t1_new_evidence_count": null
+        },
+        "reviewed_at": "2026-12-03",
+        "verdict": "KEEP_ACTIVE"
+      },
+      "tracking_state": "ACTIVE",
       "uncertainty_notes": [
         "UNKNOWN：风机中标价格的连续月度序列未取得完整数据，无法判断企稳是否具有持续性。",
         "UNKNOWN：『十五五』海风 1 亿千瓦新增开工的年度分解目标未公开。",
@@ -1039,6 +1135,25 @@
         "status": "REVIEWED_MAINTAINED"
       },
       "theme_type": "concept",
+      "tracking_review": {
+        "basis": "未同时满足三条判据：C2 未达（60日超额 -4.75pp > -15pp）",
+        "criteria_result": {
+          "C1_peak_drawdown_le_-40": true,
+          "C2_excess_60d_le_-15": false
+        },
+        "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+        "evidence": {
+          "amount_ratio_20_over_prev20": 0.9643,
+          "as_of": "20261203",
+          "excess_60d_pp": -4.75,
+          "peak_date": "20260112",
+          "peak_drawdown_pct": -42.91,
+          "t1_new_evidence_count": null
+        },
+        "reviewed_at": "2026-12-03",
+        "verdict": "KEEP_ACTIVE"
+      },
+      "tracking_state": "ACTIVE",
       "uncertainty_notes": [
         "★ 本候选为**草稿**（2026-10-07），**未经 Research 轮次审核**。",
         "『L2+ 搭载率突破 70%』口径来自二手汇总，未取得协会一手发布。",
@@ -1049,8 +1164,28 @@
       ]
     }
   ],
+  "change_log": [
+    {
+      "basis": "峰值回撤 −60.92% + 60 日超额 −26.23pp + 本轮无 T1 新增证据；三条同时满足",
+      "candidate_id": "CC-2026-OPTICAL-LINK",
+      "change_type": "RETIRE_TRACKING",
+      "changed_at": "2026-12-03",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+      "declared_phase_unchanged": "EXPANSION",
+      "evidence": {
+        "excess_60d_pp": -26.23,
+        "peak_date": "2026-06-03",
+        "peak_drawdown_pct": -60.92,
+        "source": "theme_market_v0_1.json:decay_metrics",
+        "t1_new_evidence_count": 0
+      },
+      "from": "ACTIVE",
+      "note": "只改研究跟踪状态，不改产业机制阶段；历史证据与声明全部保留",
+      "to": "RETIRED"
+    }
+  ],
   "contract": "current_candidates",
-  "current_candidates_version": "1.0",
+  "current_candidates_version": "1.1",
   "generated_at": "2026-10-24T20:20:00",
   "generated_by": "ai-offline",
   "known_limitations": [
@@ -1062,8 +1197,10 @@
   "note": "这是**第一轮真实离线研究数据**（不是示例、不是实时产品数据）。每条 evidence 均带来源日期，快照之后才知道的事不得进入判断（Temporal Firewall）。候选是研究对象，不是已验证 Theme，也不是正式 Campaign；命名空间 CC-* 与历史 C-*/RC-* 严格隔离。 ★ 2026-10-07：新增 CC-2026-AUTO-SMARTDRIVE（智能驾驶合规化），6 条证据全部 ≤ snapshot_date；本轮**未改动**既有 5 个候选的任何字段。 ★ 2026-10-08：**快照日由 2026-09-15 推进到 2026-10-08**。原因：2026-10-07 新增 CC-2026-AUTO-SMARTDRIVE（last_updated=2026-10-07）时**未同步推进快照日**，导致同一 snapshot_date 下出现两种内容，`refresh_current_research.py --check` 报 FAIL。本轮同时新增 1 条算电协同证据（E-CP-11，2026-09-28 国新办发布会）。",
   "research_coverage_until": 2025,
   "research_method": "Signal → Evidence → Candidate：先收集公开可核验信号（政策原文 / 部委发布 / 交易所与公司公告 / 指数与资金数据），再登记为带来源与日期的 evidence，多条独立来源交叉后形成候选假设。阶段由产品端 Phase Evidence Matrix 独立推导，不由研究声明决定。",
-  "research_round": "First Real Current Research Discovery（Phase 7.1） + Automotive Candidate Addition（2026-10-07） + Round 2026-10-08（快照日修正 + 算电协同新增证据） + Round 2026-10-23（快照刷新至 2026-10-23：逐对象追加 10 月官方与产业证据；阶段与 phase_evidence 未改，理由见各对象 uncertainty_notes 与评审报告）",
+  "research_round": "First Real Current Research Discovery（Phase 7.1） + Automotive Candidate Addition（2026-10-07） + Round 2026-10-08（快照日修正 + 算电协同新增证据） + Round 2026-10-23（快照刷新至 2026-10-23：逐对象追加 10 月官方与产业证据；阶段与 phase_evidence 未改，理由见各对象 uncertainty_notes 与评审报告） + Round 2026-12-03（阶段全部维持；按 THEME_POOL_LIFECYCLE_v0_1 引入 tracking_state，退潮判据见 change_log）",
   "scope": "A股 Current Research Discovery v0.1 —— 2026-10-23 快照下的当前研究对象候选（Research Candidate，不是正式 Theme / Campaign，不得写入 campaigns 表）",
   "snapshot_date": "2026-10-23",
-  "source_policy": "Tier 1 优先（国务院 / 发改委 / 工信部 / 国家能源局 / 国家药监局 / 统计局等官方发布）；Tier 2 为公司公告与产业原始数据；Tier 3 为财经媒体报道，仅用于转述 Tier 1/2 事实，不单独承担结论。所有 evidence 的日期必须 ≤ snapshot_date。"
+  "source_policy": "Tier 1 优先（国务院 / 发改委 / 工信部 / 国家能源局 / 国家药监局 / 统计局等官方发布）；Tier 2 为公司公告与产业原始数据；Tier 3 为财经媒体报道，仅用于转述 Tier 1/2 事实，不单独承担结论。所有 evidence 的日期必须 ≤ snapshot_date。",
+  "tracking_contract": "THEME_POOL_LIFECYCLE_v0_1",
+  "tracking_snapshot_date": "2026-12-03"
 }

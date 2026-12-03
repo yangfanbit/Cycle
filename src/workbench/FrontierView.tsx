@@ -56,6 +56,11 @@ export interface ThemeMarketRow {
   market_as_of: string; stock_count: number;
   equal_weight: Record<string, { covered: number; total: number;
     equal_weight_return_pct: number | null; equal_weight_excess_pp: number | null }>;
+  decay_metrics?: { peak_date: string | null; peak_drawdown_pct: number | null;
+    excess_60d_pp: number | null; amount_ratio_20_over_prev20: number | null;
+    criteria_version?: string; note?: string } | null;
+  tracking?: { state: string; reviewed_at?: string | null; verdict?: string | null;
+    basis?: string | null; criteria_version?: string | null; note?: string } | null;
   signals: { id: string; detail: string }[];
 }
 export interface FrontierDoc {

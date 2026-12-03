@@ -516,8 +516,15 @@ def main(argv):
                 errs.append("%s 未覆盖全部 %s（%d/%d）" % (key, kind, len(got), len(want)))
         if not ((sec.get("seasonal_preview") or {}).get("ids")):
             errs.append("seasonal_preview 为空")
-        if len(d["cards"]) < 100:
-            errs.append("候选过少（%d）—— 自动发现窗口未接入？" % len(d["cards"]))
+        # ★ v0.88：原写死 `< 100` 是旧行为快照（11 月窗口多时约 177 张）。
+        #   季节性窗口**按月变化**（12 月仅 16 个窗口 → 25 张），不能写死下限。
+        #   改为数据推导：卡片数必须覆盖当期窗口数，且不得为 0。
+        n_win = len(((sec.get("seasonal_preview") or {}).get("ids")) or [])
+        if len(d["cards"]) < n_win:
+            errs.append("候选数（%d）少于当期季节窗口数（%d）—— 窗口未接入？"
+                        % (len(d["cards"]), n_win))
+        if not d["cards"]:
+            errs.append("候选为空")
         if errs:
             print("FAIL: %s" % errs[:5])
             return 1

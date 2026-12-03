@@ -372,6 +372,9 @@ def build():
         "review_status": t["industry_phase"]["review_status"],
         "market_as_of": t["market_layer"]["as_of"],
         "equal_weight": t["market_layer"]["equal_weight"],
+        # ★ v0.88：退潮指标与跟踪状态（设计 THEME_POOL_LIFECYCLE_v0_1）
+        "decay_metrics": t["market_layer"].get("decay_metrics"),
+        "tracking": t.get("tracking"),
         "signals": t["signals"],
         "stock_count": len(t["reference_stocks"]),
     } for t in tmark["themes"]]
@@ -412,6 +415,13 @@ def build():
                            "hard_gate": SELECTION_RULE["hard_gate"] +
                                         "；且 interpretable == true（名称不可解释的分类兜底桶不进精选）"},
         "top6": top6,
+        "top6_shortfall": {
+            "actual": len(top6), "max": TOP_N,
+            "reason": None if len(top6) >= TOP_N else
+                      ("本期符合硬门槛（G1 + STRICT + OOS REPORTED + oos_hit_rate≥0.5 + "
+                       "pit_eligible_years≥1 + interpretable）的板块只有 %d 条；"
+                       "季节性窗口按月变化，不补造、不降低门槛" % len(top6)),
+        },
         "excluded_from_top6": excluded,
         "fixed_sections": fixed,
         "board_semantics": {
@@ -546,8 +556,18 @@ def check():
     # ── v0.78 Top 6 / 个股 / 命中率口径不变量 ──
     by_id = {x["id"]: x for x in items}
     top = cur_board.get("top6") or []
-    if len(top) != TOP_N:
-        errs.append("Top 6 精选必须恰好 %d 条，实际 %d" % (TOP_N, len(top)))
+    # ★ v0.88：精选是「**至多** 6 条」，不是「必须 6 条」。
+    #   候选窗口按月变化（12 月窗口少 → 符合硬门槛的可能只有 1–2 条），
+    #   硬断言「恰好 6」是旧行为快照；改为 1..6 且不足时必须写原因，不补造。
+    if not (1 <= len(top) <= TOP_N):
+        errs.append("Top 精选必须在 1..%d 条之间，实际 %d" % (TOP_N, len(top)))
+    sf = cur_board.get("top6_shortfall") or {}
+    if sf.get("actual") != len(top) or sf.get("max") != TOP_N:
+        errs.append("top6_shortfall 与实际条数不一致")
+    if len(top) < TOP_N and not sf.get("reason"):
+        errs.append("精选不足 %d 条但未写原因" % TOP_N)
+    if len(top) == TOP_N and sf.get("reason"):
+        errs.append("精选已满 %d 条却仍写不足原因" % TOP_N)
     if len({t["id"] for t in top}) != len(top):
         errs.append("Top 6 出现重复 id")
     for i, t in enumerate(top, 1):
@@ -639,6 +659,13 @@ def check():
             errs.append("%s 缺阶段/行情日期" % t.get("candidate_id"))
         if not t.get("equal_weight"):
             errs.append("%s 缺市场层实测" % t.get("candidate_id"))
+        # ★ v0.88：RETIRED 必须带可核退潮指标且满足 C1+C2（与 theme_market 同判据）
+        if (t.get("tracking") or {}).get("state") == "RETIRED":
+            dm = t.get("decay_metrics") or {}
+            if dm.get("peak_drawdown_pct") is None or dm["peak_drawdown_pct"] > -40.0:
+                errs.append("%s 标 RETIRED 但缺 C1 证据" % t.get("candidate_id"))
+            if dm.get("excess_60d_pp") is None or dm["excess_60d_pp"] > -15.0:
+                errs.append("%s 标 RETIRED 但缺 C2 证据" % t.get("candidate_id"))
 
     if errs:
         for e in errs:
