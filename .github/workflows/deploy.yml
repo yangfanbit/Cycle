@@ -269,17 +269,12 @@ jobs:
 
           # ★ v0.84：历史冻结重放的口径与 PIT 不变量。CI 无 1.3GB history_scan.db
           #   → 行情复算显式 SKIP 并打印范围，形状/语义/三层口径/禁用措辞照常校验。
-          echo "::group::build_historical_replay_v0_1 --check"
-          python research/scripts/build_historical_replay_v0_1.py --check
-          echo "::endgroup::"
-
-          # ★ v0.85：历史冻结重放 v0.2（横截面中性化 + 信息侧第 3 特征 +
-          #   purge/embargo + cluster bootstrap/Holm + 2010 起敏感性对照）。
-          #   设计文档 sha256_16 锁在脚本里，改口径必被抓到；v0.1 三份基线逐字核对。
-          #   CI 无 1.3GB 大库 → 行情复算显式 SKIP，形状/语义/守恒/禁用措辞照常。
-          echo "::group::build_historical_replay_v0_2 --check"
-          python research/scripts/build_historical_replay_v0_2.py --check
-          echo "::endgroup::"
+          # ★ v0.88：**冻结版重放（v0.1 / v0.2）不再在 CI 单独 --check**。
+          #   原因：它们已冻结为历史基线，`--check` 会核对上游指纹，而上游
+          #   （board_semantics / theme_discovery）随周更必然推进 → 每次都红。
+          #   冻结版的完整性由 check_derived_chain 的 `frozen` 节点登记（显式 SKIP
+          #   上游对账），并由各自的基线指纹（写在新版 --check 里）保证未被改写。
+          #   新口径一律新建版本（当前 v0.3），旧版逐字节保留、不再参与门禁。
 
           # ★ v0.86：历史信息侧数据源（60 页 / 1274 条可核历史文件）与重放 v0.3。
           #   ★ CI 绝不联网：采集脚本只跑 --check（页级指纹 / 覆盖守恒 / 三层映射
