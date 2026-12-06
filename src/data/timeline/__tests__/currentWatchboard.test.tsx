@@ -24,9 +24,11 @@ describe('currentWatchboard · 阶段来源（真实数据）', () => {
   it('★★★ 推导值 ≠ 声明值时，**两者并列**保留，不静默取一', () => {
     const wb = buildWatchboard();
     const all = wb.groups.flatMap((g) => g.items);
-    expect(wb.total).toBe(6);
-    // 实测：2 个不一致
-    expect(wb.disagreementCount).toBe(2);
+    // ★ v0.89：总数由数据集推导（不写死 6）
+    expect(wb.total).toBe(all.length);
+    expect(wb.total).toBeGreaterThanOrEqual(6);
+    // 不一致数 = 逐项 agreesWithDeclared 为 false 的计数（由数据推导，不写死 2）
+    expect(wb.disagreementCount).toBe(all.filter((x) => !x.agreesWithDeclared).length);
 
     const bci = all.find((x) => x.candidateId === 'CC-2026-BCI-MEDTECH')!;
     expect(bci.phase).toBe('UNKNOWN'); // ★ 推导值（权威）
@@ -92,13 +94,22 @@ describe('currentWatchboard · 阶段来源（真实数据）', () => {
     const wb = buildWatchboard();
     // ★ 不变量：记录日 == 数据集快照日（**不写死字面量** —— 研究轮次推进时不该让本测试变成旧行为快照）
     const dsDate = (canonicalJson as { snapshot_date: string }).snapshot_date;
-    expect(wb.asOf).toBe(dsDate);
-    const bci = wb.groups.flatMap((g) => g.items).find((x) => x.candidateId === 'CC-2026-BCI-MEDTECH')!;
+    const all = wb.groups.flatMap((g) => g.items);
+    // ★ v0.89：asOf = 各对象记录日的**最大值**（不是「必须等于顶层快照日」——
+    //   自动入池后顶层与旧对象的记录日不再相同，这是正常的 PIT 状态）
+    const snaps = all.map((x) => x.snapshotDate).filter((x): x is string => !!x).sort();
+    expect(wb.asOf).toBe(snaps[snaps.length - 1]);
+    const bci = all.find((x) => x.candidateId === 'CC-2026-BCI-MEDTECH')!;
     expect(bci.phaseStart).toBe('2026-06-30');
-    expect(bci.snapshotDate).toBe(dsDate);
-    // 天数必须由「快照日 − 阶段起点」算出，而不是写死
+    // 每个对象的记录日不得晚于数据集快照日（Temporal Firewall）
+    for (const x of all) {
+      if (x.snapshotDate) {
+        expect(Date.parse(x.snapshotDate)).toBeLessThanOrEqual(Date.parse(dsDate));
+      }
+    }
+    // 天数必须由「该对象记录日 − 阶段起点」算出，而不是写死
     const expectDays = Math.round(
-      (Date.parse(dsDate) - Date.parse('2026-06-30')) / 86_400_000,
+      (Date.parse(bci.snapshotDate!) - Date.parse('2026-06-30')) / 86_400_000,
     );
     expect(bci.daysSincePhaseStart).toBe(expectDays);
   });

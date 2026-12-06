@@ -21,11 +21,15 @@ VERDICTS = {
     # 阶段复查（declared_phase 不变）
     "MAINTAINED_WITH_NEW_LEAD", "MAINTAINED_ADJACENT_EVIDENCE",
     "MAINTAINED_COVERAGE_GAP",
-    # ★ v0.88：主题池新陈代谢（设计 docs/THEME_POOL_LIFECYCLE_v0_1.md）
-    "PROPOSED_NEW", "PROPOSED_RETIRE", "PROPOSED_DROP", "PHASE_CHANGE",
+    # ★ v0.89：主题池新陈代谢（设计 docs/THEME_POOL_LIFECYCLE_v0_2.md）
+    #   入池**自动**（AUTO_ADMITTED，走 admission_candidates，不经 theme_reviews）；
+    #   退出**人工**（机器最高到 RETIRE_PENDING，RETIRED 需 approved_by）。
+    "AUTO_ADMITTED", "PROPOSED_NEW", "PROPOSED_RETIRE", "PROPOSED_DROP",
+    "RETIRE_PENDING", "PHASE_CHANGE",
 }
-TRACKING_STATES = {"ACTIVE", "RETIRED"}
-TRACKING_VERDICTS = {"PROPOSED_RETIRE", "KEEP_ACTIVE"}
+TRACKING_STATES = {"ACTIVE", "RETIRE_PENDING", "RETIRED"}
+TRACKING_VERDICTS = {"PROPOSED_RETIRE", "RETIRE_PENDING", "RETIRE_APPROVED",
+                     "RETIRE_REJECTED", "KEEP_ACTIVE"}
 TIERS = {"T1_OFFICIAL_ORIGINAL", "T1_OFFICIAL_LIST_PAGE", "T3_MEDIA_TRANSCRIPT"}
 BANNED = ("买入", "卖出", "目标价", "仓位", "胜率", "评分",
           "TODO", "TBD", "PLACEHOLDER", "待回填")
@@ -111,10 +115,18 @@ def check(round_path=None):
         if a.get("as_of") != as_of or \
            a.get("basis") != "DECLARATION_DATE_AS_PIT_UPPER_BOUND":
             errs.append("PIT 锚点不等于声明日 / 口径被改：%s" % cid)
-    # ★ v0.88：允许新增（PROPOSED_NEW），但既有对象必须全部复查
-    if cc_ids - seen:
+    # ★ v0.89：本轮**自动入池**的对象（admission_candidates）算已处理，
+    #   不需要出现在 theme_reviews（它们是「新增」而非「复查」）。
+    #   ★★ 且：**晚于该轮次才入池**的对象，历史轮次不要求覆盖
+    #   （否则每次入池都会把历史轮次判 FAIL —— 那是「用当前池审判过去」，违反 PIT）。
+    admitted_ids = {a.get("candidate_id") for a in (d.get("admission_candidates") or [])}
+    late_admitted = {c.get("candidate_id") for c in cc.get("candidates") or []
+                     if (c.get("admission") or {}).get("decided_at")
+                     and c["admission"]["decided_at"] > (as_of or "")}
+    missing = cc_ids - seen - admitted_ids - late_admitted
+    if missing:
         errs.append("复查对象集合与 current_candidates 不一致：缺 %s"
-                    % ", ".join(sorted(cc_ids - seen)))
+                    % ", ".join(sorted(missing)))
 
     # ②b 研究跟踪状态复查（设计 THEME_POOL_LIFECYCLE_v0_1 §2）
     tr_list = d.get("tracking_reviews") or []
@@ -136,6 +148,9 @@ def check(round_path=None):
         all_pass = all(bool(cr[k]) for k in keys)
         if r.get("to_state") == "RETIRED" and not all_pass:
             errs.append("RETIRED 但未同时满足三判据：%s" % cid)
+        # ★ v0.89：机器最高只能到 RETIRE_PENDING（退出须人工批准，见 v0.2 §4）
+        if r.get("to_state") == "RETIRE_PENDING" and not all_pass:
+            errs.append("RETIRE_PENDING 但未同时满足三判据：%s" % cid)
         if r.get("to_state") == "ACTIVE" and all_pass and not r.get("keep_active_reason"):
             errs.append("三判据全过却保持 ACTIVE，缺人工理由：%s" % cid)
         if not r.get("basis"):
@@ -147,8 +162,37 @@ def check(round_path=None):
                     errs.append("RETIRED 缺可核证据 %s：%s" % (k, cid))
             if ev.get("t1_new_evidence_count") != 0:
                 errs.append("RETIRED 但本轮有 T1 新增证据：%s" % cid)
-    if tr_list and (cc_ids - tr_seen):
-        errs.append("跟踪复查未覆盖全部对象：缺 %s" % ", ".join(sorted(cc_ids - tr_seen)))
+    if tr_list and (cc_ids - tr_seen - admitted_ids - late_admitted):
+        errs.append("跟踪复查未覆盖全部对象：缺 %s"
+                    % ", ".join(sorted(cc_ids - tr_seen - admitted_ids - late_admitted)))
+
+    # ★ v0.89：退出侧人工闸门 —— current_candidates 里任何 RETIRED 必须带批准字段
+    for c in cc.get("candidates") or []:
+        if c.get("tracking_state") == "RETIRED":
+            tr = c.get("tracking_review") or {}
+            if not tr.get("approved_by") or not tr.get("approved_at"):
+                errs.append("RETIRED 缺人工批准（approved_by/approved_at）：%s"
+                            % c.get("candidate_id"))
+
+    # ②c 自动入池候选（设计 THEME_POOL_LIFECYCLE_v0_2 §2）
+    src_ids = {s.get("source_id") for s in d.get("sources") or []}
+    for a in d.get("admission_candidates") or []:
+        cid = a.get("candidate_id")
+        for k in ("candidate_id", "display_name", "macro_theme",
+                  "directly_on_mechanism", "source_refs"):
+            if k not in a:
+                errs.append("入池候选缺字段 %s：%s" % (k, cid))
+        if a.get("directly_on_mechanism") is not True:
+            errs.append("入池候选必须直接指向该主题机制（相邻方向不计）：%s" % cid)
+        if not a.get("source_refs"):
+            errs.append("入池候选缺 source_refs：%s" % cid)
+        for sid in a.get("source_refs") or []:
+            if sid not in src_ids:
+                errs.append("入池候选引用了本轮不存在的来源：%s / %s" % (cid, sid))
+        if a.get("board_mapping_status") == "NOT_MAPPED" and a.get("board_series"):
+            errs.append("入池候选声明未映射却给了板块序列：%s" % cid)
+        if a.get("board_mapping_status") == "NOT_MAPPED" and not a.get("board_mapping_reason"):
+            errs.append("入池候选未映射必须写原因：%s" % cid)
 
     # ③ 新增观察方向：映射状态与板块一致、事件可核
     for w in d.get("new_watch_directions") or []:
@@ -186,6 +230,9 @@ def check(round_path=None):
     if "tracking_reviews" in d and c.get("retired") != sum(
             1 for r in d["tracking_reviews"] if r.get("to_state") == "RETIRED"):
         errs.append("counts.retired 与实际不一致")
+    if "admission_candidates" in d and \
+            c.get("admission_candidates") != len(d.get("admission_candidates") or []):
+        errs.append("counts.admission_candidates 与列表不一致")
 
     # ⑤ 引用产物存在
     for f in d.get("referenced_artifacts") or []:
@@ -204,12 +251,15 @@ def check(round_path=None):
         print("--check：%d 项 FAIL" % len(errs))
         return 1
     print("--check PASS · 轮次 %s（as_of %s）· 范围：形状 / 分级 / 日期 / 主题覆盖 /"
-          " 阶段维持或显式 PHASE_CHANGE / 跟踪状态三判据 / PIT 锚点 / 计数 / 映射状态 /"
+          " 阶段维持或显式 PHASE_CHANGE / 跟踪状态三判据 / 退出须人工批准 /"
+          " 入池候选 A1–A5 形状 / PIT 锚点 / 计数 / 映射状态 /"
           " 禁用词（不联网核实外部网页）"
-          " · 复查 %d 主题 · 跟踪复查 %d（RETIRED %d）· 新增观察方向 %d 条 · 来源 %d 条"
+          " · 复查 %d 主题 · 跟踪复查 %d（RETIRED %d）· 入池候选 %d ·"
+          " 新增观察方向 %d 条 · 来源 %d 条"
           % (os.path.basename(rp), as_of,
              len(d["theme_reviews"]), len(d.get("tracking_reviews") or []),
              sum(1 for r in (d.get("tracking_reviews") or []) if r.get("to_state") == "RETIRED"),
+             len(d.get("admission_candidates") or []),
              len(d["new_watch_directions"]), len(d["sources"])))
     return 0
 

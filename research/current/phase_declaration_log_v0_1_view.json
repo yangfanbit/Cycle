@@ -16,12 +16,13 @@
   "win_rate_caveat": "任何事后核对比例的表述必须写明口径七要素 + 95% Wilson + 未校准；本产物不提供该比例"
  },
  "counts": {
-  "candidates": 6,
-  "declarations": 18,
+  "admitted_tracking": 1,
+  "candidates": 7,
+  "declarations": 19,
   "retired_tracking": 1,
-  "review_rounds": 3,
+  "review_rounds": 4,
   "superseded_links": 12,
-  "tracking_events": 1,
+  "tracking_events": 2,
   "with_settlement_fields": 0
  },
  "declarations": [
@@ -305,6 +306,25 @@
    "supersedes": "PD-CC-2026-COMPUTE-POWER-2026-11-08"
   },
   {
+   "attention_state": "THEME_FORMING",
+   "basis": "自动入池，阶段取最保守档（THEME_FORMING）；尚无行情映射与多轮证据，待后续研究轮次人工评审。",
+   "candidate_id": "CC-2026-CONSUMER-INFRA",
+   "declaration_id": "PD-CC-2026-CONSUMER-INFRA-2026-12-03",
+   "declared_at": "2026-12-03",
+   "declared_phase": "THEME_FORMING",
+   "display_name": "消费基础设施补短板（检验检测设施与数字化消费设施）",
+   "market_anchor": {
+    "as_of": "2026-12-03",
+    "basis": "DECLARATION_DATE_AS_PIT_UPPER_BOUND",
+    "note": "声明日作为当时可知信息的上界，不是行情数据日期；回测窗口起点必须严格晚于此日。",
+    "price_data_available_at_declaration": "NOT_RECORDED"
+   },
+   "review_round": "research_round_2026-12-03_v0_1.json",
+   "review_status": "PROVISIONAL",
+   "source_ref": "current_candidates.json:candidates[CC-2026-CONSUMER-INFRA].stage_review",
+   "supersedes": null
+  },
+  {
    "attention_state": "EXPANSION",
    "basis": "本轮抓到 1 条直接可核证据：工信部 2026-12-02 就《人形机器人 电气安全要求》等 9 项强制性国家标准制修订计划项目公开征求意见（列表页标题/日期/链接可核，雷达标 NEW_CATALYST、精确关联 CPT_zjqrgn）。这是「标准」环节从部委规划落到**强制性国标立项**的可核一步；但仍是征求意见阶段，未发布、未实施，且未取得正文 → 维持 EXPANSION，不改档。",
    "candidate_id": "CC-2026-EMBODIED-AI",
@@ -388,6 +408,6 @@
  ],
  "source": {
   "file": "phase_declaration_log_v0_1.json",
-  "sha256_16": "9c57c6a525c5b3e2"
+  "sha256_16": "70006623d050e150"
  }
 }

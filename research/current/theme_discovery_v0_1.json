@@ -2138,8 +2138,8 @@
  },
  "source_sha256_16": {
   "board_semantics_v0_1.json": "246f40038ed2301a",
-  "event_calendar_v0_1.json": "4b51fbb0c325c616",
-  "frontier_board_v0_1.json": "bf60e704fee6fda7",
+  "event_calendar_v0_1.json": "02f100aa26eb8a4e",
+  "frontier_board_v0_1.json": "fdb0a89a1ae8af0e",
   "historical_market_roles_v0_13.json": "d429f863c2c70acc",
   "new_theme_radar_v0_11_view.json": "15597ef0b3a87942"
  }

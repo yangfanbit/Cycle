@@ -226,6 +226,31 @@ def _tracking_events(cc, rounds):
                 "declared_phase_unchanged": phase.get(cid) or c.get("attention_state"),
                 "note": "只改研究跟踪状态，不改产业机制阶段；RETIRED ≠ 机制结束 ≠ 看空",
             })
+    # ★ v0.89：**入池（ADMIT）也是跟踪事件**（设计 v0_2 §5.5）。
+    #   来源是 current_candidates.change_log 的 ADMIT 条目（append-only），
+    #   这样「入池」与「退出」在同一条事件流里可回看，且都留决定人。
+    for ch in cc.get("change_log") or []:
+        if ch.get("change_type") != "ADMIT":
+            continue
+        cid = ch.get("candidate_id")
+        c = cc_by_id.get(cid) or {}
+        out.append({
+            "event_id": "TE-ADMIT-%s-%s" % (cid, ch.get("changed_at")),
+            "changed_at": ch.get("changed_at"),
+            "candidate_id": cid,
+            "display_name": c.get("display_name") or cid,
+            "from_state": None,
+            "to_state": "ACTIVE",
+            "tracking_verdict": "AUTO_ADMITTED",
+            "criteria_version": ch.get("criteria_version"),
+            "criteria_result": (ch.get("evidence") or {}).get("criteria_result"),
+            "evidence": ch.get("evidence"),
+            "basis": ch.get("basis"),
+            "review_round": (c.get("admission") or {}).get("round_ref"),
+            "declared_phase_unchanged": c.get("attention_state"),
+            "decided_by": ch.get("decided_by"),
+            "note": "机器按 A1–A5 自动入池；入池 ≠ 产业成势（PROVISIONAL）",
+        })
     return sorted(out, key=lambda x: (x["changed_at"], x["candidate_id"]))
 
 
@@ -260,6 +285,9 @@ def assemble(cc, declarations, tracking_events=None):
             "superseded_links": sum(1 for d in declarations if d.get("supersedes")),
             "tracking_events": len(te),
             "retired_tracking": sum(1 for e in te if e.get("to_state") == "RETIRED"),
+            # ★ v0.89：自动入池事件数（与退出分开计数：入池机器决定、退出人工批准）
+            "admitted_tracking": sum(1 for e in te
+                                     if e.get("tracking_verdict") == "AUTO_ADMITTED"),
         },
         "tracking_contract": "THEME_POOL_LIFECYCLE_v0_1",
         "tracking_events": te,

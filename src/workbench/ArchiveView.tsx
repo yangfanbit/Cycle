@@ -65,6 +65,7 @@ export function ArchiveView({ doc, weekly, onRecord }: {
             （{weekly.research_round.as_of}）</h3>
           <p className="fb-hint">
             {weekly.research_round.theme_reviews.length} 主题复查 ·{' '}
+            {weekly.research_round.admission_candidates?.length ?? 0} 自动入池 ·{' '}
             {weekly.research_round.new_watch_directions.length} 条观察方向 ·{' '}
             {String(weekly.research_round.counts.sources ?? '—')} 来源
           </p>
@@ -96,6 +97,27 @@ export function ArchiveView({ doc, weekly, onRecord }: {
               ))}
             </ul>
           </details>
+          {(weekly.research_round.admission_candidates?.length ?? 0) > 0 && (
+            <details className="fb-rule" data-admission-candidates="1">
+              <summary>
+                本轮自动入池（{weekly.research_round.admission_candidates!.length}）·
+                机器按 A1–A5 判定，<strong>退出仍须人工批准</strong>
+              </summary>
+              <ul>
+                {weekly.research_round.admission_candidates!.map((a) => (
+                  <li key={a.candidate_id} data-admission-candidate={a.candidate_id}>
+                    <strong>{a.display_name}</strong> · {a.macro_theme} ·
+                    初始阶段 THEME_FORMING / 状态 RESEARCHING（PROVISIONAL）
+                    <span className="fb-sub2">
+                      {a.board_mapping_status === 'MAPPED'
+                        ? '已映射板块'
+                        : <>无行情映射：<RichText text={a.board_mapping_reason ?? '未声明原因'} /></>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
         </div>
       )}
 

@@ -1,7 +1,7 @@
 {
  "artifact": "theme_market",
  "artifact_version": "0.1",
- "generated_at": "2026-12-03T23:22:36+08:00",
+ "generated_at": "2026-12-06T18:09:45+08:00",
  "purpose": "在内部评估视图并列『产业机制阶段』与『市场层实测』；默认页只给行情附注与本周最新研究，不展示阶段声明；不自动改阶段",
  "as_of": "20261203",
  "cadence": "WEEKLY",
@@ -41,13 +41,14 @@
   }
  },
  "counts": {
-  "themes": 6,
+  "themes": 7,
   "declared_stocks": 17,
   "verified_stocks": 17,
   "with_divergence": 0,
   "with_stale_review": 6,
-  "active": 5,
-  "retired": 1
+  "active": 6,
+  "retired": 1,
+  "unmapped": 1
  },
  "limits": [
   "★ 阶段是**产业机制阶段**（研究侧人工声明），不是行情状态；市场层不参与定档。",
@@ -86,6 +87,8 @@
      10,
      20
     ],
+    "status": "MAPPED",
+    "unmapped_reason": null,
     "equal_weight": {
      "5": {
       "covered": 2,
@@ -207,6 +210,8 @@
      10,
      20
     ],
+    "status": "MAPPED",
+    "unmapped_reason": null,
     "equal_weight": {
      "5": {
       "covered": 1,
@@ -309,6 +314,8 @@
      10,
      20
     ],
+    "status": "MAPPED",
+    "unmapped_reason": null,
     "equal_weight": {
      "5": {
       "covered": 3,
@@ -449,6 +456,8 @@
      10,
      20
     ],
+    "status": "MAPPED",
+    "unmapped_reason": null,
     "equal_weight": {
      "5": {
       "covered": 4,
@@ -608,6 +617,8 @@
      10,
      20
     ],
+    "status": "MAPPED",
+    "unmapped_reason": null,
     "equal_weight": {
      "5": {
       "covered": 4,
@@ -767,6 +778,8 @@
      10,
      20
     ],
+    "status": "MAPPED",
+    "unmapped_reason": null,
     "equal_weight": {
      "5": {
       "covered": 3,
@@ -878,9 +891,74 @@
     }
    ],
    "core_narrative_excerpt": "智能驾驶处于『L3 准入试点扩容』阶段：2025-12 长安、北汽两款车型获附条件准入许可；2026-10-22 工信部在世界智能网联汽车大会表示 L3 第二批准入试点工作正在进行；《智能网联汽车 自动驾驶系统安全要求》强制性国标报批稿拟 2027-07-01 实施。制度路径清晰，但试点车辆仍限区域运营、个人消费者不可购买，商业化收入尚未形成可核验规模。"
+  },
+  {
+   "candidate_id": "CC-2026-CONSUMER-INFRA",
+   "display_name": "消费基础设施补短板（检验检测设施与数字化消费设施）",
+   "industry_phase": {
+    "declared": "THEME_FORMING",
+    "label": "主题形成中",
+    "source": "研究侧人工声明（ai-offline），不是行情推导",
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_status": "PROVISIONAL",
+    "review_round": "research_round_2026-12-03_v0_1.json",
+    "basis": "自动入池，阶段取最保守档（THEME_FORMING）；尚无行情映射与多轮证据，待后续研究轮次人工评审。",
+    "phase_evidence": {
+     "breadth": "EMERGING",
+     "information_marginal": "EMERGING",
+     "narrative": "PRESENT"
+    },
+    "market_excluded_from_phase": true
+   },
+   "market_layer": {
+    "as_of": "20261203",
+    "price_type": "raw（未复权，既有口径）",
+    "benchmark": "CSI300",
+    "horizons_trading_days": [
+     5,
+     10,
+     20
+    ],
+    "status": "NO_MAPPED_SERIES",
+    "unmapped_reason": "库内无『消费基础设施』板块；『零售』『物流』『消费电子』均非该文件的作用对象（文件作用于检验检测设施与场所数字化改造）；检测类只有个股（华测检测 / 实朴检测等），按纪律不做个股映射，且代表股须在 stage_review 显式点名。",
+    "equal_weight": {
+     "5": {
+      "covered": 0,
+      "total": 0,
+      "equal_weight_return_pct": null,
+      "equal_weight_excess_pp": null
+     },
+     "10": {
+      "covered": 0,
+      "total": 0,
+      "equal_weight_return_pct": null,
+      "equal_weight_excess_pp": null
+     },
+     "20": {
+      "covered": 0,
+      "total": 0,
+      "equal_weight_return_pct": null,
+      "equal_weight_excess_pp": null
+     }
+    },
+    "decay_metrics": null,
+    "note": "只是事实陈列；不参与阶段判定、不预测未来"
+   },
+   "tracking": {
+    "state": "ACTIVE",
+    "reviewed_at": "2026-12-03",
+    "verdict": "KEEP_ACTIVE",
+    "basis": "刚入池且无行情映射 → C1/C2 不可算（null），不构成退出条件；退出须人工批准（见 THEME_POOL_LIFECYCLE_v0_2 §4）。",
+    "criteria_version": "THEME_POOL_LIFECYCLE_v0_2",
+    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空"
+   },
+   "reference_stocks": [],
+   "signals": [],
+   "core_narrative_excerpt": "2026-10-30 国家发展改革委等部门发布《关于加强消费基础设施建设 促进消费投资良性互动的指导意见》（发改就业〔2026〕1508号），把消费基础设施拆成物流、检验检测、数字化三类。第（十五）条要求消费领域检验检测设施标准化、全覆盖：完善市级综合消费检验检测中心设备配置、健全县级基础性站点、支持农批市场与大型超市配套现场快检室、鼓励第三方检测机构下沉建设区域性公共服务平台；第（十六）条要求消费场所 5G、千兆光网、物联网、云计算深度覆盖。★ 这是消费端基础设施补短的机制文件，同时牵动检验检测服务与场所数字化改"
   }
  ],
  "source_sha256_16": {
-  "current_candidates.json": "5ad3720133550a01"
+  "current_candidates.json": "f511d5b36a78f9c3"
  }
 }

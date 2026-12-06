@@ -190,6 +190,11 @@ export interface ResearchRoundView {
     event: { date: string; title: string; url: string };
     time_position: string; window_hint: string; caveat: string;
   }[];
+  // ★ v0.89：本轮自动入池（机器 A1–A5）；退出仍须人工批准
+  admission_candidates?: {
+    candidate_id: string; display_name: string; macro_theme: string;
+    board_mapping_status: string; board_mapping_reason: string | null;
+  }[];
   limits: string[];
 }
 export interface WeeklyResearchDoc {

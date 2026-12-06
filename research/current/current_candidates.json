@@ -792,6 +792,9 @@
       },
       "theme_type": "concept",
       "tracking_review": {
+        "approval_basis": "使用者 2026-12-03 明确指示「按A落地」，即批准光互联退出跟踪（v0.1 期间的人工确认）",
+        "approved_at": "2026-12-03",
+        "approved_by": "USER",
         "basis": "三条判据同时满足：① 峰值回撤 −60.92%（峰值 2026-06-03，≤ −40%）；② 60 交易日相对 CSI300 超额 −26.23pp（≤ −15pp）；③ 本轮窗口（10-24→12-03）无 T1 级光模块新增证据（仅 Tier 3 媒体转述，不承担结论）。主升浪已走完且产业侧无新增可核线索 → 研究价值耗尽，退出当前研究对象池。★ 产业机制阶段仍为 EXPANSION，不改档；RETIRED ≠ 机制结束 ≠ 看空。",
         "criteria_result": {
           "C1_peak_drawdown_le_-40": true,
@@ -1162,6 +1165,103 @@
         "★ 2026-10-07 证据更正：原 3 条证据的日期/归因有误（八部门方案 09-30→09-12；四部门通知 2026-07-17→2023-11-17；首批名单 2026-07-19→2025-09-22），均因**单一媒体来源**所致，已按一手来源（gov.cn）更正。**结构性校验无法发现此类错误。**",
         "★ 2026-10-22 新增 UNKNOWN：第二批准入试点的企业名单、车型与时间表均未公布，扩容幅度无法量化。"
       ]
+    },
+    {
+      "admission": {
+        "criteria_result": {
+          "A1_mechanism_t1_ge_1": true,
+          "A2_theme_in_taxonomy": true,
+          "A3_not_duplicate": true,
+          "A4_directly_on_mechanism": true,
+          "A5_no_banned_word": true
+        },
+        "criteria_version": "THEME_POOL_LIFECYCLE_v0_2",
+        "decided_at": "2026-12-03",
+        "decided_by": "MACHINE",
+        "round_ref": "research_round_2026-12-03_v0_1.json",
+        "source_refs": [
+          "NDRC-2026-1508-CONSUMPTION"
+        ]
+      },
+      "attention_state": "THEME_FORMING",
+      "board_mapping_reason": "库内无『消费基础设施』板块；『零售』『物流』『消费电子』均非该文件的作用对象（文件作用于检验检测设施与场所数字化改造）；检测类只有个股（华测检测 / 实朴检测等），按纪律不做个股映射，且代表股须在 stage_review 显式点名。",
+      "board_mapping_status": "NOT_MAPPED",
+      "board_series": null,
+      "candidate_id": "CC-2026-CONSUMER-INFRA",
+      "candidate_status": "RESEARCHING",
+      "conflict_notes": [],
+      "core_narrative": "2026-10-30 国家发展改革委等部门发布《关于加强消费基础设施建设 促进消费投资良性互动的指导意见》（发改就业〔2026〕1508号），把消费基础设施拆成物流、检验检测、数字化三类。第（十五）条要求消费领域检验检测设施标准化、全覆盖：完善市级综合消费检验检测中心设备配置、健全县级基础性站点、支持农批市场与大型超市配套现场快检室、鼓励第三方检测机构下沉建设区域性公共服务平台；第（十六）条要求消费场所 5G、千兆光网、物联网、云计算深度覆盖。★ 这是消费端基础设施补短的机制文件，同时牵动检验检测服务与场所数字化改造两条产业链。",
+      "display_name": "消费基础设施补短板（检验检测设施与数字化消费设施）",
+      "drivers": [
+        {
+          "category": "POLICY",
+          "note": "发改委等部门联合发文，明确检验检测设施与数字化消费设施两类建设任务"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "关于加强消费基础设施建设 促进消费投资良性互动的指导意见（发改就业〔2026〕1508号）",
+          "direction": "SUPPORTIVE",
+          "event_date": "2026-10-30",
+          "publisher": "国家发展改革委（就业司）等",
+          "source_id": "NDRC-2026-1508-CONSUMPTION",
+          "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202610/t20261030_1408459.html"
+        }
+      ],
+      "last_updated": "2026-12-03",
+      "macro_theme": "消费",
+      "narrative_types": [
+        "POLICY_DRIVEN"
+      ],
+      "phase_evidence": {
+        "breadth": "EMERGING",
+        "information_marginal": "EMERGING",
+        "narrative": "PRESENT"
+      },
+      "phase_window": {
+        "end": null,
+        "start": "2026-10-30"
+      },
+      "reference_cases": [],
+      "research_questions": [
+        "检验检测设施建设的资金来源与地方考核口径是什么？是否有配套资金或试点名单？",
+        "第三方检测机构『下沉』是否形成可核的订单、收入或网点口径？",
+        "消费场所数字化改造与既有 5G / 千兆光网投资周期是否重叠，还是新增量？"
+      ],
+      "snapshot_date": "2026-12-03",
+      "source_summary": "自动入池时登记 1 条机制级 T1（按标题指纹去重后）。",
+      "stage_review": {
+        "basis": "自动入池，阶段取最保守档（THEME_FORMING）；尚无行情映射与多轮证据，待后续研究轮次人工评审。",
+        "declared_phase": "THEME_FORMING",
+        "review_round": "research_round_2026-12-03_v0_1.json",
+        "reviewed_at": "2026-12-03",
+        "status": "PROVISIONAL"
+      },
+      "theme_type": "concept",
+      "tracking_review": {
+        "basis": "刚入池且无行情映射 → C1/C2 不可算（null），不构成退出条件；退出须人工批准（见 THEME_POOL_LIFECYCLE_v0_2 §4）。",
+        "criteria_result": {
+          "C1_peak_drawdown_le_-40": null,
+          "C2_excess_60d_le_-15": null,
+          "C3_no_t1_new_evidence": false
+        },
+        "criteria_version": "THEME_POOL_LIFECYCLE_v0_2",
+        "evidence": {
+          "as_of": null,
+          "excess_60d_pp": null,
+          "note": "无映射 → 行情判据不可计算，不是「为零」",
+          "peak_drawdown_pct": null,
+          "t1_new_evidence_count": 1
+        },
+        "reviewed_at": "2026-12-03",
+        "verdict": "KEEP_ACTIVE"
+      },
+      "tracking_state": "ACTIVE",
+      "uncertainty_notes": [
+        "本轮只取得一份指导意见，未见配套资金文件、试点名单或地方实施细则。",
+        "文件为指导意见，未给出量化考核指标与完成时限。",
+        "★ 本对象由 THEME_POOL_LIFECYCLE_v0_2 按 A1–A5 自动入池（decided_by=MACHINE）；入池只表示「立项待研究」，不表示产业已成势。"
+      ]
     }
   ],
   "change_log": [
@@ -1182,10 +1282,48 @@
       "from": "ACTIVE",
       "note": "只改研究跟踪状态，不改产业机制阶段；历史证据与声明全部保留",
       "to": "RETIRED"
+    },
+    {
+      "basis": "A1–A5 全部满足（自动入池）；初始 THEME_FORMING + RESEARCHING + PROVISIONAL",
+      "candidate_id": "CC-2026-CONSUMER-INFRA",
+      "change_type": "ADMIT",
+      "changed_at": "2026-12-03",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_2",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "criteria_result": {
+          "A1_mechanism_t1_ge_1": true,
+          "A2_theme_in_taxonomy": true,
+          "A3_not_duplicate": true,
+          "A4_directly_on_mechanism": true,
+          "A5_no_banned_word": true
+        },
+        "source_refs": [
+          "NDRC-2026-1508-CONSUMPTION"
+        ]
+      },
+      "from": null,
+      "note": "只新增对象，不改既有对象的任何字段",
+      "to": "ACTIVE"
+    },
+    {
+      "basis": "按 v0.2 §4 补人工批准审计字段（approved_by / approved_at）；不改结论、不改判据数值",
+      "candidate_id": "CC-2026-OPTICAL-LINK",
+      "change_type": "AUDIT_BACKFILL",
+      "changed_at": "2026-12-06",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_2",
+      "decided_by": "USER",
+      "evidence": {
+        "approved_at": "2026-12-03",
+        "approved_by": "USER"
+      },
+      "from": "RETIRED",
+      "note": "仅补审计字段；v0.1 期间的 RETIRED 视为已批准",
+      "to": "RETIRED"
     }
   ],
   "contract": "current_candidates",
-  "current_candidates_version": "1.1",
+  "current_candidates_version": "1.2",
   "generated_at": "2026-10-24T20:20:00",
   "generated_by": "ai-offline",
   "known_limitations": [
@@ -1199,8 +1337,8 @@
   "research_method": "Signal → Evidence → Candidate：先收集公开可核验信号（政策原文 / 部委发布 / 交易所与公司公告 / 指数与资金数据），再登记为带来源与日期的 evidence，多条独立来源交叉后形成候选假设。阶段由产品端 Phase Evidence Matrix 独立推导，不由研究声明决定。",
   "research_round": "First Real Current Research Discovery（Phase 7.1） + Automotive Candidate Addition（2026-10-07） + Round 2026-10-08（快照日修正 + 算电协同新增证据） + Round 2026-10-23（快照刷新至 2026-10-23：逐对象追加 10 月官方与产业证据；阶段与 phase_evidence 未改，理由见各对象 uncertainty_notes 与评审报告） + Round 2026-12-03（阶段全部维持；按 THEME_POOL_LIFECYCLE_v0_1 引入 tracking_state，退潮判据见 change_log）",
   "scope": "A股 Current Research Discovery v0.1 —— 2026-10-23 快照下的当前研究对象候选（Research Candidate，不是正式 Theme / Campaign，不得写入 campaigns 表）",
-  "snapshot_date": "2026-10-23",
+  "snapshot_date": "2026-12-03",
   "source_policy": "Tier 1 优先（国务院 / 发改委 / 工信部 / 国家能源局 / 国家药监局 / 统计局等官方发布）；Tier 2 为公司公告与产业原始数据；Tier 3 为财经媒体报道，仅用于转述 Tier 1/2 事实，不单独承担结论。所有 evidence 的日期必须 ≤ snapshot_date。",
-  "tracking_contract": "THEME_POOL_LIFECYCLE_v0_1",
+  "tracking_contract": "THEME_POOL_LIFECYCLE_v0_2",
   "tracking_snapshot_date": "2026-12-03"
 }

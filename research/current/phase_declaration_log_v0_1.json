@@ -16,12 +16,13 @@
   "win_rate_caveat": "任何事后核对比例的表述必须写明口径七要素 + 95% Wilson + 未校准；本产物不提供该比例"
  },
  "counts": {
-  "candidates": 6,
-  "declarations": 18,
+  "admitted_tracking": 1,
+  "candidates": 7,
+  "declarations": 19,
   "retired_tracking": 1,
-  "review_rounds": 3,
+  "review_rounds": 4,
   "superseded_links": 12,
-  "tracking_events": 1,
+  "tracking_events": 2,
   "with_settlement_fields": 0
  },
  "declarations": [
@@ -395,6 +396,31 @@
    "supersedes": "PD-CC-2026-COMPUTE-POWER-2026-11-08"
   },
   {
+   "attention_state": "THEME_FORMING",
+   "basis": "自动入池，阶段取最保守档（THEME_FORMING）；尚无行情映射与多轮证据，待后续研究轮次人工评审。",
+   "candidate_id": "CC-2026-CONSUMER-INFRA",
+   "core_narrative": "2026-10-30 国家发展改革委等部门发布《关于加强消费基础设施建设 促进消费投资良性互动的指导意见》（发改就业〔2026〕1508号），把消费基础设施拆成物流、检验检测、数字化三类。第（十五）条要求消费领域检验检测设施标准化、全覆盖：完善市级综合消费检验检测中心设备配置、健全县级基础性站点、支持农批市场与大型超市配套现场快检室、鼓励第三方检测机构下沉建设区域性公共服务平台；第（十六）条要求消费场所 5G、千兆光网、物联网、云计算深度覆盖。★ 这是消费端基础设施补短的机制文件，同时牵动检验检测服务与场所数字化改造两条产业链。",
+   "declaration_id": "PD-CC-2026-CONSUMER-INFRA-2026-12-03",
+   "declared_at": "2026-12-03",
+   "declared_phase": "THEME_FORMING",
+   "display_name": "消费基础设施补短板（检验检测设施与数字化消费设施）",
+   "market_anchor": {
+    "as_of": "2026-12-03",
+    "basis": "DECLARATION_DATE_AS_PIT_UPPER_BOUND",
+    "note": "声明日作为当时可知信息的上界，不是行情数据日期；回测窗口起点必须严格晚于此日。",
+    "price_data_available_at_declaration": "NOT_RECORDED"
+   },
+   "phase_evidence": {
+    "breadth": "EMERGING",
+    "information_marginal": "EMERGING",
+    "narrative": "PRESENT"
+   },
+   "review_round": "research_round_2026-12-03_v0_1.json",
+   "review_status": "PROVISIONAL",
+   "source_ref": "current_candidates.json:candidates[CC-2026-CONSUMER-INFRA].stage_review",
+   "supersedes": null
+  },
+  {
    "attention_state": "EXPANSION",
    "basis": "本轮抓到 1 条直接可核证据：工信部 2026-12-02 就《人形机器人 电气安全要求》等 9 项强制性国家标准制修订计划项目公开征求意见（列表页标题/日期/链接可核，雷达标 NEW_CATALYST、精确关联 CPT_zjqrgn）。这是「标准」环节从部委规划落到**强制性国标立项**的可核一步；但仍是征求意见阶段，未发布、未实施，且未取得正文 → 维持 EXPANSION，不改档。",
    "candidate_id": "CC-2026-EMBODIED-AI",
@@ -509,16 +535,50 @@
     "as_of": "2026-12-03",
     "file": "research_round_2026-12-03_v0_1.json",
     "round_id": "RR-2026-12-03-01",
-    "sha256_16": "2a39c7e9f17e0da5"
+    "sha256_16": "27951f162e8bc3b9"
    }
   ],
-  "sha256_16": "5ad3720133550a01",
-  "snapshot_date": "2026-10-23",
+  "sha256_16": "f511d5b36a78f9c3",
+  "snapshot_date": "2026-12-03",
   "source_generated_at": "2026-10-24T20:20:00"
  },
  "source_kind": "PROJECTION_OF_RESEARCH_DECLARATIONS",
  "tracking_contract": "THEME_POOL_LIFECYCLE_v0_1",
  "tracking_events": [
+  {
+   "basis": "A1–A5 全部满足（自动入池）；初始 THEME_FORMING + RESEARCHING + PROVISIONAL",
+   "candidate_id": "CC-2026-CONSUMER-INFRA",
+   "changed_at": "2026-12-03",
+   "criteria_result": {
+    "A1_mechanism_t1_ge_1": true,
+    "A2_theme_in_taxonomy": true,
+    "A3_not_duplicate": true,
+    "A4_directly_on_mechanism": true,
+    "A5_no_banned_word": true
+   },
+   "criteria_version": "THEME_POOL_LIFECYCLE_v0_2",
+   "decided_by": "MACHINE",
+   "declared_phase_unchanged": "THEME_FORMING",
+   "display_name": "消费基础设施补短板（检验检测设施与数字化消费设施）",
+   "event_id": "TE-ADMIT-CC-2026-CONSUMER-INFRA-2026-12-03",
+   "evidence": {
+    "criteria_result": {
+     "A1_mechanism_t1_ge_1": true,
+     "A2_theme_in_taxonomy": true,
+     "A3_not_duplicate": true,
+     "A4_directly_on_mechanism": true,
+     "A5_no_banned_word": true
+    },
+    "source_refs": [
+     "NDRC-2026-1508-CONSUMPTION"
+    ]
+   },
+   "from_state": null,
+   "note": "机器按 A1–A5 自动入池；入池 ≠ 产业成势（PROVISIONAL）",
+   "review_round": "research_round_2026-12-03_v0_1.json",
+   "to_state": "ACTIVE",
+   "tracking_verdict": "AUTO_ADMITTED"
+  },
   {
    "basis": "峰值回撤 −60.92%（≤−40%）+ 60 日超额 −26.23pp（≤−15pp）+ 本轮无 T1 光模块新增证据（仅 Tier 3）→ 研究价值耗尽；产业机制阶段仍为 EXPANSION，不改档",
    "candidate_id": "CC-2026-OPTICAL-LINK",

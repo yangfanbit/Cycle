@@ -227,6 +227,13 @@ export interface CurrentCandidate {
   source_summary?: string | null;
   uncertainty_notes: string[];
   conflict_notes: string[];
+  /** ★ v0.89：机器自动入池的准入记录（仅自动入池对象有）；用于解释「为何尚无 SA」 */
+  admission?: {
+    decided_by: string | null;
+    criteria_version: string | null;
+    decided_at: string | null;
+    round_ref: string | null;
+  };
   last_updated: string;
 }
 
@@ -419,6 +426,16 @@ function parseCandidate(raw: any, dsSnapshot: string, issues: string[]): Current
     conflict_notes: Array.isArray(raw?.conflict_notes)
       ? raw.conflict_notes.filter((q: unknown): q is string => typeof q === 'string')
       : [],
+    // ★ v0.89：保留自动入池的准入记录 —— 产品要能说明「为什么它没有结构类比」
+    //   （SA 依赖研究判断，不在自动链路），而不是让缺失看起来像数据错误。
+    admission: raw?.admission && typeof raw.admission === 'object'
+      ? {
+          decided_by: str(raw.admission.decided_by),
+          criteria_version: str(raw.admission.criteria_version),
+          decided_at: str(raw.admission.decided_at),
+          round_ref: str(raw.admission.round_ref),
+        }
+      : undefined,
     last_updated: str(raw?.last_updated) ?? snapshot,
   };
 }

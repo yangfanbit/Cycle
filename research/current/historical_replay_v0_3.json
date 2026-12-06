@@ -1243,7 +1243,7 @@
   "historical_info_events_v0_1.json": "b8c4c9de834d7659",
   "historical_market_roles_v0_13.json": "d429f863c2c70acc",
   "new_theme_radar_v0_10_view.json": "682b879e7d6cec9e",
-  "theme_discovery_v0_1.json": "ae9f3b4acd01eb71"
+  "theme_discovery_v0_1.json": "ed9c1d10f981b9e0"
  },
  "supersedes": "historical_replay_v0_2.json（逐字节保留，未覆盖）",
  "v0_1_baseline_sha256_16": {

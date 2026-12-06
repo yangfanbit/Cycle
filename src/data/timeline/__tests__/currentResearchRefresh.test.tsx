@@ -138,8 +138,9 @@ describe('Current Research · 与历史数据隔离', () => {
     }
   });
 
-  it('6 个候选全部进入 Product View（数量不漂移）', () => {
-    expect(views.views).toHaveLength(6);
+  it('全部候选进入 Product View（数量不漂移）', () => {
+    // ★ v0.89：数量由数据集推导（不写死 6）
+    expect(views.views).toHaveLength(parsed.dataset.candidates.length);
     expect(views.views.map((v) => v.candidate.candidate_id).sort()).toEqual(
       parsed.dataset.candidates.map((c) => c.candidate_id).sort(),
     );

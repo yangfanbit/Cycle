@@ -186,6 +186,19 @@ def build():
                 "no_match_reason": d["no_match_reason"],
                 "candidate_ids_in_direction": list(d["candidate_ids"]),
             }
+    # ★ v0.89：**覆盖全部当前研究对象**（含刚自动入池、尚无本周方向的）。
+    #   否则档案视图会出现「池里有这个主题，索引里查不到」的空洞；
+    #   无方向不是「数据缺失」，而是「本周窗口内没有与该主题关联的可核文件」，必须写明。
+    _cc = _load(CC) if os.path.exists(CC) else {}
+    for c in (_cc.get("candidates") or []):
+        cid = c.get("candidate_id")
+        if cid and cid not in theme_index:
+            theme_index[cid] = {
+                "direction": None,
+                "matched_count": 0,
+                "no_match_reason": "本周窗口内没有与该主题关联的可核文件（不是「无事件」，是「未建立关联」）",
+                "candidate_ids_in_direction": [],
+            }
 
     other = [e for e in events if e["event_id"] not in linked_ids]
     by_nature = {}
@@ -202,6 +215,7 @@ def build():
     windows.sort(key=lambda x: x["date"])
 
     # ★ 本轮研究结论由 Research 侧轮次产物投影，前端不重算、不改写
+    _pool_ids = {c.get("candidate_id") for c in (_cc.get("candidates") or [])}
     round_view = None
     if rd:
         round_view = {
@@ -216,6 +230,17 @@ def build():
                 for r in (rd.get("theme_reviews") or [])
             ],
             "new_watch_directions": rd.get("new_watch_directions") or [],
+            # ★ v0.89：入池候选（机器 A1–A5 判定）也要能在档案视图查到。
+            #   只转写**已真正入池**的（被拒的候选留在 admission_log 里，不进池、不算覆盖）。
+            "admission_candidates": [
+                {"candidate_id": a.get("candidate_id"),
+                 "display_name": a.get("display_name"),
+                 "macro_theme": a.get("macro_theme"),
+                 "board_mapping_status": a.get("board_mapping_status"),
+                 "board_mapping_reason": a.get("board_mapping_reason")}
+                for a in (rd.get("admission_candidates") or [])
+                if a.get("candidate_id") in _pool_ids
+            ],
             "limits": rd.get("limits") or [],
         }
 
@@ -272,15 +297,20 @@ def check():
         errs.append("互斥分组不自洽：窗口事件 != 已关联 + 其它可核文件")
     if sum(len(d["matched_events"]) for d in doc["directions"]) != c.get("linked_to_direction"):
         errs.append("directions 命中数与 counts 不一致")
-    # 前端不重算：theme_index 必须与 directions 的映射逐项一致（dropped 允许但不静默）
+    # 前端不重算：theme_index 必须覆盖全部已映射主题（可多出「本周无方向」的当前主题）
     mapped_ids = set()
     by_direction = {}
     for d in doc["directions"]:
         mapped_ids.update(d["candidate_ids"])
         by_direction[d["direction"]] = d
-    if mapped_ids != set(doc.get("theme_index") or {}):
+    if not mapped_ids <= set(doc.get("theme_index") or {}):
         errs.append("theme_index 未覆盖全部已映射主题")
     for cid, v in (doc.get("theme_index") or {}).items():
+        if v.get("direction") is None:
+            # ★ v0.89：本周无方向的当前主题 —— 必须是 0 命中且写明原因
+            if v.get("matched_count") != 0 or not v.get("no_match_reason"):
+                errs.append("无方向主题必须 0 命中且写原因：%s" % cid)
+            continue
         d = by_direction.get(v["direction"])
         if d is None or v["matched_count"] != len(d["matched_events"]) \
            or v["no_match_reason"] != d["no_match_reason"]:
@@ -288,8 +318,12 @@ def check():
     rr = doc.get("research_round")
     if rr:
         review_ids = {r["candidate_id"] for r in rr.get("theme_reviews") or []}
-        if review_ids != set(doc.get("theme_index") or {}):
-            errs.append("research_round.theme_reviews 未覆盖全部当前研究主题")
+        # ★ v0.89：入池候选不在 theme_reviews（它们是「新增」而非「复查」），
+        #   但必须能在 research_round.admission_candidates 里查到 → 两者合计覆盖索引。
+        admit_ids = {a.get("candidate_id") for a in rr.get("admission_candidates") or []}
+        if review_ids | admit_ids != set(doc.get("theme_index") or {}):
+            errs.append("research_round 未覆盖全部当前研究主题（theme_reviews + "
+                        "admission_candidates 应等于 theme_index 键集）")
         for w in rr.get("new_watch_directions") or []:
             if not str((w.get("event") or {}).get("url") or "").startswith(("http://", "https://")):
                 errs.append("观察方向缺可核 URL：%s" % w.get("direction_id"))

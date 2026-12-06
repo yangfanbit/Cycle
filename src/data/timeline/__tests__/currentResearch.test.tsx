@@ -114,13 +114,26 @@ describe('1. 数据协议与完整性', () => {
     expect(ds.research_coverage_until).toBe(2025);
     for (const c of ds.candidates) {
       expect(c.candidate_id).toMatch(/^CC-/);
-      expect(c.snapshot_date).toBe(ds.snapshot_date);
+      // ★ v0.89：PIT 不变量是「候选不晚于数据集快照日」，不是「必须相等」——
+      //   自动入池的对象更新日更晚，旧对象保留各自的研究日，都合法。
+      expect(Date.parse(c.snapshot_date)).toBeLessThanOrEqual(Date.parse(ds.snapshot_date));
       expect(c.core_narrative.length).toBeGreaterThan(0);
-      expect(c.evidence.length).toBeGreaterThanOrEqual(3); // 每个候选至少 3 条证据
+      // ★ v0.89：经完整研究评审的对象 ≥3 条证据；**自动入池**的（PROVISIONAL）
+      //   允许只有 1 条机制级证据 —— 但必须能追溯到来源，不能是空壳。
+      const autoAdmitted =
+        (c as unknown as { admission?: { decided_by?: string } }).admission?.decided_by === 'MACHINE';
+      expect(c.evidence.length).toBeGreaterThanOrEqual(autoAdmitted ? 1 : 3);
       expect(c.research_questions.length).toBeGreaterThanOrEqual(3);
       // 每条证据必须有日期（本轮真实数据不留「日期未知」作为主要依据的隐式缺口）
       const dated = c.evidence.filter((e) => e.source_date ?? e.event_date).length;
-      expect(dated).toBeGreaterThanOrEqual(3);
+      // ★ v0.89：有日期的证据条数同样按「是否自动入池」分流（见上）。
+      //   ★ 对**自动入池**的对象要求更严：每一条都必须有日期（不允许「日期未知」进池）；
+      //     历史对象保留既有门槛（≥3），不因新规则回溯改判。
+      if (autoAdmitted) {
+        expect(dated).toBe(c.evidence.length);
+      } else {
+        expect(dated).toBeGreaterThanOrEqual(3);
+      }
     }
   });
 

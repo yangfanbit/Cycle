@@ -51,8 +51,9 @@ const CANDIDATES = defaultCurrentCandidateDataset().candidates;
 const BANNED = ['推荐', '买入', '卖出', '必涨', '胜率', '概率是', '预测为', '排名第一', '最相似的是'];
 
 describe('研究闭环验收 · 0. 前置：当前研究对象与历史宇宙', () => {
-  it('6 个 Current Candidate 全部存在且带阶段 / 驱动', () => {
-    expect(CANDIDATES).toHaveLength(6);
+  it('Current Candidate 全部存在且带阶段 / 驱动', () => {
+    // ★ v0.89：数量由数据集推导（不写死 6；自动入池会 +1）
+    expect(CANDIDATES.length).toBeGreaterThanOrEqual(6);
     for (const c of CANDIDATES) {
       expect(c.candidate_id).toBeTruthy();
       expect(c.display_name).toBeTruthy();
@@ -86,17 +87,25 @@ describe('研究闭环验收 · 1–6. 逐 Candidate 走完整链路', () => {
         expect(lens.samePeriod.length).toBeGreaterThan(0);
       });
 
-      it('② 为什么进入历史比较：SA 数据集含该 Candidate 且解释完整', () => {
+      it('② 为什么进入历史比较：SA 已登记则解释完整，未登记则显式缺失', () => {
         const view = structuralAnalogyForCandidate(SA, cand.candidate_id);
-        expect(view).not.toBeNull();
-        expect(view!.explanations.length).toBeGreaterThan(0);
+        if (view === null) {
+          // ★ v0.89：自动入池的新对象**尚未做结构类比**（SA 依赖研究判断产物，
+          //   不在自动链路）。这里必须**显式缺失**——不得伪造解释、不得拿别的对象顶替。
+          //   同时它必须能追溯到「机器入池」记录，说明为什么缺。
+          const adm = (cand as unknown as { admission?: { decided_by?: string } }).admission;
+          expect(adm?.decided_by).toBe('MACHINE');
+          return;
+        }
+        expect(view.explanations.length).toBeGreaterThan(0);
         expect(view!.explanations.length).toBe(
           timelineExportData.campaigns.length + timelineExportData.research_candidates.length,
         );
       });
 
       it('③ 历史对象身份：Campaign / RC 明确区分，不混淆', () => {
-        const view = structuralAnalogyForCandidate(SA, cand.candidate_id)!;
+        const view = structuralAnalogyForCandidate(SA, cand.candidate_id);
+        if (view === null) return; // ★ 未做 SA（见 ②）→ 本项不适用
         const rcIds = new Set(timelineExportData.research_candidates.map((r) => r.campaign_id));
         let campaigns = 0;
         let rcs = 0;
@@ -119,7 +128,8 @@ describe('研究闭环验收 · 1–6. 逐 Candidate 走完整链路', () => {
       });
 
       it('④ Structural Analogy 四维可读：四维均有标签与状态标签', () => {
-        const view = structuralAnalogyForCandidate(SA, cand.candidate_id)!;
+        const view = structuralAnalogyForCandidate(SA, cand.candidate_id);
+        if (view === null) return; // ★ 未做 SA（见 ②）→ 本项不适用
         const e = view.explanations[0];
         const DIM_KEYS = {
           lifecycle: 'lifecycle',
@@ -137,7 +147,8 @@ describe('研究闭环验收 · 1–6. 逐 Candidate 走完整链路', () => {
       });
 
       it('⑤ 不确定性诚实：UNKNOWN / NOT_AVAILABLE ≠ MISMATCH，PERIPHERAL 不计支持', () => {
-        const view = structuralAnalogyForCandidate(SA, cand.candidate_id)!;
+        const view = structuralAnalogyForCandidate(SA, cand.candidate_id);
+        if (view === null) return; // ★ 未做 SA（见 ②）→ 本项不适用
         for (const e of view.explanations) {
           const indet = INDETERMINATE_DIMENSION_STATUSES;
           // 「资料不足」与「不对应」必须是**不同**的状态词与标签
@@ -161,7 +172,8 @@ describe('研究闭环验收 · 1–6. 逐 Candidate 走完整链路', () => {
       });
 
       it('⑥ Historical Case 可达：Campaign 可进入；RC 不被伪造成 Campaign Detail', () => {
-        const view = structuralAnalogyForCandidate(SA, cand.candidate_id)!;
+        const view = structuralAnalogyForCandidate(SA, cand.candidate_id);
+        if (view === null) return; // ★ 未做 SA（见 ②）→ 本项不适用
         const source = previewTimelineSource();
         const allObjects = source
           .years()
@@ -194,7 +206,8 @@ describe('研究闭环验收 · 1–6. 逐 Candidate 走完整链路', () => {
       });
 
       it('⑦ 下一步研究：why_similar / why_not 存在且不含 theme 依据，无 score/ranking', () => {
-        const view = structuralAnalogyForCandidate(SA, cand.candidate_id)!;
+        const view = structuralAnalogyForCandidate(SA, cand.candidate_id);
+        if (view === null) return; // ★ 未做 SA（见 ②）→ 本项不适用
         for (const e of view.explanations) {
           expect(e.whySimilar.length).toBeGreaterThan(0);
           // 「哪里不同」必须给出说明（即使无显著负证据也要显式说明）

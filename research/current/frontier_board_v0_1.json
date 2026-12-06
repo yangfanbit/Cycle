@@ -1,14 +1,14 @@
 {
  "artifact": "frontier_board",
  "artifact_version": "0.1",
- "generated_at": "2026-12-03T23:49:35+08:00",
+ "generated_at": "2026-12-06T18:10:06+08:00",
  "source_kind": "DERIVED_FROM_EXISTING_ARTIFACTS",
  "purpose": "系统主动推出的前置观察清单：统计轨 + 机制轨并列，各自可核、互不冒充",
  "tracks": {
   "statistical": {
    "as_of": "2026-12-03",
    "cadence": "QUARTERLY",
-   "source": "candidate_digest_v0_16.json",
+   "source": "candidate_digest_v0_17.json",
    "note": "历史统计按季度全量重算；每周行情/信息更新不改本轨 as_of"
   },
   "mechanism": {
@@ -86,7 +86,8 @@
    "CC-2026-EMBODIED-AI",
    "CC-2026-OPTICAL-LINK",
    "CC-2026-OFFSHORE-WIND",
-   "CC-2026-AUTO-SMARTDRIVE"
+   "CC-2026-AUTO-SMARTDRIVE",
+   "CC-2026-CONSUMER-INFRA"
   ],
   "special_hypotheses": [
    "CAND-SEASONAL-FLU",
@@ -856,13 +857,14 @@
    }
   },
   "counts": {
-   "themes": 6,
+   "themes": 7,
    "declared_stocks": 17,
    "verified_stocks": 17,
    "with_divergence": 0,
    "with_stale_review": 6,
-   "active": 5,
-   "retired": 1
+   "active": 6,
+   "retired": 1,
+   "unmapped": 1
   },
   "themes": [
    {
@@ -1224,6 +1226,47 @@
      }
     ],
     "stock_count": 3
+   },
+   {
+    "candidate_id": "CC-2026-CONSUMER-INFRA",
+    "display_name": "消费基础设施补短板（检验检测设施与数字化消费设施）",
+    "phase": "THEME_FORMING",
+    "phase_label": "主题形成中",
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_status": "PROVISIONAL",
+    "market_as_of": "20261203",
+    "equal_weight": {
+     "5": {
+      "covered": 0,
+      "total": 0,
+      "equal_weight_return_pct": null,
+      "equal_weight_excess_pp": null
+     },
+     "10": {
+      "covered": 0,
+      "total": 0,
+      "equal_weight_return_pct": null,
+      "equal_weight_excess_pp": null
+     },
+     "20": {
+      "covered": 0,
+      "total": 0,
+      "equal_weight_return_pct": null,
+      "equal_weight_excess_pp": null
+     }
+    },
+    "decay_metrics": null,
+    "tracking": {
+     "state": "ACTIVE",
+     "reviewed_at": "2026-12-03",
+     "verdict": "KEEP_ACTIVE",
+     "basis": "刚入池且无行情映射 → C1/C2 不可算（null），不构成退出条件；退出须人工批准（见 THEME_POOL_LIFECYCLE_v0_2 §4）。",
+     "criteria_version": "THEME_POOL_LIFECYCLE_v0_2",
+     "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空"
+    },
+    "signals": [],
+    "stock_count": 0
    }
   ],
   "limits": [
@@ -1237,15 +1280,15 @@
  },
  "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
  "counts": {
-  "items": 25,
+  "items": 26,
   "by_group": {
    "G1": 1,
    "G2": 13,
-   "G3": 0,
+   "G3": 1,
    "G4": 11
   },
   "by_track": {
-   "STATISTICAL": 25
+   "STATISTICAL": 26
   },
   "with_mechanism_link": 0,
   "with_representative_stocks": 5,
@@ -1255,7 +1298,7 @@
   "top6_selected": 1,
   "excluded_from_top6": 0,
   "fuzzy_boards": 27,
-  "theme_market_rows": 6
+  "theme_market_rows": 7
  },
  "limits": [
   "★ 两轨**并列**，统计理由与机制理由分别标注各自 as_of；不做因果拼接，不给每张统计卡硬贴机制理由（实测精确序列匹配仅 0 条）。",
@@ -1885,10 +1928,46 @@
    "board_note": null
   },
   {
+   "id": "CC-2026-CONSUMER-INFRA",
+   "track": "STATISTICAL",
+   "group": "G3",
+   "order": 14,
+   "attention_label": "探索线索",
+   "title": "消费基础设施补短板（检验检测设施与数字化消费设施）",
+   "subtitle": "concept",
+   "kind": "CURRENT_OBJECT",
+   "time_position": "THEME_FORMING",
+   "window_hint": "无固定月份窗口（专项假设 / 当前对象）",
+   "why_now": "2026-10-30 国家发展改革委等部门发布《关于加强消费基础设施建设 促进消费投资良性互动的指导意见》（发改就业〔2026〕1508号），把消费基础设施拆成物流、检验检测、数字化三类。第（十五）条要求消费领域检验检测设施标准化、全覆盖：完善市级综合消费检验检测中心设备配置、健全县级基础性站点、支持农批市场与大型超市配套现场快检室、鼓励第三方检测机构下沉建设区域性公共服务平台；第（十六）条要求消费场所 5G、千兆光网、物联网、云计算深度覆盖。★ 这是消费端基础设施补短的机制文件，同时牵动检验检测服务与场所数字化改造两条产业链。",
+   "statistical_reason": {
+    "hit_years": null,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.0,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_reason": null,
+   "trigger_type": "CURRENT_FACT",
+   "watch_next": "检验检测设施建设的资金来源与地方考核口径是什么？是否有配套资金或试点名单？",
+   "invalidate_if": null,
+   "gap": null,
+   "evidence_ref": {
+    "artifact": "current_candidates.json",
+    "candidate_id": "CC-2026-CONSUMER-INFRA"
+   },
+   "source_artifacts": [
+    "current_candidates"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_SECURITY_MAPPING",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
    "id": "SEAS-CPT_xny-M12",
    "track": "STATISTICAL",
    "group": "G4",
-   "order": 14,
+   "order": 15,
    "attention_label": "探索线索 / 仅留档",
    "title": "新能源 · 12 月",
    "subtitle": "自建概念等权",
@@ -1961,7 +2040,7 @@
    "id": "SEAS-BK881133-M12",
    "track": "STATISTICAL",
    "group": "G4",
-   "order": 15,
+   "order": 16,
    "attention_label": "探索线索 / 仅留档",
    "title": "饮料制造 · 12 月",
    "subtitle": "行业板块",
@@ -2009,7 +2088,7 @@
    "id": "SEAS-CPT_scp-M12",
    "track": "STATISTICAL",
    "group": "G4",
-   "order": 16,
+   "order": 17,
    "attention_label": "探索线索 / 仅留档",
    "title": "奢侈品 · 12 月",
    "subtitle": "自建概念等权",
@@ -2082,7 +2161,7 @@
    "id": "SEAS-CPT_gfgn-M12",
    "track": "STATISTICAL",
    "group": "G4",
-   "order": 17,
+   "order": 18,
    "attention_label": "探索线索 / 仅留档",
    "title": "光伏概念 · 12 月",
    "subtitle": "自建概念等权",
@@ -2155,7 +2234,7 @@
    "id": "SEAS-BK881270-M12",
    "track": "STATISTICAL",
    "group": "G4",
-   "order": 18,
+   "order": 19,
    "attention_label": "探索线索 / 仅留档",
    "title": "元件 · 12 月",
    "subtitle": "行业板块",
@@ -2203,7 +2282,7 @@
    "id": "SEAS-CPT_whgh-M12",
    "track": "STATISTICAL",
    "group": "G4",
-   "order": 19,
+   "order": 20,
    "attention_label": "探索线索 / 仅留档",
    "title": "武汉规划 · 12 月",
    "subtitle": "自建概念等权",
@@ -2276,7 +2355,7 @@
    "id": "SEAS-BK884068-M12",
    "track": "STATISTICAL",
    "group": "G4",
-   "order": 20,
+   "order": 21,
    "attention_label": "探索线索 / 仅留档",
    "title": "专业工程 · 12 月",
    "subtitle": "行业板块",
@@ -2324,7 +2403,7 @@
    "id": "SEAS-BK884154-M12",
    "track": "STATISTICAL",
    "group": "G4",
-   "order": 21,
+   "order": 22,
    "attention_label": "探索线索 / 仅留档",
    "title": "高速公路 · 12 月",
    "subtitle": "行业板块",
@@ -2372,7 +2451,7 @@
    "id": "SEAS-BK884160-M12",
    "track": "STATISTICAL",
    "group": "G4",
-   "order": 22,
+   "order": 23,
    "attention_label": "探索线索 / 仅留档",
    "title": "百货零售 · 12 月",
    "subtitle": "行业板块",
@@ -2420,7 +2499,7 @@
    "id": "CAND-STRAIT-WATCH",
    "track": "STATISTICAL",
    "group": "G4",
-   "order": 23,
+   "order": 24,
    "attention_label": "探索线索 / 仅留档",
    "title": "台海事件 → 海峡西岸概念（事件驱动，无常设窗口）",
    "subtitle": "专项假设（非全部规律）",
@@ -2456,7 +2535,7 @@
    "id": "CAND-ZODIAC-2027",
    "track": "STATISTICAL",
    "group": "G4",
-   "order": 24,
+   "order": 25,
    "attention_label": "探索线索 / 仅留档",
    "title": "2027 羊年「生肖名称」窗口（前置观察）",
    "subtitle": "专项假设（非全部规律）",
@@ -2630,10 +2709,10 @@
  ],
  "calendar_ref": "event_calendar_v0_1.json",
  "source_sha256_16": {
-  "candidate_digest_v0_16.json": "c5834d0f3d2805d7",
+  "candidate_digest_v0_17.json": "87dfcda493b08c00",
   "forward_observation_v0_7.json": "cffaef53b6c56445",
   "new_theme_radar_v0_11_view.json": "15597ef0b3a87942",
   "board_semantics_v0_1.json": "246f40038ed2301a",
-  "theme_market_v0_1.json": "d16a85d6af5660fd"
+  "theme_market_v0_1.json": "d78ac73e65616de8"
  }
 }

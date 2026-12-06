@@ -158,8 +158,10 @@ describe('分类体系 · 主题计数不得硬编码', () => {
     expect(lines.join('\n')).not.toContain('44');
   });
 
-  it('★ canonical 当前候选仍为 6 个（示例 fixture 不参与默认路径）', () => {
-    expect(parseCurrentCandidateDataset(canonicalJson).dataset.candidates).toHaveLength(6);
-    expect(dataset.candidates).toHaveLength(6);
+  it('★ canonical 当前候选数与示例 fixture 无关（示例 fixture 不参与默认路径）', () => {
+    // ★ v0.89：不写死 6（主题池会随自动入池增长）；断言「canonical 与默认路径同源且 ≥6」
+    const n = parseCurrentCandidateDataset(canonicalJson).dataset.candidates.length;
+    expect(n).toBeGreaterThanOrEqual(6);
+    expect(dataset.candidates).toHaveLength(n);
   });
 });

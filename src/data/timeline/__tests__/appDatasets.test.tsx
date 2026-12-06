@@ -25,7 +25,9 @@ describe('App 数据集选取（DEF-1 接线回归）', () => {
   it('★★ 默认路径必须给 canonical 数据集，**不得**是 null / 空集', () => {
     const ds = selectCurrentCandidateDataset({ exampleFixture: false });
     expect(ds).toBeTruthy();
-    expect(ds.candidates.length).toBe(6);
+    // ★ v0.89：候选数随主题池变化（自动入池会 +1），不写死 6
+    expect(ds.candidates.length).toBe(defaultCurrentCandidateDataset().candidates.length);
+    expect(ds.candidates.length).toBeGreaterThanOrEqual(6);
     // 与 canonical 单例同源（单一数据源）
     expect(ds.candidates.map((c) => c.candidate_id).sort())
       .toEqual(defaultCurrentCandidateDataset().candidates.map((c) => c.candidate_id).sort());

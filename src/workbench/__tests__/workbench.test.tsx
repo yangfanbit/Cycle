@@ -321,7 +321,10 @@ describe('F · 精选 Top 6 / 命中率口径 / 个股参照', () => {
     expect(frontier.items.length).toBe(frontier.counts.items);
     const fixedTotal = frontier.fixed_sections.current_objects.length
       + frontier.fixed_sections.special_hypotheses.length;
-    expect(fixedTotal).toBe(9);
+    // ★ v0.89：固定区规模随主题池变化（入池后 7+3=10），不写死 9；
+    //   改为「至少含当前对象」且档案里固定行数与之相等。
+    expect(fixedTotal).toBeGreaterThanOrEqual(frontier.fixed_sections.current_objects.length);
+    expect((archiveHtml.match(/data-fixed-row=/g) ?? []).length).toBe(fixedTotal);
     expect(html).toContain(`data-rest-total="${frontier.items.length - frontier.top6.length - fixedTotal}"`);
     // ★ 旧行为快照已撤销：人工设定的固定区行只在档案视图
     expect(html).not.toContain('data-fixed-row=');
@@ -461,7 +464,8 @@ describe('G · 可解释性门槛与默认页/档案分离', () => {
     };
     expect(gov.update_policy.auto_change_phase).toBe(false);
     const themes = frontier.theme_market.themes;
-    expect(themes.length).toBe(6);
+    // ★ v0.89：主题数 = 固定区当前对象数（由数据推导，不写死 6）
+    expect(themes.length).toBe(frontier.fixed_sections.current_objects.length);
     for (const t of themes) {
       expect(t.market_as_of).toBeTruthy();
       expect(t.equal_weight['20']).toBeTruthy();
@@ -528,11 +532,17 @@ describe('H · 历史研究周报（档案）与阶段声明日志（评估视�
     }
   });
 
-  it('★ 主题索引由产物给出（前端不重算），6 个历史主题在档案全覆盖', () => {
+  it('★ 主题索引由产物给出（前端不重算），全部历史主题在档案全覆盖', () => {
     const ids = frontier.theme_market.themes.map((t) => t.candidate_id);
     for (const id of ids) {
       expect(weekly.theme_index[id]).toBeTruthy();
-      expect(archiveHtml).toContain(`data-weekly-theme-count="${weekly.theme_index[id].matched_count}"`);
+      // ★ v0.89：本周无方向的主题也必须进索引（0 命中 + 写明原因），不得留空洞
+      if (weekly.theme_index[id].direction === null) {
+        expect(weekly.theme_index[id].matched_count).toBe(0);
+        expect(weekly.theme_index[id].no_match_reason).toBeTruthy();
+      } else {
+        expect(archiveHtml).toContain(`data-weekly-theme-count="${weekly.theme_index[id].matched_count}"`);
+      }
     }
     expect(Object.keys(weekly.theme_index).length).toBe(ids.length);
     expect(archiveHtml).toContain('前置观察窗口（库内可核）');
@@ -551,8 +561,19 @@ describe('H · 历史研究周报（档案）与阶段声明日志（评估视�
     expect(declarations.counts.review_rounds).toBeGreaterThanOrEqual(2);
     const newer = declarations.declarations.filter((d) => d.declared_at > '2026-10-23');
     expect(newer.length).toBeGreaterThan(0);
+    // ★ v0.89：首次出现的对象（自动入池）没有上一轮声明 → supersedes 可为 null；
+    //   只有「该对象此前已有声明」时，新声明才必须指向上一轮。
+    const firstSeen = new Map<string, number>();
+    for (const d of declarations.declarations) {
+      const cur = firstSeen.get(d.candidate_id);
+      if (cur === undefined) firstSeen.set(d.candidate_id, new Date(d.declared_at).getTime());
+    }
     for (const d of newer) {
-      expect(d.supersedes, `${d.declaration_id} 应指向上一轮声明`).toBeTruthy();
+      const first = firstSeen.get(d.candidate_id);
+      const isFirst = first !== undefined && new Date(d.declared_at).getTime() === first;
+      if (!isFirst) {
+        expect(d.supersedes, `${d.declaration_id} 应指向上一轮声明`).toBeTruthy();
+      }
     }
     const ids = new Set(declarations.declarations.map((d) => d.declaration_id));
     expect(ids.size).toBe(declarations.declarations.length);
@@ -569,7 +590,12 @@ describe('H · 历史研究周报（档案）与阶段声明日志（评估视�
     expect(archiveHtml).toContain('data-research-round="1"');
     expect(html).not.toContain('data-research-round="1"');
     const r = weekly.research_round!;
-    expect(r.theme_reviews.length).toBe(frontier.theme_market.themes.length);
+    // ★ v0.89：复查 + 自动入池 = 当前主题总数（入池对象不在 theme_reviews 里）
+    expect(r.theme_reviews.length + (r.admission_candidates?.length ?? 0))
+      .toBe(frontier.theme_market.themes.length);
+    for (const a of r.admission_candidates ?? []) {
+      expect(archiveHtml).toContain(`data-admission-candidate="${a.candidate_id}"`);
+    }
     for (const w of r.new_watch_directions) {
       expect(archiveHtml).toContain(`data-watch-direction="${w.direction_id}"`);
       expect(w.event.url).toMatch(/^https?:\/\//);

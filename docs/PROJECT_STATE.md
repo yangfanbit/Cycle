@@ -5,6 +5,30 @@
 
 ### 交付与 CI（实测）
 
+**v0.89 交付信息以收尾提交为准**（CI 结论出来后回填真实 SHA / 运行号）。
+上一轮 v0.88 主交付 `3918778` / CI `47146757494` success 为历史记录。
+
+## ★★ 2026-12-06（v0.89）主题池：入池自动 / 退出人工
+
+> 触发：v0.88 交付后使用者指令 ——「动态提案和入池，这个不需要人工审核，只有退出删除需要人工审核」。
+> v0.1 §4.5 原写「新增候选先提案、人工确认后才进池」，与本指令冲突 → 升版 v0.2（v0.1 逐字节保留）。
+
+| 项 | 落地 |
+|---|---|
+| 判据升版 | `docs/THEME_POOL_LIFECYCLE_v0_2.md`（实现前冻结）：**两阶段不对称**——入池机器判（A1–A5），退出人工批（`RETIRE_PENDING` → `approved_by` → `RETIRED`） |
+| A1–A5 | ①机制级 T1 ≥1（按 `title_sha256_16` 去重，同稿多栏目只算 1）；②`macro_theme` 在 **CMTR v1 根主题枚举**内；③去重（id / 归一化名称 / 已占板块）；④`directly_on_mechanism=true`；⑤无交易性措辞 |
+| 自动入池 | 新增 `admit_new_themes_v0_1.py`（`--write` / `--check`）：先存入池前快照（`candidates_archive/pre_admission/`，按日期+sha 命名，避开 `archive_current_round` 的 snapshot_date 唯一性冲突）→ 追加对象 → `change_log` 记 `ADMIT` + `decided_by=MACHINE` |
+| 本轮判定 | **入池 1 / 拒绝 1**：消费基础设施（10-30，`GUIDANCE`，`消费`）入池；计量支撑（11-23，`NEWS`）被 A1 拒 → 转观察方向 |
+| ★ 判据缺陷修正 | A2 初版「必须在当前候选用到的集合内」会让新方向**永远进不来**；改为「CMTR v1 根主题枚举」（读 `cycle_research.db`）。若沿用初版，本轮 0 入池 |
+| 入池与映射解耦 | 无板块映射 → `theme_market.market_layer.status = NO_MAPPED_SERIES` + `unmapped_reason`；`decay_metrics = null`；**代表股不得机器自动选**（只能 `stage_review` 显式点名）。★ 推论：无映射 → C1/C2 不可算 → **不可能被自动判退**，天然满足「退出需人工」 |
+| 退出闸门 | `check_research_round` + `admit_new_themes --check` 双处断言：任何 `RETIRED` 必须带 `approved_by`/`approved_at`；`RETIRE_PENDING` 必须三判据全过。光互联补 `approved_by=USER` / `approved_at=2026-12-03`（v0.1 期间已批准，仅补审计字段，不改结论） |
+| 声明日志 | **19 条 / 3 轮 / 12 supersedes + 2 tracking_event**（1 `ADMIT` decided_by=MACHINE + 1 `RETIRE`）；入池与退出在同一条事件流可回看 |
+| 自查修掉 | ① `parseCandidate` 丢弃 `admission` → 产品无法解释「为何无 SA」；② `theme_index` 只覆盖有方向的主题 → 「池里有、索引里查不到」空洞；③ `theme_market` 硬断言「每主题必须有代表股」→ 无映射候选进不去；④ 旧轮次对账用当前池 → 每次入池都把历史轮次判 FAIL（改为按 `admission.decided_at` 排除） |
+| 前端 | 档案视图新增「本轮自动入池」区块（`data-admission-candidate`），标注初始状态与「退出仍须人工批准」；无映射显示原因 |
+| 旧行为快照 | 改掉 11 处：「恰好 6 个对象」×5、「候选 ≥3 条证据」（新入池允许 1 条机制证据但必须全部有日期）、「记录日 == 快照日」（改为 PIT `≤` + `asOf = max`） |
+| 验证 | **24 个 `--check` PASS**（新增入池治理）+ 2 个冻结版本地预期失败 · vitest **1615 / 87 files** · 工作台 48 · Python 单测 107 · `tsc --force` · `vite build` · 派生链 14 产物 / 36 项指纹 |
+| 边界 | 不自动 RETIRE、不自动选代表股、不新造 macro_theme、不为凑数降门槛、不伪造 SA、不删历史证据 |
+
 **主交付 `3918778` / CI `47146757494` = success**（首跑 `47144934873` tsc 失败、修复 `a4cccb8` 后门禁失败、再修复 `d705808`）。部署完成后线上 `/Cycle/` 与 `/Cycle/workbench.html` 均 200，三视图 + tracking 状态双探针 PASS。
 上一轮 v0.86 主交付 `8f884f9` / CI `45634690307` success 为历史记录。
 

@@ -1,0 +1,70 @@
+{
+  "artifact": "theme_admission_log",
+  "artifact_version": "0.1",
+  "as_of": "2026-12-03",
+  "counts": {
+    "admitted": 1,
+    "considered": 2,
+    "rejected": 1,
+    "skipped": 0
+  },
+  "criteria_version": "THEME_POOL_LIFECYCLE_v0_2",
+  "decisions": [
+    {
+      "candidate_id": "CC-2026-CONSUMER-INFRA",
+      "criteria_result": {
+        "A1_mechanism_t1_ge_1": true,
+        "A2_theme_in_taxonomy": true,
+        "A3_not_duplicate": true,
+        "A4_directly_on_mechanism": true,
+        "A5_no_banned_word": true
+      },
+      "decided_by": "MACHINE",
+      "decision": "ADMITTED",
+      "reason": "A1–A5 全部满足 → 自动入池（THEME_FORMING/RESEARCHING/PROVISIONAL）",
+      "t1_dropped": [],
+      "t1_kept": [
+        {
+          "date": "2026-10-30",
+          "doc_class": "GUIDANCE",
+          "source_ref": "NDRC-2026-1508-CONSUMPTION",
+          "title": "关于加强消费基础设施建设 促进消费投资良性互动的指导意见（发改就业〔2026〕1508号）",
+          "title_sha256_16": "fdddb0cc8a9d942f",
+          "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202610/t20261030_1408459.html"
+        }
+      ]
+    },
+    {
+      "candidate_id": "CC-2026-MEASUREMENT-INFRA",
+      "criteria_result": {
+        "A1_mechanism_t1_ge_1": false,
+        "A2_theme_in_taxonomy": true,
+        "A3_not_duplicate": true,
+        "A4_directly_on_mechanism": true,
+        "A5_no_banned_word": true
+      },
+      "decided_by": "MACHINE",
+      "decision": "REJECTED",
+      "reason": "A1 未达：机制级 T1 去重后 0 条（原始引用 1 条）",
+      "t1_dropped": [
+        {
+          "doc_class": "NEWS",
+          "reason": "NOT_MECHANISM_DOC",
+          "source_ref": "MIIT-2026-11-23-MEASUREMENT"
+        }
+      ],
+      "t1_kept": []
+    }
+  ],
+  "limits": [
+    "本日志只记录 ADMIT；退出（RETIRE/DROP）不由本脚本产生，机器最高只到 RETIRE_PENDING，须人工批准。",
+    "入池不产生任何个股清单：无映射标 NO_MAPPED_SERIES，代表股只能来自 stage_review 显式点名。",
+    "PROVISIONAL ≠ VERIFIED：入池只表示立项待研究。"
+  ],
+  "pre_admission_snapshot": {
+    "path": "research/current/candidates_archive/pre_admission/current_candidates_2026-12-03_5ad372013355.json",
+    "sha256": "5ad3720133550a014a96a96696900f3b7915419f47c58d67b943d5472671f121"
+  },
+  "purpose": "主题池自动入池的机器判定留痕（A1–A5 逐条）；退出仍由人工批准",
+  "round_ref": "research_round_2026-12-03_v0_1.json"
+}

@@ -274,6 +274,13 @@ def build():
                     "as_of": as_of, "price_type": "raw（未复权，既有口径）",
                     "benchmark": "CSI300",
                     "horizons_trading_days": list(HORIZONS),
+                    # ★ v0.89：入池与行情映射解耦（设计 THEME_POOL_LIFECYCLE_v0_2 §3）。
+                    #   无代表股 → 显式 NO_MAPPED_SERIES，不是「数据为零」；
+                    #   代表股只能来自 stage_review 显式点名，机器不自动选股。
+                    "status": "MAPPED" if valid else "NO_MAPPED_SERIES",
+                    "unmapped_reason": (None if valid else
+                                        (c.get("board_mapping_reason")
+                                         or "无已声明的代表股（代表股须在 stage_review 显式点名）")),
                     "equal_weight": basket,
                     "decay_metrics": _decay_metrics(con, valid, bench, cal),
                     "note": "只是事实陈列；不参与阶段判定、不预测未来",
@@ -310,6 +317,9 @@ def build():
                                      if any(s["id"] == "REVIEW_STALE" for s in t["signals"])),
             "active": sum(1 for t in themes if t["tracking"]["state"] == "ACTIVE"),
             "retired": sum(1 for t in themes if t["tracking"]["state"] == "RETIRED"),
+            # ★ v0.89：无行情映射的主题数（入池与映射解耦后的显式口径）
+            "unmapped": sum(1 for t in themes
+                            if (t["market_layer"] or {}).get("status") == "NO_MAPPED_SERIES"),
         },
         "limits": [
             "★ 阶段是**产业机制阶段**（研究侧人工声明），不是行情状态；市场层不参与定档。",
@@ -338,8 +348,17 @@ def check():
     if cur["counts"]["declared_stocks"] != cur["counts"]["verified_stocks"]:
         errs.append("有标的未通过库内校验")
     for t in cur["themes"]:
+        ml = t["market_layer"] or {}
         if not t["reference_stocks"]:
-            errs.append("%s 缺关联标的声明" % t["candidate_id"])
+            # ★ v0.89：允许无映射，但必须显式声明原因，且**不得**据此判退出
+            if ml.get("status") != "NO_MAPPED_SERIES":
+                errs.append("%s 缺关联标的声明且未标 NO_MAPPED_SERIES" % t["candidate_id"])
+            elif not ml.get("unmapped_reason"):
+                errs.append("%s 无映射但未写原因" % t["candidate_id"])
+            if t["tracking"]["state"] == "RETIRED":
+                errs.append("%s 无行情映射却被判退出（C1/C2 不可算）" % t["candidate_id"])
+        elif ml.get("status") != "MAPPED":
+            errs.append("%s 有代表股却未标 MAPPED" % t["candidate_id"])
         if t["industry_phase"]["declared"] not in PHASE_LABEL:
             errs.append("%s 阶段不在枚举内" % t["candidate_id"])
         if t["industry_phase"]["market_excluded_from_phase"] is not True:
@@ -347,30 +366,33 @@ def check():
         for s in t["reference_stocks"]:
             if not s["verified"] or s["name"] != s["name_in_db"]:
                 errs.append("%s/%s 名称校验失败" % (t["candidate_id"], s["series_id"]))
-        # ★ 设计 THEME_POOL_LIFECYCLE_v0_1 §2：RETIRED 必须同时满足 C1+C2，
-        #   否则就是「没有证据就退出跟踪」。反向不强制（满足也可保持 ACTIVE，需人工确认）。
+        # ★ 设计 THEME_POOL_LIFECYCLE_v0_1 §2 / v0_2 §3：RETIRED 必须同时满足 C1+C2，
+        #   否则就是「没有证据就退出跟踪」。无映射（NO_MAPPED_SERIES）时 C1/C2 不可算，
+        #   已在上方单独判 FAIL，这里不重复报。
         dm = (t["market_layer"] or {}).get("decay_metrics") or {}
         tr = t.get("tracking") or {}
-        if tr.get("state") == "RETIRED":
+        if tr.get("state") == "RETIRED" and ml.get("status") == "MAPPED":
             if dm.get("peak_drawdown_pct") is None or dm["peak_drawdown_pct"] > -40.0:
                 errs.append("%s 标 RETIRED 但峰值回撤未达 C1(−40%%)" % t["candidate_id"])
             if dm.get("excess_60d_pp") is None or dm["excess_60d_pp"] > -15.0:
                 errs.append("%s 标 RETIRED 但 60 日超额未达 C2(−15pp)" % t["candidate_id"])
             if not tr.get("reviewed_at") or not tr.get("basis"):
                 errs.append("%s 标 RETIRED 但缺 tracking_review 依据" % t["candidate_id"])
-        elif tr.get("state") not in ("ACTIVE", None):
+        elif tr.get("state") not in ("ACTIVE", None, "RETIRED"):
             errs.append("%s 未知 tracking_state：%s" % (t["candidate_id"], tr.get("state")))
-        if (t["market_layer"] or {}).get("decay_metrics") is None:
+        if (t["market_layer"] or {}).get("decay_metrics") is None and \
+                ml.get("status") != "NO_MAPPED_SERIES":
             errs.append("%s 缺退潮指标" % t["candidate_id"])
     if cur["phase_governance"]["update_policy"]["auto_change_phase"] is not False:
         errs.append("阶段被允许自动改写（违反决策）")
     if errs:
         for x in errs: print("  FAIL", x)
         print("--check：%d 项 FAIL" % len(errs)); return 1
-    print("--check PASS · 主题 %d（ACTIVE %d / RETIRED %d）· 标的 %d/%d 已校验 · "
+    print("--check PASS · 主题 %d（ACTIVE %d / RETIRED %d / 无映射 %d）· 标的 %d/%d 已校验 · "
           "背离 %d · 待重评 %d · as_of %s"
           % (cur["counts"]["themes"], cur["counts"].get("active", 0),
-             cur["counts"].get("retired", 0), cur["counts"]["verified_stocks"],
+             cur["counts"].get("retired", 0), cur["counts"].get("unmapped", 0),
+             cur["counts"]["verified_stocks"],
              cur["counts"]["declared_stocks"], cur["counts"]["with_divergence"],
              cur["counts"]["with_stale_review"], cur["as_of"]))
     return 0

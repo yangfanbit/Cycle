@@ -267,6 +267,15 @@ jobs:
           python research/scripts/check_real_use_protocol_v0_1.py --check
           echo "::endgroup::"
 
+          # ★ v0.89：主题池「入池自动 / 退出人工」的治理不变量
+          #   （设计 docs/THEME_POOL_LIFECYCLE_v0_2.md）。
+          #   入池日志必须留机器判定（A1–A5 可重算）；current_candidates 里任何
+          #   RETIRED 必须带 approved_by/approved_at —— 机器不得自行关掉一个研究对象。
+          #   ★ 只读：不联网、不写 current_candidates。
+          echo "::group::admit_new_themes_v0_1 --check"
+          python research/scripts/admit_new_themes_v0_1.py --check
+          echo "::endgroup::"
+
           # ★ v0.84：历史冻结重放的口径与 PIT 不变量。CI 无 1.3GB history_scan.db
           #   → 行情复算显式 SKIP 并打印范围，形状/语义/三层口径/禁用措辞照常校验。
           # ★ v0.88：**冻结版重放（v0.1 / v0.2）不再在 CI 单独 --check**。
