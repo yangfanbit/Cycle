@@ -87,14 +87,20 @@ describe('v0.22 端到端：SA 列表 → 当前研究对象详情导航', () =>
     expect(lens, '结构类比视角应存在').not.toBeNull();
     expect(lens!.closest('details'), '结构类比视角不得被默认折叠').toBeNull();
 
-    // ② 恰好一个当前研究对象被就地展开，且**是该精确对象**
-    const openItems = [...document.querySelectorAll('.ccs-item.open')] as HTMLElement[];
-    expect(openItems.length).toBe(1);
-    expect(openItems[0].querySelector('.ccs-name')?.textContent ?? '').toContain(targetName);
+    // ② 落点是**该精确对象**：结构类比视角里的当前对象选择器已切到 targetId
+    //   ★ 2026-12-12 首屏改版（247aa7e）：CurrentTimeLens 删去了与「当前侧」重复的候选清单
+    //     （`.ccs-item` 行，整棵树里已不再渲染）与历史周期图，只保留「选择器 + 冻结 SA」。
+    //     因此「查看当前对象详情」的落点从「就地展开的 `.ccs-item.open` 行」变为
+    //     「选择器选中值 + 该对象的 SA 区块」——**交互语义不变**（定位到该精确对象），
+    //     变的是 DOM 契约；此处按新契约断言，不再断言已不存在的候选行。
+    const picker = document.getElementById('ctl-sa-object') as HTMLSelectElement | null;
+    expect(picker, '当前对象选择器应存在').not.toBeNull();
+    expect(picker!.value, '选择器应切到被点击的当前对象').toBe(targetId);
+    expect(picker!.selectedOptions[0]?.textContent ?? '').toContain(targetName);
 
     // ③ 并展开其结构对应详情（异步载入冻结 SA 解释）
     const saOk = await waitFor(() =>
-      openItems[0].querySelector('.sa-subject-name')?.textContent === targetName);
+      lens!.querySelector('.sa-subject-name')?.textContent === targetName);
     expect(saOk, '应定位到该当前对象的结构对应详情').toBe(true);
 
     await act(async () => { root.unmount(); });
