@@ -1,10 +1,12 @@
 /**
- * ThreeC 研究工作台（v0.77）—— 任务导向的**独立入口**，旧站 `/Cycle/` 退为只读档案。
+ * ThreeC 研究工作台（v0.77；2026-12-08 起定位为**辅助入口**）。
  *
- * ★★ 方向纠正：默认主入口是「前瞻排程」（push / 事前）—— 系统主动推出
- * 接下来值得关注的板块 / 概念窗口 + 双轨理由；原来的「我提问 → 历史对照」
- * 降级为**历史检索**标签，只在用户想深挖某个已筛出的方向时使用。
- * T 时刻冻结记录保留（改称对照记录），用于「研究增量」验收。
+ * ★★ 2026-12-08 产品定义裁决（A）：主产品 = 历史机会地图 / 时间轴 + 四视角
+ * （`/Cycle/index.html`）。本工作台只承载**当前侧**（前瞻排程 / 记录），
+ * 从主产品页头以「辅助入口」进入，不再自称主入口。
+ *
+ * 工作台内部仍保留既有分工：默认视图是「前瞻排程」（push / 事前），
+ * 「我提问 → 历史对照」为历史检索标签；T 时刻冻结记录保留，用于「研究增量」验收。
  *
  * ★★ 口径（`docs/EVALUATION_FRAMEWORK_v0_1.md` + `docs/FRONTIER_CADENCE_v0_1.md`）：
  *  · 有效性 = **研究增量**，不是 5/10/20 日板块超额；
@@ -13,11 +15,15 @@
  *  · 「值得关注」= 前置观察窗口 / 研究起点，**不是买卖点**。
  */
 import { useMemo, useState } from 'react';
-import raw from '@current/workbench_index_v0_1.json';
-import frontierRaw from '@current/frontier_board_v0_1.json';
-import calendarRaw from '@current/event_calendar_v0_1.json';
-import weeklyRaw from '@current/weekly_research_v0_1.json';
-import themeDiscoveryRaw from '@current/theme_discovery_v0_1.json';
+import {
+  workbenchIndex as raw,
+  frontierBoard as frontierRaw,
+  eventCalendar as calendarRaw,
+  weeklyResearch as weeklyRaw,
+  themeDiscovery as themeDiscoveryRaw,
+  loadWorkbenchEvalBasis,
+  loadPhaseDeclarationLog,
+} from '../data/artifacts';
 import type { DeclarationView, EvalDoc, IndexDoc, PosthocEval, RecordType, UseRecord, WorkbenchItem } from './types';
 import { FrontierView } from './FrontierView';
 import type { FrontierDoc, EventCalendar, ThemeDiscoveryDoc, WeeklyResearchDoc } from './FrontierView';
@@ -85,8 +91,8 @@ export function Workbench() {
     setEvalError(null);
     try {
       const [m, dm] = await Promise.all([
-        import('@current/workbench_eval_basis_v0_1.json'),
-        import('@current/phase_declaration_log_v0_1_view.json'),
+        loadWorkbenchEvalBasis(),
+        loadPhaseDeclarationLog(),
       ]);
       setEvalDoc((m as { default?: EvalDoc }).default ?? (m as unknown as EvalDoc));
       setDeclDoc((dm as { default?: DeclarationView }).default
@@ -148,8 +154,8 @@ export function Workbench() {
     <div className="wb">
       <header className="wb-head">
         <div>
-          <h1>ThreeC 研究工作台</h1>
-          <p className="wb-sub">前置观察窗口 · 双轨理由 · 证据可核</p>
+          <h1>ThreeC 研究工作台（辅助入口）</h1>
+          <p className="wb-sub">当前侧 · 前置观察窗口 · 双轨理由 · 证据可核</p>
         </div>
         <nav className="wb-nav">
           <button type="button" className={view === 'frontier' ? 'is-active' : ''}
@@ -163,7 +169,7 @@ export function Workbench() {
                   onClick={openEval} data-open-eval="1">内部评估视图</button>
           <button type="button" className={view === 'archive' ? 'is-active' : ''}
                   onClick={() => setView('archive')} data-open-archive="1">档案（待复核）</button>
-          <a href="./index.html" className="wb-archive-link">历史档案视图（旧站）↗</a>
+          <a href="./index.html" className="wb-archive-link">← 返回主产品（历史机会地图 / 时间轴）</a>
         </nav>
       </header>
 
@@ -268,7 +274,7 @@ export function Workbench() {
                     <p><strong>不确定性 {selected.uncertainty}</strong>：{selected.uncertainty_reason}</p>
                     <p><strong>原始来源</strong>：{selected.url ? (
                       <a href={selected.url} target="_blank" rel="noreferrer noopener">{selected.url}</a>
-                    ) : '内部结构化对象，无外部报道 URL；可在旧站「历史题材 / 事件」中查看对象详情。'}</p>
+                    ) : '内部结构化对象，无外部报道 URL；可在主产品「历史题材 / 事件」中查看对象详情。'}</p>
                     {selected.themes.length > 0 && (
                       <p><strong>主题标签</strong>：{selected.themes.join(' · ')}</p>
                     )}
@@ -382,9 +388,13 @@ export function Workbench() {
       )}
 
       <footer className="wb-foot">
-        前瞻排程 <code>frontier_board_v0_1.json</code>（{frontierDoc.items.length} 条）+
+        前瞻排程 <code>frontier_board_v0_2.json</code>（{frontierDoc.items.length} 条；机制链接 季节卡{' '}
+        {frontierDoc.mechanism_link_counts.seasonal_card_linked_items} / 当前对象{' '}
+        {frontierDoc.mechanism_link_counts.current_object_linked_items} / 合计{' '}
+        {frontierDoc.mechanism_link_counts.total_linked_items}）+
         日历 <code>event_calendar_v0_1.json</code>（{eventCalendar.entries.length} 条）
-        · 由既有产物确定性派生，<code>build_frontier_board_v0_1.py --check</code> 逐字段复算 ·
+        · 由既有产物确定性派生，<code>build_frontier_board_v0_2.py --check</code> 逐字段复算
+        （含输入版本与机制链接不变量） ·
         检索索引 <code>workbench_index_v0_1.json</code>（{doc.counts.total} 条，
         其中 {doc.counts.with_external_url} 条带原始 URL）·
         url 为 null 表示内部结构化对象，<strong>不编造外部来源</strong>。

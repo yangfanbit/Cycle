@@ -48,15 +48,6 @@ const fs = require('node:fs') as typeof import('node:fs');
 const path = require('node:path') as typeof import('node:path');
 const read = (rel: string) => fs.readFileSync(path.resolve(process.cwd(), rel), 'utf-8');
 
-/** 取渲染 HTML 中某一年份行的片段（用于断言「哪一年的条目被高亮」） */
-function rowHtml(html: string, year: number): string {
-  const marker = `class="ctl-year-label">${year}<`;
-  const start = html.indexOf(marker);
-  if (start < 0) return '';
-  const next = html.indexOf('ctl-year-label">', start + marker.length);
-  return next < 0 ? html.slice(start) : html.slice(start, next);
-}
-
 /* ================= 1. F-MED-6：Selection 身份分离 ================= */
 
 describe('1. F-MED-6：Selection 区分展示实例（entryId）与 Campaign（campaign_id）', () => {
@@ -71,7 +62,7 @@ describe('1. F-MED-6：Selection 区分展示实例（entryId）与 Campaign（c
     expect(isEntrySelected(null, 'C-2019-PHARMA-INNOV@2021')).toBe(false);
   });
 
-  it('CurrentTimeLens：选中 2021 条目 → 只有 2021 年份行高亮', () => {
+  it('CurrentTimeLens：不再渲染历史年份条目（重复视图已移出，只留对象选择器 + SA）', () => {
     const html = renderToStaticMarkup(
       <CurrentTimeLens
         dataSource={previewTimelineSource()}
@@ -80,25 +71,11 @@ describe('1. F-MED-6：Selection 区分展示实例（entryId）与 Campaign（c
         onSelect={() => {}}
       />,
     );
-    expect(rowHtml(html, 2021)).toContain('ctl-entry on');
-    expect(rowHtml(html, 2020)).not.toContain('ctl-entry on');
-    expect(rowHtml(html, 2022)).not.toContain('ctl-entry on');
-    // 全局只有一个高亮条目（跨年 Campaign 不再多行同时高亮）
-    expect((html.match(/ctl-entry on/g) ?? []).length).toBe(1);
-  });
-
-  it('CurrentTimeLens：选中 2022 条目 → 只有 2022 年份行高亮', () => {
-    const html = renderToStaticMarkup(
-      <CurrentTimeLens
-        dataSource={previewTimelineSource()}
-        today={TODAY}
-        selection={sel(PHARMA, `${PHARMA}@2022`)}
-        onSelect={() => {}}
-      />,
-    );
-    expect(rowHtml(html, 2022)).toContain('ctl-entry on');
-    expect(rowHtml(html, 2021)).not.toContain('ctl-entry on');
-    expect((html.match(/ctl-entry on/g) ?? []).length).toBe(1);
+    expect(html).toContain('id="ctl-sa-object"');
+    expect(html).not.toContain('ctl-year-label');
+    expect((html.match(/ctl-entry on/g) ?? []).length).toBe(0);
+    const app = read('src/App.tsx');
+    expect(app).toContain('campaignById.get(selection.id)');
   });
 
   it('只选 Campaign（无 timelineEntryId）→ 无条目高亮，但 Campaign Detail 仍按 campaign_id 解析', () => {
@@ -116,11 +93,13 @@ describe('1. F-MED-6：Selection 区分展示实例（entryId）与 Campaign（c
     expect(app).toContain('campaignById.get(selection.id)');
   });
 
-  it('三处视图的 entry 点击都回传 timelineEntryId；「查看完整历史案例」只回传 campaign_id', () => {
+  it('三处视图的 entry 身份不回退；结构类比视角不再自行渲染 entry', () => {
     const timeline = read('src/components/Timeline/Timeline.tsx');
     expect(timeline).toContain('timelineEntryId: entryId');
+    // 去掉重复列表后，结构类比视角只委托 SA（不再有 entry 行）
     const lens = read('src/components/CurrentTimeLens/CurrentTimeLens.tsx');
-    expect(lens).toContain('timelineEntryId: e.entryId');
+    expect(lens).toContain('StructuralAnalogySection');
+    expect(lens).not.toContain('timelineEntryId: e.entryId');
     // SamePeriodView 的 Level 2 按钮保持 Campaign 级语义（不分年份）
     const sp = read('src/components/SamePeriodView/SamePeriodView.tsx');
     expect(sp).toContain('onOpenFull(focus.campaign_id)');
@@ -302,9 +281,10 @@ describe('4. Current Time Lens v2：A / B / C 三层 + 诚实空态（NO LOOK-AH
     const html = renderToStaticMarkup(
       <CurrentTimeLens dataSource={previewTimelineSource()} today={TODAY} selection={null} onSelect={() => {}} />,
     );
-    expect(html).toContain('A股整体周期：Unknown');
-    // 严禁出现大盘涨跌 / 牛熊结论 —— 出现时只能是**否定性限定**（项目既有约定）
-    expect(html).toContain('因此不判断「牛市 / 熊市 / 风险偏好」');
+    expect(html).toContain('结构类比');
+    // 旧 A 层（A股整体环境）已从结构类比视角移出；数据层的诚实判定仍由 v2.layerA 守住
+    expect(html).not.toContain('A股整体周期：Unknown');
+    // 严禁出现大盘涨跌 / 牛熊结论
     expect(html).not.toContain('处于牛市');
     expect(html).not.toContain('处于熊市');
     expect(html).not.toContain('推荐');
@@ -329,10 +309,11 @@ describe('4. Current Time Lens v2：A / B / C 三层 + 诚实空态（NO LOOK-AH
     const html = renderToStaticMarkup(
       <CurrentTimeLens dataSource={previewTimelineSource()} today={TODAY} selection={null} onSelect={() => {}} />,
     );
-    expect(html).toContain('暂无 2026');
-    expect(html).toContain('历史参考，不是当前状态');
-    expect(html).toContain('B · 当前 Theme / Theme Cycle');
-    expect(html).toContain('C · Research Attention');
+    expect(html).toContain('结构类比');
+    expect(html).toContain('当前研究对象（7 个）');
+    // 旧 B / C 层列表已移出本视角（避免与「历史机会地图」「日历同期」重复）
+    expect(html).not.toContain('B · 当前 Theme / Theme Cycle');
+    expect(html).not.toContain('C · Research Attention');
   });
 
   it('数据源确实覆盖当前年份时，Layer B 切换为非空态（分支可验证）', () => {

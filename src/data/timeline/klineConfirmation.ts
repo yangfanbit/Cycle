@@ -39,8 +39,10 @@
  * 无副作用、无 IO、无网络。
  */
 
-import confirmationJson from '@observation/kline_confirmation_v0_2.json';
-import exportJson from '@exports/timeline_export_v1.json';
+import {
+  klineConfirmation as confirmationJson,
+  timelineExportV1 as exportJson,
+} from '../artifacts';
 
 /** 证实状态（封闭集合） */
 export type KlineConfirmationStatus =

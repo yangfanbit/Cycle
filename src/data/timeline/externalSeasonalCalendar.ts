@@ -21,7 +21,7 @@
  * - 无映射时**直接展示 `UNMAPPED`**，不隐藏空白、不自动补结论。
  */
 // ★ v0.25：升到 v0_2（25 项逐项核验；v0_1 逐字节保留）
-import calendarRaw from '@current/external_seasonal_calendar_v0_2.json';
+import { externalSeasonalCalendar as calendarRaw } from '../artifacts';
 
 /* ------------------------------------------------------------------ 类型 */
 

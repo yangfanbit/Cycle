@@ -66,54 +66,25 @@ describe('snapshotAdapter · 索引与门禁', () => {
     );
   });
 
-  it('★★ P0 回指解析：候选明细能解析出来，且「名字像的不像、跨主题的才像」', async () => {
+  /**
+   * ★★ 2026-12-10：产品 SA 消费点已切到 v0_14，而仓库里唯一的 CANONICAL 快照
+   *   （MS-2026-10-13-01）仍绑定 `artifact_version = "0.13"`。
+   *   按门禁契约，读取方**不得**把 v0_14 的细节静默合并进 v0.13 快照 →
+   *   正确结果是「诚实未解析」，而不是显示可能对不上的明细。
+   *
+   *   「版本匹配 → 正常合并」由 `snapshotVersionGate.test.ts` 用 0.14 夹具覆盖。
+   */
+  it('★★ 真实 CANONICAL 快照绑定 v0.13，产品消费 v0.14 → 门禁拒绝合并（诚实未解析）', async () => {
     const v = await loadCurrentSnapshot(true);
-    const bci = v.detailsByObject.find((d) => d.objectId === 'CC-2026-BCI-MEDTECH');
-    expect(bci, '真实快照里应有该对象').toBeDefined();
-    expect(bci!.resolved).toBe(true);
-    expect(bci!.details).toHaveLength(89);
-
-    // 唯一的结构支持来自**跨大主题**的智能驾驶
-    const supported = bci!.details.filter((d) => d.status === 'STRUCTURAL_SUPPORTED');
-    expect(supported).toHaveLength(1);
-    expect(supported[0].historicalCycleId).toBe('C-2023-AD');
-    expect(supported[0].themeRelation).toBe('CROSS_MACRO_THEME');
-    expect(supported[0].whySimilar.length).toBeGreaterThan(0);
-    expect(supported[0].dimensions).toHaveLength(4);
-
-    // ★ 同大主题的创新药反而只是「仅主题相同」—— 这是 ThreeC 的立身之论
-    const pharma = bci!.details.find((d) => d.historicalCycleId === 'C-2019-PHARMA-INNOV');
-    expect(pharma?.status).toBe('THEME_ONLY');
-    expect(pharma?.themeRelation).toBe('SAME_MACRO_THEME');
-  });
-
-  it('★★ 对应的特异性：同一历史对象被多个方向命中时如实报出（真实数据）', async () => {
-    const v = await loadCurrentSnapshot(true);
-    const bci = v.detailsByObject.find((d) => d.objectId === 'CC-2026-BCI-MEDTECH')!;
-    const sup = bci.details.find((d) => d.status === 'STRUCTURAL_SUPPORTED')!;
-    expect(sup.historicalCycleId).toBe('C-2023-AD');
-    // ★ 实测：C-2023-AD 同时是另外几个方向的结构支持 —— 必须报出来
-    expect(sup.alsoSupportedBy.length).toBeGreaterThanOrEqual(1);
-    expect(sup.alsoSupportedBy).not.toContain('CC-2026-BCI-MEDTECH'); // 不含自身
-    // 计数与全量一致：该历史对象在全部对象中的 STRUCTURAL_SUPPORTED 次数 − 1
-    const total = v.detailsByObject.filter((d) =>
-      d.details.some((x) => x.historicalCycleId === 'C-2023-AD' && x.status === 'STRUCTURAL_SUPPORTED'),
-    ).length;
-    expect(sup.alsoSupportedBy.length).toBe(total - 1);
-    // 非 SUPPORTED 的条目不应带该提示（避免把弱对应说成强对应）
-    for (const d of bci.details) {
-      if (d.status !== 'STRUCTURAL_SUPPORTED') expect(d.alsoSupportedBy).toEqual([]);
-    }
-  });
-
-  it('回指解析只合并、不重算：状态与快照里的计数一致', async () => {
-    const v = await loadCurrentSnapshot(true);
-    const snapCount = new Map<string, number>();
-    for (const c of v.snapshot!.historical_candidates) {
-      snapCount.set(c.current_object_id, (snapCount.get(c.current_object_id) ?? 0) + 1);
-    }
+    expect(v.detailsByObject).toHaveLength(6);
     for (const d of v.detailsByObject) {
-      expect(d.details.length).toBe(snapCount.get(d.objectId) ?? 0);
+      expect(d.resolved, `${d.objectId}：v0.13 快照不得与 v0.14 细节混版`).toBe(false);
+      // ★ A-6a：不是含糊的「未解析」，而是显式的「快照陈旧」，并带两个版本号。
+      expect(d.resolutionState).toBe('SNAPSHOT_STALE');
+      expect(d.snapshotArtifactVersion).toBe('0.13');
+      expect(d.currentArtifactVersion).toBe('0.14');
+      expect(d.details).toHaveLength(0);
+      expect(d.profile).toBeNull();
     }
   });
 

@@ -1,4 +1,4 @@
-import indexJson from '@market/index.json';
+import { marketSnapshotIndex as indexJson } from '../artifacts';
 import { diffSnapshots } from './snapshotDiff';
 import type { MarketSnapshot, SnapshotDiff } from './types';
 import {
@@ -96,10 +96,25 @@ export interface CandidateDetail {
   alsoSupportedBy: string[];
 }
 
+/**
+ * 明细解析状态（A-6a 第三态）。
+ * - `RESOLVED`       版本一致，已合并；
+ * - `UNRESOLVED`     载入失败 / 缺版本字段 / 规则集不一致 —— 诚实空态；
+ * - `SNAPSHOT_STALE` **快照签约版本 ≠ 当前产品消费版本** —— 不是「未解析」，
+ *   而是「快照已陈旧」，必须显式告诉用户签的是哪一版、现行是哪一版。
+ */
+export type ObjectResolutionState = 'RESOLVED' | 'UNRESOLVED' | 'SNAPSHOT_STALE';
+
 /** 按对象聚合的候选明细；`resolved=false` 表示 SA 数据未能载入（诚实空态，不是「无对应」） */
 export interface ObjectCandidateDetails {
   objectId: string;
   resolved: boolean;
+  /** 为什么没有/有明细；旧夹具可省略（按 UNRESOLVED 处理） */
+  resolutionState?: ObjectResolutionState;
+  /** 仅 `SNAPSHOT_STALE`：快照签约的 artifact 版本 */
+  snapshotArtifactVersion?: string;
+  /** 仅 `SNAPSHOT_STALE`：当前产品消费的 artifact 版本 */
+  currentArtifactVersion?: string;
   details: CandidateDetail[];
   /** ★ 该对象的「当前结构画像」（来自冻结 SA）—— 含 `structuralGaps`，即「还缺什么」 */
   profile: {
@@ -157,10 +172,15 @@ const DIMENSION_ORDER: { key: DimensionKey; viewKey: string }[] = [
  * 不一致时**不合并**（宁可显示「未解析」，也不显示可能对不上的细节）。
  */
 async function resolveDetails(snapshot: MarketSnapshot): Promise<ObjectCandidateDetails[]> {
-  const fallback = () =>
+  const fallback = (
+    resolutionState: ObjectResolutionState = 'UNRESOLVED',
+    extra: { snapshotArtifactVersion?: string; currentArtifactVersion?: string } = {},
+  ): ObjectCandidateDetails[] =>
     (snapshot.research_objects ?? []).map((o) => ({
       objectId: o.object_id,
       resolved: false,
+      resolutionState,
+      ...extra,
       details: [] as CandidateDetail[],
       profile: null,
     }));
@@ -209,14 +229,26 @@ async function resolveDetails(snapshot: MarketSnapshot): Promise<ObjectCandidate
       return fallback();
     }
     if (ds.artifactVersion !== expectedArtifact) {
-      // ★ 快照与细节的 **artifact 版本**不一致 → 拒绝合并（同一原则：宁可「未解析」，
-      //   也不把两个不同版本的产物拼在一起 —— 那会让使用者看到**混合的**结构对应）。
-      return fallback();
+      // ★ 快照与细节的 **artifact 版本**不一致 → 拒绝合并（同一原则：不把两个不同版本的
+      //   产物拼在一起）。★ A-6a：这**不是**普通的「未解析」，而是**快照陈旧** ——
+      //   必须把「签约版本 → 现行版本」显式说出来，否则用户只会看到一句含糊的空态。
+      return fallback('SNAPSHOT_STALE', {
+        snapshotArtifactVersion: expectedArtifact,
+        currentArtifactVersion: ds.artifactVersion,
+      });
     }
 
     const rows = (snapshot.research_objects ?? []).map((o) => {
       const cand = structuralAnalogyForCandidate(ds, o.object_id);
-      if (!cand) return { objectId: o.object_id, resolved: false, details: [], profile: null };
+      if (!cand) {
+        return {
+          objectId: o.object_id,
+          resolved: false,
+          resolutionState: 'UNRESOLVED' as const,
+          details: [],
+          profile: null,
+        };
+      }
       const details: CandidateDetail[] = cand.explanations.map((e) => {
         const tr = e.themeRelation?.value ?? null;
         return {
@@ -250,7 +282,13 @@ async function resolveDetails(snapshot: MarketSnapshot): Promise<ObjectCandidate
             structuralGaps: p.structuralGaps ?? [],
           }
         : null;
-      return { objectId: o.object_id, resolved: true, details, profile };
+      return {
+        objectId: o.object_id,
+        resolved: true,
+        resolutionState: 'RESOLVED' as const,
+        details,
+        profile,
+      };
     });
     // ★ 跨候选计数：某历史对象在哪些**其他**当前对象上也是 STRUCTURAL_SUPPORTED。
     //   只统计 STRUCTURAL_SUPPORTED（这是「结构支持」；PARTIAL 不参与，避免把弱对应说成强对应）。

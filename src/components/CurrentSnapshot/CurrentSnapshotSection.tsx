@@ -98,6 +98,17 @@ function CandidateList({
 }) {
   if (!details) return null;
   if (!details.resolved) {
+    // ★ A-6a：版本不一致不是「未解析」，而是「快照陈旧」——必须说清签的是哪一版、现行是哪一版。
+    if (details.resolutionState === 'SNAPSHOT_STALE') {
+      return (
+        <p className="cs-dim cs-cand-unresolved">
+          结构解释<strong>未合并</strong>：快照签约于{' '}
+          <strong>SA v{details.snapshotArtifactVersion ?? '未知'}</strong>，现行产品消费{' '}
+          <strong>SA v{details.currentArtifactVersion ?? '未知'}</strong> —— 版本不一致。
+          此处不显示可能对不上的细节。<strong>这不等于「没有对应」。</strong>
+        </p>
+      );
+    }
     return (
       <p className="cs-dim cs-cand-unresolved">
         结构解释<strong>未解析</strong>（SA artifact 与快照的规则版本不一致，或尚未载入）——

@@ -17,14 +17,27 @@
  */
 import { useMemo, useState } from 'react';
 import { RichText } from '../components/RichText';
+import { loadBenchmarkParallel } from '../data/artifacts';
+
+/** v0_2 机制链接：一条 item 在每个 scope 下最多一条，依据写入产物、不在这里重算。 */
+export interface MechanismLink {
+  scope: 'SEASONAL_CARD_SERIES_MATCH' | 'CURRENT_OBJECT_EVENT_EVIDENCE_MATCH';
+  item_match_method: string;
+  board_name: string; board_series: string;
+  board_mapping_source?: string;
+  event_id: string; event_date: string; event_title: string;
+  event_url: string;
+  caveat: string;
+  join_basis?: string;
+  confidence: { grade: string; is_probability: boolean; basis: string };
+}
 
 export interface FrontierItem {
   id: string; track: string; group: string; order: number; attention_label: string;
   title: string; subtitle?: string | null; kind?: string; time_position?: string;
   window_hint?: string; why_now?: string | null;
   statistical_reason?: Record<string, unknown> | null;
-  mechanism_reason?: { kind: string; relation: string; board_series: string;
-    event_id: string; event_date: string; title: string; url: string; caveat: string } | null;
+  mechanism_links: MechanismLink[];
   trigger_type?: string | null; watch_next?: string | null; invalidate_if?: string | null;
   gap?: string | null; evidence_ref?: Record<string, unknown> | null;
   source_artifacts?: string[];
@@ -65,9 +78,22 @@ export interface ThemeMarketRow {
 }
 export interface FrontierDoc {
   artifact: string; artifact_version: string; purpose: string;
+  supersedes?: string;
+  delta_from_v0_1?: string[];
   tracks: { statistical: { as_of: string; cadence: string; source: string; note: string };
             mechanism: { as_of: string; cadence: string; source: string[];
                          note: string; feed_window: [string, string] } };
+  /** v0_2：机制链接按 scope 拆分，total = 两个子计数之和，范围写进字段名。 */
+  mechanism_link_counts: {
+    unit: string;
+    seasonal_card_linked_items: number;
+    current_object_linked_items: number;
+    total_linked_items: number;
+    total_linked_items_includes: string[];
+  };
+  mechanism_link_policy: Record<string, unknown>;
+  calendar_layer: { artifact: string; unchanged_from_v0_1: boolean; as_of: string;
+                    entries: number; hypotheses: string[]; known_gaps: string[]; note: string };
   group_rule: { order: string[]; meaning: string;
                 attention_label_rule: Record<string, string> };
   selection_rule: { hard_gate: string; sort_keys: string[]; month_quota: null | number;
@@ -308,7 +334,7 @@ function PriceCalibration() {
     if (!e.currentTarget.open || state !== 'IDLE') return;
     setState('LOADING');
     try {
-      const m = await import('@current/benchmark_parallel_v0_1.json');
+      const m = await loadBenchmarkParallel();
       setD((m as { default?: PriceDoc }).default ?? (m as unknown as PriceDoc));
       setState('LOADED');
     } catch {
@@ -397,13 +423,21 @@ function FrontierRow({ x, rank, rankReason, onRecord }: {
         </div>
         <div className="fb-reason" data-reason="MECHANISM">
           <span className="fb-reason-tag">机制理由（周更轨）</span>
-          {x.mechanism_reason ? (
-            <p>
-              <a href={x.mechanism_reason.url} target="_blank" rel="noreferrer noopener">
-                {x.mechanism_reason.title}
-              </a>
-              （{x.mechanism_reason.event_date} · 序列 {x.mechanism_reason.board_series} 精确匹配）
-            </p>
+          {x.mechanism_links.length > 0 ? (
+            <ul className="fb-mech-links">
+              {x.mechanism_links.map((m) => (
+                <li key={`${m.scope}-${m.event_id}`} data-mech-scope={m.scope}>
+                  <a href={m.event_url} target="_blank" rel="noreferrer noopener">
+                    {m.event_title}
+                  </a>
+                  （{m.event_date} · {m.board_name} <code>{m.board_series}</code> ·{' '}
+                  {m.scope === 'CURRENT_OBJECT_EVENT_EVIDENCE_MATCH'
+                    ? '对象证据 URL 与已发布事件逐字符相等'
+                    : '季节卡序列与已链接板块精确相等'}）
+                  <span className="fb-caveat"> —— {m.caveat}</span>
+                </li>
+              ))}
+            </ul>
           ) : (
             <p>本期机制轨<strong>无可核关联</strong> —— 不给统计卡硬贴理由。</p>
           )}

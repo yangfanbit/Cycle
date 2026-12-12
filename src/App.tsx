@@ -9,6 +9,8 @@ import { CurrentCandidatesSection } from './components/Candidates/CurrentCandida
 // ★ v0.66：自动发现的新题材线索（公开政策事件 → 板块关联 → 行情核验），与人工主题 / 季节窗口 / 专项假设分开
 import { NewThemeRadarSection } from './components/NewThemeRadar/NewThemeRadarSection';
 import { CurrentTimeLens } from './components/CurrentTimeLens/CurrentTimeLens';
+import { FirstScreen } from './components/FirstScreen/FirstScreen';
+import { positionBandOf } from './data/timeline/firstScreen';
 import { HistoricalPanorama } from './components/HistoricalPanorama/HistoricalPanorama';
 import {
   HistoricalThemeMaps,
@@ -192,6 +194,11 @@ export default function App() {
   );
   const mapSummary = useMemo(() => seasonalMapSummary(mapRows), [mapRows]);
   /**
+   * ★★ 2026-12-12 首屏改版（方案 B）：位置带只算一次，**与地图共用同一份 mapRows**。
+   * 位置带上的「本月在窗主题」与地图页头的计数因此不可能出现两个数。
+   */
+  const positionBand = useMemo(() => positionBandOf(mapRows, today), [mapRows, today]);
+  /**
    * ★ v0.10：首页「历史题材地图」当前题材。
    * 由外部雷达的「在历史题材地图中查看」联动 —— 点一下即选中并滚到该区块。
    */
@@ -260,10 +267,10 @@ export default function App() {
 
   /**
    * ★ 接通（ThreeC 1.2 · P0 最后一块）：从「本期研究快照」的研究对象
-   * 跳到它的**结构对应详情**（Current Time Lens 里的冻结 SA 区块）。
+   * 跳到它的**结构对应详情**（Structural Analogy 视角里的冻结 SA 区块）。
    *
    * 做法：设置 focusCandidateId（由 CurrentTimeLens 透传给候选区块就地展开），
-   * 并展开承载它的原生 `<details>` 后滚过去。
+   * 并滚到结构类比视角。该视角自 2026-12-08 起常驻展开，不再需要打开 `<details>`。
    * 只做导航，**不做任何判定**。
    */
   const [focusCandidateId, setFocusCandidateId] = useState<string | null>(null);
@@ -271,12 +278,9 @@ export default function App() {
     setFocusCandidateId(objectId);
     // SSR / 无 DOM 环境 → 只改状态，不假装滚动了
     if (typeof document === 'undefined') return;
-    const el = document.getElementById('drill-current-time-lens') as HTMLDetailsElement | null;
-    if (el) {
-      el.open = true;
-      if (typeof el.scrollIntoView === 'function') {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    const el = document.getElementById('view-analogy');
+    if (el && typeof el.scrollIntoView === 'function') {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, []);
 
@@ -334,18 +338,25 @@ export default function App() {
   return (
     <>
       <header className="app-header">
-        {/* ★★ v0.74：旧站退为**只读历史档案视图**。主入口改为独立的研究工作台，
-            这里只加一个非侵入链接与定位说明，不改动旧站任何既有内容与数据。 */}
-        <p className="app-archive-banner" data-archive-banner="1">
-          本页为<strong>历史档案视图</strong>（只读，保留 v0.66–v0.73 的全部历史能力）。
-          日常研究请使用 <a href="./workbench.html">ThreeC 研究工作台 ↗</a>
-          （提问 → 证据 → T 时刻冻结；有效性按<strong>研究增量</strong>评估，不按行情超额）。
+        {/* ★★ 2026-12-08 产品定义裁决（A）：本页 = 主产品。
+            历史机会地图 / 时间轴 + 四视角是主路径；研究工作台只承载当前侧，降为辅助入口。 */}
+        <h1 className="app-title">A股历史机会时间轴</h1>
+        <p className="app-subtitle">
+          历史机会地图 / 时间轴为主视图：今天的位置 → 历史同期 → 生命周期 → 结构类比
         </p>
-        <h1 className="app-title">A股机会时间轴</h1>
-        <p className="app-subtitle">一年中历史上哪些时间窗口反复出现过什么类型的题材炒作</p>
         <div className="app-today">
           <span className="today-chip">Today {today}</span>
         </div>
+        <nav className="app-viewnav" aria-label="核心视角">
+          <a href="#view-timeline">① 时间轴 Timeline</a>
+          <a href="#view-calendar">② 历史同期 Calendar Lens</a>
+          <a href="#view-lifecycle">③ 生命周期 Lifecycle Lens</a>
+          <a href="#view-analogy">④ 结构类比 Structural Analogy</a>
+          <a href="#view-map">历史机会地图</a>
+          <a className="app-aux-link" href="./workbench.html">
+            辅助入口：研究工作台（当前侧前瞻排程）↗
+          </a>
+        </nav>
         {/* ★ 当前市场状态（ThreeC 1.2 · 只读描述性产物）
             ★★ 放在**全局位置**、**不与任何历史行情并列** ——
                把「某段历史的启动前」与「现在」摆在同一张卡片里，等于替使用者摆好「像不像」的题面。 */}
@@ -353,9 +364,91 @@ export default function App() {
       </header>
 
       <main className="app-main">
-        {/* ★ 第一视觉（Product 1.1 第二轮）：历史季节性机会地图。
-            纵轴 = 大主题（一主题一行），横轴 = 1–12 月，条形 = 历史主要炒作在年内的窗口。
-            首页是「地图」，不是「历史数据库」——逐条对象明细一律走下面的钻取入口。 */}
+        {/* ═════════ 首屏（2026-12-12 · 方案 B）：位置带 + 结论卡 ═════════
+            ★ 改版前实测：整页 19.24 屏、首屏 0 个对象 0 条结论。
+            ★ 本层只做两件事：回答「今天在哪」与「现在能看什么」；
+              四视角与历史机会地图仍在其下常驻，语义不变。
+            ★ 结论卡只列当前研究对象（AGENTS.md §5.2），历史对象只出现在推导链里。 */}
+        <FirstScreen band={positionBand} campaignsById={researchCampaignsById} />
+
+        {/* ═════════ 四视角 · 主产品路径（常驻展开，不折叠） ═════════
+            ★★ 2026-12-08 产品定义裁决（A）：历史机会地图 / 时间轴 + 四视角 = 主产品。
+               Timeline 为第一视觉；Calendar Lens · Lifecycle Lens · Structural Analogy
+               均为主视图，不再收进「历史档案 / 钻取区」。
+            ★ 各视角内部语义不变（AGENTS.md §5 / §5.1），此处只调入口与信息架构。 */}
+        <CoreView
+          id="view-timeline"
+          title="历史时间轴（Timeline）"
+          note={`${year} 年 · 第一视觉 · 规律窗口 / 冲突 / Peak Window`}
+        >
+          <div className="drill-yearbar">
+            <YearSwitch year={year} setYear={setYear} availableYears={availableYears} />
+          </div>
+          <Timeline
+            year={year}
+            today={today}
+            selection={selection}
+            onSelect={setSelection}
+            campaigns={yearData.campaigns}
+            researchEvents={yearData.researchEvents}
+            sourceKind={dataSource.kind}
+          />
+        </CoreView>
+
+        <CoreView
+          id="view-calendar"
+          title="历史同期（Calendar Lens）"
+          note="日历同期 · 主题级 · 不是统计模型 / 不是预测"
+          demoted
+        >
+          <SamePeriodView
+            dataSource={dataSource}
+            today={today}
+            selection={selection}
+            onSelect={setSelection}
+          />
+        </CoreView>
+
+        <CoreView
+          id="view-lifecycle"
+          title="生命周期（Lifecycle Lens）"
+          note="生命周期相似检索 · 研究结构相似度 · 不是概率"
+          demoted
+        >
+          <HistoricalSimilarPhase
+            dataSource={dataSource}
+            selection={selection}
+            onSelect={setSelection}
+          />
+        </CoreView>
+
+        <CoreView
+          id="view-analogy"
+          title="结构类比（Structural Analogy）"
+          note="冻结 SA 解释 · 当前 → 历史 · 唯一结构对应入口"
+          demoted
+        >
+          <CurrentTimeLens
+            dataSource={dataSource}
+            today={today}
+            selection={selection}
+            onSelect={setSelection}
+            onOpenHistoricalCase={(sel, ctx) => {
+              setAnalogyContext(ctx);
+              setSelection(sel);
+            }}
+            currentCandidates={currentCandidates}
+            focusCandidateId={focusCandidateId}
+          />
+        </CoreView>
+
+        {/* ★★ 历史机会地图（季节性窗口 / 历史题材·事件）—— 主产品的组成部分，
+            紧接四视角之后；第一视觉已改为 Timeline。 */}
+        <section className="core-view" id="view-map" data-primary-view="map" aria-label="历史机会地图">
+          <div className="core-view-head">
+            <h2 className="core-view-title">历史机会地图</h2>
+            <span className="core-view-note">季节性窗口 · 历史题材 / 事件 · 按主题聚合</span>
+          </div>
         {/* ★★ B. 历史机会地图（标签切换：年内窗口 / 历史题材·事件） */}
         <div className="hm-tabs" role="tablist" aria-label="历史机会地图视图">
           <button type="button" role="tab" aria-selected={mapTab === 'seasonal'}
@@ -379,6 +472,7 @@ export default function App() {
             onOpenTheme={setOpenTheme}
             granularity={granularity}
             onGranularity={changeGranularity}
+            monthThemeCount={positionBand.monthThemeCount}
           />
         )}
 
@@ -418,14 +512,48 @@ export default function App() {
           />
         )}
         </div>
+        </section>
 
-        {/* ★★ 第二主模块：统一当前候选前瞻（v0.38） */}
-        {!verifiedMode && <CurrentCandidatesSection />}
+        {/* ★★ 2026-12-12 方案 B：新题材线索从「当前侧」拆出，成为独立「线索池」，默认折叠。
+            它回答「外部公开事件里有没有还没进研究的新线索」，与当前研究对象是**两类东西**；
+            实测 34 条事件占 6587px（改版前 38% 页高），不折叠就会把主路径挤到 10 屏之后。 */}
+        {!verifiedMode && (
+          <details className="lead-pool" id="lead-pool" data-lead-pool="1">
+            <summary className="lead-pool-summary">
+              线索池：自动发现的新题材线索（外部公开事件 · 默认折叠）
+            </summary>
+            <NewThemeRadarSection />
+          </details>
+        )}
 
-        {/* ★★ v0.66：自动发现的新题材线索（独立入口）——
-            来源 = 公开政策事件；与「人工当前主题 / 月度收益模式 / 专项假设」三类**分开呈现**。
-            覆盖有限（单一发布机构、两个栏目），在组件内就地写明。 */}
-        {!verifiedMode && <NewThemeRadarSection />}
+        {/* ★★ 当前侧（钻取）—— 2026-12-12 方案 B：
+            它不再是独立大区块（改版前占 51% 页高 / 71% 文本），改为**默认折叠的钻取项**；
+            内容一项不删：方向查询 / 当前候选账本 / 模式发现 / 外部线索 / 外部雷达 / 覆盖边界。 */}
+        <details className="aux-drill" id="current-aux" data-current-aux-drill="1">
+          <summary className="aux-drill-summary">
+            <span className="aux-drill-title">当前侧（钻取）</span>
+            <span className="aux-drill-note">
+              当前候选账本 · 方向查询 · 模式发现 · 外部线索 · 覆盖边界（默认折叠）
+            </span>
+          </summary>
+
+          {/* ★★ 方向查询（ThreeC 1.2 · Usage-Driven）：**唯一的用户驱动入口**。
+              两次真实使用测试暴露：全库只有 5 个当前对象、历史有 52 个 Campaign，
+              用户关心的方向大概率不在这 5 个里 —— 因此必须先让用户能自己问。
+              语义边界：这是**查找**，不是结构对应（命中主题名 ≠ Structural Correspondence）。 */}
+          {!verifiedMode && (
+            <div id={DIRECTION_LOOKUP_ID}>
+              <DirectionLookupSection
+                source={dataSource}
+                dataset={currentCandidates}
+                onOpenHistoricalCase={(id) => setSelection({ kind: 'campaign', id })}
+                seed={draftSeed}
+              />
+            </div>
+          )}
+
+          {/* ★★ 第二主模块：统一当前候选前瞻（v0.38） */}
+          {!verifiedMode && <CurrentCandidatesSection />}
 
         {/* ★★ 第三模块：模式发现与验证（默认收起，不抢首屏） */}
         <details className="fwd-mode-block" data-mode-block="1">
@@ -497,6 +625,7 @@ export default function App() {
             </span>
           </p>
         )}
+        </details>
 
         {/* ★★ 当前观察台（ThreeC 1.2 · Usage-Driven）
             用户要的是「**在当下这个时间点，一屏看到该看什么**」，而不是逐条点开对照。
@@ -515,28 +644,13 @@ export default function App() {
           </div>
         )}
 
-        {/* ───────── 钻取区：首页不铺开数据库级内容，但能力全部保留 ─────────
-            逐年 Panorama / 单年 Timeline / Current Time Lens / Historical Similar Phase /
-            Calendar Lens / 数据来源 一律改为**默认收起的钻取入口**，不删除、不弱化。 */}
-        <section className="drill-block" aria-label="研究明细与导航（钻取入口）">
+        {/* ───────── 附加明细（默认收起）：不承载四视角 ─────────
+            四视角与历史机会地图均在上方常驻展开；此处只放附加明细：
+            本期研究快照 / 逐年 Panorama / 全部主题索引 / 数据来源。 */}
+        <section className="drill-block" aria-label="附加研究明细（默认收起）">
           <p className="drill-hint">
-            以下为研究明细与导航入口，默认收起 —— 首页只保留上面的季节性地图；点开即用，能力不变。
+            以下为附加明细与数据来源，默认收起；四视角与历史机会地图均在上方常驻展开，点开即用。
           </p>
-
-          {/* ★★ 方向查询（ThreeC 1.2 · Usage-Driven）：**唯一的用户驱动入口**。
-              两次真实使用测试暴露：全库只有 5 个当前对象、历史有 52 个 Campaign，
-              用户关心的方向大概率不在这 5 个里 —— 因此必须先让用户能自己问。
-              语义边界：这是**查找**，不是结构对应（命中主题名 ≠ Structural Correspondence）。 */}
-          {!verifiedMode && (
-            <div id={DIRECTION_LOOKUP_ID}>
-              <DirectionLookupSection
-                source={dataSource}
-                dataset={currentCandidates}
-                onOpenHistoricalCase={(id) => setSelection({ kind: 'campaign', id })}
-                seed={draftSeed}
-              />
-            </div>
-          )}
 
           {/* ⓪ 本期研究快照（Phase 1.3）：月度节奏下用户最关心「跟上期比变了什么」，
               因此放在钻取区第一位。默认只展示 CANONICAL；?snapshot=draft 可预览未签发内容。 */}
@@ -575,63 +689,7 @@ export default function App() {
             </DrillSection>
           )}
 
-          <DrillSection title="单年明细 Timeline" note={`${year} 年 · 规律窗口 / 冲突 / Peak Window`}>
-            <div className="drill-yearbar">
-              <YearSwitch year={year} setYear={setYear} availableYears={availableYears} />
-            </div>
-            <Timeline
-              year={year}
-              today={today}
-              selection={selection}
-              onSelect={setSelection}
-              campaigns={yearData.campaigns}
-              researchEvents={yearData.researchEvents}
-              sourceKind={dataSource.kind}
-            />
-          </DrillSection>
-
-          {/* ② 当前时间研究导航：A. A股整体环境 / B. 当前 Theme · Theme Cycle / C. Research Attention。
-              与 Timeline 共用 selection（entryId 定位展示实例，campaign_id 打开完整案例）。 */}
-          <DrillSection
-            title="当前时间研究导航（Current Time Lens）"
-            note="A股整体环境 / Theme Cycle / Research Attention"
-            id="drill-current-time-lens"
-          >
-            <CurrentTimeLens
-              dataSource={dataSource}
-              today={today}
-              selection={selection}
-              onSelect={setSelection}
-              onOpenHistoricalCase={(sel, ctx) => {
-                setAnalogyContext(ctx);
-                setSelection(sel);
-              }}
-              currentCandidates={currentCandidates}
-              focusCandidateId={focusCandidateId}
-            />
-          </DrillSection>
-
-          {/* ③ 历史相似阶段（生命周期相似检索）：参照 = 当前选中对象 / 研究覆盖内最新案例。
-              与 ④ 历史同期（日历同期）并存，两者不可互相替代。 */}
-          <DrillSection title="历史相似阶段（Lifecycle Lens）" note="生命周期相似检索">
-            <HistoricalSimilarPhase
-              dataSource={dataSource}
-              selection={selection}
-              onSelect={setSelection}
-            />
-          </DrillSection>
-
-          {/* ④ 历史同期（日历同期）：主题级；一行 = 一个主主题。保留既有能力，重新定位为 Calendar Lens。 */}
-          <DrillSection title="历史同期（Calendar Lens）" note="日历同期 · 主题级">
-            <SamePeriodView
-              dataSource={dataSource}
-              today={today}
-              selection={selection}
-              onSelect={setSelection}
-            />
-          </DrillSection>
-
-          {/* 全部主题索引：含**未形成年内季节性窗口**的主题（首页地图上不展示，但对象可查）
+          {/* 全部主题索引：含**未形成年内季节性窗口**的主题（地图上不展示，但对象可查）
               ★ 随当前粒度走 —— 口径与上面的地图保持一致，避免「地图按主题材、索引按大主题」的错位 */}
           <DrillSection
             title={`全部${granularityNoun(granularity)}索引（含无季节性窗口的主题）`}
@@ -730,6 +788,50 @@ export default function App() {
           溯源信息，**不是**质量 / 可信度指标；字段缺失显示「未标注」，不猜测。 */}
       <BuildProvenanceFooter />
     </>
+  );
+}
+
+/**
+ * 核心视角区块（2026-12-08 产品定义裁决 A）：
+ * 常驻展开、不折叠；页头的四视角导航直接锚定到这里。
+ * 组件内部语义不变（AGENTS.md §5），本组件只负责入口与强调层级。
+ */
+function CoreView({
+  id,
+  title,
+  note,
+  children,
+  demoted,
+}: {
+  id: string;
+  title: string;
+  note?: string;
+  children: ReactNode;
+  /**
+   * ★ 2026-12-12 方案 B：Calendar / Lifecycle / SA 保留锚点与语义，
+   * 但**标题降级**为「推导链展开目标」——首屏结论卡里每一环都跳到这里。
+   */
+  demoted?: boolean;
+}) {
+  return (
+    <section
+      className={`core-view${demoted ? ' core-view--demoted' : ''}`}
+      id={id}
+      data-core-view={id}
+      data-demoted={demoted ? '1' : undefined}
+      aria-label={title}
+    >
+      <div className="core-view-head">
+        <h2 className="core-view-title">{title}</h2>
+        {note ? <span className="core-view-note">{note}</span> : null}
+        {demoted ? (
+          <span className="core-view-note core-view-note--target">
+            首屏结论卡推导链的展开目标（锚点保留）
+          </span>
+        ) : null}
+      </div>
+      {children}
+    </section>
   );
 }
 

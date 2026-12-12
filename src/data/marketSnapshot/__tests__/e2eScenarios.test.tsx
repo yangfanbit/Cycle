@@ -39,15 +39,16 @@ describe('E2E 场景 · 快照与 SA 解析（真实数据）', () => {
     expect(v.preview).toBe(false);
   });
 
-  it('★★ 冻结 SA 解释正常解析：6 个研究对象全部可解析，每个 89 条明细', async () => {
+  it('★★ 真实快照仍绑定 SA v0.13、产品消费 v0.14 → 明细诚实未解析（不混版）', async () => {
     const v = await loadCurrentSnapshot(false);
     expect(v.detailsByObject).toHaveLength(6);
     for (const d of v.detailsByObject) {
-      expect(d.resolved, d.objectId).toBe(true);
-      expect(d.details.length, d.objectId).toBe(89);
+      expect(d.resolved, `${d.objectId}：v0.13 快照不得与 v0.14 细节混版`).toBe(false);
+      expect(d.resolutionState, d.objectId).toBe('SNAPSHOT_STALE');
+      expect(d.snapshotArtifactVersion).toBe('0.13');
+      expect(d.currentArtifactVersion).toBe('0.14');
+      expect(d.details.length, d.objectId).toBe(0);
     }
-    // 534 = 6 × 89
-    expect(v.detailsByObject.reduce((n, d) => n + d.details.length, 0)).toBe(534);
   });
 
   it('★★ 快照版本字段与 SA 版本一致（不一致会被门禁拒绝 —— 见 snapshotVersionGate）', async () => {

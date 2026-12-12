@@ -14,7 +14,7 @@
  *
  * ★ 不做的事：不评分、不排名（按板块名排序，不按结果）、不预测、不给买卖信号。
  */
-import raw from '@current/pattern_discovery_summary_v0_1.json';
+import { patternDiscoverySummary as raw } from '../../data/artifacts';
 import { RichText } from '../RichText';
 
 interface TH { status: string; board_ret: number | null; excess_pp: number | null; settle_date: string | null }

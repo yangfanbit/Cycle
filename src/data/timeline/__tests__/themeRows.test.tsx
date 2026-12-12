@@ -249,8 +249,8 @@ describe('8. 与 samePeriodCampaigns 完全同口径（不发明新日期逻辑�
 
 /* ---------------- IA 9 / 产品 10–11 ---------------- */
 
-describe('9. IA（V2.0）：Timeline > Current Lens > Similar Phase > Calendar Lens', () => {
-  it('App.tsx 顺序：Timeline → CurrentTimeLens → HistoricalSimilarPhase → SamePeriodView', () => {
+describe('9. IA（2026-12-08 裁决 A）：Timeline > Calendar Lens > Lifecycle Lens > Structural Analogy', () => {
+  it('App.tsx 顺序：Timeline → SamePeriodView → HistoricalSimilarPhase → CurrentTimeLens', () => {
     // 直接检验 App.tsx 源码顺序，避免依赖 jsdom 渲染
     const fs = require('node:fs') as typeof import('node:fs');
     const path = require('node:path') as typeof import('node:path');
@@ -258,15 +258,15 @@ describe('9. IA（V2.0）：Timeline > Current Lens > Similar Phase > Calendar L
       path.resolve(__dirname, '../../../App.tsx'),
       'utf-8',
     );
-    // ① Timeline 仍是第一视觉（在任何研究导航模块之前）
-    expect(indexOfFirst(appSrc, '<Timeline')).toBeLessThan(indexOfFirst(appSrc, '<CurrentTimeLens'));
-    // ② 当前时间研究导航 在 ③ 历史相似阶段 之前
-    expect(indexOfFirst(appSrc, '<CurrentTimeLens')).toBeLessThan(
+    // ① Timeline 仍是第一视觉（在任何其余三视角之前）
+    expect(indexOfFirst(appSrc, '<Timeline')).toBeLessThan(indexOfFirst(appSrc, '<SamePeriodView'));
+    // ② 历史同期（Calendar Lens）在生命周期（Lifecycle Lens）之前
+    expect(indexOfFirst(appSrc, '<SamePeriodView')).toBeLessThan(
       indexOfFirst(appSrc, '<HistoricalSimilarPhase'),
     );
-    // ③ 历史相似阶段 在 ④ 历史同期（日历）之前
+    // ③ 生命周期（Lifecycle Lens）在结构类比（Structural Analogy）之前
     expect(indexOfFirst(appSrc, '<HistoricalSimilarPhase')).toBeLessThan(
-      indexOfFirst(appSrc, '<SamePeriodView'),
+      indexOfFirst(appSrc, '<CurrentTimeLens'),
     );
   });
 
@@ -280,7 +280,7 @@ describe('9. IA（V2.0）：Timeline > Current Lens > Similar Phase > Calendar L
     expect(html).toContain('sp-theme-title');
   });
 
-  it('CurrentTimeLens 标题为「当前时间研究导航」（不压过 Timeline），含 A/B/C 三层', () => {
+  it('CurrentTimeLens 只保留「对象选择器 + SA 解释」（v0.90 收成一个当前候选面）', () => {
     const html = renderToStaticMarkup(
       <CurrentTimeLens
         dataSource={previewTimelineSource()}
@@ -289,12 +289,15 @@ describe('9. IA（V2.0）：Timeline > Current Lens > Similar Phase > Calendar L
         onSelect={() => {}}
       />,
     );
-    expect(html).toContain('当前时间研究导航');
+    expect(html).toContain('结构类比');
     expect(html).not.toContain('Current Time Lens');
-    // v2 三层结构必须存在
-    expect(html).toContain('A · A股整体环境');
-    expect(html).toContain('B · 当前 Theme / Theme Cycle');
-    expect(html).toContain('C · Research Attention');
+    expect(html).toContain('当前研究对象');
+    expect(html).toContain('Structural Analogy');
+    // 旧的 A/B/C 研究导航与日历同期不再重复出现在结构类比视角
+    expect(html).not.toContain('A · A股整体环境');
+    expect(html).not.toContain('B · 当前 Theme / Theme Cycle');
+    expect(html).not.toContain('C · Research Attention');
+    expect(html).not.toContain('日历同期视角');
   });
 });
 
@@ -316,15 +319,15 @@ describe('10. 产品：界面不含交易建议 / 预测措辞', () => {
   });
 });
 
-describe('11. 产品：可能相关因素不由 Event 自动生成（沿用 Research 归因口径）', () => {
-  it('Lens 的「可能相关因素」标签来自 campaignDrivers（drivers/事件归组），非本视图新造', () => {
+describe('11. 产品：历史归因只在日历同期视图出现（结构类比视角不重复）', () => {
+  it('结构类比视角不再渲染「可能相关因素」；Research 归因仍由数据层携带', () => {
     const src = previewTimelineSource();
     const row2025 = src.yearData(2025).campaigns.find((c) => c.campaign_id === 'C-2025-ROBOTAXI');
     expect(row2025?.drivers).toBeDefined(); // 导出携带研究层归因
     const html = renderToStaticMarkup(
       <CurrentTimeLens dataSource={src} today={TODAY} selection={null} onSelect={() => {}} />,
     );
-    expect(html).toContain('可能相关因素');
+    expect(html).not.toContain('可能相关因素');
     expect(html).not.toContain('可能驱动 / 相关因素');
   });
 });

@@ -43,7 +43,7 @@
  * 纯 View / Research Navigation 层：不写 DB / schema / export / contracts；不联网。
  */
 
-import narrativeAnnotationsJson from '@current/narrative_annotations.json';
+import { narrativeAnnotations as narrativeAnnotationsJson } from '../artifacts';
 import type { TimelineCampaign, TimelineDataSource } from './timelineTypes';
 import {
   allResearchObjects,

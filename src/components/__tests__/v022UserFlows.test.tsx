@@ -82,9 +82,10 @@ describe('v0.22 端到端：SA 列表 → 当前研究对象详情导航', () =>
     const btn = row.querySelector('[data-sa-open="current-object"]') as HTMLButtonElement;
     await click(btn);
 
-    // ① 承载它的原生 <details> 被展开
-    const lens = document.getElementById('drill-current-time-lens') as HTMLDetailsElement;
-    expect(lens.open).toBe(true);
+    // ① 结构类比视角常驻展开（2026-12-08 裁决 A 起不再藏在 <details> 里）
+    const lens = document.getElementById('view-analogy');
+    expect(lens, '结构类比视角应存在').not.toBeNull();
+    expect(lens!.closest('details'), '结构类比视角不得被默认折叠').toBeNull();
 
     // ② 恰好一个当前研究对象被就地展开，且**是该精确对象**
     const openItems = [...document.querySelectorAll('.ccs-item.open')] as HTMLElement[];

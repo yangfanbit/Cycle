@@ -302,11 +302,12 @@ describe('6. UI 层 identity 使用（源码守护）', () => {
     expect(src).toContain('selection.id === focus.campaign_id');
   });
 
-  it('CurrentTimeLens 条目 key 用 entryId（drivers 行用 timelineEntryId()）', () => {
+  it('CurrentTimeLens 不再自行渲染历史条目（结构类比只委托 SA）', () => {
     const src = read('src/components/CurrentTimeLens/CurrentTimeLens.tsx');
-    expect(src).toContain('key={e.entryId}');
-    expect(src).toContain('key={timelineEntryId(d.campaign_id, d.year)}');
+    expect(src).toContain('StructuralAnalogySection');
+    expect(src).not.toContain('ctl-entry');
     expect(src).not.toContain('key={e.campaign_id}');
+    expect(src).not.toContain('key={e.entryId}');
   });
 
   it('Timeline 行情行 key 用 timelineEntryId(campaign_id, year)', () => {

@@ -17,14 +17,14 @@
  *   | `exportSourceCommit` | 同文件 `source_commit` | **Research 生成该 export 时的 commit** —— 关键溯源锚点 |
  *   | `exportGeneratedAt` | 同文件 `generated_at` | export 生成时间 |
  *   | `exportObjectCounts` | 同文件 `campaigns` / `research_candidates` 长度 | 由数据决定 |
- *   | `saArtifactVersion` | SA artifact `artifact_version` | 取自下方**静态 import 的文件**（当前 `…_v0_13.json`） |
+ *   | `saArtifactVersion` | SA artifact `artifact_version` | 取自下方**静态 import 的文件**（当前 `…_v0_14.json`） |
  *   | `saRuleSetVersion` | SA artifact `rule_set_version` | 例：`structural-analogy-ruleset-v0.3` |
  *   | `toArtifactVersion` | TO artifact `artifact_version` | 例：`0.3`（文件：`…_v0_2.json`） |
  *
  * ★★ **本文件的 import 是「产品消费哪一版 Research」的唯一事实来源**。
  *   升 SA 版本时**必须同步**：本文件 import + `refresh_downstream.py --check` 的 C2
  *   + `.github/workflows/deploy.yml` 的部署摘要（后者已改为**自动发现 + 硬门禁**）。
- *   （历史教训：`deploy.yml` 曾写死 `v0_5`，而产品已消费 `v0_13` → 摘要**静默失真**。）
+ *   （历史教训：`deploy.yml` 曾写死 `v0_5`，而产品已消费当时的最新版本 → 摘要**静默失真**。）
  *
  * ## 为什么这些能直接 import
  * 三个 artifact 都是**静态 import**（Vite 的 `@exports` / `@observation` alias，
@@ -40,9 +40,11 @@
  * - 字段缺失时返回 `null` 并在 UI 明示「未标注」，**不猜测**。
  */
 
-import timelineExportJson from '@exports/timeline_export_v1.json';
-import saArtifactJson from '@observation/structural_analogy_explanations_v0_13.json';
-import toArtifactJson from '@observation/time_observation_patterns_v0_2.json';
+import {
+  timelineExportV1 as timelineExportJson,
+  structuralAnalogyExplanations as saArtifactJson,
+  timeObservationPatterns as toArtifactJson,
+} from './artifacts';
 
 /** 构建时由 Vite `define` 注入；未注入时（如 vitest 直接跑源码）为 `undefined`。 */
 declare const __THREEC_PRODUCT_VERSION__: string | undefined;

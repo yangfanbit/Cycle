@@ -27,8 +27,10 @@
  * 无副作用、无 IO、无网络。
  */
 
-import earlyJson from '@observation/early_observation_v0_2.json';
-import exportJson from '@exports/timeline_export_v1.json';
+import {
+  earlyObservation as earlyJson,
+  timelineExportV1 as exportJson,
+} from '../artifacts';
 
 /** 单点的观测量（`relStrength20` 仅 L2 有 —— L1 相对自身恒为 0，故不输出） */
 export interface EarlyObservationPoint {

@@ -33,12 +33,12 @@ import { CANONICAL, loadCurrentSnapshot, snapshotIndex } from '../snapshotAdapte
 const repo = process.cwd();
 const read = (rel: string) => fs.readFileSync(path.resolve(repo, rel), 'utf-8');
 
-/** 产品实际消费的 SA artifact（唯一事实来源 = buildProvenance.ts 的静态 import） */
+/** 产品实际消费的 SA artifact（唯一事实来源 = 访问层 / provenance 的静态 import） */
 function importedSaFile(): string {
-  const m = read('src/data/buildProvenance.ts').match(
-    /structural_analogy_explanations_v0_(\d+)\.json/,
-  );
-  if (!m) throw new Error('buildProvenance.ts 中未找到 SA import');
+  const src =
+    read('src/data/artifacts.ts') + '\n' + read('src/data/buildProvenance.ts');
+  const m = src.match(/structural_analogy_explanations_v0_(\d+)\.json/);
+  if (!m) throw new Error('产品访问层中未找到 SA import');
   return m[0];
 }
 

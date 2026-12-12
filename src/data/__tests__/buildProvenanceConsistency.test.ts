@@ -27,12 +27,14 @@ const read = (rel: string) => fs.readFileSync(path.resolve(repo, rel), 'utf-8');
 
 const SA_DIR = 'research/research/reports';
 const SA_RE = /structural_analogy_explanations_v0_(\d+)\.json/g;
+/** 单文件匹配用：**不带 `g`**（带 `g` 的 `exec` 会保留 lastIndex，遍历目录时会跳文件）。 */
+const SA_FILE_RE = /^structural_analogy_explanations_v0_(\d+)\.json$/;
 
 /** 全部已存在的 SA explanation artifact，按版本号升序 */
 function saFilesOnDisk(): { version: number; file: string }[] {
   return fs
     .readdirSync(path.resolve(repo, SA_DIR))
-    .map((f) => SA_RE.exec(f))
+    .map((f) => SA_FILE_RE.exec(f))
     .filter((m): m is RegExpExecArray => m !== null)
     .map((m) => ({ version: Number(m[1]), file: m[0] }))
     .sort((a, b) => a.version - b.version);
@@ -41,7 +43,9 @@ function saFilesOnDisk(): { version: number; file: string }[] {
 describe('★ 部署溯源一致性（deploy.yml ↔ 产品实际消费）', () => {
   const onDisk = saFilesOnDisk();
   const latest = onDisk[onDisk.length - 1];
-  const provenanceSrc = read('src/data/buildProvenance.ts');
+  // A-6b：SA 的静态 import 位于单一访问层；provenance 仍保留其余引用逻辑。
+  const provenanceSrc =
+    read('src/data/artifacts.ts') + '\n' + read('src/data/buildProvenance.ts');
   const deployYml = read('.github/workflows/deploy.yml');
 
   it('SA artifact 至少存在一个版本（前置事实）', () => {
@@ -50,8 +54,9 @@ describe('★ 部署溯源一致性（deploy.yml ↔ 产品实际消费）', () 
   });
 
   it('★ buildProvenance.ts 的 SA import 指向**存在的最新版本**', () => {
-    const imported = [...provenanceSrc.matchAll(SA_RE)].map((m) => m[0]);
-    expect(imported.length, 'buildProvenance.ts 应恰好 import 一个 SA artifact').toBe(1);
+    // 同一版本可能在访问层出现两次（静态 re-export + 动态 loader）——按版本去重。
+    const imported = [...new Set([...provenanceSrc.matchAll(SA_RE)].map((m) => m[0]))];
+    expect(imported.length, '产品访问层应恰好消费一个 SA 版本').toBe(1);
     expect(imported[0], '产品消费的 SA 必须是最新版本（升版时须同步更新此处）').toBe(latest.file);
   });
 
@@ -77,14 +82,14 @@ describe('★ 部署溯源一致性（deploy.yml ↔ 产品实际消费）', () 
   });
 
   it('★★ 解析器的**版本选择规则**：按 (minor, patch) 数值比较，**不是**字典序', () => {
-    // 真实场景：仓库里同时存在 v0_9 与 v0_13。
-    //   数值比较 → v0_13（正确）；字典序 → v0_9（错误）。
+    // 真实场景：仓库里同时存在 v0_9 与 v0_14。
+    //   数值比较 → v0_14（正确）；字典序 → v0_9（错误）。
     const names = onDisk.map((x) => x.file);
     const byNumeric = [...names].sort(
       (a, b) => Number(a.match(/_v\d+_(\d+)\.json$/)![1]) - Number(b.match(/_v\d+_(\d+)\.json$/)![1]),
     );
     const byLexical = [...names].sort();
-    expect(byNumeric[byNumeric.length - 1], '数值比较应取到 v0_13').toBe(latest.file);
+    expect(byNumeric[byNumeric.length - 1], '数值比较应取到 v0_14').toBe(latest.file);
     // ★ 证明「字典序」在真实数据上会给出**不同**（且错误）的答案 —— 这条断言是规则的**反例锚点**
     expect(byLexical[byLexical.length - 1]).not.toBe(latest.file);
   });

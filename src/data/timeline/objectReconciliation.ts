@@ -28,7 +28,7 @@
  * ★ ★★ 2026-10-18（v0.18）：把「事件未记录对象」从 `UNRESOLVED` 中**拆出**为
  *   `NO_OBJECT_REFERENCE` —— 否则汇总会把「缺少关联字段」误读成「对象解析失败」。
  */
-import exportJson from '@exports/timeline_export_v1.json';
+import { timelineExportV1 as exportJson } from '../artifacts';
 import type { HistoricalEvent, HistoricalEventsDoc } from './historicalEventMaps';
 
 export type ReconLink =

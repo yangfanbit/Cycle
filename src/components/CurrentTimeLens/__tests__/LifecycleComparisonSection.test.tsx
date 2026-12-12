@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import canonicalJson from '@observation/structural_analogy_explanations_v0_13.json';
+import canonicalJson from '@observation/structural_analogy_explanations_v0_14.json';
 import currentCandidatesJson from '@current/current_candidates.json';
 import { researchTimelineSource } from '../../../data/timeline/timelineAdapter';
 import { parseStructuralAnalogyDataset, type StructuralAnalogyDataset } from '../../../data/timeline/structuralAnalogy';
@@ -13,7 +13,7 @@ import { LifecycleComparisonSection } from '../LifecycleComparisonSection';
 /**
  * 生命周期对照视图（ThreeC 1.3 P2 · v0.8）。
  *
- * ★ 全部基于**仓库真实数据**（冻结 SA v0.13 + canonical 当前候选 + Contract v1.2 导出），
+ * ★ 全部基于**仓库真实数据**（冻结 SA v0.14 + canonical 当前候选 + Contract v1.2 导出），
  *   **不造**样例来让测试通过。
  * ★ 不变量：不排序 / 不显示进度语义 / 缺失与开放区间如实显示 / 结构对应只引用 SA。
  */

@@ -12,7 +12,7 @@
  *
  * 契约见 contracts/timeline_export_v1.md 与 docs/PROJECT_STATE.md。
  */
-import timelineExportV1Json from '@exports/timeline_export_v1.json';
+import { timelineExportV1 as timelineExportV1Json } from '../artifacts';
 import type { TimelineExportV1 } from './timelineTypes';
 
 /** Research canonical 导出数据（v1.0；经 timelineAdapter 校验后使用） */

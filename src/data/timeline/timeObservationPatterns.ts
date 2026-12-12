@@ -23,7 +23,7 @@
  *   `compareMD` / `dayOfYearISO` / `yearFraction`），不在本模块另造日历。
  */
 
-import rawArtifact from '@observation/time_observation_patterns_v0_2.json';
+import { timeObservationPatterns as rawArtifact } from '../artifacts';
 import { mdToISO, isCrossYearMD, dayOfYearISO, yearFraction, addDaysISO } from '../../utils';
 import { timelineEntryId, type TimelineEntryId } from './entryIdentity';
 

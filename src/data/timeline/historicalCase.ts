@@ -21,6 +21,7 @@
 
 import type { TimelineCampaign } from './timelineTypes';
 import { campaignDrivers, driverGroupBounds } from './timelineAdapter';
+import { loadHistoricalDriverCanonicalization } from '../artifacts';
 
 /* ================= 1. 证据类别轴（Evidence Category） ================= */
 
@@ -95,7 +96,7 @@ let _canonCache: Map<string, MechanismDriverView[]> | null = null;
  */
 export async function loadMechanismDrivers(): Promise<Map<string, MechanismDriverView[]>> {
   if (_canonCache) return _canonCache;
-  const mod = await import('@observation/historical_driver_canonicalization_v0_1.json');
+  const mod = await loadHistoricalDriverCanonicalization();
   const doc = (mod as { default: CanonicalizationDoc }).default;
   const out = new Map<string, MechanismDriverView[]>();
   for (const c of doc.per_cycle ?? []) {

@@ -17,7 +17,7 @@ import {
 } from '../records';
 import indexRaw from '@current/workbench_index_v0_1.json';
 import evalRaw from '@current/workbench_eval_basis_v0_1.json';
-import frontierRaw from '@current/frontier_board_v0_1.json';
+import frontierRaw from '@current/frontier_board_v0_2.json';
 import calendarRaw from '@current/event_calendar_v0_1.json';
 import weeklyRaw from '@current/weekly_research_v0_1.json';
 import declarationsRaw from '@current/phase_declaration_log_v0_1_view.json';
@@ -234,12 +234,24 @@ describe('E · 前瞻排程（系统主动推出，双轨并列）', () => {
     expect(html).toMatch(/data-record-from="/);
   });
 
+  it('★★ 页脚溯源读 v0_2，机制链接三条计数与产物一致', () => {
+    const foot = html.slice(html.indexOf('class="wb-foot"'));
+    expect(foot).toContain('frontier_board_v0_2.json');
+    expect(foot).toContain('build_frontier_board_v0_2.py --check');
+    const mc = frontier.mechanism_link_counts;
+    const clean = foot.replace(/<!-- -->/g, '').replace(/\s+/g, ' ');
+    expect(clean).toContain(
+      `机制链接 季节卡 ${mc.seasonal_card_linked_items} / 当前对象 `
+      + `${mc.current_object_linked_items} / 合计 ${mc.total_linked_items}`);
+  });
+
   it('★★ 机制轨作为独立信息流，不给统计卡硬贴理由', () => {
     expect(html).toContain(`data-mechanism-feed="${frontier.mechanism_feed.length}"`);
     // 关键词同时筛选机制轨（否则政策事件里独有的词查不到）
     expect(html).toContain(`data-mechanism-shown="${frontier.mechanism_feed.length}"`);
     expect(html).toContain('上方关键词同时筛选这里');
-    expect(frontier.counts.with_mechanism_link).toBeLessThan(frontier.items.length / 10);
+    expect(frontier.mechanism_link_counts.total_linked_items)
+      .toBeLessThan(frontier.items.length / 10);
     expect(html).toContain('本期机制轨');
     expect(html).toContain('无可核关联');
     for (const e of frontier.mechanism_feed) {
@@ -248,12 +260,18 @@ describe('E · 前瞻排程（系统主动推出，双轨并列）', () => {
     }
   });
 
-  it('★★ 机制理由只在精确序列匹配时出现，URL 可核', () => {
-    const linked = frontier.items.filter((x) => x.mechanism_reason);
-    expect(linked.length).toBe(frontier.counts.with_mechanism_link);
+  it('★★ 机制理由只在有可核链接时出现，URL 与依据可核', () => {
+    const linked = frontier.items.filter((x) => (x.mechanism_links ?? []).length > 0);
+    const scoped = linked.reduce(
+      (n, x) => n + new Set(x.mechanism_links.map((m) => m.scope)).size, 0);
+    expect(scoped).toBe(frontier.mechanism_link_counts.total_linked_items);
     for (const x of linked) {
-      expect(x.mechanism_reason!.relation).toBe('EXACT_SERIES_MATCH');
-      expect(x.mechanism_reason!.url).toMatch(/^https?:\/\//);
+      for (const m of x.mechanism_links) {
+        expect(['SEASONAL_CARD_SERIES_MATCH', 'CURRENT_OBJECT_EVENT_EVIDENCE_MATCH'])
+          .toContain(m.scope);
+        expect(m.event_url).toMatch(/^https?:\/\//);
+        expect(m.confidence.is_probability).toBe(false);
+      }
     }
   });
 
@@ -482,8 +500,10 @@ describe('G · 可解释性门槛与默认页/档案分离', () => {
     const hasDiv = t.signals.some((s) => s.id === 'DIVERGENCE_INDUSTRY_VS_MARKET');
     if (ex20 !== null && ex20 !== undefined && ex20 < -10) expect(hasDiv).toBe(true);
     else expect(hasDiv).toBe(false);
-    expect(t.signals.some((s) => s.id === 'REVIEW_STALE')).toBe(true);
-    expect(archiveHtml).toContain('data-signal="REVIEW_STALE"');
+    // ★ v0_2 起主题行情随写回数据生成：REVIEW_STALE 必须与「距上次阶段判定天数」一致
+    const stale = t.signals.some((s) => s.id === 'REVIEW_STALE');
+    expect(stale).toBe((t.research_days_old ?? 0) > 7);
+    if (stale) expect(archiveHtml).toContain('data-signal="REVIEW_STALE"');
     expect(html).not.toContain('data-signal=');
     // ★ v0.88：光互联已按 THEME_POOL_LIFECYCLE_v0_1 退出跟踪，但产业阶段不改
     expect(t.tracking?.state).toBe('RETIRED');

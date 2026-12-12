@@ -7,7 +7,7 @@
  *     → Lifecycle → Structural Analogy → Historical Case → Evidence
  *     → 为什么对应 / 哪里不同 → 新的 Research Question
  *
- * 对 **全部 6 个 Current Candidate** 逐一执行，并检查：
+ * 对 **全部当前 Candidate** 逐一执行，并检查：
  *   · 今天的位置可理解
  *   · 历史对象身份（Campaign vs Research Candidate）明确区分
  *   · 四维结构信息可读（不是一堆内部枚举）
@@ -37,7 +37,7 @@ import {
 import { defaultTimeObservationDataset, buildTimeObservationLayer } from '../timeObservationPatterns';
 import { previewTimelineSource } from '../timelineAdapter';
 import { timelineExportData } from '../timelinePreview';
-import structuralAnalogyJson from '@observation/structural_analogy_explanations_v0_13.json';
+import structuralAnalogyJson from '@observation/structural_analogy_explanations_v0_14.json';
 
 const TODAY = '2026-09-24';
 const SA = parseStructuralAnalogyDataset(structuralAnalogyJson);

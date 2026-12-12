@@ -20,7 +20,7 @@
  * 证据的时间关系由 `currentEvidence.ts` 的 Temporal Firewall 判定。
  */
 
-import currentCandidatesJson from '@current/current_candidates.json';
+import { currentCandidates as currentCandidatesJson } from '../artifacts';
 import type { ResearchPhase } from './researchAttention';
 
 /* ================= 1. 枚举与标签 ================= */

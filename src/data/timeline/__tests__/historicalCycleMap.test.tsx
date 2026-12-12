@@ -357,7 +357,7 @@ describe('Cycle Map · UI', () => {
 /* ---------------- 10. 集成：进入 Current Time Lens + 返回 ---------------- */
 
 describe('Cycle Map · 集成与返回', () => {
-  it('CurrentTimeLens 中包含 Historical Cycle Map', () => {
+  it('CurrentTimeLens 不再重复渲染 Historical Cycle Map（只留对象选择器 + SA）', () => {
     const html = renderToStaticMarkup(
       <CurrentTimeLens
         dataSource={source}
@@ -366,10 +366,12 @@ describe('Cycle Map · 集成与返回', () => {
         onSelect={noop}
       />,
     );
-    expect(html).toContain('Historical Cycle Map');
-    // Timeline 仍为第一视觉（由 App 决定），此处仅确认 Lens 内新增未替换既有区块
-    expect(html).toContain('当前时间研究导航');
-    expect(html).toContain('日历同期视角');
+    expect(html).not.toContain('Historical Cycle Map');
+    expect(html).not.toContain('当前时间研究导航');
+    expect(html).not.toContain('日历同期视角');
+    // 结构类比视角保留唯一的 Current → Historical 入口
+    expect(html).toContain('结构类比');
+    expect(html).toContain('id="ctl-sa-object"');
   });
 
   it('点击条目调用 onSelect 且 kind = campaign（可进入 Historical Case）', () => {

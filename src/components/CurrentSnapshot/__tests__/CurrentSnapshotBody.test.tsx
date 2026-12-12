@@ -296,6 +296,27 @@ describe('CurrentSnapshotBody · ★ P0 接通：候选明细可见', () => {
     expect(h).toContain('未解析');
     expect(h).toContain('不等于');
   });
+
+  it('★ A-6a 快照陈旧：显式写出签约版本与现行版本，而不是含糊「未解析」', () => {
+    const h = html(
+      view({
+        detailsByObject: [{
+          objectId: 'CC-A',
+          resolved: false,
+          resolutionState: 'SNAPSHOT_STALE',
+          snapshotArtifactVersion: '0.13',
+          currentArtifactVersion: '0.14',
+          details: [],
+          profile: null,
+        }],
+      }),
+    );
+    expect(h).toContain('快照签约于');
+    expect(h).toContain('SA v0.13');
+    expect(h).toContain('SA v0.14');
+    expect(h).toContain('版本不一致');
+    expect(h).toContain('不等于');
+  });
 });
 
 describe('CurrentSnapshotBody · 语义红线', () => {

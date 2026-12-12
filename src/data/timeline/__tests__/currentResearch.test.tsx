@@ -655,20 +655,23 @@ describe('7. UI', () => {
         currentCandidates={EMPTY_CURRENT_CANDIDATE_DATASET}
       />,
     );
-    expect(html).toContain('当前时间研究导航');
-    expect(html).toContain('当前研究候选');
-    expect(html).toContain('A股整体周期：Unknown');
+    expect(html).toContain('结构类比');
     expect(html).toContain('当前暂无经过验证的 Current Candidate 数据');
+    // 当前候选清单已收进「当前侧（辅助）」；本视角不再复述导航/周期文案
+    expect(html).not.toContain('当前时间研究导航');
+    expect(html).not.toContain('当前研究候选');
   });
 
-  it('Test 8b · 缺省数据源 = canonical 真实候选 → Lens 渲染真实候选（不再是空态）', () => {
+  it('Test 8b · 缺省数据源 = canonical 真实候选 → 选择器列出 7 个对象（完整清单不在本视角）', () => {
     const html = renderToStaticMarkup(
       <CurrentTimeLens dataSource={SOURCE} today={TODAY} selection={null} onSelect={() => {}} />,
     );
-    expect(html).toContain('当前研究候选');
+    expect(html).toContain('当前研究对象（7 个）');
     expect(html).toContain('算电协同');
     expect(html).toContain('脑机接口');
-    expect(html).toContain('ccs-item');
+    expect((html.match(/<option /g) ?? []).length).toBe(7);
+    // 完整候选行（ccs-item）只出现在「当前侧（辅助）」
+    expect(html).not.toContain('ccs-item');
     expect(html).not.toContain('当前暂无经过验证的 Current Candidate 数据');
   });
 

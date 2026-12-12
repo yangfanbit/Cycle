@@ -20,7 +20,7 @@
  * 待人工复核」；具体主题看「主题：」（由实际命中关键词映射），方向只是上层分组。
  */
 import { useState } from 'react';
-import raw from '@current/new_theme_radar_v0_9_view.json';
+import { newThemeRadarView as raw, loadNewThemeRadarEvidence } from '../../data/artifacts';
 import { RichText } from '../RichText';
 
 interface ThemeLink {
@@ -193,7 +193,7 @@ let evPromise: Promise<EvMap> | null = null;
 /** ★★ v0.72：**不在内部吞掉错误** —— 加载失败必须能被界面区分出来 */
 function loadEvidence(): Promise<EvMap> {
   if (!evPromise) {
-    evPromise = import('@current/new_theme_radar_v0_9_evidence.json')
+    evPromise = loadNewThemeRadarEvidence()
       .then((m) => ((m as { default?: EvMap }).default ?? (m as unknown as EvMap)));
     evPromise.catch(() => { evPromise = null; });   // 失败后允许重试
   }

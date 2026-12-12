@@ -50,6 +50,11 @@ interface SeasonalMapProps {
    */
   granularity?: ThemeGranularity;
   onGranularity?: (g: ThemeGranularity) => void;
+  /**
+   * ★ 2026-12-12：本月仍在窗的主题数 —— 由容器用 `positionBandOf(mapRows, today)` **只算一次**，
+   * 与首屏位置带同源。这里只显示，不另行计算（否则会出现「位置带 12 / 地图 14」）。
+   */
+  monthThemeCount?: number;
 }
 
 const LANE_H = 9;
@@ -97,6 +102,7 @@ export function SeasonalMap({
   onOpenTheme,
   granularity = 'macro',
   onGranularity,
+  monthThemeCount,
 }: SeasonalMapProps) {
   // ★ 年内时间集中度（**纯计数**派生；不新增研究结论、不给强度）
   const seasonality = useMemo(() => seasonalityByTheme(rows), [rows]);
@@ -146,6 +152,12 @@ export function SeasonalMap({
           <span className="lg now">Today</span>
           <span className="lg-note">柱子颜色 = 该行大主题（分类，不表示强弱 / 涨跌）</span>
         </p>
+        {typeof monthThemeCount === 'number' && (
+          <p className="seasonal-month-count" data-month-theme-count={monthThemeCount}>
+            本月在窗主题 <strong>{monthThemeCount}</strong> 个（共 {rows.length} 个主题行；
+            与首屏位置带<strong>同一计数</strong>）
+          </p>
+        )}
       </div>
 
       <div className="seasonal-scroll">

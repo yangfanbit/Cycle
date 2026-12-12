@@ -2,7 +2,7 @@
  * Structural Analogy —— Product Adapter v0.1（ROADMAP Step 2）。
  *
  * ## 定位
- * `research/research/reports/structural_analogy_explanations_v0_13.json`
+ * `research/research/reports/structural_analogy_explanations_v0_14.json`
  * （**Research-derived / Product-facing Artifact**，契约见
  * `docs/PRODUCT_SIMILARITY_ARCHITECTURE_GATE_v0_1.md` §D–§G）
  * → **Product View Model**（只读消费）。
@@ -28,6 +28,7 @@
  * 本模块**不**复用 `currentSimilarity.ts` 的任何判定逻辑（该模块为 `LEGACY / FREEZE`）。
  */
 
+import { loadStructuralAnalogyExplanations } from '../artifacts';
 
 /* ================= 1. 枚举 ================= */
 
@@ -516,7 +517,7 @@ let _cache: StructuralAnalogyDataset | null = null;
 
 export async function loadStructuralAnalogyDataset(): Promise<StructuralAnalogyDataset> {
   if (_cache) return _cache;
-  const mod = await import('@observation/structural_analogy_explanations_v0_13.json');
+  const mod = await loadStructuralAnalogyExplanations();
   _cache = parseStructuralAnalogyDataset((mod as { default: unknown }).default);
   return _cache;
 }

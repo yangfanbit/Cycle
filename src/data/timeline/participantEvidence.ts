@@ -19,7 +19,7 @@
 
 // ★ v0.30：v0_3 —— 报道**发布日**与**事实日期**分开；新增 `UNVERIFIED_REPORT_ATTRIBUTION`
 // ★ v0.31：v0_4 —— 报道事实**逐条**核验（股票 + 交易日期 + 涨跌）
-import raw from '@current/participant_evidence_v0_4.json';
+import { participantEvidence as raw } from '../artifacts';
 
 export type MarketParticipationStatus =
   | 'REPORT_CONFIRMED_LIMIT_UP'

@@ -374,10 +374,10 @@ describe('13. 不越界：Lens 不改动数据源 / 不产生新数据', () => {
   });
 });
 
-/* ---------------- 渲染契约（SSR 静态渲染，验证组件可正常渲染真实数据） ---------------- */
+/* ---------------- 渲染契约（SSR 静态渲染，验证「对象选择器 + SA 解释」） ---------------- */
 
-describe('渲染：CurrentTimeLens SSR 输出关键文案与历史事实', () => {
-  it('preview 源 + 9 月：输出时间定位、年份、历史阶段（「当时处于」）与可能驱动标题', () => {
+describe('渲染：结构类比视角 = 对象选择器 + SA 解释（2026-12-08 裁决 A / v0.90）', () => {
+  it('★ 只保留对象选择器与 SA：不再重复当前候选列表 / 日历同期内容', () => {
     const html = renderToStaticMarkup(
       <CurrentTimeLens
         dataSource={previewTimelineSource()}
@@ -386,24 +386,23 @@ describe('渲染：CurrentTimeLens SSR 输出关键文案与历史事实', () =>
         onSelect={() => {}}
       />,
     );
-    // A. 时间定位
-    expect(html).toContain('2026-09-13');
-    expect(html).toContain('08-15 ~ 10-15');
-    // B. 年份 + Campaign（历史事实）
-    expect(html).toContain('2019');
-    expect(html).toContain('2024');
-    // C. 历史阶段映射：明确写成「当时处于」，不是「当前」
-    expect(html).toContain('当时处于');
-    expect(html).toContain('主升');
-    // D. 可能相关因素（V1.8.1 起标签由「可能驱动 / 相关因素」改为「可能相关因素」）
-    expect(html).toContain('可能相关因素');
-    expect(html).not.toContain('可能驱动 / 相关因素');
-    // 不做概率口径：不出现「N 次」（频次计数；排除「次级行情」这一固有名词）
-    expect(html).not.toMatch(/\d+\s*次(?!级)/);
-    expect(html).not.toMatch(/(出现概率|上涨概率|胜率|可能性为|大概率)/);
+    // 对象选择器：7 个当前研究对象
+    expect(html).toContain('当前研究对象');
+    expect((html.match(/<option /g) ?? []).length).toBe(7);
+    // SA 解释入口（SSR 未触发按需加载 → 显示加载中，不是空态）
+    expect(html).toContain('Structural Analogy');
+    expect(html).toContain('正在加载结构对应数据');
+
+    // ★ 重复内容已删：当前候选列表、日历同期、周级 Cycle Map 都不在结构类比视角里
+    expect(html).not.toContain('当前研究候选');
+    expect(html).not.toContain('当前候选前瞻');
+    expect(html).not.toContain('日历同期视角');
+    expect(html).not.toContain('当时处于');
+    expect(html).not.toContain('可能相关因素');
+    expect(html).not.toContain('A · A股整体环境');
   });
 
-  it('生产 verified 为空：输出「当前研究数据未覆盖」而非「历史没有机会」', () => {
+  it('生产 verified 为空：仍可切换对象并查看 SA（历史名称解析缺失不影响 SA 记录）', () => {
     const html = renderToStaticMarkup(
       <CurrentTimeLens
         dataSource={verifiedTimelineSource()}
@@ -412,25 +411,23 @@ describe('渲染：CurrentTimeLens SSR 输出关键文案与历史事实', () =>
         onSelect={() => {}}
       />,
     );
-    expect(html).toContain('当前研究数据未覆盖');
-    // 必须带「不是「历史没有机会」」的澄清限定语，而不是直接断言「历史没有机会」
-    expect(html).toContain('不是「历史没有机会」');
-    // 不得把「历史没有机会」当作独立结论输出（仅允许出现在否定澄清中）
-    expect(html).not.toMatch(/(?<!不是「)历史没有机会/);
+    expect(html).toContain('当前研究对象');
+    expect((html.match(/<option /g) ?? []).length).toBe(7);
+    expect(html).toContain('Structural Analogy');
+    // 不再把「历史数据源为空」写成「当前研究数据未覆盖」并阻断本视角
+    expect(html).not.toContain('当前研究数据未覆盖');
   });
 
-  it('空态（生产 verified 层为空）：uncovered 文案出现，且不出现任何年份条目', () => {
-    // 说明：引入医药跨年 Campaign（2019-2022）后，preview 源在 2 月窗口也不再为空；
-    // 「未覆盖空态」由真正的空数据源（生产 verified 层当前为空）触发。
+  it('外部聚焦 focusCandidateId：选择器默认选中该对象', () => {
     const html = renderToStaticMarkup(
       <CurrentTimeLens
-        dataSource={verifiedTimelineSource()}
-        today="2026-02-10"
+        dataSource={previewTimelineSource()}
+        today={TODAY}
         selection={null}
         onSelect={() => {}}
+        focusCandidateId="CC-2026-EMBODIED-AI"
       />,
     );
-    expect(html).toContain('当前研究数据未覆盖');
-    expect(html).not.toContain('ctl-entry');
+    expect(html).toMatch(/<option value="CC-2026-EMBODIED-AI" selected="">/);
   });
 });

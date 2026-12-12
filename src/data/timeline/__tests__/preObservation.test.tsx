@@ -457,12 +457,13 @@ describe('附加. Current Time Context 提前观察参考区说明（含非预�
     expect(isInPreObservation(c as never, '2025-07-01')).toBe(false);
   });
 
-  it('渲染含提前观察参考区时必须同时出现「不代表本年度预测」限定', () => {
-    const src = read('src/components/CurrentTimeLens/CurrentTimeLens.tsx');
-    if (src.includes(PRE_OBSERVATION_LABEL)) {
-      expect(src).toContain('不代表本年度预测');
-    }
-    expect(src).toContain('不代表本年度预测');
+  it('渲染提前观察参考区时必须同时带 PRE_OBSERVATION_HINT 限定', () => {
+    const sp = read('src/components/SamePeriodView/SamePeriodView.tsx');
+    expect(sp).toContain(PRE_OBSERVATION_LABEL);
+    expect(sp).toContain('PRE_OBSERVATION_HINT');
+    // 结构类比视角不再渲染提前观察参考区（重复内容已移出）
+    const lens = read('src/components/CurrentTimeLens/CurrentTimeLens.tsx');
+    expect(lens).not.toContain(PRE_OBSERVATION_LABEL);
   });
 
   it('Timeline 渲染提前观察参考区条形（pre-obs 类名存在）', () => {

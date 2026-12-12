@@ -166,9 +166,10 @@ export function Timeline({ year, today, selection, onSelect, campaigns, research
           </div>
         </div>
 
-        {/* 第一层：事件层 */}
-        <section className="tl-layer">
-          <h3 className="tl-layer-title">事件</h3>
+        {/* 第一层：事件层 —— ★ 2026-12-12 方案 B：默认折叠。
+            年内位置全图仍在，但首屏之后默认只展开 Campaign 层（见下方 layer-campaigns）。 */}
+        <details className="tl-layer tl-fold" data-timeline-layer="events">
+          <summary className="tl-layer-title">事件（节假日 / 披露期 / 研究事件）· 默认折叠</summary>
           <div className="tl-row">
             <div className="tl-row-label">
               <span className="sub">节假日 / 披露期</span>
@@ -239,11 +240,11 @@ export function Timeline({ year, today, selection, onSelect, campaigns, research
               </div>
             </div>
           )}
-        </section>
+        </details>
 
-        {/* 第二层：行业 / 季节性规律 */}
-        <section className="tl-layer">
-          <h3 className="tl-layer-title">行业 / 季节性规律（候选，待验证）</h3>
+        {/* 第二层：行业 / 季节性规律 —— ★ 默认折叠（与事件层同理由） */}
+        <details className="tl-layer tl-fold" data-timeline-layer="rules">
+          <summary className="tl-layer-title">行业 / 季节性规律（候选，待验证）· 默认折叠</summary>
           {ruleRows.map(({ rule, window, status, segments, preheatSegments }) => {
             const color = sectorColor(rule.base_sector);
             return (
@@ -319,21 +320,27 @@ export function Timeline({ year, today, selection, onSelect, campaigns, research
               </div>
             );
           })}
-        </section>
+        </details>
 
         {/* 时间型观察层（Phase 7.2）：极轻的一层，回答「历史上这个时间位置附近反复出现过什么」。
             数据来自 Time Observation Pattern Artifact（离线研究产物，只读消费）。
-            语义为**历史观察窗口**，不是预测、不是信号；无可用窗口时本层不渲染。 */}
-        <TimeObservationLayer
-          year={year}
-          today={today}
-          onSelect={onSelect}
-          showTooltip={showTooltip}
-          hideTooltip={hideTooltip}
-        />
+            语义为**历史观察窗口**，不是预测、不是信号；无可用窗口时本层不渲染。
+            ★ 2026-12-12 方案 B：整层默认折叠（与事件 / 规律同层），但**不隐藏**：
+              折叠标题写明它回答什么问题，且「提前观察」仍在 Campaign 层与对象详情里常驻可达。 */}
+        <details className="tl-layer tl-fold" data-timeline-layer="time-observation">
+          <summary className="tl-layer-title">时间观察（同期反复出现什么）· 默认折叠</summary>
+          <TimeObservationLayer
+            year={year}
+            today={today}
+            onSelect={onSelect}
+            showTooltip={showTooltip}
+            hideTooltip={hideTooltip}
+          />
+        </details>
 
-        {/* 第三层：历史行情（Campaign 为视觉主体；verified 或 Research 预览） */}
-        <section className="tl-layer layer-campaigns">
+        {/* 第三层：历史行情（Campaign 为视觉主体；verified 或 Research 预览）
+            ★ 2026-12-12 方案 B：这是 Timeline **默认展开**的一层。 */}
+        <section className="tl-layer layer-campaigns" data-timeline-layer="campaigns">
           <h3 className="tl-layer-title">
             {sourceKind === 'preview' ? '历史研究对象（Research canonical export，非正式历史事实）' : '已核验历史行情'}
           </h3>

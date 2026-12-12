@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import canonicalJson from '@observation/structural_analogy_explanations_v0_13.json';
+import canonicalJson from '@observation/structural_analogy_explanations_v0_14.json';
 import { StructuralAnalogySection, dimensionStatusOf, filterExplanations, macroThemeOf } from '../../../components/CurrentTimeLens/StructuralAnalogySection';
 import { CurrentCandidateSection } from '../../../components/CurrentTimeLens/CurrentCandidateSection';
 import {
@@ -43,7 +43,9 @@ const ALL_CANDIDATE_IDS = [
   // ★★ 2026-10-16 补（v0.6 D 工作流发现）：此前漏了第 6 个候选 ——
   //   本清单是**手写**的，新增候选时不会报错，于是 AUTO-SMARTDRIVE（汽车方向）
   //   从未被这套 UI 测试覆盖过。下面的完整性断言就是防它再次漂移。
+  //   ★ v0.91：第 7 个候选 CONSUMER-INFRA 已进入 SA v0_14，同样必须被覆盖。
   'CC-2026-AUTO-SMARTDRIVE',
+  'CC-2026-CONSUMER-INFRA',
 ];
 
 /* ---------------- 1. 数据可达性 ---------------- */
@@ -56,7 +58,7 @@ describe('Structural Analogy UI · 数据可达性', () => {
     expect([...ALL_CANDIDATE_IDS].sort()).toEqual(realIds);
   });
 
-  it('6 个 Current Candidate 都能找到自己的 Structural Analogy 数据', () => {
+  it('7 个 Current Candidate 都能找到自己的 Structural Analogy 数据', () => {
     for (const id of ALL_CANDIDATE_IDS) {
       const c = structuralAnalogyForCandidate(dataset, id);
       expect(c, id).not.toBeNull();
@@ -441,11 +443,11 @@ describe('Structural Analogy UI · 按需加载', () => {
     expect(html).toContain('role="status"');
   });
 
-  it('loadStructuralAnalogyDataset 能加载并解析完整数据集（534 条 / 6 候选）', async () => {
+  it('loadStructuralAnalogyDataset 能加载并解析完整数据集（623 条 / 7 候选）', async () => {
     const ds = await loadStructuralAnalogyDataset();
-    expect(ds.candidates).toHaveLength(6);
-    expect(ds.artifactVersion).toBe('0.13');
-    expect(ds.candidates.reduce((n, c) => n + c.explanations.length, 0)).toBe(534);
+    expect(ds.candidates).toHaveLength(7);
+    expect(ds.artifactVersion).toBe('0.14');
+    expect(ds.candidates.reduce((n, c) => n + c.explanations.length, 0)).toBe(623);
   });
 
   it('加载结果被缓存（重复调用返回同一实例，不重复加载）', async () => {

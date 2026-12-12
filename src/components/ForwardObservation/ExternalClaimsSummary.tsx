@@ -3,7 +3,7 @@
  * ★ 只显示：名称 / 外部声称窗口 / 处理状态 / 原因。默认折叠，不再渲染 12 个月轴与详细卡片。
  * ★ 任何条目都**不是**「外部报告已验证」：原始报告不在库内（external_report_verified 恒 false）。
  */
-import raw from '@current/external_claim_verification_v0_1.json';
+import { externalClaimVerification as raw } from '../../data/artifacts';
 
 interface Claim {
   claim_id: string; name: string; claimed_window: string | null; status: string; reason: string;

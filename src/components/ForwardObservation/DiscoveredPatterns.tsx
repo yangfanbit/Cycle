@@ -16,7 +16,7 @@
  *   ★ 必须区分两种结果类型：`FORWARD_PENDING`（窗口开始前形成 → 真前瞻，未结算）
  *     与 `IN_WINDOW_PARTIAL`（形成日已在窗口内 → 已实现部分**不是**样本外前瞻）。
  */
-import raw from '@current/pattern_discovery_summary_v0_1.json';
+import { patternDiscoverySummary as raw } from '../../data/artifacts';
 import { RichText } from '../RichText';
 
 interface TierStat { tests: number; hit_rate: number | null; median_excess_pct: number | null; status?: string }

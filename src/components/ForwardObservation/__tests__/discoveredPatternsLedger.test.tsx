@@ -12,10 +12,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import { DiscoveredPatterns } from '../DiscoveredPatterns';
 import summary from '@current/pattern_discovery_summary_v0_1.json';
-import digest from '@current/candidate_digest_v0_13.json';
+import digest from '@current/candidate_digest_v0_20.json';
 
 const html = renderToStaticMarkup(<DiscoveredPatterns />);
-/** 首页「季节性统计窗口」预览的 6 条 id（用于核对两处列表的关系） */
+/** 首页「季节性统计窗口」预览的 3 条 id（用于核对两处列表的关系） */
 const digestPreview = ((digest as unknown as {
   sections?: { seasonal_preview?: { ids: string[] } };
 }).sections?.seasonal_preview?.ids ?? []);

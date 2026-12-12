@@ -1356,6 +1356,20 @@ html, body {
   font-size: 12.5px;
 }
 
+/* ★ v0.90：结构类比视角 = 对象选择器 + SA 解释（不再重复候选列表 / 日历同期） */
+.ctl-sub { margin: 4px 0 8px; font-size: 12px; color: var(--ink-2); line-height: 1.7; }
+.ctl-object-picker {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  margin: 6px 0 10px; padding: 10px 12px;
+  border: 1px solid #d9e2ea; border-radius: 10px; background: #fff;
+}
+.ctl-object-picker label { font-size: 12px; font-weight: 600; color: var(--ink); }
+.ctl-object-picker select {
+  min-width: 260px; max-width: 100%; font-size: 12.5px; padding: 5px 8px;
+  border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink);
+}
+.ctl-object-picker .ctl-hint { flex: 1 1 100%; }
+
 .ctl-years { display: flex; flex-direction: column; gap: 8px; }
 .ctl-year { display: flex; gap: 12px; align-items: flex-start; }
 .ctl-year-label {
@@ -4233,6 +4247,43 @@ html, body {
   background: var(--panel); color: var(--accent); cursor: pointer; }
 .cand-note { font-size: 11px; color: var(--ink-3); }
 
+/* ★ v0.90：当前对象按跟踪状态分桶（只改展示，不改 tracking_state） */
+.cand-bucket-legend {
+  margin: 2px 0 8px; padding: 8px 10px;
+  border: 1px dashed var(--line-strong); border-radius: 8px;
+  font-size: 11px; color: var(--ink-3); line-height: 1.7;
+}
+.cand-buckets { display: grid; gap: 10px; margin: 6px 0 4px; }
+.cand-bucket {
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 10px; background: #fcfcfb;
+}
+.cand-bucket.b-core { border-left: 3px solid #3f7a4a; }
+.cand-bucket.b-watch { border-left: 3px solid #b8892a; }
+.cand-bucket.b-archive { border-left: 3px solid var(--line-strong); }
+.cand-bucket-h {
+  margin: 0; font-size: 12.5px; display: flex; flex-wrap: wrap;
+  align-items: baseline; gap: 6px; color: var(--ink);
+}
+.cand-bucket-note { font-size: 10.5px; font-weight: 400; color: var(--ink-3); }
+.cand-track-count { margin: 4px 0 0; font-size: 11.5px; color: var(--ink-2); }
+.cr-line5 { display: block; margin-top: 2px; font-size: 11px; color: var(--ink-2); }
+.cand-no-map { font-style: normal; color: #8a6a2a; }
+
+/* ★ v0.90：证据台账（source_title + source_url；无 URL 只显示标题） */
+.cd-evidence { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 4px; }
+.cd-evidence li {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline;
+  padding: 4px 0; border-bottom: 1px dashed var(--line); font-size: 11.5px;
+}
+.cd-evidence li:last-child { border-bottom: none; }
+.cd-ev-date { font-family: var(--mono); color: var(--ink-3); }
+.cd-ev-type, .cd-ev-str, .cd-ev-dir { color: var(--ink-2); font-size: 10.5px; }
+.cd-ev-link { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+.cd-ev-link:hover { text-decoration: underline; }
+.cd-ev-title { color: var(--ink); overflow-wrap: anywhere; }
+.cd-ev-nolink { margin-left: 4px; font-style: normal; color: var(--ink-3); font-size: 10px; }
+
 .cd-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.28); z-index: 90;
   display: flex; justify-content: flex-end; }
 .cd-panel { width: min(560px, 94vw); height: 100%; overflow-y: auto; background: #fff;
@@ -4351,9 +4402,134 @@ html, body {
   color: var(--ink); }
 .ntr-empty { margin: 4px 0 8px; font-size: 11.5px; color: var(--ink-3); line-height: 1.7; }
 
-/* v0.74：旧站退为历史档案视图的入口条 */
-.app-archive-banner { margin: 0 0 10px; padding: 8px 12px; font-size: 12.5px;
-  line-height: 1.6; color: var(--ink-2); background: #eef4ff;
-  border-left: 3px solid var(--accent); border-radius: 4px; }
-.app-archive-banner a { color: var(--accent); font-weight: 600; }
-.app-archive-banner strong { color: var(--ink); }
+/* 2026-12-08 产品定义裁决 A：四视角导航（主产品路径） */
+.app-viewnav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 10px;
+  align-items: center; margin: 2px 0 0; }
+.app-viewnav a { font-size: 12.5px; padding: 4px 10px; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--panel); color: var(--ink-2);
+  text-decoration: none; }
+.app-viewnav a:hover { border-color: var(--accent); color: var(--accent); }
+.app-viewnav .app-aux-link { margin-left: auto; border-style: dashed; }
+.core-view { margin: 18px 0 26px; }
+.core-view-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+  margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.core-view-title { margin: 0; font-size: 17px; font-weight: 700; }
+.core-view-note { font-size: 11.5px; color: var(--ink-3); }
+.core-view-note .app-aux-link { margin-left: 8px; color: var(--accent); font-weight: 600; }
+.aux-block { margin: 28px 0 18px; padding-top: 8px; border-top: 2px solid var(--line-strong); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   首屏（2026-12-12 · 方案 B）：位置带 + 结论卡
+   ★ 这一段的职责只有两个：让人在两屏内知道「今天在哪」「现在能看什么」。
+   ★ 不引入新的语义色：结论卡用中性面板，仅「证据不足」用虚线边框区分。
+   ══════════════════════════════════════════════════════════════════════════ */
+.fs { margin: 14px 0 26px; }
+.fs-band {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;
+  padding: 10px 14px; background: var(--panel);
+  border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.fs-band-step { font-size: 12.5px; color: var(--ink-2); }
+.fs-band-step strong { color: var(--ink); font-size: 15px; font-family: var(--mono); }
+.fs-band-step code { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+.fs-band-arrow { color: var(--ink-3); font-size: 12px; }
+.fs-band-link { font-size: 12.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.fs-band-link:hover { text-decoration: underline; }
+.fs-band-note { flex: 1 0 100%; font-size: 11px; color: var(--ink-3); }
+
+.fs-cards-head { margin: 14px 0 8px; }
+.fs-cards-title { margin: 0 0 2px; font-size: 17px; font-weight: 700; }
+.fs-cards-note { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); }
+
+.fs-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+}
+@media (max-width: 1080px) { .fs-list { grid-template-columns: minmax(0, 1fr); } }
+
+.fs-card {
+  padding: 10px 12px 8px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.fs-card.is-insufficient { border-style: dashed; border-color: var(--line-strong); }
+.fs-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.fs-card-title { font-size: 14px; font-weight: 700; }
+.fs-chip {
+  padding: 0 6px; font-size: 10.5px; line-height: 1.7; color: var(--ink-2);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+}
+.fs-chip-warn { color: var(--today); border-color: #e6c3be; background: #fdf5f4; }
+
+.fs-verdict {
+  margin: 6px 0 4px; padding-left: 8px; border-left: 2px solid var(--accent);
+  font-size: 13px; line-height: 1.6; color: var(--ink);
+}
+.fs-confidence {
+  margin: 0 0 4px; font-size: 11px; line-height: 1.65; color: var(--ink-2);
+}
+.fs-confidence code { font-family: var(--mono); font-size: 10.5px; }
+.fs-confidence em { font-style: normal; color: var(--today); }
+
+.fs-chain { margin-top: 4px; }
+.fs-chain-summary {
+  cursor: pointer; font-size: 11px; color: var(--accent); font-weight: 600;
+  list-style: none;
+}
+.fs-chain-summary::before { content: '▸ '; }
+.fs-chain[open] > .fs-chain-summary::before { content: '▾ '; }
+.fs-chain-summary::-webkit-details-marker { display: none; }
+.fs-chain-list { margin: 6px 0 0; padding-left: 16px; font-size: 11.5px; color: var(--ink-2); }
+.fs-chain-step { margin-bottom: 6px; }
+.fs-chain-title { color: var(--ink); font-size: 11.5px; }
+.fs-chain-lines { margin: 2px 0; padding-left: 14px; line-height: 1.6; }
+.fs-chain-src {
+  display: block; font-family: var(--mono); font-size: 10px; color: var(--ink-3);
+}
+.fs-chain-link { font-size: 10.5px; color: var(--accent); text-decoration: none; }
+.fs-chain-link:hover { text-decoration: underline; }
+.fs-chain-note { margin: 4px 0 0; font-size: 10.5px; color: var(--ink-3); }
+
+/* 折叠层：事件 / 规律 / 时间观察（Timeline 默认只展开 Campaign 层） */
+.tl-fold { border-top: 1px dashed var(--line); padding: 2px 0; }
+.tl-fold > summary {
+  cursor: pointer; list-style: none; font-size: 12px; color: var(--ink-2);
+  font-weight: 600; padding: 3px 0;
+}
+.tl-fold > summary::-webkit-details-marker { display: none; }
+.tl-fold > summary::before { content: '▸ '; color: var(--ink-3); }
+.tl-fold[open] > summary::before { content: '▾ '; }
+
+/* 线索池（从当前侧拆出的独立折叠块） */
+.lead-pool {
+  margin: 26px 0 10px; padding: 10px 14px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.lead-pool > summary {
+  cursor: pointer; list-style: none; font-size: 13px; font-weight: 700; color: var(--ink);
+}
+.lead-pool > summary::-webkit-details-marker { display: none; }
+.lead-pool > summary::before { content: '▸ '; color: var(--ink-3); }
+.lead-pool[open] > summary::before { content: '▾ '; }
+
+/* 当前侧：由独立大区块降级为钻取项（默认折叠） */
+.aux-drill {
+  margin: 26px 0 18px; padding: 12px 14px; background: var(--panel);
+  border: 1px solid var(--line); border-top: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.aux-drill > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.aux-drill > summary::-webkit-details-marker { display: none; }
+.aux-drill > summary::before { content: '▸ '; color: var(--ink-3); }
+.aux-drill[open] > summary::before { content: '▾ '; }
+.aux-drill-title { font-size: 15px; font-weight: 700; }
+.aux-drill-note { font-size: 11.5px; color: var(--ink-3); }
+
+/* Calendar / Lifecycle / SA：标题降级为「推导链展开目标」，锚点与语义不变 */
+.core-view--demoted { margin: 16px 0 22px; }
+.core-view--demoted .core-view-title { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.core-view-note--target { color: var(--ink-3); }
+
+/* 地图页头：本月在窗主题数（与首屏位置带同一计数） */
+.seasonal-month-count { margin: 2px 0 0; font-size: 11.5px; color: var(--ink-2); }
+.seasonal-month-count strong { color: var(--ink); }
