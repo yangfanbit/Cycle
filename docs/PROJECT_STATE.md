@@ -3,6 +3,39 @@
 > 动态接班文档：只回答“现在是什么状态、哪里有问题、下一步做什么”。
 > 长期规则见 `AGENTS.md`；未来路线见 `docs/ROADMAP.md`；历史细节见 `docs/CHANGELOG.md`。
 
+## ★★ 当前状态 · 产品定义裁决（2026-12-08）：A
+
+在两种候选定义中，**已拍板采用 A**：
+
+> **以「历史机会地图 / 时间轴 + 四视角」为主产品；当前侧（前瞻排程工作台）作为辅助区块；历史侧不作为二级档案。**
+
+| 项 | 当前定义 |
+|---|---|
+| 主产品 | `/Cycle/`（`index.html`）：历史机会地图 / 时间轴 + 四视角 |
+| 第一视觉 | **Timeline**（四视角的第一个，默认展开） |
+| 四视角入口 | 页头导航锚点；各自为常驻展开 section，**不折叠、不进 hidden** |
+| 历史机会地图 | 季节窗口 / 历史题材·事件，仍在主路径上，但不再兼任第一视觉 |
+| 当前侧 | 独立「当前侧（辅助）」区块：方向查询 / 当前候选 / 新题材 / 外部线索 / 前瞻排程 |
+| 研究工作台 | `/Cycle/workbench.html` 保留，只承载当前侧；页头以「辅助入口」链接，不再自称主入口 |
+| 自我降级表述 | 「历史档案视图（只读）」已删除；历史侧 = 主产品本身 |
+| 语义边界 | **未改** `AGENTS.md` §5 / §5.1：K 线确认五状态、提前观察的当前市场状态不得进入历史行情详情面板、SA 是唯一结构对应入口 |
+| 本次边界 | 改产品入口 / 信息架构与当前候选面，研究侧**有产物写回**（实际改动见下方「2026-12-10 工作区改动」）。**未改** `research/schema/schema.sql`、`exports/`、`contracts/`、已冻结历史轮次；未新增研究轮次；纯静态、运行时不联网、不调用 LLM |
+| 下一步（不在本次） | 当前侧 `as_of` 统一 |
+
+> ★ **2026-12-10 工作区改动（未提交）—— 修正旧表述「未改 research/」**
+>
+> 工作区实际修改 **9 个已跟踪 research 文件**、新增 **12 个 research 产物 / 脚本**；不是「研究侧没动」。
+>
+> | 组 | 文件 | 改动原因 |
+> |---|---|---|
+> | 当前候选写回 | `current_candidates.json`（+1159 行）、`candidates_archive/archive_index.json`、新增 `candidates_archive/current_candidates_2026-12-03.json` | 双档（CORE / OBSERVE）+ 跟踪复查写回；归档 12-03 快照 |
+> | 研究轮次 / 主题行情 | `research_round_2026-12-03_v0_1.json`、`theme_market_v0_1.json`、新增 `candidate_digest_v0_18.json` | 复查记录与三处 `tracking` 字段对齐；行情投影、摘要升到 v0_18 |
+> | 结构类比 | 新增 SA `…_v0_14.json` ×3 + `…_v0_14.csv`、`structural_analogy_candidate_events_v0_4.json` | 快照 2026-12-03 · 7 对象 / 623 对；产品消费版本升到 v0_14 |
+> | 前瞻排程 / 机制 | 新增 `frontier_board_v0_2.json`、`mechanism_board_link_v0_1.json` | 机制链接计数拆为季节卡 / 当前对象（本期 **0 / 1 / 1**），修复 v0_1 的输入版本漂移 |
+> | 脚本 | 5 个已跟踪脚本修改（`admit_new_themes_v0_1` / `archive_current_round` / `build_candidate_digest_v0_1` / `build_theme_market_v0_1` / `check_research_round_v0_1`）；新增 4 个（`build_frontier_board_v0_2` / `build_mechanism_board_link_v0_1` / `build_structural_analogy_v0_14` / `refresh_theme_pool_v0_3`） | 支撑上述产物复算 |
+>
+> 完整证据、未处理项与提交拆分建议见 [REVIEW_2026-12-10_WORKING_TREE.md](file:///d:/AAIWORK/Freedom/THREEC/docs/REVIEW_2026-12-10_WORKING_TREE.md)。
+
 ### 交付与 CI（实测）
 
 **主交付 `357514d` / CI `47638500202` = success**（首跑即绿，无返工）。部署完成后线上 `/Cycle/` 与 `/Cycle/workbench.html` 均 200，三视图 + 入池区块双探针 PASS（入池 1 / ACTIVE 6 / RETIRED 1 / 索引 7 行 / 0 JS 错误）。
