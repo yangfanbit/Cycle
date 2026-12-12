@@ -27,3 +27,10 @@ contracts/**           -text
 # 该文件的 sha256_16 固化在校验器常量里；若被 autocrlf 改写为 CRLF，
 # 任何 Windows checkout 都会让 --check 变红（v0_1 已发生过）。
 docs/REAL_USE_DECISION_RULE_v0_*.md   -text
+
+# ── 历史设计文档：sha256_16 被在库产物逐字节锁定 ──
+# historical_info_events_v0_1 / historical_replay_v0_2 / historical_replay_v0_3
+# 把这两份设计文档的 sha256_16 声明为上游；autocrlf 会把 checkout 改写成 CRLF，
+# 导致同一提交在 Windows 上 check_derived_chain 红、在 Linux CI 上绿。
+docs/HISTORICAL_INFO_SOURCES_DESIGN_v0_*.md   -text
+docs/HISTORICAL_REPLAY_DESIGN_v0_*.md         -text

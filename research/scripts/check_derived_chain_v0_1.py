@@ -23,6 +23,13 @@ v0.81 主交付首跑 CI 变红，根因是 `build_candidate_ledger_v0_2.py --wr
   CI 干净 checkout 必然缺 → 登记为 `optional_missing`，该项跳过并打印范围，
   **其余 20 项声明仍逐项核对**。此规则是 v0.83 首跑 CI 变红后补的实测结论。
 - 不新增 CI Job：由 `.github/workflows/deploy.yml` 现有只读门禁 step 调用。
+- ★ v0.90：`frontier_board_v0_1.json` 标 **SUPERSEDED** 冻结（被 v0_2 取代，产品只读 v0_2）。
+  它**仍有引用**，按 §4.1「有引用的版本保留」不归档：三个构建脚本读它的
+  `tracks.mechanism.feed_window`，三份下游产物把它的 sha 声明为上游；同时它
+  **无法重算回声明时点**（上游 `theme_market_v0_1.json` 已就地修订、digest 已到 v0_18），
+  重跑 `--write` 只会产出一份与 v0_2 重复的新内容，还会让三份下游声明再漂移一次
+  （其中 theme_discovery 需要 1.3 GB `history_scan.db`，CI 不可重算）。
+  → 只保留顺序图位置，上游指纹对账**显式 SKIP 并打印原因**（与 v0.88 冻结重放同机制）。
 
 用法：--check
 """
@@ -79,6 +86,19 @@ CHAIN = [
     },
     {
         "artifact": "frontier_board_v0_1.json", "order": 5,
+        # ★ v0.90：已被 frontier_board_v0_2.json 取代（产品只读 v0_2），但**不能归档**：
+        #   weekly_research / theme_discovery / mechanism_board_link 三个构建脚本仍读它的
+        #   tracks.mechanism.feed_window，且这三份产物把它的 sha 声明为上游 —— §4.1 保留。
+        #   也**不能重算回原状**：它声明的 theme_market_v0_1.json 已被 B 类修订就地覆盖、
+        #   candidate_digest 已推进到 v0_18；--write 产出的是与 v0_2 重复的新内容，
+        #   并会让三份下游声明再漂移一次（theme_discovery 缺 history_scan.db 无法重算）。
+        #   → 冻结为 SUPERSEDED：保留顺序图位置，上游指纹对账显式 SKIP。
+        "superseded": True,
+        "superseded_by": "frontier_board_v0_2.json",
+        "frozen_reason": "SUPERSEDED by frontier_board_v0_2.json（产品已只读 v0_2）；"
+                         "仍被 3 个构建脚本与 3 份下游产物声明引用，按 §4.1 不归档；"
+                         "上游 theme_market_v0_1.json 已就地修订、digest 已到 v0_18，"
+                         "无法重算回声明时点，故不再随上游重算",
         "decl": {"kind": "EXTERNAL_FILE", "path": ("source_sha256_16",), "width": 16,
                  "search": [CURRENT]},
     },
@@ -188,9 +208,11 @@ def check():
         doc = _load(p)
         # ★ v0.88：frozen 产物（历史重放旧版）**不应再随上游重算**，
         #   其声明的上游指纹必然漂移；只登记顺序图，跳过上游对账并显式 SKIP。
-        if node.get("frozen"):
-            skips.append("%s 已冻结（历史基线）：不随上游重算，上游指纹对账跳过；"
-                         "版本完整性由该产物自身的 --check 负责" % art)
+        # ★ v0.90：superseded 产物（frontier_board v0_1）同机制，但原因不同（见节点注释）。
+        if node.get("frozen") or node.get("superseded"):
+            skips.append("%s 已冻结：%s；上游指纹对账跳过，产物完整性由该产物自身的 --check 负责"
+                         % (art, node.get("frozen_reason")
+                            or "历史基线：不随上游重算"))
             continue
         specs = node["decl"] if isinstance(node["decl"], list) else [node["decl"]]
         for spec in specs:
