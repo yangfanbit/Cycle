@@ -82,6 +82,15 @@
    "MAINTAINED_WITH_NEW_LEAD": 2
   }
  },
+ "data_backfill": {
+  "backfilled_at": "2026-12-10",
+  "basis": "as_of ← theme_market_v0_1.as_of（20261203 归一化）；t1_new_evidence_count ← 同轮 theme_reviews.new_evidence_count（与 2026-12-09 current_candidates 回填口径一致）",
+  "fields": [
+   "tracking_reviews[].evidence.as_of",
+   "tracking_reviews[].evidence.t1_new_evidence_count"
+  ],
+  "not_changed": "criteria_result / verdict / to_state 一字未改"
+ },
  "generated_by": "ai-offline",
  "limits": [
   "★ 只用部委官网列表页/原文可核文件与公司公告；媒体转述单列 Tier 3，不单独承担结论。",
@@ -484,11 +493,11 @@
    },
    "evidence": {
     "amount_ratio_20_over_prev20": 0.7829,
-    "as_of": null,
+    "as_of": "2026-12-03",
     "excess_60d_pp": -3.39,
     "peak_date": "20260106",
     "peak_drawdown_pct": -58.54,
-    "t1_new_evidence_count": null
+    "t1_new_evidence_count": 2
    },
    "from_state": "ACTIVE",
    "to_state": "ACTIVE",
@@ -504,11 +513,11 @@
    },
    "evidence": {
     "amount_ratio_20_over_prev20": 1.0938,
-    "as_of": null,
+    "as_of": "2026-12-03",
     "excess_60d_pp": 13.24,
     "peak_date": "20261126",
     "peak_drawdown_pct": -5.79,
-    "t1_new_evidence_count": null
+    "t1_new_evidence_count": 3
    },
    "from_state": "ACTIVE",
    "to_state": "ACTIVE",
@@ -524,7 +533,7 @@
    },
    "evidence": {
     "amount_ratio_20_over_prev20": 1.1101,
-    "as_of": null,
+    "as_of": "2026-12-03",
     "excess_60d_pp": 21.96,
     "peak_date": "20260703",
     "peak_drawdown_pct": -33.67,
@@ -544,7 +553,7 @@
    },
    "evidence": {
     "amount_ratio_20_over_prev20": 1.1443,
-    "as_of": null,
+    "as_of": "2026-12-03",
     "excess_60d_pp": -26.23,
     "peak_date": "20260603",
     "peak_drawdown_pct": -60.92,
@@ -564,11 +573,11 @@
    },
    "evidence": {
     "amount_ratio_20_over_prev20": 0.45,
-    "as_of": null,
+    "as_of": "2026-12-03",
     "excess_60d_pp": -2.86,
     "peak_date": "20260313",
     "peak_drawdown_pct": -53.38,
-    "t1_new_evidence_count": null
+    "t1_new_evidence_count": 2
    },
    "from_state": "ACTIVE",
    "to_state": "ACTIVE",
@@ -584,11 +593,11 @@
    },
    "evidence": {
     "amount_ratio_20_over_prev20": 0.9643,
-    "as_of": null,
+    "as_of": "2026-12-03",
     "excess_60d_pp": -4.75,
     "peak_date": "20260112",
     "peak_drawdown_pct": -42.91,
-    "t1_new_evidence_count": null
+    "t1_new_evidence_count": 0
    },
    "from_state": "ACTIVE",
    "to_state": "ACTIVE",

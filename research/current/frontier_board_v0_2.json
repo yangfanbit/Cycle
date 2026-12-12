@@ -1,0 +1,2895 @@
+{
+ "artifact": "frontier_board",
+ "artifact_version": "0.2",
+ "generated_at": "2026-12-10T21:41:11+08:00",
+ "supersedes": "frontier_board_v0_1.json",
+ "source_kind": "DERIVED_FROM_EXISTING_ARTIFACTS",
+ "purpose": "系统主动推出的前置观察清单：统计轨 + 机制轨并列，各自可核、互不冒充",
+ "delta_from_v0_1": [
+  "机制链接计数拆为 seasonal_card_linked_items / current_object_linked_items，并给出 total_linked_items（= 两者之和，includes 已声明）",
+  "重建改用最新 candidate_digest（v0_18），修复 v0_1 --check 的输入版本漂移",
+  "每条命中都写入 mapping_source / match_method / confidence / join_basis，便于人工核对",
+  "日历轨不重写：只读引用 event_calendar_v0_1.json，与 v0_1 完全一致"
+ ],
+ "tracks": {
+  "statistical": {
+   "as_of": "2026-12-03",
+   "cadence": "QUARTERLY",
+   "source": "candidate_digest_v0_18.json",
+   "note": "历史统计按季度全量重算；每周行情/信息更新不改本轨 as_of"
+  },
+  "mechanism": {
+   "as_of": "2026-12-03",
+   "cadence": "WEEKLY",
+   "source": [
+    "new_theme_radar_v0_11_view.json",
+    "event_calendar_v0_1.json",
+    "mechanism_board_link_v0_1.json"
+   ],
+   "note": "使用者每周触发、AI 辅助更新行情与市场信息后重算；无后端、无常驻抓取、无新增 CI Job",
+   "feed_window": [
+    "2026-11-26",
+    "2026-12-03"
+   ]
+  }
+ },
+ "group_rule": {
+  "order": [
+   "G1",
+   "G2",
+   "G3",
+   "G4"
+  ],
+  "source": {
+   "G1": "历史重复 STRICT + 样本外 REPORTED 且命中≥50% + 当前/下月窗口",
+   "G2": "历史重复 STRICT（无合格 OOS）或有结构参照的当前对象 / 前置观察",
+   "G3": "有当前事实与驱动，但历史重复证据不足",
+   "G4": "探索线索 / 数据陈旧 / 证据不足 / 无法检验",
+   "note": "排序=研究浏览优先顺序，不是收益预测；同组按中位超额与 OOS 命中排序"
+  },
+  "meaning": "研究浏览优先顺序：分组 G1→G4，组内按证据强度；不是收益排序、不是概率、不是买卖建议",
+  "attention_label_rule": {
+   "G1": "值得关注",
+   "G2": "可斟酌的决策点",
+   "G3": "探索线索",
+   "G4": "探索线索 / 仅留档"
+  }
+ },
+ "selection_rule": {
+  "hard_gate": "仅 G1（STRICT + OOS REPORTED + oos_hit_rate >= 0.5 + pit_eligible_years >= 1），且 time_position != INSUFFICIENT；且 interpretable == true（名称不可解释的分类兜底桶不进精选）",
+  "sort_keys": [
+   "oos_tests DESC",
+   "oos_hit_rate DESC",
+   "n_years DESC",
+   "time_position(IN_WINDOW>PRE_WINDOW>其它)",
+   "Wilson 区间下界 DESC",
+   "median_excess_pct DESC（仅平局）",
+   "id ASC（确定性）"
+  ],
+  "month_quota": null,
+  "month_quota_note": "不设同月配额：实测 G1 里绝大多数为 11 月，硬套同月≤3 只能凑出 4 条；当前就是 11 月，全部为当月窗口是合理的",
+  "fixed_sections_not_competing": [
+   "CURRENT_OBJECT（7 条）",
+   "SPECIAL_HYPOTHESIS（3 条）"
+  ],
+  "note": "排序是证据强度/研究浏览优先顺序，不是收益预测、不是概率；Wilson 下界在 n=12 时区分度很低，只作平局裁决，不当分数展示"
+ },
+ "top6": [
+  {
+   "id": "SEAS-CPT_nmgh-M12",
+   "rank": 1,
+   "rank_reason": "样本外 REPORTED / 5 次（命中 0.6）· 历史 12 年（跑赢 9 年）· Wilson 下界 0.468 · 窗口内"
+  }
+ ],
+ "top6_shortfall": {
+  "actual": 1,
+  "max": 6,
+  "reason": "本期符合硬门槛（G1 + STRICT + OOS REPORTED + oos_hit_rate≥0.5 + pit_eligible_years≥1 + interpretable）的板块只有 1 条；季节性窗口按月变化，不补造、不降低门槛"
+ },
+ "excluded_from_top6": [],
+ "fixed_sections": {
+  "current_objects": [
+   "CC-2026-BCI-MEDTECH",
+   "CC-2026-COMPUTE-POWER",
+   "CC-2026-EMBODIED-AI",
+   "CC-2026-OPTICAL-LINK",
+   "CC-2026-OFFSHORE-WIND",
+   "CC-2026-AUTO-SMARTDRIVE",
+   "CC-2026-CONSUMER-INFRA"
+  ],
+  "special_hypotheses": [
+   "CAND-SEASONAL-FLU",
+   "CAND-ZODIAC-2027",
+   "CAND-STRAIT-WATCH"
+  ]
+ },
+ "mechanism_link_policy": {
+  "count_unit": "frontier item 条数（一条 item 在每个 scope 下最多计 1 次）",
+  "scopes": {
+   "SEASONAL_CARD_SERIES_MATCH": {
+    "label": "季节卡命中",
+    "join_rule": "item.id 形如 SEAS-<board_series>-M<月>，且 <board_series> 在 mechanism_board_link_v0_1.json 的 LINKED 板块序列集合内（精确相等）",
+    "match_method": "EXACT_BOARD_SERIES_EQUALITY",
+    "applies_to_kind": "SEASONAL_WINDOW"
+   },
+   "CURRENT_OBJECT_EVENT_EVIDENCE_MATCH": {
+    "label": "当前对象命中",
+    "join_rule": "item.kind == CURRENT_OBJECT，且该对象自身 evidence[].source_url 与 某个 LINKED 事件的 event.url 逐字符相等（不做子串/域名/标题相似匹配）",
+    "match_method": "EXACT_EVENT_URL_EQUALITY",
+    "applies_to_kind": "CURRENT_OBJECT"
+   }
+  },
+  "total_rule": "total_linked_items = seasonal_card_linked_items + current_object_linked_items",
+  "explicitly_not_counted": {
+   "SPECIAL_HYPOTHESIS": "假说类条目（生肖 / 流感 / ST 摘帽观察）不参与机制链接计数",
+   "UPSTREAM_OR_DOWNSTREAM_PROXY": "跨环节代理一律不计：例如用「元件(BK881270)」代理「磨料磨具标准」，属上游标准误记为下游板块机制",
+   "SEMANTIC_OR_SUBSTRING_MATCH": "不做语义扩圈、不做关键词子串、不做公司名匹配",
+   "UNMAPPED_EVENTS": "status=NO_LINK 的 8 条事件不计入任何条目"
+  },
+  "authority": "板块登记与 LINKED 判定全部来自 mechanism_board_link_v0_1.json，本脚本不改判、不新增映射",
+  "source_artifact": "mechanism_board_link_v0_1.json",
+  "near_miss": [
+   {
+    "board_series": "BK881270",
+    "frontier_item": "SEAS-BK881270-M12",
+    "candidate_event_id": "EVT-MIIT_KJS-0306a1ef6a04",
+    "decision": "REJECTED",
+    "reason": "标准对象是印制电路板刀具加工用砂轮（磨料磨具），不是元件本身；用元件代理属跨环节推断，违反本轮保守匹配约束。",
+    "counted": false
+   }
+  ],
+  "rename_note": "v0_2 起，机制链接拆成两个具名子计数并把范围写进字段名；总计数单独命名且显式声明包含关系，不再用单一字段承载两种含义"
+ },
+ "mechanism_link_counts": {
+  "unit": "frontier item 条数（一条 item 在每个 scope 下最多计 1 次）",
+  "seasonal_card_linked_items": 0,
+  "current_object_linked_items": 1,
+  "total_linked_items": 1,
+  "total_linked_items_includes": [
+   "seasonal_card_linked_items",
+   "current_object_linked_items"
+  ],
+  "total_linked_items_excludes": {
+   "special_hypothesis_items": 3,
+   "upstream_or_downstream_proxy_matches": 0,
+   "semantic_or_substring_matches": 0,
+   "items_matched_to_an_event_without_board_link": 0
+  },
+  "linked_item_ids": {
+   "SEASONAL_CARD_SERIES_MATCH": [],
+   "CURRENT_OBJECT_EVENT_EVIDENCE_MATCH": [
+    "CC-2026-EMBODIED-AI"
+   ]
+  },
+  "items_by_kind": {
+   "CURRENT_OBJECT": 7,
+   "SEASONAL_WINDOW": 16,
+   "SPECIAL_HYPOTHESIS": 3
+  },
+  "unlinked_items_by_kind": {
+   "CURRENT_OBJECT": 6,
+   "SEASONAL_WINDOW": 16,
+   "SPECIAL_HYPOTHESIS": 3
+  },
+  "unlinked_items_by_kind_note": "SPECIAL_HYPOTHESIS 按口径本就不参与机制链接（不是匹配失败）；CURRENT_OBJECT 未命中的条目，指该对象自身证据列表里没有本期 LINKED 事件的可核 URL；SEASONAL_WINDOW 未命中的条目，指其板块序列不在本期 LINKED 板块集合内",
+  "seasonal_cards_total": 16,
+  "current_objects_total": 7,
+  "linked_board_series": [
+   "CPT_zjqrgn"
+  ],
+  "board_series_with_link_but_no_frontier_item": [
+   "BK881112",
+   "BK881129",
+   "BK881180"
+  ],
+  "board_series_with_link_but_no_frontier_item_note": "这些板块在 mechanism_board_link_v0_1.json 里有可核事件链接，但本期 16 张季节卡与 7 个当前对象均未指向它们 → 如实计 0，不用其他板块代理，也不把事件当作条目",
+  "mechanism_events_in_window": 12,
+  "mechanism_events_linked_to_board": 4,
+  "mechanism_events_no_reliable_match": 8,
+  "explanation": "季节卡命中与当前对象命中是两条独立判据，互不替代；总计数 = 两者之和，不代表机制轨已覆盖全部条目"
+ },
+ "board_semantics": {
+  "source": "board_semantics_v0_1.json",
+  "counts": {
+   "fuzzy_boards": 27,
+   "with_external_research": 1,
+   "example_stocks_in_db": 5
+  },
+  "known_gaps": [
+   {
+    "id": "CURRENT_CONSTITUENTS_UNAVAILABLE",
+    "detail": "同花顺板块详情页是 JS 跳转壳，成分 ajax 接口实测 HTTP 401（需 cookie / 反爬）；库内 scan_meta 只有 173 个概念篮子的成员名单，没有任何 BK_* 成员。",
+    "blocks": "给出行业板块的当前成分名单"
+   },
+   {
+    "id": "HISTORICAL_CONSTITUENTS_ACCESS_GATED",
+    "detail": "官方只给逐日成分数量 + 最新快照 + 调样公告，按历史日期取名单不可得。",
+    "blocks": "重建板块当年的真实候选池"
+   },
+   {
+    "id": "BOARD_INDEX_NOT_TRADABLE",
+    "detail": "BK_* 是同花顺编制指数（provider=ths、price_type=raw），不是可交易标的。",
+    "blocks": "把板块指数收益直接当成个股可交易收益"
+   }
+  ],
+  "entries": [
+   {
+    "series_id": "BK881123",
+    "name": "其他电子",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "电子",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_881123",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/881123/",
+     "series_first_date": "20100104",
+     "series_last_date": "20261203",
+     "rows": 4107,
+     "member_count_current_snapshot": 140,
+     "member_count_note": "来自 cache_v0_1.json 的当前目录条目；不是成员名单"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK881128",
+    "name": "汽车服务及其他",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "汽车服务",
+     "derivation": "去掉后缀「及其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_881128",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/881128/",
+     "series_first_date": "20100104",
+     "series_last_date": "20261203",
+     "rows": 4107,
+     "member_count_current_snapshot": 140,
+     "member_count_note": "来自 cache_v0_1.json 的当前目录条目；不是成员名单"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK881165",
+    "name": "综合",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": null,
+     "derivation": "名称本身即兜底词（如「综合」），无可拆的更细父级",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_881165",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/881165/",
+     "series_first_date": "20100104",
+     "series_last_date": "20261203",
+     "rows": 4107,
+     "member_count_current_snapshot": 140,
+     "member_count_note": "来自 cache_v0_1.json 的当前目录条目；不是成员名单"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK881179",
+    "name": "其他社会服务",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "社会服务",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_881179",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/881179/",
+     "series_first_date": "20100104",
+     "series_last_date": "20261203",
+     "rows": 4108,
+     "member_count_current_snapshot": 140,
+     "member_count_note": "来自 cache_v0_1.json 的当前目录条目；不是成员名单"
+    },
+    "research": {
+     "classification": "同花顺二级行业，挂在「社会服务 / 公用事业」大类下，与电力、燃气、环境治理、环保设备、教育并列；属民生服务类的兜底细分。",
+     "observed_business_types": [
+      "检验检测认证",
+      "安保服务",
+      "其他专业服务"
+     ],
+     "external_source": {
+      "publisher": "同花顺财经（行业周报）",
+      "date": "2026-05-22",
+      "url": "http://news.10jqka.com.cn/20260522/c676902739.shtml",
+      "claim": "该板块指数周报列出的前五大上涨个股为实朴检测、苏试试验、安邦护卫、联检科技、国检集团 → 指向检验检测 / 安保服务类公司"
+     },
+     "classification_source": {
+      "publisher": "知乎（第三方分类整理，低层级资料）",
+      "url": "https://zhuanlan.zhihu.com/p/1950607904064386561",
+      "claim": "同花顺二级行业清单中「其他社会服务」与电力/燃气/环境治理/综合/教育并列"
+     },
+     "example_stocks_checked": [
+      {
+       "name": "实朴检测",
+       "series_id": "sz301228",
+       "in_local_db": true
+      },
+      {
+       "name": "苏试试验",
+       "series_id": "sz300416",
+       "in_local_db": true
+      },
+      {
+       "name": "安邦护卫",
+       "series_id": "sh603373",
+       "in_local_db": true
+      },
+      {
+       "name": "联检科技",
+       "series_id": "sz301115",
+       "in_local_db": true
+      },
+      {
+       "name": "国检集团",
+       "series_id": "sh603060",
+       "in_local_db": true
+      }
+     ],
+     "evidence_grade": "EXTERNAL_DESCRIPTIVE_NOT_PIT",
+     "note": "★ 这些是外部周报里的**当日上涨个股示例**，不是板块成分名单，更不是历史成分；不得用于时点判断或当作当时的候选池。"
+    }
+   },
+   {
+    "series_id": "BK881282",
+    "name": "其他电源设备",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "电源设备",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_881282",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/881282/",
+     "series_first_date": "20100104",
+     "series_last_date": "20261203",
+     "rows": 4108,
+     "member_count_current_snapshot": 140,
+     "member_count_note": "来自 cache_v0_1.json 的当前目录条目；不是成员名单"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884003",
+    "name": "其他种植业",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "种植业",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884003",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884003/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1922,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884011",
+    "name": "其他农产品加工",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "农产品加工",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884011",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884011/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1922,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884012",
+    "name": "农业综合",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "农业",
+     "derivation": "去掉后缀「综合」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884012",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884012/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1922,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884025",
+    "name": "其他化学原料",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "化学原料",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884025",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884025/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1922,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884034",
+    "name": "其他化学制品",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "化学制品",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884034",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884034/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1922,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884044",
+    "name": "其他纤维",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "纤维",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884044",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884044/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1922,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884046",
+    "name": "其他塑料制品",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "塑料制品",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884046",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884046/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1922,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884050",
+    "name": "其他橡胶制品",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "橡胶制品",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884050",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884050/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1922,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884056",
+    "name": "其他金属新材料",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "金属新材料",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884056",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884056/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1922,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884062",
+    "name": "其他建材",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "建材",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884062",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884062/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1922,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884074",
+    "name": "其他通用设备",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "通用设备",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884074",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884074/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1922,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884082",
+    "name": "其他专用设备",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "专用设备",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884082",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884082/",
+     "series_first_date": "20190102",
+     "series_last_date": "20261030",
+     "rows": 927,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884089",
+    "name": "线缆部件及其他",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "线缆部件",
+     "derivation": "去掉后缀「及其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884089",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884089/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1680,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884106",
+    "name": "其他运输设备",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "运输设备",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884106",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884106/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1437,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884118",
+    "name": "其他黑色家电",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "黑色家电",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884118",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884118/",
+     "series_first_date": "20190102",
+     "series_last_date": "20261029",
+     "rows": 1653,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884119",
+    "name": "其他酒类",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "酒类",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884119",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884119/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1436,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884126",
+    "name": "其他食品",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "食品",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884126",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884126/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261029",
+     "rows": 709,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884132",
+    "name": "其他纺织",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "纺织",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884132",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884132/",
+     "series_first_date": "20190102",
+     "series_last_date": "20261030",
+     "rows": 1413,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884136",
+    "name": "鞋帽及其他",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "鞋帽",
+     "derivation": "去掉后缀「及其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884136",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884136/",
+     "series_first_date": "20190102",
+     "series_last_date": "20261030",
+     "rows": 1655,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884140",
+    "name": "其他家居用品",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "家居用品",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884140",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884140/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261029",
+     "rows": 1434,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884165",
+    "name": "旅游综合",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "旅游",
+     "derivation": "去掉后缀「综合」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884165",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884165/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1922,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   },
+   {
+    "series_id": "BK884186",
+    "name": "其他小金属",
+    "interpretable": false,
+    "classification_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。",
+    "inferred_parent_sector": {
+     "parent": "小金属",
+     "derivation": "去掉前缀「其他」得到的父级类目",
+     "grade": "NAME_DERIVED_NOT_EXTERNAL",
+     "note": "由板块名称确定性拆出，只是「属于哪个大类的兜底」，不是成分名单，也不代表该板块只有这一类公司"
+    },
+    "exclude_reason": "名称含「其他 / 综合」→ 属分类兜底桶，无单一产业对象；统计显著性可能来自成分混杂，不能作为「值得关注的概念板块」推出",
+    "source": {
+     "provider": "ths",
+     "symbol": "bk_884186",
+     "classification_page": "http://q.10jqka.com.cn/thshy/detail/code/884186/",
+     "series_first_date": "20181126",
+     "series_last_date": "20261030",
+     "rows": 1922,
+     "member_count_current_snapshot": null,
+     "member_count_note": "上游目录未列该板块"
+    },
+    "research": null
+   }
+  ]
+ },
+ "theme_market": {
+  "source": "theme_market_v0_1.json",
+  "as_of": "20261203",
+  "cadence": "WEEKLY",
+  "phase_governance": {
+   "research_declared": {
+    "fields": [
+     "attention_state",
+     "stage_review",
+     "phase_evidence",
+     "core_narrative"
+    ],
+    "source": "current_candidates.json（generated_by=ai-offline，人工离线研究轮次）",
+    "criteria": "依据 evidence[] 的产业层证据（政策 / 订单 / 交付 / 产能）与 phase_evidence 三维定性（narrative / breadth / information_marginal）；阶段是**产业机制阶段**，不是行情状态",
+    "last_review": "Round 2026-10-23（月度刷新）",
+    "last_verdict": "REVIEWED_MAINTAINED（6 个主题全部维持）",
+    "market_exclusion": "10-22 板块回调无法与全市场普跌分离（当日上涨家数占比 9.6%）→ 记 NEUTRAL、明确不作反向证据；stage_review.basis 写明若当作反向证据，规则引擎会推出 UNKNOWN，本轮不采用"
+   },
+   "product_inferred": {
+    "engine": "src/data/timeline/currentPhaseInference.ts（R0_INSUFFICIENT_EVIDENCE … R8_UNCLASSIFIED）",
+    "input": "PhaseEvidenceMatrix 七维证据（叙事 / 政策 / 产业 / 市场 / 资金 / 广度 / 公司层）+ 新增信息边际",
+    "r4_expansion": "market ≥ PRESENT 且 breadth ≥ PRESENT 且 narrative ≥ PRESENT",
+    "forbidden": "明确禁止 `涨幅 > X ⇒ EXPANSION`；证据不足返回 UNKNOWN",
+    "ui_rule": "agreesWithDeclared = false 时**内部评估视图**必须并列显示研究声明与推导值；v0.80 起默认页不展示阶段字段（静态旧声明随行情更新失去信息量），并列只发生在评估视图"
+   },
+   "update_policy": {
+    "auto_change_phase": false,
+    "reason": "避免把行情回调当事后证据去改产业机制判定（v0.79 使用者确认「不自动改阶段」）",
+    "weekly": "周更只刷新 market_performance / price_as_of / research_days_old / signals；阶段字段一字不改",
+    "manual_round": "人工研究轮次改阶段时必须同时更新 attention_state、stage_review.basis、reviewed_at、status、last_updated、snapshot_date，并写明依据与来源",
+    "triggers": [
+     "research_days_old > 7 → REVIEW_STALE",
+     "产业阶段属扩散/广泛确认/峰值 且 20 日相对超额 < -10pp → DIVERGENCE_INDUSTRY_VS_MARKET"
+    ],
+    "signals_are_not_verdicts": "信号只提示人工复核，不构成阶段变更、不参与验收",
+    "default_page": "v0.80 起默认页固定区改给「本周最新研究」（weekly_research_v0_1.json：本周新增可核事件 + 对应板块 + 前置观察窗口），本产物的 5/10/20 日超额只作行情附注；阶段声明不在默认页出现",
+    "declaration_log": "阶段声明历史在 phase_declaration_log_v0_1.json（追加式、只增不改、带 PIT 锚点、不含结算字段），供内部评估视图与日后回测"
+   }
+  },
+  "counts": {
+   "themes": 7,
+   "declared_stocks": 17,
+   "verified_stocks": 17,
+   "with_divergence": 0,
+   "with_stale_review": 0,
+   "active": 6,
+   "retired": 1,
+   "unmapped": 1,
+   "with_review_overdue": 0,
+   "core": 4,
+   "observe": 2
+  },
+  "themes": [
+   {
+    "candidate_id": "CC-2026-BCI-MEDTECH",
+    "display_name": "脑机接口医疗器械（标准—分类—临床—商业化）",
+    "phase": "THEME_FORMING",
+    "phase_label": "主题形成中",
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_status": "REVIEWED_MAINTAINED",
+    "market_as_of": "20261203",
+    "equal_weight": {
+     "5": {
+      "covered": 2,
+      "total": 2,
+      "equal_weight_return_pct": 16.47,
+      "equal_weight_excess_pp": 12.38
+     },
+     "10": {
+      "covered": 2,
+      "total": 2,
+      "equal_weight_return_pct": 4.66,
+      "equal_weight_excess_pp": 2.78
+     },
+     "20": {
+      "covered": 2,
+      "total": 2,
+      "equal_weight_return_pct": -11.39,
+      "equal_weight_excess_pp": -10.09
+     }
+    },
+    "decay_metrics": {
+     "peak_date": "20260106",
+     "peak_drawdown_pct": -58.54,
+     "excess_60d_pp": -3.39,
+     "amount_ratio_20_over_prev20": 0.7829,
+     "combo_start": "20260105",
+     "combo_end": "20261203",
+     "price_type": "raw（未复权，既有口径）",
+     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+     "criteria": {
+      "C1_peak_drawdown_le": -40.0,
+      "C2_excess_60d_le": -15.0
+     },
+     "note": "只作研究价值是否耗尽的证据；不改产业机制阶段、不预测后续涨跌"
+    },
+    "tracking": {
+     "state": "ACTIVE",
+     "reviewed_at": "2026-12-03",
+     "verdict": "KEEP_ACTIVE",
+     "basis": "未同时满足三判据（未通过：C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
+     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+     "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
+     "tier": "CORE",
+     "main_conclusion_eligible": true,
+     "as_of": "2026-12-03",
+     "criteria_result": {
+      "C1_peak_drawdown_le_-40": true,
+      "C2_excess_60d_le_-15": false,
+      "C3_no_t1_new_evidence": false
+     }
+    },
+    "signals": [],
+    "stock_count": 2
+   },
+   {
+    "candidate_id": "CC-2026-COMPUTE-POWER",
+    "display_name": "算电协同（算力网与新型电力系统协同）",
+    "phase": "BROAD_CONFIRMATION",
+    "phase_label": "广泛确认",
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_status": "REVIEWED_MAINTAINED",
+    "market_as_of": "20261203",
+    "equal_weight": {
+     "5": {
+      "covered": 1,
+      "total": 1,
+      "equal_weight_return_pct": -5.79,
+      "equal_weight_excess_pp": -9.88
+     },
+     "10": {
+      "covered": 1,
+      "total": 1,
+      "equal_weight_return_pct": -4.15,
+      "equal_weight_excess_pp": -6.03
+     },
+     "20": {
+      "covered": 1,
+      "total": 1,
+      "equal_weight_return_pct": 3.08,
+      "equal_weight_excess_pp": 4.38
+     }
+    },
+    "decay_metrics": {
+     "peak_date": "20261126",
+     "peak_drawdown_pct": -5.79,
+     "excess_60d_pp": 13.24,
+     "amount_ratio_20_over_prev20": 1.0938,
+     "combo_start": "20260105",
+     "combo_end": "20261203",
+     "price_type": "raw（未复权，既有口径）",
+     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+     "criteria": {
+      "C1_peak_drawdown_le": -40.0,
+      "C2_excess_60d_le": -15.0
+     },
+     "note": "只作研究价值是否耗尽的证据；不改产业机制阶段、不预测后续涨跌"
+    },
+    "tracking": {
+     "state": "ACTIVE",
+     "reviewed_at": "2026-12-03",
+     "verdict": "KEEP_ACTIVE",
+     "basis": "未同时满足三判据（未通过：C1_peak_drawdown_le_-40、C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
+     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+     "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
+     "tier": "CORE",
+     "main_conclusion_eligible": true,
+     "as_of": "2026-12-03",
+     "criteria_result": {
+      "C1_peak_drawdown_le_-40": false,
+      "C2_excess_60d_le_-15": false,
+      "C3_no_t1_new_evidence": false
+     }
+    },
+    "signals": [],
+    "stock_count": 1
+   },
+   {
+    "candidate_id": "CC-2026-EMBODIED-AI",
+    "display_name": "具身智能与人形机器人（标准—实训—供应链）",
+    "phase": "EXPANSION",
+    "phase_label": "扩散",
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_status": "REVIEWED_MAINTAINED",
+    "market_as_of": "20261203",
+    "equal_weight": {
+     "5": {
+      "covered": 3,
+      "total": 3,
+      "equal_weight_return_pct": 14.11,
+      "equal_weight_excess_pp": 10.02
+     },
+     "10": {
+      "covered": 3,
+      "total": 3,
+      "equal_weight_return_pct": 18.28,
+      "equal_weight_excess_pp": 16.4
+     },
+     "20": {
+      "covered": 3,
+      "total": 3,
+      "equal_weight_return_pct": -2.02,
+      "equal_weight_excess_pp": -0.72
+     }
+    },
+    "decay_metrics": {
+     "peak_date": "20260703",
+     "peak_drawdown_pct": -33.67,
+     "excess_60d_pp": 21.96,
+     "amount_ratio_20_over_prev20": 1.1101,
+     "combo_start": "20260105",
+     "combo_end": "20261203",
+     "price_type": "raw（未复权，既有口径）",
+     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+     "criteria": {
+      "C1_peak_drawdown_le": -40.0,
+      "C2_excess_60d_le": -15.0
+     },
+     "note": "只作研究价值是否耗尽的证据；不改产业机制阶段、不预测后续涨跌"
+    },
+    "tracking": {
+     "state": "ACTIVE",
+     "reviewed_at": "2026-12-03",
+     "verdict": "KEEP_ACTIVE",
+     "basis": "未同时满足三判据（C1 回撤 −33.67% 未达 −40%；C2 60 日超额 +21.96pp）→ 保持跟踪",
+     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+     "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
+     "tier": "CORE",
+     "main_conclusion_eligible": true,
+     "as_of": "2026-12-03",
+     "criteria_result": {
+      "C1_peak_drawdown_le_-40": false,
+      "C2_excess_60d_le_-15": false,
+      "C3_no_t1_new_evidence": false
+     }
+    },
+    "signals": [],
+    "stock_count": 3
+   },
+   {
+    "candidate_id": "CC-2026-OPTICAL-LINK",
+    "display_name": "高速光互联（1.6T / NPO / CPO 结构迁移）",
+    "phase": "EXPANSION",
+    "phase_label": "扩散",
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_status": "REVIEWED_MAINTAINED",
+    "market_as_of": "20261203",
+    "equal_weight": {
+     "5": {
+      "covered": 4,
+      "total": 4,
+      "equal_weight_return_pct": 25.1,
+      "equal_weight_excess_pp": 21.01
+     },
+     "10": {
+      "covered": 4,
+      "total": 4,
+      "equal_weight_return_pct": 34.07,
+      "equal_weight_excess_pp": 32.19
+     },
+     "20": {
+      "covered": 4,
+      "total": 4,
+      "equal_weight_return_pct": 15.75,
+      "equal_weight_excess_pp": 17.05
+     }
+    },
+    "decay_metrics": {
+     "peak_date": "20260603",
+     "peak_drawdown_pct": -60.92,
+     "excess_60d_pp": -26.23,
+     "amount_ratio_20_over_prev20": 1.1443,
+     "combo_start": "20260105",
+     "combo_end": "20261203",
+     "price_type": "raw（未复权，既有口径）",
+     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+     "criteria": {
+      "C1_peak_drawdown_le": -40.0,
+      "C2_excess_60d_le": -15.0
+     },
+     "note": "只作研究价值是否耗尽的证据；不改产业机制阶段、不预测后续涨跌"
+    },
+    "tracking": {
+     "state": "RETIRED",
+     "reviewed_at": "2026-12-03",
+     "verdict": "PROPOSED_RETIRE_ACCEPTED",
+     "basis": "峰值回撤 −60.92%（≤−40%）+ 60 日超额 −26.23pp（≤−15pp）+ 本轮无 T1 光模块新增证据（仅 Tier 3）→ 研究价值耗尽；产业机制阶段仍为 EXPANSION，不改档",
+     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+     "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
+     "tier": null,
+     "main_conclusion_eligible": false,
+     "as_of": "2026-12-03",
+     "criteria_result": {
+      "C1_peak_drawdown_le_-40": true,
+      "C2_excess_60d_le_-15": true,
+      "C3_no_t1_new_evidence": true
+     }
+    },
+    "signals": [],
+    "stock_count": 4
+   },
+   {
+    "candidate_id": "CC-2026-OFFSHORE-WIND",
+    "display_name": "海上风电与整机价格修复（『十五五』规模化 + 出海）",
+    "phase": "THEME_FORMING",
+    "phase_label": "主题形成中",
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_status": "REVIEWED_MAINTAINED",
+    "market_as_of": "20261203",
+    "equal_weight": {
+     "5": {
+      "covered": 4,
+      "total": 4,
+      "equal_weight_return_pct": 7.27,
+      "equal_weight_excess_pp": 3.18
+     },
+     "10": {
+      "covered": 4,
+      "total": 4,
+      "equal_weight_return_pct": -3.49,
+      "equal_weight_excess_pp": -5.37
+     },
+     "20": {
+      "covered": 4,
+      "total": 4,
+      "equal_weight_return_pct": -16.9,
+      "equal_weight_excess_pp": -15.6
+     }
+    },
+    "decay_metrics": {
+     "peak_date": "20260313",
+     "peak_drawdown_pct": -53.38,
+     "excess_60d_pp": -2.86,
+     "amount_ratio_20_over_prev20": 0.45,
+     "combo_start": "20260105",
+     "combo_end": "20261203",
+     "price_type": "raw（未复权，既有口径）",
+     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+     "criteria": {
+      "C1_peak_drawdown_le": -40.0,
+      "C2_excess_60d_le": -15.0
+     },
+     "note": "只作研究价值是否耗尽的证据；不改产业机制阶段、不预测后续涨跌"
+    },
+    "tracking": {
+     "state": "ACTIVE",
+     "reviewed_at": "2026-12-03",
+     "verdict": "KEEP_ACTIVE",
+     "basis": "未同时满足三判据（未通过：C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
+     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+     "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
+     "tier": "OBSERVE",
+     "main_conclusion_eligible": false,
+     "as_of": "2026-12-03",
+     "criteria_result": {
+      "C1_peak_drawdown_le_-40": true,
+      "C2_excess_60d_le_-15": false,
+      "C3_no_t1_new_evidence": false
+     }
+    },
+    "signals": [],
+    "stock_count": 4
+   },
+   {
+    "candidate_id": "CC-2026-AUTO-SMARTDRIVE",
+    "display_name": "智能驾驶合规化（L3/L4 强制国标—责任划分—量产准入）",
+    "phase": "THEME_FORMING",
+    "phase_label": "主题形成中",
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_status": "REVIEWED_MAINTAINED",
+    "market_as_of": "20261203",
+    "equal_weight": {
+     "5": {
+      "covered": 3,
+      "total": 3,
+      "equal_weight_return_pct": 3.09,
+      "equal_weight_excess_pp": -1.0
+     },
+     "10": {
+      "covered": 3,
+      "total": 3,
+      "equal_weight_return_pct": -5.24,
+      "equal_weight_excess_pp": -7.12
+     },
+     "20": {
+      "covered": 3,
+      "total": 3,
+      "equal_weight_return_pct": -12.09,
+      "equal_weight_excess_pp": -10.79
+     }
+    },
+    "decay_metrics": {
+     "peak_date": "20260112",
+     "peak_drawdown_pct": -42.91,
+     "excess_60d_pp": -4.75,
+     "amount_ratio_20_over_prev20": 0.9643,
+     "combo_start": "20260105",
+     "combo_end": "20261203",
+     "price_type": "raw（未复权，既有口径）",
+     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+     "criteria": {
+      "C1_peak_drawdown_le": -40.0,
+      "C2_excess_60d_le": -15.0
+     },
+     "note": "只作研究价值是否耗尽的证据；不改产业机制阶段、不预测后续涨跌"
+    },
+    "tracking": {
+     "state": "ACTIVE",
+     "reviewed_at": "2026-12-03",
+     "verdict": "KEEP_ACTIVE",
+     "basis": "未同时满足三判据（未通过：C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
+     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+     "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
+     "tier": "CORE",
+     "main_conclusion_eligible": true,
+     "as_of": "2026-12-03",
+     "criteria_result": {
+      "C1_peak_drawdown_le_-40": true,
+      "C2_excess_60d_le_-15": false,
+      "C3_no_t1_new_evidence": false
+     }
+    },
+    "signals": [],
+    "stock_count": 3
+   },
+   {
+    "candidate_id": "CC-2026-CONSUMER-INFRA",
+    "display_name": "消费基础设施补短板（检验检测设施与数字化消费设施）",
+    "phase": "THEME_FORMING",
+    "phase_label": "主题形成中",
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_status": "PROVISIONAL",
+    "market_as_of": "20261203",
+    "equal_weight": {
+     "5": {
+      "covered": 0,
+      "total": 0,
+      "equal_weight_return_pct": null,
+      "equal_weight_excess_pp": null
+     },
+     "10": {
+      "covered": 0,
+      "total": 0,
+      "equal_weight_return_pct": null,
+      "equal_weight_excess_pp": null
+     },
+     "20": {
+      "covered": 0,
+      "total": 0,
+      "equal_weight_return_pct": null,
+      "equal_weight_excess_pp": null
+     }
+    },
+    "decay_metrics": null,
+    "tracking": {
+     "state": "ACTIVE",
+     "reviewed_at": "2026-12-03",
+     "verdict": "KEEP_ACTIVE",
+     "basis": "刚入池且无行情映射 → C1/C2 不可算（null），不构成退出条件；退出须人工批准（见 THEME_POOL_LIFECYCLE_v0_2 §4）。",
+     "criteria_version": "THEME_POOL_LIFECYCLE_v0_2",
+     "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
+     "tier": "OBSERVE",
+     "main_conclusion_eligible": false,
+     "as_of": null,
+     "criteria_result": {
+      "C1_peak_drawdown_le_-40": null,
+      "C2_excess_60d_le_-15": null,
+      "C3_no_t1_new_evidence": false
+     }
+    },
+    "signals": [],
+    "stock_count": 0
+   }
+  ],
+  "limits": [
+   "★ 阶段是**产业机制阶段**（研究侧人工声明），不是行情状态；市场层不参与定档。",
+   "★ 关联标的池是人工声明的**参照池**，不是板块成分、不是选股清单、不参与阶段判定。",
+   "★ 行情用 raw 未复权收盘、基准对齐 CSI300 交易日历；除权日可能有跳变。",
+   "★ 信号只提示人工复核，不构成阶段变更，也不参与有效性验收。",
+   "★ 周更只刷新行情与信号；改阶段必须走人工研究轮次并留痕（见 phase_governance.update_policy）。",
+   "★ v0.80 起阶段声明**不进默认页**：静态旧声明随行情更新失去信息量，已下沉到内部评估视图的追加式声明日志（带 PIT 锚点、不含结算字段），供日后回测留痕。"
+  ]
+ },
+ "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+ "counts": {
+  "items": 26,
+  "by_group": {
+   "G1": 1,
+   "G2": 13,
+   "G3": 1,
+   "G4": 11
+  },
+  "by_track": {
+   "STATISTICAL": 26
+  },
+  "with_representative_stocks": 5,
+  "mechanism_feed": 12,
+  "calendar_entries": 15,
+  "top6_eligible": 1,
+  "top6_selected": 1,
+  "excluded_from_top6": 0,
+  "fuzzy_boards": 27,
+  "theme_market_rows": 7,
+  "note": "机制链接条数不在本块：见 mechanism_link_counts（两个子计数 + 显式总和）"
+ },
+ "limits": [
+  "★ 两轨**并列**，统计理由与机制理由分别标注各自 as_of；不做因果拼接。",
+  "★ 机制链接计的是 **item 条数**，分两个具名子计数：季节卡命中 0 条、当前对象命中 1 条；两者判据不同，不可互相替代。",
+  "★ 有机制链接**不等于**该条目被机制驱动：序列/URL 精确相等只说明作用对象同属一个环节。",
+  "★ 统计理由是历史重复与样本外检验结果，**未校准、不是未来概率**；5/10/20 日超额只作行情附注，不参与研究增量验收。",
+  "★ 「值得关注 / 可斟酌的决策点」= 前置观察窗口 / 研究起点，**不是买卖点**；具体的买卖决策由使用者自行做出。",
+  "★ 窗口只有**月份级**，产物无精确起止交易日，不推算具体交易日。",
+  "★ 机制轨的事件标题/日期/URL 是可核事实；与板块的关联是显式词表映射，不证明因果。",
+  "★ 日历只含库内可核事实，本版引用 event_calendar_v0_1.json（内容与 v0_1 一致）；未来政策日程、历史证券名称快照尚未接入，见该产物 known_gaps。",
+  "★ 「命中率」= 历史该板块×月份窗口跑赢沪深300 的年份占比，**不是**事件命中，也不预测未来涨跌；页面一律显示为「历史跑赢 N/M 年」。",
+  "★ 个股参照来自**当前概念成分 + 基准日历对齐**（幸存者/成分变更偏差）；行业板块无历史成分名单，如实标 NO_HISTORICAL_CONSTITUENTS，**不编造代表股**。",
+  "★ 本产物不含启发式打分字段；wilson_ci_low 是公开统计区间下界，只作平局裁决与可核依据，不是分数。",
+  "★ 名称含「其他 / 综合」的分类兜底桶**不进精选**，但保留统计、单独展示并给出排除理由。",
+  "★ 未链接的板块（BK881112 / BK881129 / BK881180）如实列在 mechanism_link_counts，不用近似板块凑数。"
+ ],
+ "items": [
+  {
+   "id": "SEAS-CPT_nmgh-M12",
+   "track": "STATISTICAL",
+   "group": "G1",
+   "order": 0,
+   "attention_label": "值得关注",
+   "title": "内贸规划 · 12 月",
+   "subtitle": "自建概念等权",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 12,
+    "hit_rate": 0.75,
+    "median_excess_pct": 1.92,
+    "tier": "STRICT",
+    "oos_status": "REPORTED",
+    "oos_tests": 5,
+    "oos_hit_rate": 0.6,
+    "pit_eligible_years": 5,
+    "pit_first_year": 2020,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_REPORTED",
+    "hit_years": 9,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.4676896608793401,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-CPT_nmgh-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [
+    {
+     "series_id": "sh601933",
+     "name": "永辉超市",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 6.26,
+     "years": 12,
+     "source": "当前概念成分 + 基准日历对齐"
+    },
+    {
+     "series_id": "sz000759",
+     "name": "中百集团",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 4.17,
+     "years": 12,
+     "source": "当前概念成分 + 基准日历对齐"
+    },
+    {
+     "series_id": "sz002419",
+     "name": "天虹股份",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 2.49,
+     "years": 12,
+     "source": "当前概念成分 + 基准日历对齐"
+    }
+   ],
+   "representative_stocks_total": 3,
+   "stock_gap_reason": null,
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-BK884009-M12",
+   "track": "STATISTICAL",
+   "group": "G2",
+   "order": 1,
+   "attention_label": "可斟酌的决策点",
+   "title": "果蔬加工 · 12 月",
+   "subtitle": "行业板块",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 8,
+    "hit_rate": 0.625,
+    "median_excess_pct": 1.51,
+    "tier": "STRICT",
+    "oos_status": "INSUFFICIENT_OOS",
+    "oos_tests": 3,
+    "oos_hit_rate": 0.667,
+    "pit_eligible_years": 3,
+    "pit_first_year": 2023,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_INSUFFICIENT",
+    "hit_years": 5,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.3057378545838018,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "行业板块无历史成分 → 不绑个股；时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-BK884009-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_HISTORICAL_CONSTITUENTS",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-BK884189-M12",
+   "track": "STATISTICAL",
+   "group": "G2",
+   "order": 2,
+   "attention_label": "可斟酌的决策点",
+   "title": "啤酒 · 12 月",
+   "subtitle": "行业板块",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 8,
+    "hit_rate": 0.75,
+    "median_excess_pct": 4.15,
+    "tier": "STRICT",
+    "oos_status": "INSUFFICIENT_OOS",
+    "oos_tests": 3,
+    "oos_hit_rate": 0.333,
+    "pit_eligible_years": 3,
+    "pit_first_year": 2023,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_INSUFFICIENT",
+    "hit_years": 6,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.40926987910258916,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "行业板块无历史成分 → 不绑个股；时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-BK884189-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_HISTORICAL_CONSTITUENTS",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-BK884180-M12",
+   "track": "STATISTICAL",
+   "group": "G2",
+   "order": 3,
+   "attention_label": "可斟酌的决策点",
+   "title": "航天装备 · 12 月",
+   "subtitle": "行业板块",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 8,
+    "hit_rate": 0.625,
+    "median_excess_pct": 1.55,
+    "tier": "STRICT",
+    "oos_status": "INSUFFICIENT_OOS",
+    "oos_tests": 3,
+    "oos_hit_rate": 0.333,
+    "pit_eligible_years": 3,
+    "pit_first_year": 2023,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_INSUFFICIENT",
+    "hit_years": 5,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.3057378545838018,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "行业板块无历史成分 → 不绑个股；时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-BK884180-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_HISTORICAL_CONSTITUENTS",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-BK884001-M12",
+   "track": "STATISTICAL",
+   "group": "G2",
+   "order": 4,
+   "attention_label": "可斟酌的决策点",
+   "title": "种子生产 · 12 月",
+   "subtitle": "行业板块",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 8,
+    "hit_rate": 0.625,
+    "median_excess_pct": 1.83,
+    "tier": "STRICT",
+    "oos_status": "INSUFFICIENT_OOS",
+    "oos_tests": 3,
+    "oos_hit_rate": 0.0,
+    "pit_eligible_years": 3,
+    "pit_first_year": 2023,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_INSUFFICIENT",
+    "hit_years": 5,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.3057378545838018,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "行业板块无历史成分 → 不绑个股；时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-BK884001-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_HISTORICAL_CONSTITUENTS",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-BK884073-M12",
+   "track": "STATISTICAL",
+   "group": "G2",
+   "order": 5,
+   "attention_label": "可斟酌的决策点",
+   "title": "制冷空调设备 · 12 月",
+   "subtitle": "行业板块",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 8,
+    "hit_rate": 0.625,
+    "median_excess_pct": 1.81,
+    "tier": "STRICT",
+    "oos_status": "INSUFFICIENT_OOS",
+    "oos_tests": 2,
+    "oos_hit_rate": 0.5,
+    "pit_eligible_years": 2,
+    "pit_first_year": 2023,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_INSUFFICIENT",
+    "hit_years": 5,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.3057378545838018,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "行业板块无历史成分 → 不绑个股；时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-BK884073-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_HISTORICAL_CONSTITUENTS",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-BK884056-M12",
+   "track": "STATISTICAL",
+   "group": "G2",
+   "order": 6,
+   "attention_label": "可斟酌的决策点",
+   "title": "其他金属新材料 · 12 月",
+   "subtitle": "行业板块",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 8,
+    "hit_rate": 0.625,
+    "median_excess_pct": 1.96,
+    "tier": "STRICT",
+    "oos_status": "INSUFFICIENT_OOS",
+    "oos_tests": 1,
+    "oos_hit_rate": 0.0,
+    "pit_eligible_years": 1,
+    "pit_first_year": 2024,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_INSUFFICIENT",
+    "hit_years": 5,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.3057378545838018,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "行业板块无历史成分 → 不绑个股；时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-BK884056-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_HISTORICAL_CONSTITUENTS",
+   "interpretable": false,
+   "board_note": "同花顺行业分类的兜底/杂项桶：把无法归入更细行业的公司合并成一个指数，不是单一产业，名称本身不指向可研究的产业机制。"
+  },
+  {
+   "id": "CAND-SEASONAL-FLU",
+   "track": "STATISTICAL",
+   "group": "G2",
+   "order": 7,
+   "attention_label": "可斟酌的决策点",
+   "title": "流感 / 邻近公共卫生 · 秋冬窗口（2026-09-01 → 2027-01-31）",
+   "subtitle": "专项假设（非全部规律）",
+   "kind": "SPECIAL_HYPOTHESIS",
+   "time_position": "PRE_OBSERVATION",
+   "window_hint": "无固定月份窗口（专项假设 / 当前对象）",
+   "why_now": "as_of 2026-12-03 落在该题材历史上反复出现的秋冬窗口内（同题材 2 个事件）。",
+   "statistical_reason": {
+    "hit_years": null,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.0,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "ASSUMPTION",
+   "watch_next": "窗口内该题材参与者的 20 日超额与广度是否转正；是否出现可核实的前置催化（带发布日）。",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5。",
+   "gap": null,
+   "evidence_ref": {
+    "artifact": "forward_observation_v0_7.json",
+    "candidate_id": "CAND-SEASONAL-FLU"
+   },
+   "source_artifacts": [
+    "forward_observation"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "HYPOTHESIS_NO_SECURITY_LINK",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "CC-2026-AUTO-SMARTDRIVE",
+   "track": "STATISTICAL",
+   "group": "G2",
+   "order": 8,
+   "attention_label": "可斟酌的决策点",
+   "title": "智能驾驶合规化（L3/L4 强制国标—责任划分—量产准入）",
+   "subtitle": "concept",
+   "kind": "CURRENT_OBJECT",
+   "time_position": "THEME_FORMING",
+   "window_hint": "无固定月份窗口（专项假设 / 当前对象）",
+   "why_now": "智能驾驶处于『L3 准入试点扩容』阶段：2025-12 长安、北汽两款车型获附条件准入许可；2026-10-22 工信部在世界智能网联汽车大会表示 L3 第二批准入试点工作正在进行；《智能网联汽车 自动驾驶系统安全要求》强制性国标报批稿拟 2027-07-01 实施。制度路径清晰，但试点车辆仍限区域运营、个人消费者不可购买，商业化收入尚未形成可核验规模。",
+   "statistical_reason": {
+    "hit_years": null,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.0,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CURRENT_FACT",
+   "watch_next": "强制国标落地后，量产准入的实际节奏由谁决定？车企合规成本是否形成分化？",
+   "invalidate_if": null,
+   "gap": null,
+   "evidence_ref": {
+    "artifact": "current_candidates.json",
+    "candidate_id": "CC-2026-AUTO-SMARTDRIVE"
+   },
+   "source_artifacts": [
+    "current_candidates"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": null,
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "CC-2026-BCI-MEDTECH",
+   "track": "STATISTICAL",
+   "group": "G2",
+   "order": 9,
+   "attention_label": "可斟酌的决策点",
+   "title": "脑机接口医疗器械（标准—分类—临床—商业化）",
+   "subtitle": "concept",
+   "kind": "CURRENT_OBJECT",
+   "time_position": "THEME_FORMING",
+   "window_hint": "无固定月份窗口（专项假设 / 当前对象）",
+   "why_now": "脑机接口医疗器械在 2026 年 6—10 月完成『标准—分类—命名』制度链条：6 月产品分类界定与通用名称命名指导原则 → 8 月产业标准体系建设指南征求意见稿 → 9 月第三项行业标准（YY/T 2029—2026）；10 月 21 日大湾区脑机接口产业创新大会成立创新联合体并启动区域标准体系建设。★ 产业侧的**相邻方向**出现产品落地：10 月 20 日国家药监局批准诺尔康「听觉脑干植入体」创新产品注册申请（官方称「国内首创的 ABI」），但原文**未使用「脑机接口」表述**，属听觉神经假体方向，**不能据此认定 BCI 分类下已有注册证或已规模商业化**。BCI 本方向仍缺装机量、手术量与收入口径，板块热度自 2026 年 1 月高位回落的格局未改变，仍是『制度推进 / 市场冷却』的方向分歧。",
+   "statistical_reason": {
+    "hit_years": null,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.0,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CURRENT_FACT",
+   "watch_next": "本轮标准与指导原则属于一次性的制度补全，还是意味着监管路径长期稳定、后续会有连续的注册与审批通道？",
+   "invalidate_if": null,
+   "gap": null,
+   "evidence_ref": {
+    "artifact": "current_candidates.json",
+    "candidate_id": "CC-2026-BCI-MEDTECH"
+   },
+   "source_artifacts": [
+    "current_candidates"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_SECURITY_MAPPING",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "CC-2026-COMPUTE-POWER",
+   "track": "STATISTICAL",
+   "group": "G2",
+   "order": 10,
+   "attention_label": "可斟酌的决策点",
+   "title": "算电协同（算力网与新型电力系统协同）",
+   "subtitle": "concept",
+   "kind": "CURRENT_OBJECT",
+   "time_position": "BROAD_CONFIRMATION",
+   "window_hint": "无固定月份窗口（专项假设 / 当前对象）",
+   "why_now": "算电协同自 2026 年 5 月四部门行动方案与《政府工作报告》表述后进入落地期：10 月 12 日内蒙古自治区能源局披露和林格尔新区已投运算力中心绿电使用比例超过 85%，中国移动呼和浩特智算中心部署约 2 万张 AI 芯片、国产化率超 89%，首次给出可核验的『绿电—算力』落地比例。但『算电协同』仍无独立官方统计口径（项目数 / 绿电直连并网容量），电网投资中属于算电协同的比例亦未公开，落地进度只能以园区级个案举证。",
+   "statistical_reason": {
+    "hit_years": null,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.0,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CURRENT_FACT",
+   "watch_next": "算电协同目前处于『规划 + 试点』还是已进入『项目批量落地』阶段？可用哪些可核验口径（并网容量、绿电直连项目数、算力设施用电量）来区分？",
+   "invalidate_if": null,
+   "gap": null,
+   "evidence_ref": {
+    "artifact": "current_candidates.json",
+    "candidate_id": "CC-2026-COMPUTE-POWER"
+   },
+   "source_artifacts": [
+    "current_candidates"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_SECURITY_MAPPING",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "CC-2026-EMBODIED-AI",
+   "track": "STATISTICAL",
+   "group": "G2",
+   "order": 11,
+   "attention_label": "可斟酌的决策点",
+   "title": "具身智能与人形机器人（标准—实训—供应链）",
+   "subtitle": "concept",
+   "kind": "CURRENT_OBJECT",
+   "time_position": "EXPANSION",
+   "window_hint": "无固定月份窗口（专项假设 / 当前对象）",
+   "why_now": "具身智能正从『技术展示』转向『商业交付』：2026 年上半年全球人形机器人出货接近 2.5 万台（同比 +432.1%），智元累计交付第 20000 台；商务部商务大数据显示前三季度重点平台具身智能机器人销售额增长 22.6%。但出货规模与实际在岗规模差距显著（长隆园区常态化运转约 300 台），消费级交付刚起步，订单结构、真实作业强度与整机可靠性仍是未验证环节。",
+   "statistical_reason": {
+    "hit_years": null,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.0,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [
+    {
+     "scope": "CURRENT_OBJECT_EVENT_EVIDENCE_MATCH",
+     "item_match_method": "EXACT_EVENT_URL_EQUALITY",
+     "event_board_match_method": "EXACT_TITLE_KEYWORD_MATCH",
+     "board_kind": "concept_basket",
+     "board_name": "机器人概念",
+     "board_series": "CPT_zjqrgn",
+     "board_mapping_status": "EXACT_TITLE_KEYWORD_MATCH",
+     "board_mapping_source": "research/scripts/build_new_theme_radar_v0_1.py::THEME_KEYWORDS（人形机器人 / 机器人 → CPT_zjqrgn 机器人概念）",
+     "why_this_board": "人形机器人强制性国家标准立项公示直接作用于机器人概念篮子",
+     "event_id": "EVT-MIIT_KJS-33087bf6df99",
+     "event_date": "2026-12-02",
+     "event_title": "关于公开征求《人形机器人 电气安全要求》等9项强制性国家标准制修订计划项目意见的公示",
+     "event_publisher": "工业和信息化部",
+     "event_url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e6808e5ec55a46578b6992e7836c4e78.html",
+     "event_board_relation": "DIRECT",
+     "event_board_link_source": "LOCAL_RULE_TABLE+RADAR_THEME_LINK",
+     "confidence": {
+      "grade": "HIGH",
+      "is_probability": false,
+      "basis": "关键词与板块名称同词或板块名是关键词的直接上位词；规则为显式映射。 与雷达 v0_11 既有 theme_links 的 board_series 一致。 研究轮次正文亦引用同一事件并写「精确关联 CPT_zjqrgn」。"
+     },
+     "caveat": "同一板块序列上的已发布文件；序列/URL 精确相等只说明作用对象同属一个环节，不证明因果，也不代表该事件驱动该窗口",
+     "join_basis": "card.evidence[E-EA-11].source_url 与 event.url 逐字符相等：https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e6808e5ec55a46578b6992e7836c4e78.html",
+     "matched_evidence": {
+      "evidence_id": "E-EA-11",
+      "source_date": "2026-12-02",
+      "source_type": "POLICY",
+      "evidence_strength": "MEDIUM",
+      "direction": "SUPPORTIVE",
+      "source_title": "关于公开征求《人形机器人 电气安全要求》等9项强制性国家标准制修订计划项目意见的公示",
+      "source_url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e6808e5ec55a46578b6992e7836c4e78.html"
+     }
+    }
+   ],
+   "trigger_type": "CURRENT_FACT",
+   "watch_next": "实景实训专项行动要求到 2026 年底形成百个以上高价值场景，可核验的验收口径是什么（场景清单 / 部署台数 / 常态作业时长）？",
+   "invalidate_if": null,
+   "gap": null,
+   "evidence_ref": {
+    "artifact": "current_candidates.json",
+    "candidate_id": "CC-2026-EMBODIED-AI"
+   },
+   "source_artifacts": [
+    "current_candidates"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_SECURITY_MAPPING",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "CC-2026-OFFSHORE-WIND",
+   "track": "STATISTICAL",
+   "group": "G2",
+   "order": 12,
+   "attention_label": "可斟酌的决策点",
+   "title": "海上风电与整机价格修复（『十五五』规模化 + 出海）",
+   "subtitle": "concept",
+   "kind": "CURRENT_OBJECT",
+   "time_position": "THEME_FORMING",
+   "window_hint": "无固定月份窗口（专项假设 / 当前对象）",
+   "why_now": "海上风电从规划转向局部并网：10 月 10 日龙源电力江苏射阳 100 万千瓦项目一期首批机组并网发电；10 月 20 日广东省生态环境厅公示明阳巴斯夫湛江徐闻东三示范项目环评拟批准。推进仍集中在少数基地与示范项目，全国层面『规划规模大、实际开工慢』的格局未变，风机价格与年度开工分解目标仍缺可核验口径。",
+   "statistical_reason": {
+    "hit_years": null,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.0,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CURRENT_FACT",
+   "watch_next": "招标价格企稳是可核验的趋势，还是自律约束下的短期现象？需要哪些连续数据（季度中标均价、交付均价）才能确认？",
+   "invalidate_if": null,
+   "gap": null,
+   "evidence_ref": {
+    "artifact": "current_candidates.json",
+    "candidate_id": "CC-2026-OFFSHORE-WIND"
+   },
+   "source_artifacts": [
+    "current_candidates"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_SECURITY_MAPPING",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "CC-2026-OPTICAL-LINK",
+   "track": "STATISTICAL",
+   "group": "G2",
+   "order": 13,
+   "attention_label": "可斟酌的决策点",
+   "title": "高速光互联（1.6T / NPO / CPO 结构迁移）",
+   "subtitle": "concept",
+   "kind": "CURRENT_OBJECT",
+   "time_position": "EXPANSION",
+   "window_hint": "无固定月份窗口（专项假设 / 当前对象）",
+   "why_now": "AI 算力驱动的 1.6T 光模块放量延续：10 月 22—23 日新易盛、中际旭创、天孚通信、光迅科技等相继回应订单交付有序、1.6T 持续放量；同期板块整体回调（10-22 光通信板块大跌，同日全市场上涨家数占比仅 9.6%）。产业层证据（订单、产能、交付）与市场层方向（资金收缩、估值回调）不一致，属于『产业推进 / 市场降温』组合，阶段判断只依据产业层证据。",
+   "statistical_reason": {
+    "hit_years": null,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.0,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CURRENT_FACT",
+   "watch_next": "1.6T 与 800G 的需求结构变化中，多少来自新增集群、多少来自存量替换？两者对产业链价值量的含义是否不同？",
+   "invalidate_if": null,
+   "gap": null,
+   "evidence_ref": {
+    "artifact": "current_candidates.json",
+    "candidate_id": "CC-2026-OPTICAL-LINK"
+   },
+   "source_artifacts": [
+    "current_candidates"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": null,
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "CC-2026-CONSUMER-INFRA",
+   "track": "STATISTICAL",
+   "group": "G3",
+   "order": 14,
+   "attention_label": "探索线索",
+   "title": "消费基础设施补短板（检验检测设施与数字化消费设施）",
+   "subtitle": "concept",
+   "kind": "CURRENT_OBJECT",
+   "time_position": "THEME_FORMING",
+   "window_hint": "无固定月份窗口（专项假设 / 当前对象）",
+   "why_now": "2026-10-30 国家发展改革委等部门发布《关于加强消费基础设施建设 促进消费投资良性互动的指导意见》（发改就业〔2026〕1508号），把消费基础设施拆成物流、检验检测、数字化三类。第（十五）条要求消费领域检验检测设施标准化、全覆盖：完善市级综合消费检验检测中心设备配置、健全县级基础性站点、支持农批市场与大型超市配套现场快检室、鼓励第三方检测机构下沉建设区域性公共服务平台；第（十六）条要求消费场所 5G、千兆光网、物联网、云计算深度覆盖。★ 这是消费端基础设施补短的机制文件，同时牵动检验检测服务与场所数字化改造两条产业链。",
+   "statistical_reason": {
+    "hit_years": null,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.0,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CURRENT_FACT",
+   "watch_next": "检验检测设施建设的资金来源与地方考核口径是什么？是否有配套资金或试点名单？",
+   "invalidate_if": null,
+   "gap": null,
+   "evidence_ref": {
+    "artifact": "current_candidates.json",
+    "candidate_id": "CC-2026-CONSUMER-INFRA"
+   },
+   "source_artifacts": [
+    "current_candidates"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_SECURITY_MAPPING",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-CPT_xny-M12",
+   "track": "STATISTICAL",
+   "group": "G4",
+   "order": 15,
+   "attention_label": "探索线索 / 仅留档",
+   "title": "新能源 · 12 月",
+   "subtitle": "自建概念等权",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 12,
+    "hit_rate": 0.667,
+    "median_excess_pct": 0.96,
+    "tier": "EXPLORATORY",
+    "oos_status": "REPORTED",
+    "oos_tests": 7,
+    "oos_hit_rate": 0.714,
+    "pit_eligible_years": 7,
+    "pit_first_year": 2019,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_REPORTED",
+    "hit_years": 8,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.3906175873976139,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-CPT_xny-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [
+    {
+     "series_id": "sh600416",
+     "name": "湘电股份",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 8.68,
+     "years": 12,
+     "source": "当前概念成分 + 基准日历对齐"
+    },
+    {
+     "series_id": "sz002080",
+     "name": "中材科技",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 5.06,
+     "years": 12,
+     "source": "当前概念成分 + 基准日历对齐"
+    },
+    {
+     "series_id": "sz000533",
+     "name": "顺钠股份",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 4.17,
+     "years": 10,
+     "source": "当前概念成分 + 基准日历对齐"
+    }
+   ],
+   "representative_stocks_total": 3,
+   "stock_gap_reason": null,
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-BK881133-M12",
+   "track": "STATISTICAL",
+   "group": "G4",
+   "order": 16,
+   "attention_label": "探索线索 / 仅留档",
+   "title": "饮料制造 · 12 月",
+   "subtitle": "行业板块",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 12,
+    "hit_rate": 0.583,
+    "median_excess_pct": 1.65,
+    "tier": "EXPLORATORY",
+    "oos_status": "REPORTED",
+    "oos_tests": 7,
+    "oos_hit_rate": 0.429,
+    "pit_eligible_years": 7,
+    "pit_first_year": 2019,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_REPORTED",
+    "hit_years": 7,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.3195073356553728,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "行业板块无历史成分 → 不绑个股；时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-BK881133-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_HISTORICAL_CONSTITUENTS",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-CPT_scp-M12",
+   "track": "STATISTICAL",
+   "group": "G4",
+   "order": 17,
+   "attention_label": "探索线索 / 仅留档",
+   "title": "奢侈品 · 12 月",
+   "subtitle": "自建概念等权",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 12,
+    "hit_rate": 0.583,
+    "median_excess_pct": 1.41,
+    "tier": "EXPLORATORY",
+    "oos_status": "REPORTED",
+    "oos_tests": 7,
+    "oos_hit_rate": 0.429,
+    "pit_eligible_years": 7,
+    "pit_first_year": 2019,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_REPORTED",
+    "hit_years": 7,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.3195073356553728,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-CPT_scp-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [
+    {
+     "series_id": "sh601888",
+     "name": "中国中免",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 5.03,
+     "years": 12,
+     "source": "当前概念成分 + 基准日历对齐"
+    },
+    {
+     "series_id": "sh600519",
+     "name": "贵州茅台",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 2.16,
+     "years": 12,
+     "source": "当前概念成分 + 基准日历对齐"
+    },
+    {
+     "series_id": "sz002345",
+     "name": "潮宏基",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 1.54,
+     "years": 11,
+     "source": "当前概念成分 + 基准日历对齐"
+    }
+   ],
+   "representative_stocks_total": 3,
+   "stock_gap_reason": null,
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-CPT_gfgn-M12",
+   "track": "STATISTICAL",
+   "group": "G4",
+   "order": 18,
+   "attention_label": "探索线索 / 仅留档",
+   "title": "光伏概念 · 12 月",
+   "subtitle": "自建概念等权",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 12,
+    "hit_rate": 0.583,
+    "median_excess_pct": 1.14,
+    "tier": "EXPLORATORY",
+    "oos_status": "REPORTED",
+    "oos_tests": 6,
+    "oos_hit_rate": 0.5,
+    "pit_eligible_years": 6,
+    "pit_first_year": 2019,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_REPORTED",
+    "hit_years": 7,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.3195073356553728,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-CPT_gfgn-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [
+    {
+     "series_id": "sh601865",
+     "name": "福莱特",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 6.85,
+     "years": 7,
+     "source": "当前概念成分 + 基准日历对齐"
+    },
+    {
+     "series_id": "sz300776",
+     "name": "帝尔激光",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 5.62,
+     "years": 7,
+     "source": "当前概念成分 + 基准日历对齐"
+    },
+    {
+     "series_id": "sz300751",
+     "name": "迈为股份",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 5.49,
+     "years": 8,
+     "source": "当前概念成分 + 基准日历对齐"
+    }
+   ],
+   "representative_stocks_total": 3,
+   "stock_gap_reason": null,
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-BK881270-M12",
+   "track": "STATISTICAL",
+   "group": "G4",
+   "order": 19,
+   "attention_label": "探索线索 / 仅留档",
+   "title": "元件 · 12 月",
+   "subtitle": "行业板块",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 12,
+    "hit_rate": 0.583,
+    "median_excess_pct": 1.06,
+    "tier": "EXPLORATORY",
+    "oos_status": "REPORTED",
+    "oos_tests": 6,
+    "oos_hit_rate": 0.333,
+    "pit_eligible_years": 6,
+    "pit_first_year": 2019,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_REPORTED",
+    "hit_years": 7,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.3195073356553728,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "行业板块无历史成分 → 不绑个股；时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-BK881270-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_HISTORICAL_CONSTITUENTS",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-CPT_whgh-M12",
+   "track": "STATISTICAL",
+   "group": "G4",
+   "order": 20,
+   "attention_label": "探索线索 / 仅留档",
+   "title": "武汉规划 · 12 月",
+   "subtitle": "自建概念等权",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 12,
+    "hit_rate": 0.583,
+    "median_excess_pct": 0.91,
+    "tier": "EXPLORATORY",
+    "oos_status": "REPORTED",
+    "oos_tests": 5,
+    "oos_hit_rate": 0.4,
+    "pit_eligible_years": 5,
+    "pit_first_year": 2019,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_REPORTED",
+    "hit_years": 7,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.3195073356553728,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-CPT_whgh-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [
+    {
+     "series_id": "sz000759",
+     "name": "中百集团",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 4.17,
+     "years": 12,
+     "source": "当前概念成分 + 基准日历对齐"
+    },
+    {
+     "series_id": "sh600035",
+     "name": "楚天高速",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 1.92,
+     "years": 11,
+     "source": "当前概念成分 + 基准日历对齐"
+    },
+    {
+     "series_id": "sz000501",
+     "name": "武商集团",
+     "name_status": "RESOLVED",
+     "median_excess_pct": 1.57,
+     "years": 11,
+     "source": "当前概念成分 + 基准日历对齐"
+    }
+   ],
+   "representative_stocks_total": 3,
+   "stock_gap_reason": null,
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-BK884068-M12",
+   "track": "STATISTICAL",
+   "group": "G4",
+   "order": 21,
+   "attention_label": "探索线索 / 仅留档",
+   "title": "专业工程 · 12 月",
+   "subtitle": "行业板块",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 8,
+    "hit_rate": 0.625,
+    "median_excess_pct": 1.31,
+    "tier": "EXPLORATORY",
+    "oos_status": "INSUFFICIENT_OOS",
+    "oos_tests": 3,
+    "oos_hit_rate": 0.667,
+    "pit_eligible_years": 3,
+    "pit_first_year": 2023,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_INSUFFICIENT",
+    "hit_years": 5,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.3057378545838018,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "行业板块无历史成分 → 不绑个股；时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-BK884068-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_HISTORICAL_CONSTITUENTS",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-BK884154-M12",
+   "track": "STATISTICAL",
+   "group": "G4",
+   "order": 22,
+   "attention_label": "探索线索 / 仅留档",
+   "title": "高速公路 · 12 月",
+   "subtitle": "行业板块",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 8,
+    "hit_rate": 0.625,
+    "median_excess_pct": 1.27,
+    "tier": "EXPLORATORY",
+    "oos_status": "INSUFFICIENT_OOS",
+    "oos_tests": 3,
+    "oos_hit_rate": 0.667,
+    "pit_eligible_years": 3,
+    "pit_first_year": 2023,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_INSUFFICIENT",
+    "hit_years": 5,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.3057378545838018,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "行业板块无历史成分 → 不绑个股；时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-BK884154-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_HISTORICAL_CONSTITUENTS",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "SEAS-BK884160-M12",
+   "track": "STATISTICAL",
+   "group": "G4",
+   "order": 23,
+   "attention_label": "探索线索 / 仅留档",
+   "title": "百货零售 · 12 月",
+   "subtitle": "行业板块",
+   "kind": "SEASONAL_WINDOW",
+   "time_position": "IN_WINDOW",
+   "window_hint": "12 月窗口（月份级；产物无精确起止日，不推算具体交易日）",
+   "why_now": "进入历史 12 月窗口（当月）",
+   "statistical_reason": {
+    "n_years": 8,
+    "hit_rate": 0.625,
+    "median_excess_pct": 1.15,
+    "tier": "EXPLORATORY",
+    "oos_status": "INSUFFICIENT_OOS",
+    "oos_tests": 2,
+    "oos_hit_rate": 0.5,
+    "pit_eligible_years": 2,
+    "pit_first_year": 2023,
+    "pit_basis": "STATISTICAL_ON_CURRENT_SERIES",
+    "discovery_basis": "POINT_IN_TIME",
+    "evidence_grade": "OOS_INSUFFICIENT",
+    "hit_years": 5,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.3057378545838018,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "CALENDAR_WINDOW",
+   "watch_next": "窗口内该板块相对沪深300的 20 日超额与广度",
+   "invalidate_if": "窗口结束前中位超额 ≤ 0 且广度 < 0.5",
+   "gap": "行业板块无历史成分 → 不绑个股；时点资格为「按当前序列、只用过去数据」的统计资格，不代表当时分类/成分可得",
+   "evidence_ref": {
+    "artifact": "pattern_discovery_v0_15.json",
+    "pattern_id": "SEAS-BK884160-M12"
+   },
+   "source_artifacts": [
+    "pattern_discovery"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "NO_HISTORICAL_CONSTITUENTS",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "CAND-STRAIT-WATCH",
+   "track": "STATISTICAL",
+   "group": "G4",
+   "order": 24,
+   "attention_label": "探索线索 / 仅留档",
+   "title": "台海事件 → 海峡西岸概念（事件驱动，无常设窗口）",
+   "subtitle": "专项假设（非全部规律）",
+   "kind": "SPECIAL_HYPOTHESIS",
+   "time_position": "WATCH_ONLY",
+   "window_hint": "无固定月份窗口（专项假设 / 当前对象）",
+   "why_now": "无固定日历；只有出现新的可核实事件（政策表态 / 演训 / 交流）时才进入观察窗口。",
+   "statistical_reason": {
+    "hit_years": null,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.0,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "ASSUMPTION",
+   "watch_next": "官方公告/演训通告的**发布日**（不是传闻日）；事件后 1–20 个交易日概念篮子相对沪深300的超额与广度。",
+   "invalidate_if": "事件后 20 个交易日中位超额 ≤ 0 或广度 < 0.5。",
+   "gap": "as_of 之前没有已公开、且尚未发生的台海事件 → 当前**没有时间优势**。",
+   "evidence_ref": {
+    "artifact": "forward_observation_v0_7.json",
+    "candidate_id": "CAND-STRAIT-WATCH"
+   },
+   "source_artifacts": [
+    "forward_observation"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "HYPOTHESIS_NO_SECURITY_LINK",
+   "interpretable": true,
+   "board_note": null
+  },
+  {
+   "id": "CAND-ZODIAC-2027",
+   "track": "STATISTICAL",
+   "group": "G4",
+   "order": 25,
+   "attention_label": "探索线索 / 仅留档",
+   "title": "2027 羊年「生肖名称」窗口（前置观察）",
+   "subtitle": "专项假设（非全部规律）",
+   "kind": "SPECIAL_HYPOTHESIS",
+   "time_position": "INSUFFICIENT",
+   "window_hint": "无固定月份窗口（专项假设 / 当前对象）",
+   "why_now": "距下一个农历新年（2027-02-06）约 4 个月，历史上该窗口的观察点在春节前 20 个交易日。",
+   "statistical_reason": {
+    "hit_years": null,
+    "hit_rate_definition": "历史该板块×月份窗口 n 年里，月收益跑赢沪深300 的年份数 / n；是历史描述统计，不是事件命中，也不是对未来涨跌的预测",
+    "wilson_ci_low": 0.0,
+    "note": "历史统计，未校准，不是未来概率；只作行情附注，不参与研究增量验收"
+   },
+   "mechanism_links": [],
+   "trigger_type": "ASSUMPTION",
+   "watch_next": "是否有新的「羊」字证券上市/改名，以及节前 20 个交易日的板块成交与涨停分布。",
+   "invalidate_if": "春节前 20 个交易日篮子中位超额 ≤ 0 且广度 < 0.5。",
+   "gap": "★ 当前名称里含「羊」的只有 2 只 → **无法构成篮子**，本轮不列为可执行候选。",
+   "evidence_ref": {
+    "artifact": "forward_observation_v0_7.json",
+    "candidate_id": "CAND-ZODIAC-2027"
+   },
+   "source_artifacts": [
+    "forward_observation"
+   ],
+   "representative_stocks": [],
+   "representative_stocks_total": 0,
+   "stock_gap_reason": "HYPOTHESIS_NO_SECURITY_LINK",
+   "interpretable": true,
+   "board_note": null
+  }
+ ],
+ "mechanism_feed": [
+  {
+   "event_id": "EVT-MIIT_KJS-bda5a4936f36",
+   "date": "2026-11-26",
+   "title": "关于公开征求全国汽车标准化技术委员会发动机等2个分技术委员会委员调整意见的公示",
+   "publisher": "工业和信息化部 · 科技司",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_98aef3553ca14988a9fcccf4b0a94991.html",
+   "doc_class": "STANDARD_PROCEDURE",
+   "theme_tags": [],
+   "fact_vs_assumption": "FACT_PUBLISHED_DOCUMENT",
+   "caveat": "已发布文件的标题 / 日期 / URL 是事实；与板块的关联是关键词匹配，不证明因果"
+  },
+  {
+   "event_id": "EVT-NHSA_NOTICE-c3b072179dc9",
+   "date": "2026-11-26",
+   "title": "国家医保局发布第二十三批智能监管“两库”规则和知识点",
+   "publisher": "国家医疗保障局 · 通知公告",
+   "url": "https://www.nhsa.gov.cn/art/2026/11/26/art_109_23534.html",
+   "doc_class": "POLICY_ACTION",
+   "theme_tags": [],
+   "fact_vs_assumption": "FACT_PUBLISHED_DOCUMENT",
+   "caveat": "已发布文件的标题 / 日期 / URL 是事实；与板块的关联是关键词匹配，不证明因果"
+  },
+  {
+   "event_id": "EVT-XWFB-20261126-1409082",
+   "date": "2026-11-26",
+   "title": "2026年11月26日国内成品油价格调整",
+   "publisher": "国家发展改革委 · 新闻发布",
+   "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261126_1409082.html",
+   "doc_class": "OTHER",
+   "theme_tags": [
+    "成品油价格机制"
+   ],
+   "fact_vs_assumption": "FACT_PUBLISHED_DOCUMENT",
+   "caveat": "已发布文件的标题 / 日期 / URL 是事实；与板块的关联是关键词匹配，不证明因果"
+  },
+  {
+   "event_id": "EVT-ZCFB_TZ-20261126-1409083",
+   "date": "2026-11-26",
+   "title": "关于发布对外投资管理办法配套格式文本(2026年版)的通知(发改外资〔2026〕1670号)",
+   "publisher": "国家发展改革委 · 政策通知",
+   "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261126_1409083.html",
+   "doc_class": "POLICY_ACTION",
+   "theme_tags": [],
+   "fact_vs_assumption": "FACT_PUBLISHED_DOCUMENT",
+   "caveat": "已发布文件的标题 / 日期 / URL 是事实；与板块的关联是关键词匹配，不证明因果"
+  },
+  {
+   "event_id": "EVT-MIIT_KJS-0306a1ef6a04",
+   "date": "2026-11-27",
+   "title": "关于公开征求《超硬磨料制品 印制电路板刀具加工用砂轮》等62项行业标准计划项目意见的公示",
+   "publisher": "工业和信息化部 · 科技司",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e4ba0d760bbc400e8f78e0f68d5b8528.html",
+   "doc_class": "STANDARD_PROCEDURE",
+   "theme_tags": [],
+   "fact_vs_assumption": "FACT_PUBLISHED_DOCUMENT",
+   "caveat": "已发布文件的标题 / 日期 / URL 是事实；与板块的关联是关键词匹配，不证明因果"
+  },
+  {
+   "event_id": "EVT-MIIT_KJS-89130c0cfbc1",
+   "date": "2026-11-27",
+   "title": "关于公开征求《焊接气瓶用钢板及钢带》等5项强制性国家标准（报批稿）意见的公示",
+   "publisher": "工业和信息化部 · 科技司",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e3370eb1458e444faa699e29f4f6c34c.html",
+   "doc_class": "STANDARD_PROCEDURE",
+   "theme_tags": [],
+   "fact_vs_assumption": "FACT_PUBLISHED_DOCUMENT",
+   "caveat": "已发布文件的标题 / 日期 / URL 是事实；与板块的关联是关键词匹配，不证明因果"
+  },
+  {
+   "event_id": "EVT-MIIT_KJS-975c24fabc38",
+   "date": "2026-11-27",
+   "title": "工业和信息化部第八批产业技术基础公共服务平台名单公示",
+   "publisher": "工业和信息化部 · 科技司",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/zscqhcggl/art/2026/art_0b70381496044e94831ecd140040a78b.html",
+   "doc_class": "STANDARD_PROCEDURE",
+   "theme_tags": [],
+   "fact_vs_assumption": "FACT_PUBLISHED_DOCUMENT",
+   "caveat": "已发布文件的标题 / 日期 / URL 是事实；与板块的关联是关键词匹配，不证明因果"
+  },
+  {
+   "event_id": "EVT-XWFB-20261130-1409140",
+   "date": "2026-11-30",
+   "title": "周海兵副主任会见巴基斯坦计划发展和特别任务部部长伊克巴尔",
+   "publisher": "国家发展改革委 · 新闻发布",
+   "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261130_1409140.html",
+   "doc_class": "ACTIVITY_PROMO",
+   "theme_tags": [],
+   "fact_vs_assumption": "FACT_PUBLISHED_DOCUMENT",
+   "caveat": "已发布文件的标题 / 日期 / URL 是事实；与板块的关联是关键词匹配，不证明因果"
+  },
+  {
+   "event_id": "EVT-MIIT_KJS-08ed1176939e",
+   "date": "2026-12-01",
+   "title": "关于公开征求《蜂窝式移动通信设备电磁兼容性要求和测量方法 第20部分：小基站及其辅助设备》等51项行业标准和12项行业标准修改单报批意见的公示",
+   "publisher": "工业和信息化部 · 科技司",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_b1ec92bf5eb844929b01370e40cd9f07.html",
+   "doc_class": "STANDARD_PROCEDURE",
+   "theme_tags": [],
+   "fact_vs_assumption": "FACT_PUBLISHED_DOCUMENT",
+   "caveat": "已发布文件的标题 / 日期 / URL 是事实；与板块的关联是关键词匹配，不证明因果"
+  },
+  {
+   "event_id": "EVT-MIIT_KJS-33087bf6df99",
+   "date": "2026-12-02",
+   "title": "关于公开征求《人形机器人 电气安全要求》等9项强制性国家标准制修订计划项目意见的公示",
+   "publisher": "工业和信息化部 · 科技司",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e6808e5ec55a46578b6992e7836c4e78.html",
+   "doc_class": "STANDARD_PROCEDURE",
+   "theme_tags": [
+    "人形机器人",
+    "机器人产业"
+   ],
+   "fact_vs_assumption": "FACT_PUBLISHED_DOCUMENT",
+   "caveat": "已发布文件的标题 / 日期 / URL 是事实；与板块的关联是关键词匹配，不证明因果"
+  },
+  {
+   "event_id": "EVT-MIIT_KJS-96b893fcaa8a",
+   "date": "2026-12-03",
+   "title": "工业和信息化部等五部门办公厅关于联合开展制造业中试验证需求征集工作的通知",
+   "publisher": "工业和信息化部 · 科技司",
+   "url": "https://www.miit.gov.cn/jgsj/kjs/gzdt/art/2026/art_50559a716f934fc7914a4c20cbb51bfe.html",
+   "doc_class": "ACTIVITY_PROMO",
+   "theme_tags": [],
+   "fact_vs_assumption": "FACT_PUBLISHED_DOCUMENT",
+   "caveat": "已发布文件的标题 / 日期 / URL 是事实；与板块的关联是关键词匹配，不证明因果"
+  },
+  {
+   "event_id": "EVT-NHSA_NOTICE-b7ca4e6fc445",
+   "date": "2026-12-03",
+   "title": "国家医疗保障局办公室关于建立《全民医疗保障“十五五规划”》实施联系点工作机制的通知",
+   "publisher": "国家医疗保障局 · 通知公告",
+   "url": "https://www.nhsa.gov.cn/art/2026/12/3/art_109_23586.html",
+   "doc_class": "POLICY_ACTION",
+   "theme_tags": [],
+   "fact_vs_assumption": "FACT_PUBLISHED_DOCUMENT",
+   "caveat": "已发布文件的标题 / 日期 / URL 是事实；与板块的关联是关键词匹配，不证明因果"
+  }
+ ],
+ "calendar_ref": "event_calendar_v0_1.json",
+ "calendar_layer": {
+  "artifact": "event_calendar_v0_1.json",
+  "unchanged_from_v0_1": true,
+  "as_of": "2026-12-03",
+  "entries": 15,
+  "hypotheses": [
+   "ZODIAC_NAME"
+  ],
+  "known_gaps": [
+   "PIT_NAME_SNAPSHOT_MISSING",
+   "LAUNCH_DATE_DRIFTS",
+   "ONLY_LITERAL_MATCH",
+   "NO_FUTURE_POLICY_CALENDAR"
+  ],
+  "note": "本版不重写日历产物，逐字节只读引用；日历轨内容与 v0_1 完全一致"
+ },
+ "source_sha256_16": {
+  "candidate_digest_v0_18.json": "4e7581782bc9fda1",
+  "forward_observation_v0_7.json": "cffaef53b6c56445",
+  "new_theme_radar_v0_11_view.json": "15597ef0b3a87942",
+  "event_calendar_v0_1.json": "02f100aa26eb8a4e",
+  "mechanism_board_link_v0_1.json": "8be638aac84bdb89",
+  "board_semantics_v0_1.json": "246f40038ed2301a",
+  "theme_market_v0_1.json": "ea94db34e929ee48"
+ }
+}

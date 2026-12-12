@@ -1,0 +1,49 @@
+{
+  "pointer_version": "v0_1",
+  "_meta": {
+    "status": "AUTHORITATIVE",
+    "authority": "constitution-AGENTS-§4",
+    "note": "B-1 已把 AGENTS.md §4 改为「语义冻结 + 现行指针」，本文件是唯一权威。refresh_downstream C11 校验「指针 ↔ 存在文件 ↔ src 实际 import」，audit_consumption_refs.py --check 复核消费清单。指针与产品 import 不一致时 C11 判 error。",
+    "generated_by": "手工种子（2026-12-10 取自 src/ 实际 import）；此后由 audit_consumption_refs.py --check 复核，不再由 import 反向推导权威",
+    "generated_at": "2026-12-10"
+  },
+  "pointers": {
+    "timeline_export": {
+      "file": "exports/timeline_export_v1.json",
+      "version": "1.2",
+      "status": "CURRENT",
+      "must_match_src_import": true
+    },
+    "structural_analogy_rule_set": {
+      "file": "research/research/methodology/structural_analogy_rule_set_v0_3.md",
+      "version": "v0.3",
+      "status": "CURRENT",
+      "must_match_src_import": false
+    },
+    "structural_analogy_explanations": {
+      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "version": "0.14",
+      "status": "CURRENT",
+      "must_match_src_import": true
+    },
+    "market_snapshot": {
+      "file": "research/current/market_snapshots/index.json",
+      "version": null,
+      "resolved_snapshot": "MS-2026-10-23-01",
+      "status": "CURRENT",
+      "must_match_src_import": true
+    },
+    "current_candidates": {
+      "file": "research/current/current_candidates.json",
+      "version": null,
+      "status": "CURRENT",
+      "must_match_src_import": true
+    },
+    "candidate_digest": {
+      "file": "research/current/candidate_digest_v0_20.json",
+      "version": "0.20",
+      "status": "CURRENT",
+      "must_match_src_import": true
+    }
+  }
+}

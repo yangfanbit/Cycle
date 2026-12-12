@@ -54,6 +54,25 @@
    "sha256": "0a139533e00c99d37fa6ee0c32f84d20bafd3bf466244a07c947dd2d14cc6ebe",
    "snapshot_date": "2026-10-23",
    "source": "canonical"
+  },
+  {
+   "archived_at": "2026-12-09T16:38:26Z",
+   "candidate_ids": [
+    "CC-2026-BCI-MEDTECH",
+    "CC-2026-COMPUTE-POWER",
+    "CC-2026-EMBODIED-AI",
+    "CC-2026-OPTICAL-LINK",
+    "CC-2026-OFFSHORE-WIND",
+    "CC-2026-AUTO-SMARTDRIVE",
+    "CC-2026-CONSUMER-INFRA"
+   ],
+   "candidates": 7,
+   "file": "current_candidates_2026-12-03.json",
+   "generated_at": "2026-12-09T23:31:27",
+   "note": null,
+   "sha256": "2df3674309d157e5fab69831ec79fa5046e463fda304085a3ecc6659fbd35883",
+   "snapshot_date": "2026-12-03",
+   "source": "canonical"
   }
  ]
 }

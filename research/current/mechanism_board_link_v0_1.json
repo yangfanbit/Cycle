@@ -1,0 +1,685 @@
+{
+ "artifact": "mechanism_board_link",
+ "artifact_version": "0.1",
+ "as_of": "2026-12-03",
+ "board_registry": [
+  {
+   "board_kind": "industry_board",
+   "board_name": "石油加工贸易",
+   "board_series": "BK881180",
+   "registry_source": "research/scripts/build_new_theme_radar_v0_1.py::THEME_KEYWORDS（成品油价格 / 油价 → BK881180 石油加工贸易）"
+  },
+  {
+   "board_kind": "industry_board",
+   "board_name": "钢铁",
+   "board_series": "BK881112",
+   "registry_source": "research/scripts/build_theme_discovery_v0_1.py::KEYWORD_MAP（钢铁 → BK881112），板块名与序列号另在 theme_discovery G2 条目中出现"
+  },
+  {
+   "board_kind": "industry_board",
+   "board_name": "通信设备",
+   "board_series": "BK881129",
+   "registry_source": "research/scripts/build_new_theme_radar_v0_1.py::THEME_KEYWORDS（光模块 → BK881129 通信设备），板块名与序列号另在 theme_discovery G2 条目中出现"
+  },
+  {
+   "board_kind": "concept_basket",
+   "board_name": "机器人概念",
+   "board_series": "CPT_zjqrgn",
+   "registry_source": "research/scripts/build_new_theme_radar_v0_1.py::THEME_KEYWORDS（人形机器人 / 机器人 → CPT_zjqrgn 机器人概念）"
+  }
+ ],
+ "counts": {
+  "distinct_board_series": 4,
+  "events": 12,
+  "frontier_target_met": false,
+  "frontier_with_mechanism_link": 0,
+  "frontier_with_mechanism_link_including_current_objects": 1,
+  "linked_board_series": [
+   "BK881112",
+   "BK881129",
+   "BK881180",
+   "CPT_zjqrgn"
+  ],
+  "match_method": {
+   "EXACT_TITLE_KEYWORD_MATCH": 4,
+   "NO_RELIABLE_MATCH": 8
+  },
+  "no_link_reasons": {
+   "CROSS_INDUSTRY_LIST_NO_SINGLE_BOARD": 1,
+   "DIPLOMATIC_OR_GENERAL_NEWS": 1,
+   "GENERIC_POLICY_NO_TITLE_KEYWORD": 3,
+   "NO_SINGLE_INDUSTRY_OBJECT": 1,
+   "PROCEDURAL_OR_ORGANIZATIONAL": 1,
+   "SUBJECT_OUTSIDE_BOARD_SCOPE": 1
+  },
+  "status": {
+   "LINKED": 4,
+   "NO_LINK": 8
+  }
+ },
+ "feed_window": [
+  "2026-11-26",
+  "2026-12-03"
+ ],
+ "frontier_projection": {
+  "blocked_reason": "4 个 LINKED 板块（石油加工贸易 / 钢铁 / 通信设备 / 机器人概念）均不在本期 16 张12 月季节卡序列内。唯一可能和季节卡『元件(BK881270)』产生交集的候选是『超硬磨料制品 印制电路板刀具加工用砂轮』标准，但标题主体是磨料/砂轮，不是元件，按 no-guess 规则拒绝代理 → 原 with_mechanism_link 字段在放宽规则前无法做到 >0。",
+  "current_object_matches": [
+   {
+    "basis": "research_round_2026-12-03_v0_1.theme_reviews[CC-2026-EMBODIED-AI].basis 明确引用该事件，并写「雷达标 NEW_CATALYST、精确关联 CPT_zjqrgn」。",
+    "board_series": "CPT_zjqrgn",
+    "counted_in_original_field": false,
+    "event_id": "EVT-MIIT_KJS-33087bf6df99",
+    "frontier_item": "CC-2026-EMBODIED-AI",
+    "why_not_counted": "原 frontier 构建器只统计 SEAS-* 季节卡的 mechanism_reason；CURRENT_OBJECT 不在该口径内，本产物不擅自改口径。"
+   }
+  ],
+  "extended_scope_note": "with_mechanism_link_including_current_objects 只是投影，不是 frontier_board_v0_1.counts.with_mechanism_link 的值；原字段仍为 0，未改共享构建脚本。",
+  "frontier_seasonal_series": [
+   "CPT_nmgh",
+   "BK884009",
+   "BK884189",
+   "BK884180",
+   "BK884001",
+   "BK884073",
+   "BK884056",
+   "CPT_xny",
+   "BK881133",
+   "CPT_scp",
+   "CPT_gfgn",
+   "BK881270",
+   "CPT_whgh",
+   "BK884068",
+   "BK884154",
+   "BK884160"
+  ],
+  "join_rule": "只按 SEAS-<board_series>-M<月> 与 LINKED board_series 精确相等；CURRENT_OBJECT 不计入（与原构建器 with_mechanism_link 口径一致）",
+  "linked_board_series": [
+   "BK881112",
+   "BK881129",
+   "BK881180",
+   "CPT_zjqrgn"
+  ],
+  "matched_frontier_items": [],
+  "near_miss": {
+   "board_series": "BK881270",
+   "candidate_event_id": "EVT-MIIT_KJS-0306a1ef6a04",
+   "decision": "REJECTED",
+   "frontier_item": "SEAS-BK881270-M12",
+   "reason": "标准对象是印制电路板刀具加工用砂轮（磨料磨具），不是元件本身；用元件代理属跨环节推断，违反本轮保守匹配约束。"
+  },
+  "source": "frontier_board_v0_1.json",
+  "target": ">=1",
+  "target_met": false,
+  "target_met_including_current_objects": true,
+  "target_met_original_field": false,
+  "with_mechanism_link": 0,
+  "with_mechanism_link_including_current_objects": 1
+ },
+ "human_audit": {
+  "accuracy_estimate": {
+   "k": 12,
+   "n": 12,
+   "note": "点估计，不是精度；小样本必须看区间",
+   "point": "1.000"
+  },
+  "fail": 0,
+  "independence": "NOT_INDEPENDENT_THIRD_PARTY",
+  "items": [
+   {
+    "basis": "未建立链接：标题未逐字命中已登记板块关键词；原因码 PROCEDURAL_OR_ORGANIZATIONAL。核对结论：规则应用正确，且未用近似板块代理。",
+    "event_id": "EVT-MIIT_KJS-bda5a4936f36",
+    "status": "NO_LINK",
+    "title": "关于公开征求全国汽车标准化技术委员会发动机等2个分技术委员会委员调整意见的公示",
+    "verdict": "PASS"
+   },
+   {
+    "basis": "未建立链接：标题未逐字命中已登记板块关键词；原因码 NO_SINGLE_INDUSTRY_OBJECT。核对结论：规则应用正确，且未用近似板块代理。",
+    "event_id": "EVT-NHSA_NOTICE-c3b072179dc9",
+    "status": "NO_LINK",
+    "title": "国家医保局发布第二十三批智能监管“两库”规则和知识点",
+    "verdict": "PASS"
+   },
+   {
+    "basis": "匹配依据：标题逐字出现 「成品油价格」@13-18; 「油价」@15-17；规则为显式关键词→板块，未读正文、未做语义扩圈。",
+    "event_id": "EVT-XWFB-20261126-1409082",
+    "status": "LINKED",
+    "title": "2026年11月26日国内成品油价格调整",
+    "verdict": "PASS"
+   },
+   {
+    "basis": "未建立链接：标题未逐字命中已登记板块关键词；原因码 GENERIC_POLICY_NO_TITLE_KEYWORD。核对结论：规则应用正确，且未用近似板块代理。",
+    "event_id": "EVT-ZCFB_TZ-20261126-1409083",
+    "status": "NO_LINK",
+    "title": "关于发布对外投资管理办法配套格式文本(2026年版)的通知(发改外资〔2026〕1670号)",
+    "verdict": "PASS"
+   },
+   {
+    "basis": "未建立链接：标题未逐字命中已登记板块关键词；原因码 SUBJECT_OUTSIDE_BOARD_SCOPE。核对结论：规则应用正确，且未用近似板块代理。",
+    "event_id": "EVT-MIIT_KJS-0306a1ef6a04",
+    "status": "NO_LINK",
+    "title": "关于公开征求《超硬磨料制品 印制电路板刀具加工用砂轮》等62项行业标准计划项目意见的公示",
+    "verdict": "PASS"
+   },
+   {
+    "basis": "匹配依据：标题逐字出现 「钢板」@12-14; 「钢带」@15-17；规则为显式关键词→板块，未读正文、未做语义扩圈。",
+    "event_id": "EVT-MIIT_KJS-89130c0cfbc1",
+    "status": "LINKED",
+    "title": "关于公开征求《焊接气瓶用钢板及钢带》等5项强制性国家标准（报批稿）意见的公示",
+    "verdict": "PASS"
+   },
+   {
+    "basis": "未建立链接：标题未逐字命中已登记板块关键词；原因码 CROSS_INDUSTRY_LIST_NO_SINGLE_BOARD。核对结论：规则应用正确，且未用近似板块代理。",
+    "event_id": "EVT-MIIT_KJS-975c24fabc38",
+    "status": "NO_LINK",
+    "title": "工业和信息化部第八批产业技术基础公共服务平台名单公示",
+    "verdict": "PASS"
+   },
+   {
+    "basis": "未建立链接：标题未逐字命中已登记板块关键词；原因码 DIPLOMATIC_OR_GENERAL_NEWS。核对结论：规则应用正确，且未用近似板块代理。",
+    "event_id": "EVT-XWFB-20261130-1409140",
+    "status": "NO_LINK",
+    "title": "周海兵副主任会见巴基斯坦计划发展和特别任务部部长伊克巴尔",
+    "verdict": "PASS"
+   },
+   {
+    "basis": "匹配依据：标题逐字出现 「移动通信设备」@10-16; 「小基站」@35-38；规则为显式关键词→板块，未读正文、未做语义扩圈。",
+    "event_id": "EVT-MIIT_KJS-08ed1176939e",
+    "status": "LINKED",
+    "title": "关于公开征求《蜂窝式移动通信设备电磁兼容性要求和测量方法 第20部分：小基站及其辅助设备》等51项行业标准和12项行业标准修改单报批意见的公示",
+    "verdict": "PASS"
+   },
+   {
+    "basis": "匹配依据：标题逐字出现 「人形机器人」@7-12; 「机器人」@9-12；规则为显式关键词→板块，未读正文、未做语义扩圈。",
+    "event_id": "EVT-MIIT_KJS-33087bf6df99",
+    "status": "LINKED",
+    "title": "关于公开征求《人形机器人 电气安全要求》等9项强制性国家标准制修订计划项目意见的公示",
+    "verdict": "PASS"
+   },
+   {
+    "basis": "未建立链接：标题未逐字命中已登记板块关键词；原因码 GENERIC_POLICY_NO_TITLE_KEYWORD。核对结论：规则应用正确，且未用近似板块代理。",
+    "event_id": "EVT-MIIT_KJS-96b893fcaa8a",
+    "status": "NO_LINK",
+    "title": "工业和信息化部等五部门办公厅关于联合开展制造业中试验证需求征集工作的通知",
+    "verdict": "PASS"
+   },
+   {
+    "basis": "未建立链接：标题未逐字命中已登记板块关键词；原因码 GENERIC_POLICY_NO_TITLE_KEYWORD。核对结论：规则应用正确，且未用近似板块代理。",
+    "event_id": "EVT-NHSA_NOTICE-b7ca4e6fc445",
+    "status": "NO_LINK",
+    "title": "国家医疗保障局办公室关于建立《全民医疗保障“十五五规划”》实施联系点工作机制的通知",
+    "verdict": "PASS"
+   }
+  ],
+  "limitations": [
+   "全量枚举 12 条，但审核者是本轮执行者，不是独立第三方。",
+   "LINKED 的 PASS 指‘关键词逐字出现在标题且规则映射正确’，不是因果验证。",
+   "NO_LINK 的 PASS 指‘标题确实没有登记关键词且原因已写明’，不等于该文件与任何板块无关。",
+   "Wilson 区间很宽；不得把 12/12 点估计当作总体准确率。"
+  ],
+  "mode": "FULL_ENUMERATION_OF_WINDOW_EVENTS",
+  "pass": 12,
+  "population": 12,
+  "review_mode": "AGENT_REVIEWED_FOR_HUMAN_RECHECK",
+  "sample_size": 12,
+  "wilson_95": {
+   "high": 1.0,
+   "low": 0.757,
+   "method": "Wilson score interval, z=1.96"
+  }
+ },
+ "limits": [
+  "★ 本产物只做**板块层**，不映射个股；不代表任何标的判断，也不构成买卖建议。",
+  "★ 精确标题关键词匹配有**漏配**：事件若只描述机制而未出现板块词，会写 NO_LINK；这不是‘与板块无关’的证明。",
+  "★ 12 条事件是**一个 7 日窗口**，不是全量雷达历史；不得据此推断长期覆盖率。",
+  "★ 板块指数不是可交易标的；链接只说明‘文件作用对象与板块同属一个环节’，不证明因果。",
+  "★ confidence 是规则归类（HIGH/MEDIUM），**不是概率**；不得改写成准确率。",
+  "★ 本产物不含 score / ranking / probability / prediction / 推荐字段。",
+  "★ frontier 的 with_mechanism_link 仍按原构建器口径（只数 SEAS-* 季节卡）；本轮 LINKED 板块与 12 月季节卡无交集，故该字段仍为 0，原因逐条写在 frontier_projection。另给 with_mechanism_link_including_current_objects 作为**明确标注的投影**（含 CURRENT_OBJECT），不写入原产物字段。"
+ ],
+ "links": [
+  {
+   "board_kind": null,
+   "board_mapping_reason": "标题为全国汽车标准化技术委员会发动机等 2 个分技术委员会委员调整公示，属标准化组织程序，未指向具体产品或产业环节；不映射到汽车板块。",
+   "board_mapping_status": "NOT_MAPPED",
+   "board_name": null,
+   "board_series": null,
+   "caveat": "未建立链接不等于该文件与任何板块无关；只表示在本轮保守规则下无法可靠匹配。",
+   "confidence": {
+    "basis": "未建立链接，不适用匹配置信等级",
+    "grade": "NOT_APPLICABLE",
+    "is_probability": false
+   },
+   "event": {
+    "date": "2026-11-26",
+    "publisher": "工业和信息化部",
+    "title": "关于公开征求全国汽车标准化技术委员会发动机等2个分技术委员会委员调整意见的公示",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_98aef3553ca14988a9fcccf4b0a94991.html"
+   },
+   "event_id": "EVT-MIIT_KJS-bda5a4936f36",
+   "existing_radar_theme_link": false,
+   "link_source": "LOCAL_RULE_TABLE",
+   "match_method": "NO_RELIABLE_MATCH",
+   "matched_evidence": [],
+   "no_link_code": "PROCEDURAL_OR_ORGANIZATIONAL",
+   "reason": "标题为全国汽车标准化技术委员会发动机等 2 个分技术委员会委员调整公示，属标准化组织程序，未指向具体产品或产业环节；不映射到汽车板块。",
+   "relation": null,
+   "status": "NO_LINK"
+  },
+  {
+   "board_kind": null,
+   "board_mapping_reason": "标题为医保基金智能监管‘两库’规则和知识点发布，作用于监管规则库，不对应单一行业板块；库内亦无‘医保信息化’专营序列 → 不映射。",
+   "board_mapping_status": "NOT_MAPPED",
+   "board_name": null,
+   "board_series": null,
+   "caveat": "未建立链接不等于该文件与任何板块无关；只表示在本轮保守规则下无法可靠匹配。",
+   "confidence": {
+    "basis": "未建立链接，不适用匹配置信等级",
+    "grade": "NOT_APPLICABLE",
+    "is_probability": false
+   },
+   "event": {
+    "date": "2026-11-26",
+    "publisher": "国家医疗保障局",
+    "title": "国家医保局发布第二十三批智能监管“两库”规则和知识点",
+    "url": "https://www.nhsa.gov.cn/art/2026/11/26/art_109_23534.html"
+   },
+   "event_id": "EVT-NHSA_NOTICE-c3b072179dc9",
+   "existing_radar_theme_link": false,
+   "link_source": "LOCAL_RULE_TABLE",
+   "match_method": "NO_RELIABLE_MATCH",
+   "matched_evidence": [],
+   "no_link_code": "NO_SINGLE_INDUSTRY_OBJECT",
+   "reason": "标题为医保基金智能监管‘两库’规则和知识点发布，作用于监管规则库，不对应单一行业板块；库内亦无‘医保信息化’专营序列 → 不映射。",
+   "relation": null,
+   "status": "NO_LINK"
+  },
+  {
+   "board_kind": "industry_board",
+   "board_mapping_reason": "发改委成品油价格调控直接作用于炼化与成品油销售环节",
+   "board_mapping_status": "EXACT_TITLE_KEYWORD_MATCH",
+   "board_name": "石油加工贸易",
+   "board_series": "BK881180",
+   "caveat": "标题/日期/URL 为可核事实；与板块的关联是显式词表映射，不证明因果，也不代表事件驱动该板块行情。",
+   "confidence": {
+    "basis": "关键词是板块所产产品/所交易对象的具体名称，需一步产品→行业归类；规则为显式映射。 与雷达 v0_11 既有 theme_links 的 board_series 一致。",
+    "grade": "MEDIUM",
+    "is_probability": false
+   },
+   "event": {
+    "date": "2026-11-26",
+    "publisher": "国家发展改革委",
+    "title": "2026年11月26日国内成品油价格调整",
+    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261126_1409082.html"
+   },
+   "event_id": "EVT-XWFB-20261126-1409082",
+   "existing_radar_theme_link": true,
+   "link_source": "LOCAL_RULE_TABLE+RADAR_THEME_LINK",
+   "match_method": "EXACT_TITLE_KEYWORD_MATCH",
+   "matched_evidence": [
+    {
+     "char_span": [
+      13,
+      18
+     ],
+     "field": "title",
+     "keyword": "成品油价格",
+     "snippet": "2026年11月26日国内成品油价格调整"
+    },
+    {
+     "char_span": [
+      15,
+      17
+     ],
+     "field": "title",
+     "keyword": "油价",
+     "snippet": "2026年11月26日国内成品油价格调整"
+    }
+   ],
+   "reason": "标题逐字命中 「成品油价格」、「油价」，按显式规则映射到 石油加工贸易（BK881180）。",
+   "relation": "DIRECT",
+   "status": "LINKED"
+  },
+  {
+   "board_kind": null,
+   "board_mapping_reason": "标题为对外投资管理办法配套格式文本，属通用行政程序，无行业专指词；不映射。",
+   "board_mapping_status": "NOT_MAPPED",
+   "board_name": null,
+   "board_series": null,
+   "caveat": "未建立链接不等于该文件与任何板块无关；只表示在本轮保守规则下无法可靠匹配。",
+   "confidence": {
+    "basis": "未建立链接，不适用匹配置信等级",
+    "grade": "NOT_APPLICABLE",
+    "is_probability": false
+   },
+   "event": {
+    "date": "2026-11-26",
+    "publisher": "国家发展改革委",
+    "title": "关于发布对外投资管理办法配套格式文本(2026年版)的通知(发改外资〔2026〕1670号)",
+    "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261126_1409083.html"
+   },
+   "event_id": "EVT-ZCFB_TZ-20261126-1409083",
+   "existing_radar_theme_link": false,
+   "link_source": "LOCAL_RULE_TABLE",
+   "match_method": "NO_RELIABLE_MATCH",
+   "matched_evidence": [],
+   "no_link_code": "GENERIC_POLICY_NO_TITLE_KEYWORD",
+   "reason": "标题为对外投资管理办法配套格式文本，属通用行政程序，无行业专指词；不映射。",
+   "relation": null,
+   "status": "NO_LINK"
+  },
+  {
+   "board_kind": null,
+   "board_mapping_reason": "标题主体是‘超硬磨料制品 / 印制电路板刀具加工用砂轮’，属磨料磨具环节；不是‘元件 / 印制电路板’本身。若用元件(BK881270)代理，会把上一环节的标准误记为下游板块机制 → 按 no-guess 规则不映射。",
+   "board_mapping_status": "NOT_MAPPED",
+   "board_name": null,
+   "board_series": null,
+   "caveat": "未建立链接不等于该文件与任何板块无关；只表示在本轮保守规则下无法可靠匹配。",
+   "confidence": {
+    "basis": "未建立链接，不适用匹配置信等级",
+    "grade": "NOT_APPLICABLE",
+    "is_probability": false
+   },
+   "event": {
+    "date": "2026-11-27",
+    "publisher": "工业和信息化部",
+    "title": "关于公开征求《超硬磨料制品 印制电路板刀具加工用砂轮》等62项行业标准计划项目意见的公示",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e4ba0d760bbc400e8f78e0f68d5b8528.html"
+   },
+   "event_id": "EVT-MIIT_KJS-0306a1ef6a04",
+   "existing_radar_theme_link": false,
+   "link_source": "LOCAL_RULE_TABLE",
+   "match_method": "NO_RELIABLE_MATCH",
+   "matched_evidence": [],
+   "no_link_code": "SUBJECT_OUTSIDE_BOARD_SCOPE",
+   "reason": "标题主体是‘超硬磨料制品 / 印制电路板刀具加工用砂轮’，属磨料磨具环节；不是‘元件 / 印制电路板’本身。若用元件(BK881270)代理，会把上一环节的标准误记为下游板块机制 → 按 no-guess 规则不映射。",
+   "relation": null,
+   "status": "NO_LINK"
+  },
+  {
+   "board_kind": "industry_board",
+   "board_mapping_reason": "《焊接气瓶用钢板及钢带》的产品对象是钢铁压延产品，直接对应钢铁板块",
+   "board_mapping_status": "EXACT_TITLE_KEYWORD_MATCH",
+   "board_name": "钢铁",
+   "board_series": "BK881112",
+   "caveat": "标题/日期/URL 为可核事实；与板块的关联是显式词表映射，不证明因果，也不代表事件驱动该板块行情。",
+   "confidence": {
+    "basis": "关键词是板块所产产品/所交易对象的具体名称，需一步产品→行业归类；规则为显式映射。",
+    "grade": "MEDIUM",
+    "is_probability": false
+   },
+   "event": {
+    "date": "2026-11-27",
+    "publisher": "工业和信息化部",
+    "title": "关于公开征求《焊接气瓶用钢板及钢带》等5项强制性国家标准（报批稿）意见的公示",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e3370eb1458e444faa699e29f4f6c34c.html"
+   },
+   "event_id": "EVT-MIIT_KJS-89130c0cfbc1",
+   "existing_radar_theme_link": false,
+   "link_source": "LOCAL_RULE_TABLE",
+   "match_method": "EXACT_TITLE_KEYWORD_MATCH",
+   "matched_evidence": [
+    {
+     "char_span": [
+      12,
+      14
+     ],
+     "field": "title",
+     "keyword": "钢板",
+     "snippet": "关于公开征求《焊接气瓶用钢板及钢带》等5项强制性国家标准（报批稿）意见的公示"
+    },
+    {
+     "char_span": [
+      15,
+      17
+     ],
+     "field": "title",
+     "keyword": "钢带",
+     "snippet": "关于公开征求《焊接气瓶用钢板及钢带》等5项强制性国家标准（报批稿）意见的公示"
+    }
+   ],
+   "reason": "标题逐字命中 「钢板」、「钢带」，按显式规则映射到 钢铁（BK881112）。",
+   "relation": "DIRECT",
+   "status": "LINKED"
+  },
+  {
+   "board_kind": null,
+   "board_mapping_reason": "标题为第八批产业技术基础公共服务平台名单公示，是跨行业平台名单，无单一产业对象；不映射。",
+   "board_mapping_status": "NOT_MAPPED",
+   "board_name": null,
+   "board_series": null,
+   "caveat": "未建立链接不等于该文件与任何板块无关；只表示在本轮保守规则下无法可靠匹配。",
+   "confidence": {
+    "basis": "未建立链接，不适用匹配置信等级",
+    "grade": "NOT_APPLICABLE",
+    "is_probability": false
+   },
+   "event": {
+    "date": "2026-11-27",
+    "publisher": "工业和信息化部",
+    "title": "工业和信息化部第八批产业技术基础公共服务平台名单公示",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/zscqhcggl/art/2026/art_0b70381496044e94831ecd140040a78b.html"
+   },
+   "event_id": "EVT-MIIT_KJS-975c24fabc38",
+   "existing_radar_theme_link": false,
+   "link_source": "LOCAL_RULE_TABLE",
+   "match_method": "NO_RELIABLE_MATCH",
+   "matched_evidence": [],
+   "no_link_code": "CROSS_INDUSTRY_LIST_NO_SINGLE_BOARD",
+   "reason": "标题为第八批产业技术基础公共服务平台名单公示，是跨行业平台名单，无单一产业对象；不映射。",
+   "relation": null,
+   "status": "NO_LINK"
+  },
+  {
+   "board_kind": null,
+   "board_mapping_reason": "标题为外事会见，无产业机制对象；不映射。",
+   "board_mapping_status": "NOT_MAPPED",
+   "board_name": null,
+   "board_series": null,
+   "caveat": "未建立链接不等于该文件与任何板块无关；只表示在本轮保守规则下无法可靠匹配。",
+   "confidence": {
+    "basis": "未建立链接，不适用匹配置信等级",
+    "grade": "NOT_APPLICABLE",
+    "is_probability": false
+   },
+   "event": {
+    "date": "2026-11-30",
+    "publisher": "国家发展改革委",
+    "title": "周海兵副主任会见巴基斯坦计划发展和特别任务部部长伊克巴尔",
+    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261130_1409140.html"
+   },
+   "event_id": "EVT-XWFB-20261130-1409140",
+   "existing_radar_theme_link": false,
+   "link_source": "LOCAL_RULE_TABLE",
+   "match_method": "NO_RELIABLE_MATCH",
+   "matched_evidence": [],
+   "no_link_code": "DIPLOMATIC_OR_GENERAL_NEWS",
+   "reason": "标题为外事会见，无产业机制对象；不映射。",
+   "relation": null,
+   "status": "NO_LINK"
+  },
+  {
+   "board_kind": "industry_board",
+   "board_mapping_reason": "标准对象为蜂窝式移动通信设备（小基站及其辅助设备）的电磁兼容要求，直接对应通信设备板块",
+   "board_mapping_status": "EXACT_TITLE_KEYWORD_MATCH",
+   "board_name": "通信设备",
+   "board_series": "BK881129",
+   "caveat": "标题/日期/URL 为可核事实；与板块的关联是显式词表映射，不证明因果，也不代表事件驱动该板块行情。",
+   "confidence": {
+    "basis": "关键词与板块名称同词或板块名是关键词的直接上位词；规则为显式映射。",
+    "grade": "HIGH",
+    "is_probability": false
+   },
+   "event": {
+    "date": "2026-12-01",
+    "publisher": "工业和信息化部",
+    "title": "关于公开征求《蜂窝式移动通信设备电磁兼容性要求和测量方法 第20部分：小基站及其辅助设备》等51项行业标准和12项行业标准修改单报批意见的公示",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_b1ec92bf5eb844929b01370e40cd9f07.html"
+   },
+   "event_id": "EVT-MIIT_KJS-08ed1176939e",
+   "existing_radar_theme_link": false,
+   "link_source": "LOCAL_RULE_TABLE",
+   "match_method": "EXACT_TITLE_KEYWORD_MATCH",
+   "matched_evidence": [
+    {
+     "char_span": [
+      10,
+      16
+     ],
+     "field": "title",
+     "keyword": "移动通信设备",
+     "snippet": "关于公开征求《蜂窝式移动通信设备电磁兼容性要求和测量方法 第20部分：小基站及其辅助设备》等51项行业标准和12项行业标准修改单报批意见的公示"
+    },
+    {
+     "char_span": [
+      35,
+      38
+     ],
+     "field": "title",
+     "keyword": "小基站",
+     "snippet": "关于公开征求《蜂窝式移动通信设备电磁兼容性要求和测量方法 第20部分：小基站及其辅助设备》等51项行业标准和12项行业标准修改单报批意见的公示"
+    }
+   ],
+   "reason": "标题逐字命中 「移动通信设备」、「小基站」，按显式规则映射到 通信设备（BK881129）。",
+   "relation": "DIRECT",
+   "status": "LINKED"
+  },
+  {
+   "board_kind": "concept_basket",
+   "board_mapping_reason": "人形机器人强制性国家标准立项公示直接作用于机器人概念篮子",
+   "board_mapping_status": "EXACT_TITLE_KEYWORD_MATCH",
+   "board_name": "机器人概念",
+   "board_series": "CPT_zjqrgn",
+   "caveat": "标题/日期/URL 为可核事实；与板块的关联是显式词表映射，不证明因果，也不代表事件驱动该板块行情。",
+   "confidence": {
+    "basis": "关键词与板块名称同词或板块名是关键词的直接上位词；规则为显式映射。 与雷达 v0_11 既有 theme_links 的 board_series 一致。 研究轮次正文亦引用同一事件并写「精确关联 CPT_zjqrgn」。",
+    "grade": "HIGH",
+    "is_probability": false
+   },
+   "event": {
+    "date": "2026-12-02",
+    "publisher": "工业和信息化部",
+    "title": "关于公开征求《人形机器人 电气安全要求》等9项强制性国家标准制修订计划项目意见的公示",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e6808e5ec55a46578b6992e7836c4e78.html"
+   },
+   "event_id": "EVT-MIIT_KJS-33087bf6df99",
+   "existing_radar_theme_link": true,
+   "link_source": "LOCAL_RULE_TABLE+RADAR_THEME_LINK",
+   "match_method": "EXACT_TITLE_KEYWORD_MATCH",
+   "matched_evidence": [
+    {
+     "char_span": [
+      7,
+      12
+     ],
+     "field": "title",
+     "keyword": "人形机器人",
+     "snippet": "关于公开征求《人形机器人 电气安全要求》等9项强制性国家标准制修订计划项目意见的公示"
+    },
+    {
+     "char_span": [
+      9,
+      12
+     ],
+     "field": "title",
+     "keyword": "机器人",
+     "snippet": "关于公开征求《人形机器人 电气安全要求》等9项强制性国家标准制修订计划项目意见的公示"
+    }
+   ],
+   "reason": "标题逐字命中 「人形机器人」、「机器人」，按显式规则映射到 机器人概念（CPT_zjqrgn）。",
+   "relation": "DIRECT",
+   "status": "LINKED"
+  },
+  {
+   "board_kind": null,
+   "board_mapping_reason": "标题为跨行业‘制造业中试验证需求征集’，未指向具体行业；不映射。",
+   "board_mapping_status": "NOT_MAPPED",
+   "board_name": null,
+   "board_series": null,
+   "caveat": "未建立链接不等于该文件与任何板块无关；只表示在本轮保守规则下无法可靠匹配。",
+   "confidence": {
+    "basis": "未建立链接，不适用匹配置信等级",
+    "grade": "NOT_APPLICABLE",
+    "is_probability": false
+   },
+   "event": {
+    "date": "2026-12-03",
+    "publisher": "工业和信息化部",
+    "title": "工业和信息化部等五部门办公厅关于联合开展制造业中试验证需求征集工作的通知",
+    "url": "https://www.miit.gov.cn/jgsj/kjs/gzdt/art/2026/art_50559a716f934fc7914a4c20cbb51bfe.html"
+   },
+   "event_id": "EVT-MIIT_KJS-96b893fcaa8a",
+   "existing_radar_theme_link": false,
+   "link_source": "LOCAL_RULE_TABLE",
+   "match_method": "NO_RELIABLE_MATCH",
+   "matched_evidence": [],
+   "no_link_code": "GENERIC_POLICY_NO_TITLE_KEYWORD",
+   "reason": "标题为跨行业‘制造业中试验证需求征集’，未指向具体行业；不映射。",
+   "relation": null,
+   "status": "NO_LINK"
+  },
+  {
+   "board_kind": null,
+   "board_mapping_reason": "标题为医保‘十五五规划’实施联系点工作机制，属制度安排，无行业专指词；不映射。",
+   "board_mapping_status": "NOT_MAPPED",
+   "board_name": null,
+   "board_series": null,
+   "caveat": "未建立链接不等于该文件与任何板块无关；只表示在本轮保守规则下无法可靠匹配。",
+   "confidence": {
+    "basis": "未建立链接，不适用匹配置信等级",
+    "grade": "NOT_APPLICABLE",
+    "is_probability": false
+   },
+   "event": {
+    "date": "2026-12-03",
+    "publisher": "国家医疗保障局",
+    "title": "国家医疗保障局办公室关于建立《全民医疗保障“十五五规划”》实施联系点工作机制的通知",
+    "url": "https://www.nhsa.gov.cn/art/2026/12/3/art_109_23586.html"
+   },
+   "event_id": "EVT-NHSA_NOTICE-b7ca4e6fc445",
+   "existing_radar_theme_link": false,
+   "link_source": "LOCAL_RULE_TABLE",
+   "match_method": "NO_RELIABLE_MATCH",
+   "matched_evidence": [],
+   "no_link_code": "GENERIC_POLICY_NO_TITLE_KEYWORD",
+   "reason": "标题为医保‘十五五规划’实施联系点工作机制，属制度安排，无行业专指词；不映射。",
+   "relation": null,
+   "status": "NO_LINK"
+  }
+ ],
+ "purpose": "P2-1 最小可行：把主题挖掘窗口内的可核事件逐条对到板块序列，或明确写 NO_LINK；只做板块层，不映射个股，不打分、不排序、不生成当前机会清单",
+ "rules": {
+  "board_level_only": true,
+  "board_mapping_status_enum": [
+   "EXACT_TITLE_KEYWORD_MATCH",
+   "NOT_MAPPED"
+  ],
+  "confidence_rubric": {
+   "HIGH": "关键词与板块名称同词，或板块名是关键词的直接上位词（如 机器人 → 机器人概念；移动通信设备 → 通信设备）",
+   "LOW": "仅语义或上下游代理；本版不使用",
+   "MEDIUM": "关键词是板块所产产品/所交易对象的具体名称，需要一步产品→行业归类（如 钢板/钢带 → 钢铁；成品油价格 → 石油加工贸易）",
+   "note": "等级是规则归类，不是概率；不得把 HIGH/MEDIUM 读成准确率"
+  },
+  "count_units": {
+   "LINKED / NO_LINK": "事件数，二者之和必须等于 events",
+   "distinct_board_series": "被 LINKED 的不同板块序列数",
+   "events": "窗口内去重事件数（本版 12）"
+  },
+  "frontier_projection": "只按 frontier 原口径做精确序列匹配：SEAS-<board_series>-M<月>；CURRENT_OBJECT 不计入 with_mechanism_link（不擅自改口径）",
+  "matching": "只匹配事件标题，按显式关键词逐字精确匹配；不读正文、不做语义扩圈、不做公司名子串匹配、不做上下游代理",
+  "no_inference": "无法可靠匹配的逐条写 NO_LINK 并给原因；不为提高覆盖率把上一环节标准代理到下游板块，也不为让 frontier 出现链接而放宽规则",
+  "no_stock_mapping": true,
+  "one_event_one_link": true,
+  "provenance": "事件与 URL 来自雷达展示包；板块序列号/名称复用既有脚本显式映射；研究轮次只用于口径与机器人事件的旁证",
+  "scope": "只处理雷达 v0_11 展示包在 feed_window 内的可核事件；一条事件一条链接",
+  "status_enum": [
+   "LINKED",
+   "NO_LINK"
+  ]
+ },
+ "source_kind": "DERIVED_FROM_EXISTING_ARTIFACTS",
+ "source_sha256_16": {
+  "frontier_board_v0_1.json": "fdb0a89a1ae8af0e",
+  "new_theme_radar_v0_11_view.json": "15597ef0b3a87942",
+  "research_round_2026-12-03_v0_1.json": "65c620e2fcbf0a81"
+ }
+}

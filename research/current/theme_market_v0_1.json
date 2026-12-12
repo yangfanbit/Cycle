@@ -45,10 +45,13 @@
   "declared_stocks": 17,
   "verified_stocks": 17,
   "with_divergence": 0,
-  "with_stale_review": 6,
+  "with_stale_review": 0,
   "active": 6,
   "retired": 1,
-  "unmapped": 1
+  "unmapped": 1,
+  "with_review_overdue": 0,
+  "core": 4,
+  "observe": 2
  },
  "limits": [
   "★ 阶段是**产业机制阶段**（研究侧人工声明），不是行情状态；市场层不参与定档。",
@@ -66,11 +69,13 @@
     "declared": "THEME_FORMING",
     "label": "主题形成中",
     "source": "研究侧人工声明（ai-offline），不是行情推导",
-    "reviewed_at": "2026-10-23",
-    "research_days_old": 41,
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_sla_days": 60,
+    "review_overdue": false,
     "review_status": "REVIEWED_MAINTAINED",
-    "review_round": "Round 2026-10-23（月度刷新）",
-    "basis": "本轮（2026-10-23，2026-10-25 校准）重查 2026-10-09~10-23 官方与产业信息后维持 THEME_FORMING：制度链条（分类/命名/标准）延续；产业侧出现**相邻方向**产品获批（听觉脑干植入体，2026-10-20，官方原文未称脑机接口），以及大湾区产业联盟与区域标准体系建设（2026-10-21）。但 ① 该产品属听觉神经假体，**不能作为 BCI 分类下已有注册证的证据**；② 装机量、手术量、收入口径仍无公开数据 → **单一（相邻）产品获批不构成规模商业化**；③ 市场关注度自 2026-01 高位回落的格局未变。故阶段维持，不因「有更新」而改档。",
+    "review_round": "RR-2026-12-03-01",
+    "basis": "本轮窗口内无脑机接口直接新文件（最近的 BCI 行业标准为 2026-09-14 YY/T 2029—2026，早于窗口）。相邻机制有两处实质进展：① 医保局 11-04 调整神经介入与神经外科植入材料等 7 类耗材分类与代码，12-01 起旧码停用（属神经外科植入材料，非脑机接口本身）；② 药监局 11-16 全面开展医疗器械临床试验方案前置咨询，作用于「临床」环节。两者都落在本主题的「分类—临床」链条上，但都不是 BCI 产品获批或标准发布。",
     "phase_evidence": {
      "breadth": "EMERGING",
      "information_marginal": "EMERGING",
@@ -130,9 +135,17 @@
     "state": "ACTIVE",
     "reviewed_at": "2026-12-03",
     "verdict": "KEEP_ACTIVE",
-    "basis": "未同时满足三条判据：C2 未达（60日超额 -3.39pp > -15pp）",
+    "basis": "未同时满足三判据（未通过：C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
-    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空"
+    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
+    "tier": "CORE",
+    "main_conclusion_eligible": true,
+    "as_of": "2026-12-03",
+    "criteria_result": {
+     "C1_peak_drawdown_le_-40": true,
+     "C2_excess_60d_le_-15": false,
+     "C3_no_t1_new_evidence": false
+    }
    },
    "reference_stocks": [
     {
@@ -174,12 +187,7 @@
      }
     }
    ],
-   "signals": [
-    {
-     "id": "REVIEW_STALE",
-     "detail": "阶段判定距今 41 天（> 7）→ 待人工重评"
-    }
-   ],
+   "signals": [],
    "core_narrative_excerpt": "脑机接口医疗器械在 2026 年 6—10 月完成『标准—分类—命名』制度链条：6 月产品分类界定与通用名称命名指导原则 → 8 月产业标准体系建设指南征求意见稿 → 9 月第三项行业标准（YY/T 2029—2026）；10 月 21 日大湾区脑机接口产业创新大会成立创新联合体并启动区域标准体系建设。★ 产业侧的**相邻方向**出现产品落地：10 月 20 日国家药监局批准诺尔康「听觉脑干植入体」创新产品注册申请（官方称「国内首创的 ABI」），但原文**未使用「脑机接口」表述**，属听觉神经假体方向，**不能据"
   },
   {
@@ -189,11 +197,13 @@
     "declared": "BROAD_CONFIRMATION",
     "label": "广泛确认",
     "source": "研究侧人工声明（ai-offline），不是行情推导",
-    "reviewed_at": "2026-10-23",
-    "research_days_old": 41,
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_sla_days": 60,
+    "review_overdue": false,
     "review_status": "REVIEWED_MAINTAINED",
-    "review_round": "Round 2026-10-23（月度刷新）",
-    "basis": "本轮重查后维持 BROAD_CONFIRMATION：新增园区级绿电使用率 85%、浙江四个算力项目备案（合计约 44.25 亿元）等落地证据，属「多源共同验证」的延续；但仍无「算电协同」独立官方统计口径，不足以升入 EXPANSION（缺少扩散广度与信息边际证据）。",
+    "review_round": "RR-2026-12-03-01",
+    "basis": "三条可核新文件：① 10-28 发改委复函同意南方区域电力市场转入正式运行（正文可核，明确交易细则、技术平台与监管安排）；② 11-13 印发《“十五五”新型储能实施方案》（标题与文号可核，正文未解析，不引条款）；③ 11-06 召开“六张网”重大项目建设总体调度会议（标题与来源投资司可核，正文未解析，不推断“六张网”是否含算力网）。电力侧机制落地是可核的，但「算力—电力」的耦合仍缺直接文件。",
     "phase_evidence": {
      "breadth": "EMERGING",
      "information_marginal": "PRESENT",
@@ -253,9 +263,17 @@
     "state": "ACTIVE",
     "reviewed_at": "2026-12-03",
     "verdict": "KEEP_ACTIVE",
-    "basis": "未同时满足三条判据：C1 未达（回撤 -5.79% > -40%）；C2 未达（60日超额 13.24pp > -15pp）",
+    "basis": "未同时满足三判据（未通过：C1_peak_drawdown_le_-40、C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
-    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空"
+    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
+    "tier": "CORE",
+    "main_conclusion_eligible": true,
+    "as_of": "2026-12-03",
+    "criteria_result": {
+     "C1_peak_drawdown_le_-40": false,
+     "C2_excess_60d_le_-15": false,
+     "C3_no_t1_new_evidence": false
+    }
    },
    "reference_stocks": [
     {
@@ -278,12 +296,7 @@
      }
     }
    ],
-   "signals": [
-    {
-     "id": "REVIEW_STALE",
-     "detail": "阶段判定距今 41 天（> 7）→ 待人工重评"
-    }
-   ],
+   "signals": [],
    "core_narrative_excerpt": "算电协同自 2026 年 5 月四部门行动方案与《政府工作报告》表述后进入落地期：10 月 12 日内蒙古自治区能源局披露和林格尔新区已投运算力中心绿电使用比例超过 85%，中国移动呼和浩特智算中心部署约 2 万张 AI 芯片、国产化率超 89%，首次给出可核验的『绿电—算力』落地比例。但『算电协同』仍无独立官方统计口径（项目数 / 绿电直连并网容量），电网投资中属于算电协同的比例亦未公开，落地进度只能以园区级个案举证。"
   },
   {
@@ -293,11 +306,13 @@
     "declared": "EXPANSION",
     "label": "扩散",
     "source": "研究侧人工声明（ai-offline），不是行情推导",
-    "reviewed_at": "2026-10-23",
-    "research_days_old": 41,
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_sla_days": 60,
+    "review_overdue": false,
     "review_status": "REVIEWED_MAINTAINED",
-    "review_round": "Round 2026-10-23（月度刷新）",
-    "basis": "本轮重查后维持 EXPANSION：出货 2.5 万台（2026H1，同比 +432.1%）、智元累计交付 2 万台、商务部前三季度重点平台具身智能机器人销售额 +22.6% 均支持扩散；但在岗规模仅约 300 台，订单结构未验证，故不升 PEAK、也不因单季数据降档。",
+    "review_round": "RR-2026-12-03-01",
+    "basis": "本轮抓到 1 条直接可核证据：工信部 2026-12-02 就《人形机器人 电气安全要求》等 9 项强制性国家标准制修订计划项目公开征求意见（列表页标题/日期/链接可核，雷达标 NEW_CATALYST、精确关联 CPT_zjqrgn）。这是「标准」环节从部委规划落到**强制性国标立项**的可核一步；但仍是征求意见阶段，未发布、未实施，且未取得正文 → 维持 EXPANSION，不改档。",
     "phase_evidence": {
      "breadth": "STRONG",
      "information_marginal": "PRESENT",
@@ -357,9 +372,17 @@
     "state": "ACTIVE",
     "reviewed_at": "2026-12-03",
     "verdict": "KEEP_ACTIVE",
-    "basis": "未同时满足三条判据：C1 未达（回撤 -33.67% > -40%）；C2 未达（60日超额 21.96pp > -15pp）",
+    "basis": "未同时满足三判据（C1 回撤 −33.67% 未达 −40%；C2 60 日超额 +21.96pp）→ 保持跟踪",
     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
-    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空"
+    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
+    "tier": "CORE",
+    "main_conclusion_eligible": true,
+    "as_of": "2026-12-03",
+    "criteria_result": {
+     "C1_peak_drawdown_le_-40": false,
+     "C2_excess_60d_le_-15": false,
+     "C3_no_t1_new_evidence": false
+    }
    },
    "reference_stocks": [
     {
@@ -420,12 +443,7 @@
      }
     }
    ],
-   "signals": [
-    {
-     "id": "REVIEW_STALE",
-     "detail": "阶段判定距今 41 天（> 7）→ 待人工重评"
-    }
-   ],
+   "signals": [],
    "core_narrative_excerpt": "具身智能正从『技术展示』转向『商业交付』：2026 年上半年全球人形机器人出货接近 2.5 万台（同比 +432.1%），智元累计交付第 20000 台；商务部商务大数据显示前三季度重点平台具身智能机器人销售额增长 22.6%。但出货规模与实际在岗规模差距显著（长隆园区常态化运转约 300 台），消费级交付刚起步，订单结构、真实作业强度与整机可靠性仍是未验证环节。"
   },
   {
@@ -435,11 +453,13 @@
     "declared": "EXPANSION",
     "label": "扩散",
     "source": "研究侧人工声明（ai-offline），不是行情推导",
-    "reviewed_at": "2026-10-23",
-    "research_days_old": 41,
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_sla_days": 60,
+    "review_overdue": false,
     "review_status": "REVIEWED_MAINTAINED",
-    "review_round": "Round 2026-10-23（月度刷新）",
-    "basis": "本轮重查后维持 EXPANSION：10-22/23 新易盛、中际旭创、天孚通信、光迅科技等回应**生产经营正常、订单交付有序、1.6T 持续放量**（来源为投资者关系回应，未出现「订单饱满」的原始表述，媒体标题的「订单饱满」不作为证据用语）；产业层证据延续。10-22 板块回调**无法与全市场普跌分离**（当日上涨家数占比 9.6%），按既有口径记 NEUTRAL，不作反向证据。★ 若把该回调当作反向证据，产品侧规则引擎会把「市场关注」判为转弱并推出 UNKNOWN —— 本轮明确不采用该处理。",
+    "review_round": "RR-2026-12-03-01",
+    "basis": "部委列表页无光模块直接文件；检索仅得二手转述（百家号转载），未取得公司公告原文，且同批结果含明显不可核内容，按 Tier 3 纪律不采信、不计入新增证据。本主题本轮为覆盖缺口。",
     "phase_evidence": {
      "breadth": "STRONG",
      "information_marginal": "PRESENT",
@@ -499,9 +519,17 @@
     "state": "RETIRED",
     "reviewed_at": "2026-12-03",
     "verdict": "PROPOSED_RETIRE_ACCEPTED",
-    "basis": "三条判据同时满足：① 峰值回撤 −60.92%（峰值 2026-06-03，≤ −40%）；② 60 交易日相对 CSI300 超额 −26.23pp（≤ −15pp）；③ 本轮窗口（10-24→12-03）无 T1 级光模块新增证据（仅 Tier 3 媒体转述，不承担结论）。主升浪已走完且产业侧无新增可核线索 → 研究价值耗尽，退出当前研究对象池。★ 产业机制阶段仍为 EXPANSION，不改档；RETIRED ≠ 机制结束 ≠ 看空。",
+    "basis": "峰值回撤 −60.92%（≤−40%）+ 60 日超额 −26.23pp（≤−15pp）+ 本轮无 T1 光模块新增证据（仅 Tier 3）→ 研究价值耗尽；产业机制阶段仍为 EXPANSION，不改档",
     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
-    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空"
+    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
+    "tier": null,
+    "main_conclusion_eligible": false,
+    "as_of": "2026-12-03",
+    "criteria_result": {
+     "C1_peak_drawdown_le_-40": true,
+     "C2_excess_60d_le_-15": true,
+     "C3_no_t1_new_evidence": true
+    }
    },
    "reference_stocks": [
     {
@@ -581,12 +609,7 @@
      }
     }
    ],
-   "signals": [
-    {
-     "id": "REVIEW_STALE",
-     "detail": "阶段判定距今 41 天（> 7）→ 待人工重评"
-    }
-   ],
+   "signals": [],
    "core_narrative_excerpt": "AI 算力驱动的 1.6T 光模块放量延续：10 月 22—23 日新易盛、中际旭创、天孚通信、光迅科技等相继回应订单交付有序、1.6T 持续放量；同期板块整体回调（10-22 光通信板块大跌，同日全市场上涨家数占比仅 9.6%）。产业层证据（订单、产能、交付）与市场层方向（资金收缩、估值回调）不一致，属于『产业推进 / 市场降温』组合，阶段判断只依据产业层证据。"
   },
   {
@@ -596,11 +619,13 @@
     "declared": "THEME_FORMING",
     "label": "主题形成中",
     "source": "研究侧人工声明（ai-offline），不是行情推导",
-    "reviewed_at": "2026-10-23",
-    "research_days_old": 41,
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_sla_days": 60,
+    "review_overdue": false,
     "review_status": "REVIEWED_MAINTAINED",
-    "review_round": "Round 2026-10-23（月度刷新）",
-    "basis": "本轮重查后维持 THEME_FORMING：射阳 100 万千瓦一期首批机组并网（2026-10-10）、湛江徐闻东三示范项目环评拟批公示（2026-10-20）属项目推进，但推进集中在少数基地/示范项目，全国「规划规模大、实际开工慢」格局未变，且缺年度开工分解与全国新增并网口径 → 不足以升 BROAD_CONFIRMATION。",
+    "review_round": "RR-2026-12-03-01",
+    "basis": "两条相邻证据：① 能源局 10-26 发布风光累计装机突破 20 亿千瓦（行业总量事实，未拆分海风）；② 11-18 发布《关于加快推动流域水风光一体化发展的指导意见》并配发答记者问（流域水风光一体化，含风电但非海上风电专项）。本轮无海上风电专项政策或整机价格数据。",
     "phase_evidence": {
      "breadth": "EMERGING",
      "information_marginal": "PRESENT",
@@ -660,9 +685,17 @@
     "state": "ACTIVE",
     "reviewed_at": "2026-12-03",
     "verdict": "KEEP_ACTIVE",
-    "basis": "未同时满足三条判据：C2 未达（60日超额 -2.86pp > -15pp）",
+    "basis": "未同时满足三判据（未通过：C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
-    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空"
+    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
+    "tier": "OBSERVE",
+    "main_conclusion_eligible": false,
+    "as_of": "2026-12-03",
+    "criteria_result": {
+     "C1_peak_drawdown_le_-40": true,
+     "C2_excess_60d_le_-15": false,
+     "C3_no_t1_new_evidence": false
+    }
    },
    "reference_stocks": [
     {
@@ -742,12 +775,7 @@
      }
     }
    ],
-   "signals": [
-    {
-     "id": "REVIEW_STALE",
-     "detail": "阶段判定距今 41 天（> 7）→ 待人工重评"
-    }
-   ],
+   "signals": [],
    "core_narrative_excerpt": "海上风电从规划转向局部并网：10 月 10 日龙源电力江苏射阳 100 万千瓦项目一期首批机组并网发电；10 月 20 日广东省生态环境厅公示明阳巴斯夫湛江徐闻东三示范项目环评拟批准。推进仍集中在少数基地与示范项目，全国层面『规划规模大、实际开工慢』的格局未变，风机价格与年度开工分解目标仍缺可核验口径。"
   },
   {
@@ -757,11 +785,13 @@
     "declared": "THEME_FORMING",
     "label": "主题形成中",
     "source": "研究侧人工声明（ai-offline），不是行情推导",
-    "reviewed_at": "2026-10-23",
-    "research_days_old": 41,
+    "reviewed_at": "2026-12-03",
+    "research_days_old": 0,
+    "review_sla_days": 60,
+    "review_overdue": false,
     "review_status": "REVIEWED_MAINTAINED",
-    "review_round": "Round 2026-10-23（月度刷新）",
-    "basis": "本轮重查后维持 THEME_FORMING：工信部 2026-10-22 表示 L3 第二批准入试点正在进行，仍属「试点扩容」阶段；试点车辆限区域运营、个人消费者不可购买，商业化收入未形成可核验规模。★ 产品侧规则引擎对该对象的推导值为 UNKNOWN（R8，证据组合不满足任何阶段规则），与声明值并列披露，不静默取一。",
+    "review_round": "RR-2026-12-03-01",
+    "basis": "本轮窗口内未取得 L3/L4 强制国标或准入直接文件。工信部 11-16 公告第 29 号含汽车行业 38 项标准，但未明示智能驾驶专项；11-26 全国汽车标准化技术委员会发动机等 2 个分技术委员会委员调整公示属组织程序，不构成标准进展。",
     "phase_evidence": {
      "breadth": "UNKNOWN",
      "information_marginal": "UNKNOWN",
@@ -821,9 +851,17 @@
     "state": "ACTIVE",
     "reviewed_at": "2026-12-03",
     "verdict": "KEEP_ACTIVE",
-    "basis": "未同时满足三条判据：C2 未达（60日超额 -4.75pp > -15pp）",
+    "basis": "未同时满足三判据（未通过：C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
     "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
-    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空"
+    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
+    "tier": "CORE",
+    "main_conclusion_eligible": true,
+    "as_of": "2026-12-03",
+    "criteria_result": {
+     "C1_peak_drawdown_le_-40": true,
+     "C2_excess_60d_le_-15": false,
+     "C3_no_t1_new_evidence": false
+    }
    },
    "reference_stocks": [
     {
@@ -884,12 +922,7 @@
      }
     }
    ],
-   "signals": [
-    {
-     "id": "REVIEW_STALE",
-     "detail": "阶段判定距今 41 天（> 7）→ 待人工重评"
-    }
-   ],
+   "signals": [],
    "core_narrative_excerpt": "智能驾驶处于『L3 准入试点扩容』阶段：2025-12 长安、北汽两款车型获附条件准入许可；2026-10-22 工信部在世界智能网联汽车大会表示 L3 第二批准入试点工作正在进行；《智能网联汽车 自动驾驶系统安全要求》强制性国标报批稿拟 2027-07-01 实施。制度路径清晰，但试点车辆仍限区域运营、个人消费者不可购买，商业化收入尚未形成可核验规模。"
   },
   {
@@ -901,6 +934,8 @@
     "source": "研究侧人工声明（ai-offline），不是行情推导",
     "reviewed_at": "2026-12-03",
     "research_days_old": 0,
+    "review_sla_days": 60,
+    "review_overdue": false,
     "review_status": "PROVISIONAL",
     "review_round": "research_round_2026-12-03_v0_1.json",
     "basis": "自动入池，阶段取最保守档（THEME_FORMING）；尚无行情映射与多轮证据，待后续研究轮次人工评审。",
@@ -951,7 +986,15 @@
     "verdict": "KEEP_ACTIVE",
     "basis": "刚入池且无行情映射 → C1/C2 不可算（null），不构成退出条件；退出须人工批准（见 THEME_POOL_LIFECYCLE_v0_2 §4）。",
     "criteria_version": "THEME_POOL_LIFECYCLE_v0_2",
-    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空"
+    "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
+    "tier": "OBSERVE",
+    "main_conclusion_eligible": false,
+    "as_of": null,
+    "criteria_result": {
+     "C1_peak_drawdown_le_-40": null,
+     "C2_excess_60d_le_-15": null,
+     "C3_no_t1_new_evidence": false
+    }
    },
    "reference_stocks": [],
    "signals": [],
@@ -959,6 +1002,6 @@
   }
  ],
  "source_sha256_16": {
-  "current_candidates.json": "f511d5b36a78f9c3"
+  "current_candidates.json": "752fecf367fc31fa"
  }
 }

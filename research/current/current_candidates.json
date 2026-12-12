@@ -7,6 +7,7 @@
       "conflict_notes": [
         "★ 2026-10-25 语义校准：官方原文（听觉脑干植入体，未称脑机接口、未提型号）与媒体口径（「国内首个植入式听觉神经接口产品」）存在差异 —— 本候选以官方原文为准，并把该证据标注为**相邻方向**，不计入「BCI 注册证」计数。"
       ],
+      "content_as_of": "2026-12-03",
       "core_narrative": "脑机接口医疗器械在 2026 年 6—10 月完成『标准—分类—命名』制度链条：6 月产品分类界定与通用名称命名指导原则 → 8 月产业标准体系建设指南征求意见稿 → 9 月第三项行业标准（YY/T 2029—2026）；10 月 21 日大湾区脑机接口产业创新大会成立创新联合体并启动区域标准体系建设。★ 产业侧的**相邻方向**出现产品落地：10 月 20 日国家药监局批准诺尔康「听觉脑干植入体」创新产品注册申请（官方称「国内首创的 ABI」），但原文**未使用「脑机接口」表述**，属听觉神经假体方向，**不能据此认定 BCI 分类下已有注册证或已规模商业化**。BCI 本方向仍缺装机量、手术量与收入口径，板块热度自 2026 年 1 月高位回落的格局未改变，仍是『制度推进 / 市场冷却』的方向分歧。",
       "display_name": "脑机接口医疗器械（标准—分类—临床—商业化）",
       "drivers": [
@@ -120,10 +121,38 @@
           "source_title": "人民网深圳频道（2026-10-21）",
           "source_type": "INDUSTRY",
           "source_url": null
+        },
+        {
+          "claim": "调整神经介入与神经外科植入材料等 7 类医用耗材的分类与代码、材质特征及医保通用名；2026-12-01 起调整范围内产品的旧医保编码全部停用；企业须在国家医保信息业务编码标准数据库动态维护平台维护产品信息",
+          "direction": "NEUTRAL",
+          "event_date": "2026-11-04",
+          "evidence_id": "E-BCI-10",
+          "evidence_strength": "STRONG",
+          "source_date": "2026-11-04",
+          "source_title": "关于调整神经介入与神经外科植入材料等7类医保医用耗材分类与代码的通知",
+          "source_type": "POLICY",
+          "source_url": "https://www.nhsa.gov.cn/art/2026/11/4/art_109_23295.html"
+        },
+        {
+          "claim": "2026-11-16 发布第 40 号通告，全面开展医疗器械临床试验方案前置咨询服务",
+          "direction": "NEUTRAL",
+          "event_date": "2026-11-16",
+          "evidence_id": "E-BCI-11",
+          "evidence_strength": "MEDIUM",
+          "source_date": "2026-11-16",
+          "source_title": "国家药监局关于全面开展医疗器械临床试验方案前置咨询服务的通告（2026年第40号）",
+          "source_type": "POLICY",
+          "source_url": "https://www.nmpa.gov.cn/ylqx/ylqxggtg/index.html"
         }
       ],
-      "last_updated": "2026-10-23",
+      "exit_review": {
+        "required": false
+      },
+      "last_updated": "2026-12-03",
       "macro_theme": "医药健康",
+      "main_conclusion_eligible": true,
+      "mapping_review_due": null,
+      "mapping_review_status": "MAPPED",
       "narrative_types": [
         "POLICY_DRIVEN",
         "TECH_BREAKTHROUGH"
@@ -151,35 +180,78 @@
         "本方向与『AI+医疗』上位叙事在标的与资金层面是否高度重叠？若高度重叠，它是否应被视为独立研究对象？",
         "历史上同类『标准先行、商业化滞后』的医疗器械方向，从主题形成到广泛确认之间通常会出现哪些分歧？"
       ],
-      "snapshot_date": "2026-10-23",
-      "source_summary": "9 条证据：4 条政策（药监局 3 条 + 工信部 1 条；其中 2026-10-20 获批公告**挂国家药监局原文 URL**，但属相邻方向、不计作 BCI 注册证） + 2 条产业（含 2026-10 大湾区产业联盟）+ 1 条公司预期性披露（弱）+ 2 条市场关注度（一正一反）。",
+      "review_flags": [],
+      "sa_applicability": {
+        "artifact": "research/research/reports/structural_analogy_research_v0_13.json",
+        "decided_by": "MACHINE",
+        "matrix_rows": 89,
+        "status": "RECORDED"
+      },
+      "snapshot_date": "2026-12-03",
+      "source_summary": "11 条证据：4 条政策（药监局 3 条 + 工信部 1 条；其中 2026-10-20 获批公告**挂国家药监局原文 URL**，但属相邻方向、不计作 BCI 注册证） + 2 条产业（含 2026-10 大湾区产业联盟）+ 1 条公司预期性披露（弱）+ 2 条市场关注度（一正一反）。 2026-12-03 轮新增 2 条（医保局 7 类耗材分类代码调整、药监局临床试验方案前置咨询；均属相邻环节，非 BCI 产品获批）。",
       "stage_review": {
-        "basis": "本轮（2026-10-23，2026-10-25 校准）重查 2026-10-09~10-23 官方与产业信息后维持 THEME_FORMING：制度链条（分类/命名/标准）延续；产业侧出现**相邻方向**产品获批（听觉脑干植入体，2026-10-20，官方原文未称脑机接口），以及大湾区产业联盟与区域标准体系建设（2026-10-21）。但 ① 该产品属听觉神经假体，**不能作为 BCI 分类下已有注册证的证据**；② 装机量、手术量、收入口径仍无公开数据 → **单一（相邻）产品获批不构成规模商业化**；③ 市场关注度自 2026-01 高位回落的格局未变。故阶段维持，不因「有更新」而改档。",
+        "basis": "本轮窗口内无脑机接口直接新文件（最近的 BCI 行业标准为 2026-09-14 YY/T 2029—2026，早于窗口）。相邻机制有两处实质进展：① 医保局 11-04 调整神经介入与神经外科植入材料等 7 类耗材分类与代码，12-01 起旧码停用（属神经外科植入材料，非脑机接口本身）；② 药监局 11-16 全面开展医疗器械临床试验方案前置咨询，作用于「临床」环节。两者都落在本主题的「分类—临床」链条上，但都不是 BCI 产品获批或标准发布。",
         "declared_phase": "THEME_FORMING",
-        "review_round": "Round 2026-10-23（月度刷新）",
-        "reviewed_at": "2026-10-23",
+        "review_round": "RR-2026-12-03-01",
+        "reviewed_at": "2026-12-03",
         "status": "REVIEWED_MAINTAINED"
       },
       "theme_type": "concept",
+      "tier_basis": {
+        "criteria": {
+          "CORE_board_mapping_ge_1": {
+            "pass": true,
+            "value": "MAPPED"
+          },
+          "CORE_no_core_field_unknown": {
+            "pass": true,
+            "value": []
+          },
+          "CORE_sa_recorded_or_not_applicable": {
+            "pass": true,
+            "value": "RECORDED"
+          },
+          "CORE_stage_review_le_60d": {
+            "pass": true,
+            "value": 0
+          },
+          "CORE_strong_evidence_ge_2": {
+            "pass": true,
+            "value": 4
+          }
+        },
+        "decided_by": "MACHINE",
+        "evaluated_as_of": "2026-12-03",
+        "note": "PROVISIONAL：升档是机器按机械口径复核，不等于结论已验证",
+        "rule_version": "THEME_POOL_LIFECYCLE_v0_3"
+      },
+      "tracking_as_of": "2026-12-03",
       "tracking_review": {
-        "basis": "未同时满足三条判据：C2 未达（60日超额 -3.39pp > -15pp）",
+        "as_of": "2026-12-03",
+        "basis": "未同时满足三判据（未通过：C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
         "criteria_result": {
           "C1_peak_drawdown_le_-40": true,
-          "C2_excess_60d_le_-15": false
+          "C2_excess_60d_le_-15": false,
+          "C3_no_t1_new_evidence": false
         },
         "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
         "evidence": {
           "amount_ratio_20_over_prev20": 0.7829,
-          "as_of": "20261203",
+          "as_of": "2026-12-03",
           "excess_60d_pp": -3.39,
+          "note": "t1_new_evidence_count 取自同轮 theme_reviews.new_evidence_count=2（两条来源均为 T1）；12-03 轮 tracking_reviews 原记 null。",
           "peak_date": "20260106",
           "peak_drawdown_pct": -58.54,
-          "t1_new_evidence_count": null
+          "t1_new_evidence_count": 2
         },
         "reviewed_at": "2026-12-03",
-        "verdict": "KEEP_ACTIVE"
+        "round_id": "RR-2026-12-03-01",
+        "verdict": "KEEP_ACTIVE",
+        "verdict_source": "ROUND_TRACKING_REVIEW"
       },
       "tracking_state": "ACTIVE",
+      "tracking_tier": "CORE",
+      "tracking_tier_status": "ASSIGNED",
       "uncertainty_notes": [
         "★【2026-10-08 轮判断 · 原句保留，**未被推翻**，仅需分开陈述】UNKNOWN：截至 2026-10-08 未检索到任何一家企业已实际取得**脑机接口医疗器械**注册证的确认信息；麦澜德披露的『预计 2026 年一季度获证』无法在快照内验证。→ 2026-10-25 校准：2026-10-20 获批的是**听觉脑干植入体（ABI）**，官方原文未称其为脑机接口、未给出分类归属，属**相邻神经假体方向**的产品落地。**「相邻方向已有产品获批」≠「BCI 特定分类下已有注册证」**，因此本条 UNKNOWN **仍然成立**；本轮不把它改写成「已被推翻」。",
         "UNKNOWN：本方向尚无公开的装机量 / 手术量 / 收入口径数据，无法判断商业化程度。",
@@ -195,6 +267,7 @@
       "candidate_id": "CC-2026-COMPUTE-POWER",
       "candidate_status": "RESEARCHING",
       "conflict_notes": [],
+      "content_as_of": "2026-12-03",
       "core_narrative": "算电协同自 2026 年 5 月四部门行动方案与《政府工作报告》表述后进入落地期：10 月 12 日内蒙古自治区能源局披露和林格尔新区已投运算力中心绿电使用比例超过 85%，中国移动呼和浩特智算中心部署约 2 万张 AI 芯片、国产化率超 89%，首次给出可核验的『绿电—算力』落地比例。但『算电协同』仍无独立官方统计口径（项目数 / 绿电直连并网容量），电网投资中属于算电协同的比例亦未公开，落地进度只能以园区级个案举证。",
       "display_name": "算电协同（算力网与新型电力系统协同）",
       "drivers": [
@@ -343,10 +416,49 @@
           "source_title": "内蒙古自治区能源局（2026-10-12），经财经媒体转述",
           "source_type": "INDUSTRY",
           "source_url": null
+        },
+        {
+          "claim": "同意南方区域电力市场转入正式运行；要求持续修订完善交易细则、升级技术平台功能、加强信息披露与市场监测；南方能源监管局会同派出机构加强批发交易监管",
+          "direction": "SUPPORTIVE",
+          "event_date": "2026-10-28",
+          "evidence_id": "E-CP-13",
+          "evidence_strength": "STRONG",
+          "source_date": "2026-10-28",
+          "source_title": "关于同意南方区域电力市场转入正式运行的复函（发改办体改〔2026〕715号）",
+          "source_type": "POLICY",
+          "source_url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202610/t20261028_1408423.html"
+        },
+        {
+          "claim": "2026-11-06 召开“六张网”重大项目建设总体调度会议，来源标注投资司",
+          "direction": "NEUTRAL",
+          "event_date": "2026-11-06",
+          "evidence_id": "E-CP-14",
+          "evidence_strength": "MEDIUM",
+          "source_date": "2026-11-06",
+          "source_title": "国家发展改革委召开“六张网”重大项目建设总体调度会议",
+          "source_type": "POLICY",
+          "source_url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261106_1408663.html"
+        },
+        {
+          "claim": "2026-11-13 发布《“十五五”新型储能实施方案》，文号发改能源〔2026〕1565号",
+          "direction": "NEUTRAL",
+          "event_date": "2026-11-13",
+          "evidence_id": "E-CP-15",
+          "evidence_strength": "MEDIUM",
+          "source_date": "2026-11-13",
+          "source_title": "关于印发《“十五五”新型储能实施方案》的通知（发改能源〔2026〕1565号）",
+          "source_type": "POLICY",
+          "source_url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261113_1408810.html"
         }
       ],
-      "last_updated": "2026-10-23",
+      "exit_review": {
+        "required": false
+      },
+      "last_updated": "2026-12-03",
       "macro_theme": "电力设备",
+      "main_conclusion_eligible": true,
+      "mapping_review_due": null,
+      "mapping_review_status": "MAPPED",
       "narrative_types": [
         "POLICY_DRIVEN",
         "INDUSTRY_UPGRADE",
@@ -375,35 +487,78 @@
         "算电协同与『AI 算力』主线在资金与标的是否高度重叠？重叠部分的行情属哪条叙事？",
         "什么信号可以证伪本轮假设（例如投资计划延后、绿电直连项目经济性不成立、算力设施用电增速低于预期）？"
       ],
-      "snapshot_date": "2026-10-23",
-      "source_summary": "12 条证据：4 条 Tier 1 政策（含国务院常务会议）+ 4 条产业数据（含 2026-10 内蒙古绿电比例）+ 1 条日期未知的公司口径（按不可用处理）+ 1 条资金流向 + 1 条板块指数区间（口径受限、方向中性）。",
+      "review_flags": [],
+      "sa_applicability": {
+        "artifact": "research/research/reports/structural_analogy_research_v0_13.json",
+        "decided_by": "MACHINE",
+        "matrix_rows": 89,
+        "status": "RECORDED"
+      },
+      "snapshot_date": "2026-12-03",
+      "source_summary": "15 条证据：4 条 Tier 1 政策（含国务院常务会议）+ 4 条产业数据（含 2026-10 内蒙古绿电比例）+ 1 条日期未知的公司口径（按不可用处理）+ 1 条资金流向 + 1 条板块指数区间（口径受限、方向中性）。 2026-12-03 轮新增 3 条（南方区域电力市场转正式运行、“六张网”调度会议标题口径、“十五五”新型储能实施方案标题口径；后两条正文未解析）。",
       "stage_review": {
-        "basis": "本轮重查后维持 BROAD_CONFIRMATION：新增园区级绿电使用率 85%、浙江四个算力项目备案（合计约 44.25 亿元）等落地证据，属「多源共同验证」的延续；但仍无「算电协同」独立官方统计口径，不足以升入 EXPANSION（缺少扩散广度与信息边际证据）。",
+        "basis": "三条可核新文件：① 10-28 发改委复函同意南方区域电力市场转入正式运行（正文可核，明确交易细则、技术平台与监管安排）；② 11-13 印发《“十五五”新型储能实施方案》（标题与文号可核，正文未解析，不引条款）；③ 11-06 召开“六张网”重大项目建设总体调度会议（标题与来源投资司可核，正文未解析，不推断“六张网”是否含算力网）。电力侧机制落地是可核的，但「算力—电力」的耦合仍缺直接文件。",
         "declared_phase": "BROAD_CONFIRMATION",
-        "review_round": "Round 2026-10-23（月度刷新）",
-        "reviewed_at": "2026-10-23",
+        "review_round": "RR-2026-12-03-01",
+        "reviewed_at": "2026-12-03",
         "status": "REVIEWED_MAINTAINED"
       },
       "theme_type": "concept",
+      "tier_basis": {
+        "criteria": {
+          "CORE_board_mapping_ge_1": {
+            "pass": true,
+            "value": "MAPPED"
+          },
+          "CORE_no_core_field_unknown": {
+            "pass": true,
+            "value": []
+          },
+          "CORE_sa_recorded_or_not_applicable": {
+            "pass": true,
+            "value": "RECORDED"
+          },
+          "CORE_stage_review_le_60d": {
+            "pass": true,
+            "value": 0
+          },
+          "CORE_strong_evidence_ge_2": {
+            "pass": true,
+            "value": 4
+          }
+        },
+        "decided_by": "MACHINE",
+        "evaluated_as_of": "2026-12-03",
+        "note": "PROVISIONAL：升档是机器按机械口径复核，不等于结论已验证",
+        "rule_version": "THEME_POOL_LIFECYCLE_v0_3"
+      },
+      "tracking_as_of": "2026-12-03",
       "tracking_review": {
-        "basis": "未同时满足三条判据：C1 未达（回撤 -5.79% > -40%）；C2 未达（60日超额 13.24pp > -15pp）",
+        "as_of": "2026-12-03",
+        "basis": "未同时满足三判据（未通过：C1_peak_drawdown_le_-40、C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
         "criteria_result": {
           "C1_peak_drawdown_le_-40": false,
-          "C2_excess_60d_le_-15": false
+          "C2_excess_60d_le_-15": false,
+          "C3_no_t1_new_evidence": false
         },
         "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
         "evidence": {
           "amount_ratio_20_over_prev20": 1.0938,
-          "as_of": "20261203",
+          "as_of": "2026-12-03",
           "excess_60d_pp": 13.24,
+          "note": "t1_new_evidence_count 取自同轮 theme_reviews.new_evidence_count=3（三条来源均为 T1）；12-03 轮 tracking_reviews 原记 null。",
           "peak_date": "20261126",
           "peak_drawdown_pct": -5.79,
-          "t1_new_evidence_count": null
+          "t1_new_evidence_count": 3
         },
         "reviewed_at": "2026-12-03",
-        "verdict": "KEEP_ACTIVE"
+        "round_id": "RR-2026-12-03-01",
+        "verdict": "KEEP_ACTIVE",
+        "verdict_source": "ROUND_TRACKING_REVIEW"
       },
       "tracking_state": "ACTIVE",
+      "tracking_tier": "CORE",
+      "tracking_tier_status": "ASSIGNED",
       "uncertainty_notes": [
         "UNKNOWN：算电协同尚无独立的官方统计口径（如『算电协同项目数』『绿电直连并网容量』），无法直接量化落地进度。",
         "UNKNOWN：电网投资增长中属于算电协同的比例未公开。",
@@ -418,6 +573,7 @@
       "candidate_id": "CC-2026-EMBODIED-AI",
       "candidate_status": "RESEARCHING",
       "conflict_notes": [],
+      "content_as_of": "2026-12-03",
       "core_narrative": "具身智能正从『技术展示』转向『商业交付』：2026 年上半年全球人形机器人出货接近 2.5 万台（同比 +432.1%），智元累计交付第 20000 台；商务部商务大数据显示前三季度重点平台具身智能机器人销售额增长 22.6%。但出货规模与实际在岗规模差距显著（长隆园区常态化运转约 300 台），消费级交付刚起步，订单结构、真实作业强度与整机可靠性仍是未验证环节。",
       "display_name": "具身智能与人形机器人（标准—实训—供应链）",
       "drivers": [
@@ -544,10 +700,27 @@
           "source_title": "央广网（2026-10-16），经多家媒体转述",
           "source_type": "INDUSTRY",
           "source_url": null
+        },
+        {
+          "claim": "2026-12-02 就《人形机器人 电气安全要求》等 9 项强制性国家标准制修订计划项目公开征求意见",
+          "direction": "SUPPORTIVE",
+          "event_date": "2026-12-02",
+          "evidence_id": "E-EA-11",
+          "evidence_strength": "MEDIUM",
+          "source_date": "2026-12-02",
+          "source_title": "关于公开征求《人形机器人 电气安全要求》等9项强制性国家标准制修订计划项目意见的公示",
+          "source_type": "POLICY",
+          "source_url": "https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e6808e5ec55a46578b6992e7836c4e78.html"
         }
       ],
-      "last_updated": "2026-10-23",
+      "exit_review": {
+        "required": false
+      },
+      "last_updated": "2026-12-03",
       "macro_theme": "高端装备",
+      "main_conclusion_eligible": true,
+      "mapping_review_due": null,
+      "mapping_review_status": "MAPPED",
       "narrative_types": [
         "POLICY_DRIVEN",
         "TECH_BREAKTHROUGH",
@@ -580,35 +753,77 @@
         "当前一级市场融资热度与二级市场关注度的方向是否一致？若出现背离，历史上通常意味着什么？",
         "什么证据可以证伪本轮假设（例如实训台数不及目标、行业应用占比继续停滞、成本下降慢于预期）？"
       ],
-      "snapshot_date": "2026-10-23",
-      "source_summary": "10 条证据：3 条政策 + 5 条产业（含 2 条反向/中性证据：出货与在岗规模差距、订单结构）+ 1 条公司 + 1 条市场；另有 1 条因无发布日期按不可用处理。",
+      "review_flags": [],
+      "sa_applicability": {
+        "artifact": "research/research/reports/structural_analogy_research_v0_13.json",
+        "decided_by": "MACHINE",
+        "matrix_rows": 89,
+        "status": "RECORDED"
+      },
+      "snapshot_date": "2026-12-03",
+      "source_summary": "11 条证据：3 条政策 + 5 条产业（含 2 条反向/中性证据：出货与在岗规模差距、订单结构）+ 1 条公司 + 1 条市场；另有 1 条因无发布日期按不可用处理。 2026-12-03 轮新增 1 条（人形机器人电气安全等 9 项强制性国标制修订计划征求意见）。",
       "stage_review": {
-        "basis": "本轮重查后维持 EXPANSION：出货 2.5 万台（2026H1，同比 +432.1%）、智元累计交付 2 万台、商务部前三季度重点平台具身智能机器人销售额 +22.6% 均支持扩散；但在岗规模仅约 300 台，订单结构未验证，故不升 PEAK、也不因单季数据降档。",
+        "basis": "本轮抓到 1 条直接可核证据：工信部 2026-12-02 就《人形机器人 电气安全要求》等 9 项强制性国家标准制修订计划项目公开征求意见（列表页标题/日期/链接可核，雷达标 NEW_CATALYST、精确关联 CPT_zjqrgn）。这是「标准」环节从部委规划落到**强制性国标立项**的可核一步；但仍是征求意见阶段，未发布、未实施，且未取得正文 → 维持 EXPANSION，不改档。",
         "declared_phase": "EXPANSION",
-        "review_round": "Round 2026-10-23（月度刷新）",
-        "reviewed_at": "2026-10-23",
+        "review_round": "RR-2026-12-03-01",
+        "reviewed_at": "2026-12-03",
         "status": "REVIEWED_MAINTAINED"
       },
       "theme_type": "concept",
+      "tier_basis": {
+        "criteria": {
+          "CORE_board_mapping_ge_1": {
+            "pass": true,
+            "value": "MAPPED"
+          },
+          "CORE_no_core_field_unknown": {
+            "pass": true,
+            "value": []
+          },
+          "CORE_sa_recorded_or_not_applicable": {
+            "pass": true,
+            "value": "RECORDED"
+          },
+          "CORE_stage_review_le_60d": {
+            "pass": true,
+            "value": 0
+          },
+          "CORE_strong_evidence_ge_2": {
+            "pass": true,
+            "value": 3
+          }
+        },
+        "decided_by": "MACHINE",
+        "evaluated_as_of": "2026-12-03",
+        "note": "PROVISIONAL：升档是机器按机械口径复核，不等于结论已验证",
+        "rule_version": "THEME_POOL_LIFECYCLE_v0_3"
+      },
+      "tracking_as_of": "2026-12-03",
       "tracking_review": {
-        "basis": "未同时满足三条判据：C1 未达（回撤 -33.67% > -40%）；C2 未达（60日超额 21.96pp > -15pp）",
+        "as_of": "2026-12-03",
+        "basis": "未同时满足三判据（C1 回撤 −33.67% 未达 −40%；C2 60 日超额 +21.96pp）→ 保持跟踪",
         "criteria_result": {
           "C1_peak_drawdown_le_-40": false,
-          "C2_excess_60d_le_-15": false
+          "C2_excess_60d_le_-15": false,
+          "C3_no_t1_new_evidence": false
         },
         "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
         "evidence": {
           "amount_ratio_20_over_prev20": 1.1101,
-          "as_of": "20261203",
+          "as_of": "2026-12-03",
           "excess_60d_pp": 21.96,
           "peak_date": "20260703",
           "peak_drawdown_pct": -33.67,
-          "t1_new_evidence_count": null
+          "t1_new_evidence_count": 1
         },
         "reviewed_at": "2026-12-03",
-        "verdict": "KEEP_ACTIVE"
+        "round_id": "RR-2026-12-03-01",
+        "verdict": "KEEP_ACTIVE",
+        "verdict_source": "ROUND_TRACKING_REVIEW"
       },
       "tracking_state": "ACTIVE",
+      "tracking_tier": "CORE",
+      "tracking_tier_status": "ASSIGNED",
       "uncertainty_notes": [
         "UNKNOWN：行业应用订单占比的最新口径未公开，现有数据仅覆盖 2025 年 1—9 月。",
         "UNKNOWN：无公开的整机可靠运行时长（MTBF）或场景作业效率的横向可比口径。",
@@ -623,6 +838,7 @@
       "candidate_id": "CC-2026-OPTICAL-LINK",
       "candidate_status": "RESEARCHING",
       "conflict_notes": [],
+      "content_as_of": "2026-12-03",
       "core_narrative": "AI 算力驱动的 1.6T 光模块放量延续：10 月 22—23 日新易盛、中际旭创、天孚通信、光迅科技等相继回应订单交付有序、1.6T 持续放量；同期板块整体回调（10-22 光通信板块大跌，同日全市场上涨家数占比仅 9.6%）。产业层证据（订单、产能、交付）与市场层方向（资金收缩、估值回调）不一致，属于『产业推进 / 市场降温』组合，阶段判断只依据产业层证据。",
       "display_name": "高速光互联（1.6T / NPO / CPO 结构迁移）",
       "drivers": [
@@ -751,8 +967,14 @@
           "source_url": null
         }
       ],
-      "last_updated": "2026-10-23",
+      "exit_review": {
+        "required": false
+      },
+      "last_updated": "2026-12-03",
       "macro_theme": "信息通信",
+      "main_conclusion_eligible": false,
+      "mapping_review_due": null,
+      "mapping_review_status": "MAPPED",
       "narrative_types": [
         "DEMAND_SURGE",
         "TECH_BREAKTHROUGH",
@@ -781,21 +1003,58 @@
         "本方向与『AI 算力』上位主线的边界在哪里？在什么情况下它应被视为独立研究对象，而不是既有主线的环节？",
         "历史上需求爆发驱动的产业链扩张，从订单能见度延伸到收入确认之间，常见的时间差与预期差有多大？"
       ],
-      "snapshot_date": "2026-10-23",
+      "review_flags": [],
+      "sa_applicability": {
+        "artifact": "research/research/reports/structural_analogy_research_v0_13.json",
+        "decided_by": "MACHINE",
+        "matrix_rows": 89,
+        "status": "RECORDED"
+      },
+      "snapshot_date": "2026-12-03",
       "source_summary": "9 条证据：1 条政策 + 3 条产业（其中 1 条日期未知按不可用处理）+ 3 条公司（含 2026-10 龙头回应）+ 1 条资金流向 + 1 条市场（2026-10-22 板块回调）。",
       "stage_review": {
-        "basis": "本轮重查后维持 EXPANSION：10-22/23 新易盛、中际旭创、天孚通信、光迅科技等回应**生产经营正常、订单交付有序、1.6T 持续放量**（来源为投资者关系回应，未出现「订单饱满」的原始表述，媒体标题的「订单饱满」不作为证据用语）；产业层证据延续。10-22 板块回调**无法与全市场普跌分离**（当日上涨家数占比 9.6%），按既有口径记 NEUTRAL，不作反向证据。★ 若把该回调当作反向证据，产品侧规则引擎会把「市场关注」判为转弱并推出 UNKNOWN —— 本轮明确不采用该处理。",
+        "basis": "部委列表页无光模块直接文件；检索仅得二手转述（百家号转载），未取得公司公告原文，且同批结果含明显不可核内容，按 Tier 3 纪律不采信、不计入新增证据。本主题本轮为覆盖缺口。",
         "declared_phase": "EXPANSION",
-        "review_round": "Round 2026-10-23（月度刷新）",
-        "reviewed_at": "2026-10-23",
+        "review_round": "RR-2026-12-03-01",
+        "reviewed_at": "2026-12-03",
         "status": "REVIEWED_MAINTAINED"
       },
       "theme_type": "concept",
+      "tier_basis": {
+        "criteria": {
+          "CORE_board_mapping_ge_1": {
+            "pass": true,
+            "value": "MAPPED"
+          },
+          "CORE_no_core_field_unknown": {
+            "pass": true,
+            "value": []
+          },
+          "CORE_sa_recorded_or_not_applicable": {
+            "pass": true,
+            "value": "RECORDED"
+          },
+          "CORE_stage_review_le_60d": {
+            "pass": true,
+            "value": 0
+          },
+          "CORE_strong_evidence_ge_2": {
+            "pass": true,
+            "value": 2
+          }
+        },
+        "decided_by": "MACHINE",
+        "evaluated_as_of": "2026-12-03",
+        "note": "PROVISIONAL：升档是机器按机械口径复核，不等于结论已验证",
+        "rule_version": "THEME_POOL_LIFECYCLE_v0_3"
+      },
+      "tracking_as_of": "2026-12-03",
       "tracking_review": {
         "approval_basis": "使用者 2026-12-03 明确指示「按A落地」，即批准光互联退出跟踪（v0.1 期间的人工确认）",
         "approved_at": "2026-12-03",
         "approved_by": "USER",
-        "basis": "三条判据同时满足：① 峰值回撤 −60.92%（峰值 2026-06-03，≤ −40%）；② 60 交易日相对 CSI300 超额 −26.23pp（≤ −15pp）；③ 本轮窗口（10-24→12-03）无 T1 级光模块新增证据（仅 Tier 3 媒体转述，不承担结论）。主升浪已走完且产业侧无新增可核线索 → 研究价值耗尽，退出当前研究对象池。★ 产业机制阶段仍为 EXPANSION，不改档；RETIRED ≠ 机制结束 ≠ 看空。",
+        "as_of": "2026-12-03",
+        "basis": "峰值回撤 −60.92%（≤−40%）+ 60 日超额 −26.23pp（≤−15pp）+ 本轮无 T1 光模块新增证据（仅 Tier 3）→ 研究价值耗尽；产业机制阶段仍为 EXPANSION，不改档",
         "criteria_result": {
           "C1_peak_drawdown_le_-40": true,
           "C2_excess_60d_le_-15": true,
@@ -804,16 +1063,20 @@
         "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
         "evidence": {
           "amount_ratio_20_over_prev20": 1.1443,
-          "as_of": "20261203",
+          "as_of": "2026-12-03",
           "excess_60d_pp": -26.23,
           "peak_date": "20260603",
           "peak_drawdown_pct": -60.92,
           "t1_new_evidence_count": 0
         },
         "reviewed_at": "2026-12-03",
-        "verdict": "PROPOSED_RETIRE_ACCEPTED"
+        "round_id": "RR-2026-12-03-01",
+        "verdict": "PROPOSED_RETIRE_ACCEPTED",
+        "verdict_source": "ROUND_PROPOSED_RETIRE+USER_APPROVED"
       },
       "tracking_state": "RETIRED",
+      "tracking_tier": null,
+      "tracking_tier_status": "NOT_APPLICABLE_RETIRED",
       "uncertainty_notes": [
         "UNKNOWN：CPO/NPO 相对可插拔光模块的实际渗透率无公开分季度口径。",
         "UNKNOWN：上游光芯片供需缺口的具体量级与缓解时点未取得可核验数据。",
@@ -828,6 +1091,7 @@
       "candidate_id": "CC-2026-OFFSHORE-WIND",
       "candidate_status": "CANDIDATE",
       "conflict_notes": [],
+      "content_as_of": "2026-12-03",
       "core_narrative": "海上风电从规划转向局部并网：10 月 10 日龙源电力江苏射阳 100 万千瓦项目一期首批机组并网发电；10 月 20 日广东省生态环境厅公示明阳巴斯夫湛江徐闻东三示范项目环评拟批准。推进仍集中在少数基地与示范项目，全国层面『规划规模大、实际开工慢』的格局未变，风机价格与年度开工分解目标仍缺可核验口径。",
       "display_name": "海上风电与整机价格修复（『十五五』规模化 + 出海）",
       "drivers": [
@@ -932,10 +1196,38 @@
           "source_title": "广东省生态环境厅环评审批公示（2026-10-20）",
           "source_type": "POLICY",
           "source_url": null
+        },
+        {
+          "claim": "2026-10-26 发布：我国风电、光伏累计装机容量突破 20 亿千瓦",
+          "direction": "NEUTRAL",
+          "event_date": "2026-10-26",
+          "evidence_id": "E-WIND-09",
+          "evidence_strength": "MEDIUM",
+          "source_date": "2026-10-26",
+          "source_title": "我国风光累计装机容量突破20亿千瓦",
+          "source_type": "POLICY",
+          "source_url": "https://www.nea.gov.cn/sjzz/xny/index.htm"
+        },
+        {
+          "claim": "2026-11-18 发布《关于加快推动流域水风光一体化发展的指导意见》；同日发布有关负责同志答记者问",
+          "direction": "NEUTRAL",
+          "event_date": "2026-11-18",
+          "evidence_id": "E-WIND-10",
+          "evidence_strength": "MEDIUM",
+          "source_date": "2026-11-18",
+          "source_title": "国家能源局关于加快推动流域水风光一体化发展的指导意见",
+          "source_type": "POLICY",
+          "source_url": "https://www.nea.gov.cn/sjzz/xny/index.htm"
         }
       ],
-      "last_updated": "2026-10-23",
+      "exit_review": {
+        "required": false
+      },
+      "last_updated": "2026-12-03",
       "macro_theme": "电力设备",
+      "main_conclusion_eligible": false,
+      "mapping_review_due": null,
+      "mapping_review_status": "MAPPED",
       "narrative_types": [
         "POLICY_DRIVEN",
         "SUPPLY_CONTRACTION"
@@ -963,35 +1255,78 @@
         "板块长期被市场忽视后出现单日放量，历史上这类『冷门板块首次集中放量』之后的常见演化路径有哪些？",
         "什么信号可以证伪本轮假设（例如中标均价重新下行、海风核准节奏放缓、出海订单停留在框架协议）？"
       ],
-      "snapshot_date": "2026-10-23",
-      "source_summary": "8 条证据：2 条政策（国内 1 条、海外 1 条）+ 4 条产业（含 1 条反向证据、2026-10 并网与环评公示）+ 1 条公司表态（弱）+ 1 条单日市场行情（弱）。",
+      "review_flags": [],
+      "sa_applicability": {
+        "artifact": "research/research/reports/structural_analogy_research_v0_13.json",
+        "decided_by": "MACHINE",
+        "matrix_rows": 89,
+        "status": "RECORDED"
+      },
+      "snapshot_date": "2026-12-03",
+      "source_summary": "10 条证据：2 条政策（国内 1 条、海外 1 条）+ 4 条产业（含 1 条反向证据、2026-10 并网与环评公示）+ 1 条公司表态（弱）+ 1 条单日市场行情（弱）。 2026-12-03 轮新增 2 条（风光累计装机突破 20 亿千瓦、流域水风光一体化指导意见；均非海上风电专项）。",
       "stage_review": {
-        "basis": "本轮重查后维持 THEME_FORMING：射阳 100 万千瓦一期首批机组并网（2026-10-10）、湛江徐闻东三示范项目环评拟批公示（2026-10-20）属项目推进，但推进集中在少数基地/示范项目，全国「规划规模大、实际开工慢」格局未变，且缺年度开工分解与全国新增并网口径 → 不足以升 BROAD_CONFIRMATION。",
+        "basis": "两条相邻证据：① 能源局 10-26 发布风光累计装机突破 20 亿千瓦（行业总量事实，未拆分海风）；② 11-18 发布《关于加快推动流域水风光一体化发展的指导意见》并配发答记者问（流域水风光一体化，含风电但非海上风电专项）。本轮无海上风电专项政策或整机价格数据。",
         "declared_phase": "THEME_FORMING",
-        "review_round": "Round 2026-10-23（月度刷新）",
-        "reviewed_at": "2026-10-23",
+        "review_round": "RR-2026-12-03-01",
+        "reviewed_at": "2026-12-03",
         "status": "REVIEWED_MAINTAINED"
       },
       "theme_type": "concept",
+      "tier_basis": {
+        "criteria": {
+          "CORE_board_mapping_ge_1": {
+            "pass": true,
+            "value": "MAPPED"
+          },
+          "CORE_no_core_field_unknown": {
+            "pass": true,
+            "value": []
+          },
+          "CORE_sa_recorded_or_not_applicable": {
+            "pass": true,
+            "value": "RECORDED"
+          },
+          "CORE_stage_review_le_60d": {
+            "pass": true,
+            "value": 0
+          },
+          "CORE_strong_evidence_ge_2": {
+            "pass": false,
+            "value": 1
+          }
+        },
+        "decided_by": "MACHINE",
+        "evaluated_as_of": "2026-12-03",
+        "note": "PROVISIONAL：升档是机器按机械口径复核，不等于结论已验证",
+        "rule_version": "THEME_POOL_LIFECYCLE_v0_3"
+      },
+      "tracking_as_of": "2026-12-03",
       "tracking_review": {
-        "basis": "未同时满足三条判据：C2 未达（60日超额 -2.86pp > -15pp）",
+        "as_of": "2026-12-03",
+        "basis": "未同时满足三判据（未通过：C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
         "criteria_result": {
           "C1_peak_drawdown_le_-40": true,
-          "C2_excess_60d_le_-15": false
+          "C2_excess_60d_le_-15": false,
+          "C3_no_t1_new_evidence": false
         },
         "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
         "evidence": {
           "amount_ratio_20_over_prev20": 0.45,
-          "as_of": "20261203",
+          "as_of": "2026-12-03",
           "excess_60d_pp": -2.86,
+          "note": "t1_new_evidence_count 取自同轮 theme_reviews.new_evidence_count=2（两条来源均为 T1）；12-03 轮 tracking_reviews 原记 null。",
           "peak_date": "20260313",
           "peak_drawdown_pct": -53.38,
-          "t1_new_evidence_count": null
+          "t1_new_evidence_count": 2
         },
         "reviewed_at": "2026-12-03",
-        "verdict": "KEEP_ACTIVE"
+        "round_id": "RR-2026-12-03-01",
+        "verdict": "KEEP_ACTIVE",
+        "verdict_source": "ROUND_TRACKING_REVIEW"
       },
       "tracking_state": "ACTIVE",
+      "tracking_tier": "OBSERVE",
+      "tracking_tier_status": "ASSIGNED",
       "uncertainty_notes": [
         "UNKNOWN：风机中标价格的连续月度序列未取得完整数据，无法判断企稳是否具有持续性。",
         "UNKNOWN：『十五五』海风 1 亿千瓦新增开工的年度分解目标未公开。",
@@ -1006,6 +1341,7 @@
       "candidate_id": "CC-2026-AUTO-SMARTDRIVE",
       "candidate_status": "RESEARCHING",
       "conflict_notes": [],
+      "content_as_of": "2026-12-03",
       "core_narrative": "智能驾驶处于『L3 准入试点扩容』阶段：2025-12 长安、北汽两款车型获附条件准入许可；2026-10-22 工信部在世界智能网联汽车大会表示 L3 第二批准入试点工作正在进行；《智能网联汽车 自动驾驶系统安全要求》强制性国标报批稿拟 2027-07-01 实施。制度路径清晰，但试点车辆仍限区域运营、个人消费者不可购买，商业化收入尚未形成可核验规模。",
       "display_name": "智能驾驶合规化（L3/L4 强制国标—责任划分—量产准入）",
       "drivers": [
@@ -1101,8 +1437,14 @@
           "source_url": null
         }
       ],
-      "last_updated": "2026-10-23",
+      "exit_review": {
+        "required": false
+      },
+      "last_updated": "2026-12-03",
       "macro_theme": "汽车",
+      "main_conclusion_eligible": true,
+      "mapping_review_due": null,
+      "mapping_review_status": "MAPPED",
       "narrative_types": [
         "POLICY_DRIVEN",
         "TECH_BREAKTHROUGH"
@@ -1128,35 +1470,78 @@
         "L3/L4 责任划分明确后，产业链哪一环最先出现可验证的订单 / 收入？",
         "可合法上路车型仅两款这一事实，是准入门槛所致，还是产品成熟度所致？"
       ],
-      "snapshot_date": "2026-10-23",
+      "review_flags": [],
+      "sa_applicability": {
+        "artifact": "research/research/reports/structural_analogy_research_v0_13.json",
+        "decided_by": "MACHINE",
+        "matrix_rows": 89,
+        "status": "RECORDED"
+      },
+      "snapshot_date": "2026-12-03",
       "source_summary": "7 条证据（按时间序）：4 条政策（其中 2 条挂 gov.cn 一手 URL，含 2026-10-22 工信部 L3 第二批准入试点表态）+ 1 条公司层 + 2 条产业数据。",
       "stage_review": {
-        "basis": "本轮重查后维持 THEME_FORMING：工信部 2026-10-22 表示 L3 第二批准入试点正在进行，仍属「试点扩容」阶段；试点车辆限区域运营、个人消费者不可购买，商业化收入未形成可核验规模。★ 产品侧规则引擎对该对象的推导值为 UNKNOWN（R8，证据组合不满足任何阶段规则），与声明值并列披露，不静默取一。",
+        "basis": "本轮窗口内未取得 L3/L4 强制国标或准入直接文件。工信部 11-16 公告第 29 号含汽车行业 38 项标准，但未明示智能驾驶专项；11-26 全国汽车标准化技术委员会发动机等 2 个分技术委员会委员调整公示属组织程序，不构成标准进展。",
         "declared_phase": "THEME_FORMING",
-        "review_round": "Round 2026-10-23（月度刷新）",
-        "reviewed_at": "2026-10-23",
+        "review_round": "RR-2026-12-03-01",
+        "reviewed_at": "2026-12-03",
         "status": "REVIEWED_MAINTAINED"
       },
       "theme_type": "concept",
+      "tier_basis": {
+        "criteria": {
+          "CORE_board_mapping_ge_1": {
+            "pass": true,
+            "value": "MAPPED"
+          },
+          "CORE_no_core_field_unknown": {
+            "pass": true,
+            "value": []
+          },
+          "CORE_sa_recorded_or_not_applicable": {
+            "pass": true,
+            "value": "RECORDED"
+          },
+          "CORE_stage_review_le_60d": {
+            "pass": true,
+            "value": 0
+          },
+          "CORE_strong_evidence_ge_2": {
+            "pass": true,
+            "value": 4
+          }
+        },
+        "decided_by": "MACHINE",
+        "evaluated_as_of": "2026-12-03",
+        "note": "PROVISIONAL：升档是机器按机械口径复核，不等于结论已验证",
+        "rule_version": "THEME_POOL_LIFECYCLE_v0_3"
+      },
+      "tracking_as_of": "2026-12-03",
       "tracking_review": {
-        "basis": "未同时满足三条判据：C2 未达（60日超额 -4.75pp > -15pp）",
+        "as_of": "2026-12-03",
+        "basis": "未同时满足三判据（未通过：C2_excess_60d_le_-15、C3_no_t1_new_evidence）→ 保持跟踪",
         "criteria_result": {
           "C1_peak_drawdown_le_-40": true,
-          "C2_excess_60d_le_-15": false
+          "C2_excess_60d_le_-15": false,
+          "C3_no_t1_new_evidence": false
         },
         "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
         "evidence": {
           "amount_ratio_20_over_prev20": 0.9643,
-          "as_of": "20261203",
+          "as_of": "2026-12-03",
           "excess_60d_pp": -4.75,
+          "note": "★ 12-03 轮 tracking_reviews 记 C3_no_t1_new_evidence=false，但同轮 theme_reviews 记 new_evidence_count=0 —— 两处记录不一致；按原记录保留，未推测，待人工复核。",
           "peak_date": "20260112",
           "peak_drawdown_pct": -42.91,
-          "t1_new_evidence_count": null
+          "t1_new_evidence_count": 0
         },
         "reviewed_at": "2026-12-03",
-        "verdict": "KEEP_ACTIVE"
+        "round_id": "RR-2026-12-03-01",
+        "verdict": "KEEP_ACTIVE",
+        "verdict_source": "ROUND_TRACKING_REVIEW"
       },
       "tracking_state": "ACTIVE",
+      "tracking_tier": "CORE",
+      "tracking_tier_status": "ASSIGNED",
       "uncertainty_notes": [
         "★ 本候选为**草稿**（2026-10-07），**未经 Research 轮次审核**。",
         "『L2+ 搭载率突破 70%』口径来自二手汇总，未取得协会一手发布。",
@@ -1190,6 +1575,7 @@
       "candidate_id": "CC-2026-CONSUMER-INFRA",
       "candidate_status": "RESEARCHING",
       "conflict_notes": [],
+      "content_as_of": "2026-12-03",
       "core_narrative": "2026-10-30 国家发展改革委等部门发布《关于加强消费基础设施建设 促进消费投资良性互动的指导意见》（发改就业〔2026〕1508号），把消费基础设施拆成物流、检验检测、数字化三类。第（十五）条要求消费领域检验检测设施标准化、全覆盖：完善市级综合消费检验检测中心设备配置、健全县级基础性站点、支持农批市场与大型超市配套现场快检室、鼓励第三方检测机构下沉建设区域性公共服务平台；第（十六）条要求消费场所 5G、千兆光网、物联网、云计算深度覆盖。★ 这是消费端基础设施补短的机制文件，同时牵动检验检测服务与场所数字化改造两条产业链。",
       "display_name": "消费基础设施补短板（检验检测设施与数字化消费设施）",
       "drivers": [
@@ -1200,16 +1586,32 @@
       ],
       "evidence": [
         {
-          "claim": "关于加强消费基础设施建设 促进消费投资良性互动的指导意见（发改就业〔2026〕1508号）",
+          "claim": "第（十五）条『加强检验检测设施建设』：推进消费领域检验检测基础设施建设标准化、全覆盖；完善市级综合消费检验检测中心功能配置，配齐食品理化检测、微生物检测、重金属残留检测、农兽药残留检测、添加剂筛查、产品质量合规核验等专业设备；健全县级基础性检验检测站点，支持简易快速检测室、便民检测服务站建设；支持农产品批发市场、农贸市场、大型超市等重点消费场所配套建设现场快检室、检测点位；鼓励第三方专业检测机构下沉布局，依托产业园区、商业聚集区建设区域性检验检测公共服务平台和专业化检测服务基地。；第（十六）条『加快数字化消费设施全覆盖』：推进商品交易市场、商业街区、景区等消费场所 5G、千兆光网、物联网、云计算深度覆盖；支持建设智慧商圈、智慧市场、智慧店铺。；文号发改就业〔2026〕1508号，发文对象含各省发展改革委、交通运输厅（局、委）等。",
           "direction": "SUPPORTIVE",
           "event_date": "2026-10-30",
-          "publisher": "国家发展改革委（就业司）等",
-          "source_id": "NDRC-2026-1508-CONSUMPTION",
-          "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202610/t20261030_1408459.html"
+          "evidence_id": "E-CI-01",
+          "evidence_strength": "STRONG",
+          "source_date": "2026-10-30",
+          "source_title": "关于加强消费基础设施建设 促进消费投资良性互动的指导意见（发改就业〔2026〕1508号）",
+          "source_type": "POLICY",
+          "source_url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202610/t20261030_1408459.html"
         }
       ],
+      "exit_review": {
+        "decided_by": "MACHINE",
+        "reason": null,
+        "required": false
+      },
       "last_updated": "2026-12-03",
       "macro_theme": "消费",
+      "main_conclusion_eligible": false,
+      "mapping_review_due": {
+        "basis": "ADMISSION_ROUND_PLUS_2_WEEKLY_ROUNDS",
+        "due_date": "2026-12-17",
+        "due_round_id": null,
+        "round_offset": 2
+      },
+      "mapping_review_status": "PENDING",
       "narrative_types": [
         "POLICY_DRIVEN"
       ],
@@ -1228,6 +1630,13 @@
         "第三方检测机构『下沉』是否形成可核的订单、收入或网点口径？",
         "消费场所数字化改造与既有 5G / 千兆光网投资周期是否重叠，还是新增量？"
       ],
+      "review_flags": [],
+      "sa_applicability": {
+        "decided_by": "MACHINE",
+        "judgement": "PROVISIONAL",
+        "reason": "2026-12-03 自动入池：仅 1 条政策、无行情映射、无同名历史主题与相位序列，无法构造可比的当前→历史阶段点 → 本轮 SA 不适用；待映射与历史对照建立后重评。",
+        "status": "NOT_APPLICABLE"
+      },
       "snapshot_date": "2026-12-03",
       "source_summary": "自动入池时登记 1 条机制级 T1（按标题指纹去重后）。",
       "stage_review": {
@@ -1238,6 +1647,35 @@
         "status": "PROVISIONAL"
       },
       "theme_type": "concept",
+      "tier_basis": {
+        "criteria": {
+          "CORE_board_mapping_ge_1": {
+            "pass": false,
+            "value": "NO_MAPPED_SERIES"
+          },
+          "CORE_no_core_field_unknown": {
+            "pass": true,
+            "value": []
+          },
+          "CORE_sa_recorded_or_not_applicable": {
+            "pass": true,
+            "value": "NOT_APPLICABLE"
+          },
+          "CORE_stage_review_le_60d": {
+            "pass": true,
+            "value": 0
+          },
+          "CORE_strong_evidence_ge_2": {
+            "pass": false,
+            "value": 1
+          }
+        },
+        "decided_by": "MACHINE",
+        "evaluated_as_of": "2026-12-03",
+        "note": "PROVISIONAL：升档是机器按机械口径复核，不等于结论已验证",
+        "rule_version": "THEME_POOL_LIFECYCLE_v0_3"
+      },
+      "tracking_as_of": null,
       "tracking_review": {
         "basis": "刚入池且无行情映射 → C1/C2 不可算（null），不构成退出条件；退出须人工批准（见 THEME_POOL_LIFECYCLE_v0_2 §4）。",
         "criteria_result": {
@@ -1257,6 +1695,8 @@
         "verdict": "KEEP_ACTIVE"
       },
       "tracking_state": "ACTIVE",
+      "tracking_tier": "OBSERVE",
+      "tracking_tier_status": "ASSIGNED",
       "uncertainty_notes": [
         "本轮只取得一份指导意见，未见配套资金文件、试点名单或地方实施细则。",
         "文件为指导意见，未给出量化考核指标与完成时限。",
@@ -1320,11 +1760,572 @@
       "from": "RETIRED",
       "note": "仅补审计字段；v0.1 期间的 RETIRED 视为已批准",
       "to": "RETIRED"
+    },
+    {
+      "basis": "把 RR-2026-12-03-01 的 theme_reviews 新增证据与 stage_review.reviewed_at 写回对象；对象内容日与行情跟踪日分开登记",
+      "candidate_id": "CC-2026-BCI-MEDTECH",
+      "change_type": "WRITEBACK_ROUND_RESULTS",
+      "changed_at": "2026-12-09",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "evidence_ids": [
+          "E-BCI-10",
+          "E-BCI-11"
+        ],
+        "new_evidence_count": 2,
+        "reviewed_at": "2026-12-03",
+        "round_id": "RR-2026-12-03-01"
+      },
+      "from": "content_as_of=2026-10-23",
+      "note": "只回填证据与阶段复审日；attention_state / tracking_state / C1・C2 阈值均未改",
+      "to": "content_as_of=2026-12-03"
+    },
+    {
+      "basis": "把 RR-2026-12-03-01 的 theme_reviews 新增证据与 stage_review.reviewed_at 写回对象；对象内容日与行情跟踪日分开登记",
+      "candidate_id": "CC-2026-COMPUTE-POWER",
+      "change_type": "WRITEBACK_ROUND_RESULTS",
+      "changed_at": "2026-12-09",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "evidence_ids": [
+          "E-CP-13",
+          "E-CP-14",
+          "E-CP-15"
+        ],
+        "new_evidence_count": 3,
+        "reviewed_at": "2026-12-03",
+        "round_id": "RR-2026-12-03-01"
+      },
+      "from": "content_as_of=2026-10-23",
+      "note": "只回填证据与阶段复审日；attention_state / tracking_state / C1・C2 阈值均未改",
+      "to": "content_as_of=2026-12-03"
+    },
+    {
+      "basis": "把 RR-2026-12-03-01 的 theme_reviews 新增证据与 stage_review.reviewed_at 写回对象；对象内容日与行情跟踪日分开登记",
+      "candidate_id": "CC-2026-EMBODIED-AI",
+      "change_type": "WRITEBACK_ROUND_RESULTS",
+      "changed_at": "2026-12-09",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "evidence_ids": [
+          "E-EA-11"
+        ],
+        "new_evidence_count": 1,
+        "reviewed_at": "2026-12-03",
+        "round_id": "RR-2026-12-03-01"
+      },
+      "from": "content_as_of=2026-10-23",
+      "note": "只回填证据与阶段复审日；attention_state / tracking_state / C1・C2 阈值均未改",
+      "to": "content_as_of=2026-12-03"
+    },
+    {
+      "basis": "把 RR-2026-12-03-01 的 theme_reviews 新增证据与 stage_review.reviewed_at 写回对象；对象内容日与行情跟踪日分开登记",
+      "candidate_id": "CC-2026-OPTICAL-LINK",
+      "change_type": "WRITEBACK_ROUND_RESULTS",
+      "changed_at": "2026-12-09",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "evidence_ids": [],
+        "new_evidence_count": 0,
+        "reviewed_at": "2026-12-03",
+        "round_id": "RR-2026-12-03-01"
+      },
+      "from": "content_as_of=2026-10-23",
+      "note": "只回填证据与阶段复审日；attention_state / tracking_state / C1・C2 阈值均未改",
+      "to": "content_as_of=2026-12-03"
+    },
+    {
+      "basis": "把 RR-2026-12-03-01 的 theme_reviews 新增证据与 stage_review.reviewed_at 写回对象；对象内容日与行情跟踪日分开登记",
+      "candidate_id": "CC-2026-OFFSHORE-WIND",
+      "change_type": "WRITEBACK_ROUND_RESULTS",
+      "changed_at": "2026-12-09",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "evidence_ids": [
+          "E-WIND-09",
+          "E-WIND-10"
+        ],
+        "new_evidence_count": 2,
+        "reviewed_at": "2026-12-03",
+        "round_id": "RR-2026-12-03-01"
+      },
+      "from": "content_as_of=2026-10-23",
+      "note": "只回填证据与阶段复审日；attention_state / tracking_state / C1・C2 阈值均未改",
+      "to": "content_as_of=2026-12-03"
+    },
+    {
+      "basis": "把 RR-2026-12-03-01 的 theme_reviews 新增证据与 stage_review.reviewed_at 写回对象；对象内容日与行情跟踪日分开登记",
+      "candidate_id": "CC-2026-AUTO-SMARTDRIVE",
+      "change_type": "WRITEBACK_ROUND_RESULTS",
+      "changed_at": "2026-12-09",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "evidence_ids": [],
+        "new_evidence_count": 0,
+        "reviewed_at": "2026-12-03",
+        "round_id": "RR-2026-12-03-01"
+      },
+      "from": "content_as_of=2026-10-23",
+      "note": "只回填证据与阶段复审日；attention_state / tracking_state / C1・C2 阈值均未改",
+      "to": "content_as_of=2026-12-03"
+    },
+    {
+      "basis": "CONSUMER-INFRA 原 evidence 使用 source_id/publisher/url，产品端会把来源与强度降级为 UNKNOWN",
+      "candidate_id": "CC-2026-CONSUMER-INFRA",
+      "change_type": "NORMALIZE_EVIDENCE_SCHEMA",
+      "changed_at": "2026-12-09",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_2",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "evidence_id": "E-CI-01",
+        "source_id": "NDRC-2026-1508-CONSUMPTION",
+        "strength_basis": "T1_OFFICIAL_ORIGINAL 且正文可解析（4,673 字）→ STRONG"
+      },
+      "from": "evidence{source_id,publisher,url}",
+      "note": "只统一字段，不改来源、日期与事实陈述",
+      "to": "evidence{evidence_id,source_type,source_date,source_title,source_url,evidence_strength}"
+    },
+    {
+      "as_of": "2026-12-03",
+      "basis": "研究轮次 tracking_reviews 单源写入（THEME_POOL_LIFECYCLE_v0_3 §4）",
+      "candidate_id": "CC-2026-BCI-MEDTECH",
+      "change_type": "SYNC_TRACKING_REVIEW",
+      "changed_at": "2026-12-10",
+      "criteria_result": {
+        "C1_peak_drawdown_le_-40": true,
+        "C2_excess_60d_le_-15": false,
+        "C3_no_t1_new_evidence": false
+      },
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "amount_ratio_20_over_prev20": 0.7829,
+        "as_of": "2026-12-03",
+        "excess_60d_pp": -3.39,
+        "note": "t1_new_evidence_count 取自同轮 theme_reviews.new_evidence_count=2（两条来源均为 T1）；12-03 轮 tracking_reviews 原记 null。",
+        "peak_date": "20260106",
+        "peak_drawdown_pct": -58.54,
+        "t1_new_evidence_count": 2
+      },
+      "from": "ACTIVE",
+      "note": "与 current_candidates.tracking_review / theme_market.tracking 同源；三处 criteria_result / verdict / as_of 必须逐字段一致，不得单独手改",
+      "round_id": "RR-2026-12-03-01",
+      "to": "ACTIVE",
+      "verdict": "KEEP_ACTIVE",
+      "verdict_source": "ROUND_TRACKING_REVIEW"
+    },
+    {
+      "as_of": "2026-12-03",
+      "basis": "研究轮次 tracking_reviews 单源写入（THEME_POOL_LIFECYCLE_v0_3 §4）",
+      "candidate_id": "CC-2026-COMPUTE-POWER",
+      "change_type": "SYNC_TRACKING_REVIEW",
+      "changed_at": "2026-12-10",
+      "criteria_result": {
+        "C1_peak_drawdown_le_-40": false,
+        "C2_excess_60d_le_-15": false,
+        "C3_no_t1_new_evidence": false
+      },
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "amount_ratio_20_over_prev20": 1.0938,
+        "as_of": "2026-12-03",
+        "excess_60d_pp": 13.24,
+        "note": "t1_new_evidence_count 取自同轮 theme_reviews.new_evidence_count=3（三条来源均为 T1）；12-03 轮 tracking_reviews 原记 null。",
+        "peak_date": "20261126",
+        "peak_drawdown_pct": -5.79,
+        "t1_new_evidence_count": 3
+      },
+      "from": "ACTIVE",
+      "note": "与 current_candidates.tracking_review / theme_market.tracking 同源；三处 criteria_result / verdict / as_of 必须逐字段一致，不得单独手改",
+      "round_id": "RR-2026-12-03-01",
+      "to": "ACTIVE",
+      "verdict": "KEEP_ACTIVE",
+      "verdict_source": "ROUND_TRACKING_REVIEW"
+    },
+    {
+      "as_of": "2026-12-03",
+      "basis": "研究轮次 tracking_reviews 单源写入（THEME_POOL_LIFECYCLE_v0_3 §4）",
+      "candidate_id": "CC-2026-EMBODIED-AI",
+      "change_type": "SYNC_TRACKING_REVIEW",
+      "changed_at": "2026-12-10",
+      "criteria_result": {
+        "C1_peak_drawdown_le_-40": false,
+        "C2_excess_60d_le_-15": false,
+        "C3_no_t1_new_evidence": false
+      },
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "amount_ratio_20_over_prev20": 1.1101,
+        "as_of": "2026-12-03",
+        "excess_60d_pp": 21.96,
+        "peak_date": "20260703",
+        "peak_drawdown_pct": -33.67,
+        "t1_new_evidence_count": 1
+      },
+      "from": "ACTIVE",
+      "note": "与 current_candidates.tracking_review / theme_market.tracking 同源；三处 criteria_result / verdict / as_of 必须逐字段一致，不得单独手改",
+      "round_id": "RR-2026-12-03-01",
+      "to": "ACTIVE",
+      "verdict": "KEEP_ACTIVE",
+      "verdict_source": "ROUND_TRACKING_REVIEW"
+    },
+    {
+      "as_of": "2026-12-03",
+      "basis": "研究轮次 tracking_reviews 单源写入（THEME_POOL_LIFECYCLE_v0_3 §4）",
+      "candidate_id": "CC-2026-OPTICAL-LINK",
+      "change_type": "SYNC_TRACKING_REVIEW",
+      "changed_at": "2026-12-10",
+      "criteria_result": {
+        "C1_peak_drawdown_le_-40": true,
+        "C2_excess_60d_le_-15": true,
+        "C3_no_t1_new_evidence": true
+      },
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+      "decided_by": "USER",
+      "evidence": {
+        "amount_ratio_20_over_prev20": 1.1443,
+        "as_of": "2026-12-03",
+        "excess_60d_pp": -26.23,
+        "peak_date": "20260603",
+        "peak_drawdown_pct": -60.92,
+        "t1_new_evidence_count": 0
+      },
+      "from": "ACTIVE",
+      "note": "与 current_candidates.tracking_review / theme_market.tracking 同源；三处 criteria_result / verdict / as_of 必须逐字段一致，不得单独手改",
+      "round_id": "RR-2026-12-03-01",
+      "to": "RETIRED",
+      "verdict": "PROPOSED_RETIRE_ACCEPTED",
+      "verdict_source": "ROUND_PROPOSED_RETIRE+USER_APPROVED"
+    },
+    {
+      "as_of": "2026-12-03",
+      "basis": "研究轮次 tracking_reviews 单源写入（THEME_POOL_LIFECYCLE_v0_3 §4）",
+      "candidate_id": "CC-2026-OFFSHORE-WIND",
+      "change_type": "SYNC_TRACKING_REVIEW",
+      "changed_at": "2026-12-10",
+      "criteria_result": {
+        "C1_peak_drawdown_le_-40": true,
+        "C2_excess_60d_le_-15": false,
+        "C3_no_t1_new_evidence": false
+      },
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "amount_ratio_20_over_prev20": 0.45,
+        "as_of": "2026-12-03",
+        "excess_60d_pp": -2.86,
+        "note": "t1_new_evidence_count 取自同轮 theme_reviews.new_evidence_count=2（两条来源均为 T1）；12-03 轮 tracking_reviews 原记 null。",
+        "peak_date": "20260313",
+        "peak_drawdown_pct": -53.38,
+        "t1_new_evidence_count": 2
+      },
+      "from": "ACTIVE",
+      "note": "与 current_candidates.tracking_review / theme_market.tracking 同源；三处 criteria_result / verdict / as_of 必须逐字段一致，不得单独手改",
+      "round_id": "RR-2026-12-03-01",
+      "to": "ACTIVE",
+      "verdict": "KEEP_ACTIVE",
+      "verdict_source": "ROUND_TRACKING_REVIEW"
+    },
+    {
+      "as_of": "2026-12-03",
+      "basis": "研究轮次 tracking_reviews 单源写入（THEME_POOL_LIFECYCLE_v0_3 §4）",
+      "candidate_id": "CC-2026-AUTO-SMARTDRIVE",
+      "change_type": "SYNC_TRACKING_REVIEW",
+      "changed_at": "2026-12-10",
+      "criteria_result": {
+        "C1_peak_drawdown_le_-40": true,
+        "C2_excess_60d_le_-15": false,
+        "C3_no_t1_new_evidence": false
+      },
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_1",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "amount_ratio_20_over_prev20": 0.9643,
+        "as_of": "2026-12-03",
+        "excess_60d_pp": -4.75,
+        "note": "★ 12-03 轮 tracking_reviews 记 C3_no_t1_new_evidence=false，但同轮 theme_reviews 记 new_evidence_count=0 —— 两处记录不一致；按原记录保留，未推测，待人工复核。",
+        "peak_date": "20260112",
+        "peak_drawdown_pct": -42.91,
+        "t1_new_evidence_count": 0
+      },
+      "from": "ACTIVE",
+      "note": "与 current_candidates.tracking_review / theme_market.tracking 同源；三处 criteria_result / verdict / as_of 必须逐字段一致，不得单独手改",
+      "round_id": "RR-2026-12-03-01",
+      "to": "ACTIVE",
+      "verdict": "KEEP_ACTIVE",
+      "verdict_source": "ROUND_TRACKING_REVIEW"
+    },
+    {
+      "basis": "THEME_POOL_LIFECYCLE_v0_3 §1.2 五项判据（T1–T5）",
+      "candidate_id": "CC-2026-BCI-MEDTECH",
+      "change_type": "SET_TRACKING_TIER",
+      "changed_at": "2026-12-10",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_3",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "as_of": "2026-12-03",
+        "criteria": {
+          "CORE_board_mapping_ge_1": {
+            "pass": true,
+            "value": "MAPPED"
+          },
+          "CORE_no_core_field_unknown": {
+            "pass": true,
+            "value": []
+          },
+          "CORE_sa_recorded_or_not_applicable": {
+            "pass": true,
+            "value": "RECORDED"
+          },
+          "CORE_stage_review_le_60d": {
+            "pass": true,
+            "value": 0
+          },
+          "CORE_strong_evidence_ge_2": {
+            "pass": true,
+            "value": 4
+          }
+        }
+      },
+      "from": null,
+      "note": "OBSERVE / CORE 双档；两档都跟踪，只有 CORE 进主结论",
+      "to": "CORE"
+    },
+    {
+      "basis": "THEME_POOL_LIFECYCLE_v0_3 §1.2 五项判据（T1–T5）",
+      "candidate_id": "CC-2026-COMPUTE-POWER",
+      "change_type": "SET_TRACKING_TIER",
+      "changed_at": "2026-12-10",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_3",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "as_of": "2026-12-03",
+        "criteria": {
+          "CORE_board_mapping_ge_1": {
+            "pass": true,
+            "value": "MAPPED"
+          },
+          "CORE_no_core_field_unknown": {
+            "pass": true,
+            "value": []
+          },
+          "CORE_sa_recorded_or_not_applicable": {
+            "pass": true,
+            "value": "RECORDED"
+          },
+          "CORE_stage_review_le_60d": {
+            "pass": true,
+            "value": 0
+          },
+          "CORE_strong_evidence_ge_2": {
+            "pass": true,
+            "value": 4
+          }
+        }
+      },
+      "from": null,
+      "note": "OBSERVE / CORE 双档；两档都跟踪，只有 CORE 进主结论",
+      "to": "CORE"
+    },
+    {
+      "basis": "THEME_POOL_LIFECYCLE_v0_3 §1.2 五项判据（T1–T5）",
+      "candidate_id": "CC-2026-EMBODIED-AI",
+      "change_type": "SET_TRACKING_TIER",
+      "changed_at": "2026-12-10",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_3",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "as_of": "2026-12-03",
+        "criteria": {
+          "CORE_board_mapping_ge_1": {
+            "pass": true,
+            "value": "MAPPED"
+          },
+          "CORE_no_core_field_unknown": {
+            "pass": true,
+            "value": []
+          },
+          "CORE_sa_recorded_or_not_applicable": {
+            "pass": true,
+            "value": "RECORDED"
+          },
+          "CORE_stage_review_le_60d": {
+            "pass": true,
+            "value": 0
+          },
+          "CORE_strong_evidence_ge_2": {
+            "pass": true,
+            "value": 3
+          }
+        }
+      },
+      "from": null,
+      "note": "OBSERVE / CORE 双档；两档都跟踪，只有 CORE 进主结论",
+      "to": "CORE"
+    },
+    {
+      "basis": "THEME_POOL_LIFECYCLE_v0_3 §1.2 五项判据（T1–T5）",
+      "candidate_id": "CC-2026-OPTICAL-LINK",
+      "change_type": "SET_TRACKING_TIER",
+      "changed_at": "2026-12-10",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_3",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "as_of": "2026-12-03",
+        "criteria": {
+          "CORE_board_mapping_ge_1": {
+            "pass": true,
+            "value": "MAPPED"
+          },
+          "CORE_no_core_field_unknown": {
+            "pass": true,
+            "value": []
+          },
+          "CORE_sa_recorded_or_not_applicable": {
+            "pass": true,
+            "value": "RECORDED"
+          },
+          "CORE_stage_review_le_60d": {
+            "pass": true,
+            "value": 0
+          },
+          "CORE_strong_evidence_ge_2": {
+            "pass": true,
+            "value": 2
+          }
+        }
+      },
+      "from": null,
+      "note": "OBSERVE / CORE 双档；两档都跟踪，只有 CORE 进主结论",
+      "to": null
+    },
+    {
+      "basis": "THEME_POOL_LIFECYCLE_v0_3 §1.2 五项判据（T1–T5）",
+      "candidate_id": "CC-2026-OFFSHORE-WIND",
+      "change_type": "SET_TRACKING_TIER",
+      "changed_at": "2026-12-10",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_3",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "as_of": "2026-12-03",
+        "criteria": {
+          "CORE_board_mapping_ge_1": {
+            "pass": true,
+            "value": "MAPPED"
+          },
+          "CORE_no_core_field_unknown": {
+            "pass": true,
+            "value": []
+          },
+          "CORE_sa_recorded_or_not_applicable": {
+            "pass": true,
+            "value": "RECORDED"
+          },
+          "CORE_stage_review_le_60d": {
+            "pass": true,
+            "value": 0
+          },
+          "CORE_strong_evidence_ge_2": {
+            "pass": false,
+            "value": 1
+          }
+        }
+      },
+      "from": null,
+      "note": "OBSERVE / CORE 双档；两档都跟踪，只有 CORE 进主结论",
+      "to": "OBSERVE"
+    },
+    {
+      "basis": "THEME_POOL_LIFECYCLE_v0_3 §1.2 五项判据（T1–T5）",
+      "candidate_id": "CC-2026-AUTO-SMARTDRIVE",
+      "change_type": "SET_TRACKING_TIER",
+      "changed_at": "2026-12-10",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_3",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "as_of": "2026-12-03",
+        "criteria": {
+          "CORE_board_mapping_ge_1": {
+            "pass": true,
+            "value": "MAPPED"
+          },
+          "CORE_no_core_field_unknown": {
+            "pass": true,
+            "value": []
+          },
+          "CORE_sa_recorded_or_not_applicable": {
+            "pass": true,
+            "value": "RECORDED"
+          },
+          "CORE_stage_review_le_60d": {
+            "pass": true,
+            "value": 0
+          },
+          "CORE_strong_evidence_ge_2": {
+            "pass": true,
+            "value": 4
+          }
+        }
+      },
+      "from": null,
+      "note": "OBSERVE / CORE 双档；两档都跟踪，只有 CORE 进主结论",
+      "to": "CORE"
+    },
+    {
+      "basis": "THEME_POOL_LIFECYCLE_v0_3 §1.2 五项判据（T1–T5）",
+      "candidate_id": "CC-2026-CONSUMER-INFRA",
+      "change_type": "SET_TRACKING_TIER",
+      "changed_at": "2026-12-10",
+      "criteria_version": "THEME_POOL_LIFECYCLE_v0_3",
+      "decided_by": "MACHINE",
+      "evidence": {
+        "as_of": "2026-12-03",
+        "criteria": {
+          "CORE_board_mapping_ge_1": {
+            "pass": false,
+            "value": "NO_MAPPED_SERIES"
+          },
+          "CORE_no_core_field_unknown": {
+            "pass": true,
+            "value": []
+          },
+          "CORE_sa_recorded_or_not_applicable": {
+            "pass": true,
+            "value": "NOT_APPLICABLE"
+          },
+          "CORE_stage_review_le_60d": {
+            "pass": true,
+            "value": 0
+          },
+          "CORE_strong_evidence_ge_2": {
+            "pass": false,
+            "value": 1
+          }
+        }
+      },
+      "from": null,
+      "note": "OBSERVE / CORE 双档；两档都跟踪，只有 CORE 进主结论",
+      "to": "OBSERVE"
     }
   ],
   "contract": "current_candidates",
   "current_candidates_version": "1.2",
-  "generated_at": "2026-10-24T20:20:00",
+  "date_semantics": {
+    "content_as_of": "对象内容/阶段复审的截至日（candidate 级）",
+    "dataset_snapshot_date": "数据集级日期；不得用它替代任一对象的 content_as_of / tracking_as_of",
+    "stage_reviewed_at": "阶段复审日（stage_review.reviewed_at）",
+    "tracking_as_of": "行情跟踪日（tracking_review.evidence.as_of；无行情映射时为 null）"
+  },
+  "evidence_strength_rule": "新增/归一证据强度按可核程度判定：T1_OFFICIAL_ORIGINAL 且正文可解析 → STRONG；T1_OFFICIAL_LIST_PAGE 或正文未解析 → MEDIUM；T3 媒体转述不单独承担结论，不计入新增证据。本轮 8 条新增证据均按此规则可判定，无 UNKNOWN。",
+  "generated_at": "2026-12-09T23:31:27",
   "generated_by": "ai-offline",
   "known_limitations": [
     "本轮证据全部来自公开渠道，未接入行情/资金实时源；市场层证据以周度资金流、板块成交额与关注度指标为主。",
@@ -1332,13 +2333,31 @@
     "2026-09-15 当日全市场普跌且成交额 16253 亿元持平年内最低单日记录，存在明显 β 干扰；跨主题比较市场层时须以周/月口径为主。",
     "本轮 5 个候选的 macro_theme 中有 4 个（电力设备 / 信息通信 / 高端装备）在历史 Theme Cycle 中没有同名 cycle，Similarity v2 的 Pattern 层对其恒为 UNKNOWN（详见 README『本轮发现的架构问题』）。"
   ],
-  "note": "这是**第一轮真实离线研究数据**（不是示例、不是实时产品数据）。每条 evidence 均带来源日期，快照之后才知道的事不得进入判断（Temporal Firewall）。候选是研究对象，不是已验证 Theme，也不是正式 Campaign；命名空间 CC-* 与历史 C-*/RC-* 严格隔离。 ★ 2026-10-07：新增 CC-2026-AUTO-SMARTDRIVE（智能驾驶合规化），6 条证据全部 ≤ snapshot_date；本轮**未改动**既有 5 个候选的任何字段。 ★ 2026-10-08：**快照日由 2026-09-15 推进到 2026-10-08**。原因：2026-10-07 新增 CC-2026-AUTO-SMARTDRIVE（last_updated=2026-10-07）时**未同步推进快照日**，导致同一 snapshot_date 下出现两种内容，`refresh_current_research.py --check` 报 FAIL。本轮同时新增 1 条算电协同证据（E-CP-11，2026-09-28 国新办发布会）。",
+  "note": "这是**第一轮真实离线研究数据**（不是示例、不是实时产品数据）。每条 evidence 均带来源日期，快照之后才知道的事不得进入判断（Temporal Firewall）。候选是研究对象，不是已验证 Theme，也不是正式 Campaign；命名空间 CC-* 与历史 C-*/RC-* 严格隔离。 ★ 2026-10-07：新增 CC-2026-AUTO-SMARTDRIVE（智能驾驶合规化），6 条证据全部 ≤ snapshot_date；本轮**未改动**既有 5 个候选的任何字段。 ★ 2026-10-08：**快照日由 2026-09-15 推进到 2026-10-08**。原因：2026-10-07 新增 CC-2026-AUTO-SMARTDRIVE（last_updated=2026-10-07）时**未同步推进快照日**，导致同一 snapshot_date 下出现两种内容，`refresh_current_research.py --check` 报 FAIL。本轮同时新增 1 条算电协同证据（E-CP-11，2026-09-28 国新办发布会）。 ★ 2026-12-09：对象级日期分列 —— content_as_of（内容/阶段复审日）、tracking_as_of（行情跟踪日）；数据集级 snapshot_date 不得替代对象级日期。",
+  "pool_tiers": {
+    "core": [
+      "CC-2026-AUTO-SMARTDRIVE",
+      "CC-2026-BCI-MEDTECH",
+      "CC-2026-COMPUTE-POWER",
+      "CC-2026-EMBODIED-AI"
+    ],
+    "evaluated_as_of": "2026-12-03",
+    "main_conclusion_policy": "只有 CORE 进主结论；OBSERVE 照常跟踪",
+    "not_applicable_retired": [
+      "CC-2026-OPTICAL-LINK"
+    ],
+    "observe": [
+      "CC-2026-CONSUMER-INFRA",
+      "CC-2026-OFFSHORE-WIND"
+    ],
+    "rule_version": "THEME_POOL_LIFECYCLE_v0_3"
+  },
   "research_coverage_until": 2025,
   "research_method": "Signal → Evidence → Candidate：先收集公开可核验信号（政策原文 / 部委发布 / 交易所与公司公告 / 指数与资金数据），再登记为带来源与日期的 evidence，多条独立来源交叉后形成候选假设。阶段由产品端 Phase Evidence Matrix 独立推导，不由研究声明决定。",
-  "research_round": "First Real Current Research Discovery（Phase 7.1） + Automotive Candidate Addition（2026-10-07） + Round 2026-10-08（快照日修正 + 算电协同新增证据） + Round 2026-10-23（快照刷新至 2026-10-23：逐对象追加 10 月官方与产业证据；阶段与 phase_evidence 未改，理由见各对象 uncertainty_notes 与评审报告） + Round 2026-12-03（阶段全部维持；按 THEME_POOL_LIFECYCLE_v0_1 引入 tracking_state，退潮判据见 change_log）",
+  "research_round": "First Real Current Research Discovery（Phase 7.1） + Automotive Candidate Addition（2026-10-07） + Round 2026-10-08（快照日修正 + 算电协同新增证据） + Round 2026-10-23（快照刷新至 2026-10-23：逐对象追加 10 月官方与产业证据；阶段与 phase_evidence 未改，理由见各对象 uncertainty_notes 与评审报告） + Round 2026-12-03（阶段全部维持；按 THEME_POOL_LIFECYCLE_v0_1 引入 tracking_state，退潮判据见 change_log） + 2026-12-09 数据底座写回（RR-2026-12-03-01 的新增证据与 stage_review.reviewed_at 回填；content_as_of 与 tracking_as_of 分开登记；不改阶段与跟踪状态）",
   "scope": "A股 Current Research Discovery v0.1 —— 2026-10-23 快照下的当前研究对象候选（Research Candidate，不是正式 Theme / Campaign，不得写入 campaigns 表）",
   "snapshot_date": "2026-12-03",
   "source_policy": "Tier 1 优先（国务院 / 发改委 / 工信部 / 国家能源局 / 国家药监局 / 统计局等官方发布）；Tier 2 为公司公告与产业原始数据；Tier 3 为财经媒体报道，仅用于转述 Tier 1/2 事实，不单独承担结论。所有 evidence 的日期必须 ≤ snapshot_date。",
-  "tracking_contract": "THEME_POOL_LIFECYCLE_v0_2",
+  "tracking_contract": "THEME_POOL_LIFECYCLE_v0_3",
   "tracking_snapshot_date": "2026-12-03"
 }
