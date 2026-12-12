@@ -469,6 +469,16 @@ def check():
         if w in blob:
             errs.append("日志出现禁止措辞：%s" % w)
 
+    # ★ v0.90：主题池 v0.3 治理不变量（docs/THEME_POOL_LIFECYCLE_v0_3.md）
+    #   双档 OBSERVE/CORE · 三处同源（round/candidates/theme_market/change_log）·
+    #   映射复核到期 · 阶段复审 60 天 SLA · 对象集合不变。
+    #   放进这条已在 CI 的门禁，避免「新脚本没人跑」→ schema 分叉再次发生。
+    try:
+        import refresh_theme_pool_v0_3 as TP
+        errs.extend(TP.collect_errors())
+    except Exception as e:  # noqa: BLE001
+        errs.append("主题池 v0.3 校验无法执行：%s" % e)
+
     if errs:
         for e in errs:
             print("FAIL " + e)
@@ -476,7 +486,8 @@ def check():
         return 1
     print("--check PASS · 范围：判据版本 / 机器判定留痕 / 入池对象可追溯（A1 重算）/"
           " 初始状态固定（THEME_FORMING+RESEARCHING+PROVISIONAL+ACTIVE）/"
-          " 退出必须带人工批准 / 计数自洽 / 禁用词"
+          " 退出必须带人工批准 / 计数自洽 / 禁用词 /"
+          " 主题池 v0.3（双档 OBSERVE·CORE / 三处同源 / 映射复核到期 / 复审 60 天 SLA）"
           " · 候选 %d 条（ADMITTED %d / REJECTED %d / SKIPPED %d）· 轮次 %s"
           % (cnt.get("considered", 0), cnt.get("admitted", 0),
              cnt.get("rejected", 0), cnt.get("skipped", 0), log.get("round_ref")))

@@ -13,7 +13,8 @@
 
 ## ★★ 版本选择规则（明确、可测试）
 
-1. **权威来源 = 产品实际消费**：`src/data/buildProvenance.ts` 的静态 import。
+1. **权威来源 = 产品实际消费**：`src/data/artifacts.ts`（单一访问层）与
+   `src/data/buildProvenance.ts` 的静态 import。
    它回答「线上这个 build 到底消费了哪一版 Research」，**不是**推断。
 2. **最新 artifact = 按 (minor, patch) 数值比较取最大** ——
    ★ **不是**「文件名最大」（字典序会把 `v0_9` 排到 `v0_13` 之后），
@@ -45,6 +46,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPORTS_DIR = os.path.join(ROOT, "research", "research", "reports")
 PROVENANCE_TS = os.path.join(ROOT, "src", "data", "buildProvenance.ts")
+# A-6b：产品运行时通过单一访问层取产物，SA 的静态 import 现在也在这里。
+ACCESS_LAYER_TS = os.path.join(ROOT, "src", "data", "artifacts.ts")
 
 # ★ 严格命名：必须两段数字（minor_patch）。不匹配即报错，不猜。
 SA_FILE_RE = re.compile(r"^structural_analogy_explanations_v(\d+)_(\d+)\.json$")
@@ -69,12 +72,15 @@ def list_sa_artifacts(reports_dir: str = REPORTS_DIR) -> list[tuple[tuple[int, i
     return out
 
 
-def read_imported_sa(provenance_path: str = PROVENANCE_TS) -> str | None:
-    """从 `buildProvenance.ts` 读出产品**实际消费**的 SA 文件名（权威来源）。"""
-    try:
-        src = io.open(provenance_path, encoding="utf-8").read()
-    except OSError:
-        return None
+def read_imported_sa(*provenance_paths: str) -> str | None:
+    """从产品源码（访问层 + provenance）读出**实际消费**的 SA 文件名（权威来源）。"""
+    paths = provenance_paths or (ACCESS_LAYER_TS, PROVENANCE_TS)
+    src = ""
+    for p in paths:
+        try:
+            src += "\n" + io.open(p, encoding="utf-8").read()
+        except OSError:
+            continue
     hits = SA_IMPORT_RE.findall(src)
     # 去重保序 —— 同一版本可能出现多次（import 语句 + 注释里的举例）
     uniq = list(dict.fromkeys(hits))
@@ -84,19 +90,18 @@ def read_imported_sa(provenance_path: str = PROVENANCE_TS) -> str | None:
     return uniq[0]
 
 
-def resolve(reports_dir: str = REPORTS_DIR, provenance_path: str = PROVENANCE_TS) -> dict:
+def resolve(reports_dir: str = REPORTS_DIR, *provenance_paths: str) -> dict:
     """解析 + 校验。返回结构化结果（不打印、不退出），便于单测直接调用。"""
     arts = list_sa_artifacts(reports_dir)
     latest = arts[-1][1] if arts else None
-    imported = read_imported_sa(provenance_path)
+    imported = read_imported_sa(*provenance_paths)
     imported_exists = bool(imported) and os.path.isfile(os.path.join(reports_dir, imported))
 
     problems: list[str] = []
     if not arts:
         problems.append("未找到任何符合命名规范的 SA artifact（%s）" % SA_FILE_RE.pattern)
     if imported is None:
-        problems.append("无法从 %s 唯一确定产品消费的 SA artifact" % os.path.relpath(
-            provenance_path, ROOT))
+        problems.append("无法从产品访问层 / provenance 唯一确定消费的 SA artifact")
     elif not imported_exists:
         problems.append("产品 import 的 %s **不存在**（回指悬空）" % imported)
     if latest and imported and latest != imported:

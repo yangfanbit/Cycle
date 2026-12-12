@@ -10,6 +10,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -33,6 +34,17 @@ TRACKING_VERDICTS = {"PROPOSED_RETIRE", "RETIRE_PENDING", "RETIRE_APPROVED",
 TIERS = {"T1_OFFICIAL_ORIGINAL", "T1_OFFICIAL_LIST_PAGE", "T3_MEDIA_TRANSCRIPT"}
 BANNED = ("买入", "卖出", "目标价", "仓位", "胜率", "评分",
           "TODO", "TBD", "PLACEHOLDER", "待回填")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# ★ v0.90（THEME_POOL_LIFECYCLE_v0_3 §5.1）：tracking evidence 六字段必填且非 null。
+#   实测 2026-12-03 轮曾出现 as_of / t1_new_evidence_count 为 null，
+#   而 current_candidates 另写一份值 —— 同一轮两套口径。这里改为硬失败。
+TRACKING_EVIDENCE_FIELDS = (
+    "amount_ratio_20_over_prev20", "as_of", "excess_60d_pp",
+    "peak_date", "peak_drawdown_pct", "t1_new_evidence_count",
+)
+TRACKING_CRITERIA_KEYS = (
+    "C1_peak_drawdown_le_-40", "C2_excess_60d_le_-15", "C3_no_t1_new_evidence",
+)
 
 
 def load(p):
@@ -141,11 +153,16 @@ def check(round_path=None):
         if r.get("to_state") not in TRACKING_STATES:
             errs.append("非法 tracking_state：%s" % cid)
         cr = r.get("criteria_result") or {}
-        keys = ("C1_peak_drawdown_le_-40", "C2_excess_60d_le_-15", "C3_no_t1_new_evidence")
+        keys = TRACKING_CRITERIA_KEYS
         if any(k not in cr for k in keys):
             errs.append("跟踪复查缺三判据结果：%s" % cid)
-            continue
-        all_pass = all(bool(cr[k]) for k in keys)
+        # ★ v0.90：三判据必须是**布尔**（null / 字符串一律 FAIL）。
+        #   旧实现用 bool(cr[k])，null 会被静默当成 False，C3 的 schema 分叉因此看不出来。
+        for k in keys:
+            if not isinstance(cr.get(k), bool):
+                errs.append("判据结果必须为布尔（true/false，不得为 null/字符串）：%s / %s"
+                            % (cid, k))
+        all_pass = all(cr.get(k) is True for k in keys)
         if r.get("to_state") == "RETIRED" and not all_pass:
             errs.append("RETIRED 但未同时满足三判据：%s" % cid)
         # ★ v0.89：机器最高只能到 RETIRE_PENDING（退出须人工批准，见 v0.2 §4）
@@ -156,6 +173,16 @@ def check(round_path=None):
         if not r.get("basis"):
             errs.append("跟踪复查缺依据：%s" % cid)
         ev = r.get("evidence") or {}
+        # ★ v0.90：evidence 六字段必填且非 null（schema 分叉的入口）
+        missing = [k for k in TRACKING_EVIDENCE_FIELDS
+                   if k not in ev or ev.get(k) is None]
+        if missing:
+            errs.append("跟踪证据六字段必填且非 null（缺 %s）：%s"
+                        % (", ".join(missing), cid))
+        as_of_val = ev.get("as_of")
+        if as_of_val is not None and not DATE_RE.match(str(as_of_val)):
+            errs.append("tracking evidence.as_of 非法（需 YYYY-MM-DD）：%s / %r"
+                        % (cid, as_of_val))
         if r.get("to_state") == "RETIRED":
             for k in ("peak_drawdown_pct", "excess_60d_pp"):
                 if not isinstance(ev.get(k), (int, float)):
@@ -251,7 +278,8 @@ def check(round_path=None):
         print("--check：%d 项 FAIL" % len(errs))
         return 1
     print("--check PASS · 轮次 %s（as_of %s）· 范围：形状 / 分级 / 日期 / 主题覆盖 /"
-          " 阶段维持或显式 PHASE_CHANGE / 跟踪状态三判据 / 退出须人工批准 /"
+          " 阶段维持或显式 PHASE_CHANGE / 跟踪状态三判据（布尔强制） /"
+          " 跟踪证据六字段必填 + as_of 必存 / 退出须人工批准 /"
           " 入池候选 A1–A5 形状 / PIT 锚点 / 计数 / 映射状态 /"
           " 禁用词（不联网核实外部网页）"
           " · 复查 %d 主题 · 跟踪复查 %d（RETIRED %d）· 入池候选 %d ·"

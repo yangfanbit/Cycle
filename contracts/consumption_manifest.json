@@ -1,0 +1,740 @@
+{
+  "manifest_version": "v0_1",
+  "generated_by": "research/scripts/audit_consumption_refs.py",
+  "scan": {
+    "roots": [
+      "src"
+    ],
+    "aliases": {
+      "@exports": "exports",
+      "@current": "research/current",
+      "@observation": "research/research/reports",
+      "@market": "research/current/market_snapshots"
+    },
+    "includes_tests": true
+  },
+  "summary": {
+    "artifact_files": 37,
+    "import_lines": 37,
+    "consumer_files": 21,
+    "outside_declared_allowlist": [
+      "research/current/auto_intelligence_historical_events_v0_1.json",
+      "research/current/benchmark_parallel_v0_1.json",
+      "research/current/candidate_digest_v0_20.json",
+      "research/current/consumer_season_historical_events_v0_3.json",
+      "research/current/event_calendar_v0_1.json",
+      "research/current/external_claim_verification_v0_1.json",
+      "research/current/external_seasonal_calendar_v0_2.json",
+      "research/current/fixtures/example_candidates.json",
+      "research/current/flu_historical_events_v0_4.json",
+      "research/current/flu_historical_events_v0_7.json",
+      "research/current/forward_observation_v0_6.json",
+      "research/current/frontier_board_v0_2.json",
+      "research/current/historical_event_maps_index.json",
+      "research/current/historical_market_roles_v0_13.json",
+      "research/current/media_historical_events_v0_1.json",
+      "research/current/narrative_annotations.json",
+      "research/current/new_theme_radar_v0_9_evidence.json",
+      "research/current/new_theme_radar_v0_9_view.json",
+      "research/current/participant_evidence_v0_4.json",
+      "research/current/pattern_discovery_summary_v0_1.json",
+      "research/current/phase_declaration_log_v0_1_view.json",
+      "research/current/power_historical_events_v0_5.json",
+      "research/current/resource_metal_historical_events_v0_3.json",
+      "research/current/robotics_historical_events_v0_1.json",
+      "research/current/semiconductor_ai_compute_historical_events_v0_6.json",
+      "research/current/theme_discovery_v0_1.json",
+      "research/current/weekly_research_v0_1.json",
+      "research/current/workbench_eval_basis_v0_1.json",
+      "research/current/workbench_index_v0_1.json"
+    ]
+  },
+  "duplicate_keys": [],
+  "missing": [],
+  "artifacts": [
+    {
+      "key": "timeline_export",
+      "alias": "@exports",
+      "file": "exports/timeline_export_v1.json",
+      "family": "timeline_export",
+      "version": {
+        "field": "timeline_export_version",
+        "value": "1.2"
+      },
+      "declared_allowlisted": true,
+      "sha256": "005dd7f7180383a4cc35cb572d249b5d3b3602ecd863f4693e3602cd6f75d2d1",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@exports/timeline_export_v1.json"
+      ]
+    },
+    {
+      "key": "auto_intelligence_historical_events",
+      "alias": "@current",
+      "file": "research/current/auto_intelligence_historical_events_v0_1.json",
+      "family": "auto_intelligence_historical_events",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "declared_allowlisted": false,
+      "sha256": "35d6f7b27b3218ce4e4a5ced22928406f3e7c911d02345822c7a8fba45379bef",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/auto_intelligence_historical_events_v0_1.json"
+      ]
+    },
+    {
+      "key": "benchmark_parallel",
+      "alias": "@current",
+      "file": "research/current/benchmark_parallel_v0_1.json",
+      "family": "benchmark_parallel",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "declared_allowlisted": false,
+      "sha256": "b6147f9e27ea6fe5b0aa2fbfe3cc31c8dacb57b8da014a5afbbd6fa95949e485",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/benchmark_parallel_v0_1.json"
+      ]
+    },
+    {
+      "key": "candidate_digest",
+      "alias": "@current",
+      "file": "research/current/candidate_digest_v0_20.json",
+      "family": "candidate_digest",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.20"
+      },
+      "declared_allowlisted": false,
+      "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "consumers": [
+        "src/components/Candidates/__tests__/candidateSections.test.tsx",
+        "src/components/ForwardObservation/__tests__/discoveredPatternsLedger.test.tsx",
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/candidate_digest_v0_20.json"
+      ]
+    },
+    {
+      "key": "consumer_season_historical_events",
+      "alias": "@current",
+      "file": "research/current/consumer_season_historical_events_v0_3.json",
+      "family": "consumer_season_historical_events",
+      "version": {
+        "field": "artifact_version",
+        "value": "v0.1"
+      },
+      "declared_allowlisted": false,
+      "sha256": "9026a18ae5001d431b31904d1388659510f41ff2bb4b5328355587b69cf14e90",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/consumer_season_historical_events_v0_3.json"
+      ]
+    },
+    {
+      "key": "current_candidates",
+      "alias": "@current",
+      "file": "research/current/current_candidates.json",
+      "family": "current_candidates",
+      "version": null,
+      "declared_allowlisted": true,
+      "sha256": "752fecf367fc31fa2e3dbfdd4e2382f8e39a47e8c542e62865aab3a819fb9241",
+      "consumers": [
+        "src/components/CurrentTimeLens/__tests__/LifecycleComparisonSection.test.tsx",
+        "src/components/DirectionLookup/__tests__/draftInteraction.test.tsx",
+        "src/components/DirectionLookup/__tests__/externalLeadSeed.interaction.test.tsx",
+        "src/components/__tests__/taxonomyScope.test.tsx",
+        "src/data/artifacts.ts",
+        "src/data/timeline/__tests__/currentResearch.test.tsx",
+        "src/data/timeline/__tests__/currentResearchRefresh.test.tsx",
+        "src/data/timeline/__tests__/currentWatchboard.test.tsx",
+        "src/data/timeline/__tests__/directionLookup.test.tsx",
+        "src/data/timeline/__tests__/researchRequestDraft.test.tsx"
+      ],
+      "imports": [
+        "@current/current_candidates.json"
+      ]
+    },
+    {
+      "key": "event_calendar",
+      "alias": "@current",
+      "file": "research/current/event_calendar_v0_1.json",
+      "family": "event_calendar",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "declared_allowlisted": false,
+      "sha256": "02f100aa26eb8a4ece72072387fb3322f765fea53f1dcb1bf8902fe0d71d246f",
+      "consumers": [
+        "src/data/artifacts.ts",
+        "src/workbench/__tests__/workbench.test.tsx"
+      ],
+      "imports": [
+        "@current/event_calendar_v0_1.json"
+      ]
+    },
+    {
+      "key": "external_claim_verification",
+      "alias": "@current",
+      "file": "research/current/external_claim_verification_v0_1.json",
+      "family": "external_claim_verification",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "declared_allowlisted": false,
+      "sha256": "5b75f8968db692190a8a1013384af0f0dca273d1258ddc55a74367c13ad41ff7",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/external_claim_verification_v0_1.json"
+      ]
+    },
+    {
+      "key": "external_seasonal_calendar",
+      "alias": "@current",
+      "file": "research/current/external_seasonal_calendar_v0_2.json",
+      "family": "external_seasonal_calendar",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.2"
+      },
+      "declared_allowlisted": false,
+      "sha256": "31d4ad18f0ffff7fa8c76a12fb47d167b63fae7cb997fe64fdd92054f4bf3470",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/external_seasonal_calendar_v0_2.json"
+      ]
+    },
+    {
+      "key": "fixtures.example_candidates",
+      "alias": "@current",
+      "file": "research/current/fixtures/example_candidates.json",
+      "family": "example_candidates",
+      "version": null,
+      "declared_allowlisted": false,
+      "sha256": "ce339ec875d3b0adbe27a0986822000a142e1906bd3583657617cc34505c16aa",
+      "consumers": [
+        "src/data/artifacts.ts",
+        "src/data/timeline/__tests__/currentResearch.test.tsx"
+      ],
+      "imports": [
+        "@current/fixtures/example_candidates.json"
+      ]
+    },
+    {
+      "key": "flu_historical_events@0.4",
+      "alias": "@current",
+      "file": "research/current/flu_historical_events_v0_4.json",
+      "family": "flu_historical_events",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.4"
+      },
+      "declared_allowlisted": false,
+      "sha256": "2c6ed864583dee0a9bbec75db0993f84051d72f08611bbe687663816768cca06",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/flu_historical_events_v0_4.json"
+      ]
+    },
+    {
+      "key": "flu_historical_events@0.7",
+      "alias": "@current",
+      "file": "research/current/flu_historical_events_v0_7.json",
+      "family": "flu_historical_events",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.7"
+      },
+      "declared_allowlisted": false,
+      "sha256": "7bb88cd10d619080d3e6a8d024eacd841be2f09fb7629d82ae5faaf0ac68093a",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/flu_historical_events_v0_7.json"
+      ]
+    },
+    {
+      "key": "forward_observation",
+      "alias": "@current",
+      "file": "research/current/forward_observation_v0_6.json",
+      "family": "forward_observation",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.6"
+      },
+      "declared_allowlisted": false,
+      "sha256": "333d1cbe758c371a5fbdc8149fc1023fc023529af9b6b95ee0cd9d18ade989be",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/forward_observation_v0_6.json"
+      ]
+    },
+    {
+      "key": "frontier_board",
+      "alias": "@current",
+      "file": "research/current/frontier_board_v0_2.json",
+      "family": "frontier_board",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.2"
+      },
+      "declared_allowlisted": false,
+      "sha256": "241ac712f16093ca9638dc5281ca6f504a5462709820cf7fb1f192ee95ffbfb5",
+      "consumers": [
+        "src/data/artifacts.ts",
+        "src/workbench/__tests__/workbench.test.tsx"
+      ],
+      "imports": [
+        "@current/frontier_board_v0_2.json"
+      ]
+    },
+    {
+      "key": "historical_event_maps_index",
+      "alias": "@current",
+      "file": "research/current/historical_event_maps_index.json",
+      "family": "historical_event_maps_index",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.7"
+      },
+      "declared_allowlisted": false,
+      "sha256": "95bf3caf74695897649b5e93fcee728cb9957f2d27cf559e274bbad4dcd5288f",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/historical_event_maps_index.json"
+      ]
+    },
+    {
+      "key": "historical_market_roles",
+      "alias": "@current",
+      "file": "research/current/historical_market_roles_v0_13.json",
+      "family": "historical_market_roles",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.13"
+      },
+      "declared_allowlisted": false,
+      "sha256": "d429f863c2c70acc5fb370c7055869454fcab1cd548cd0104422a808d277ef93",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/historical_market_roles_v0_13.json"
+      ]
+    },
+    {
+      "key": "index",
+      "alias": "@market",
+      "file": "research/current/market_snapshots/index.json",
+      "family": "index",
+      "version": {
+        "field": "index_version",
+        "value": "0.1"
+      },
+      "declared_allowlisted": true,
+      "sha256": "64ad35ac65a9c32973c87c84aeabac9060c94efc979ff960db9f78891f012a2d",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@market/index.json"
+      ]
+    },
+    {
+      "key": "media_historical_events",
+      "alias": "@current",
+      "file": "research/current/media_historical_events_v0_1.json",
+      "family": "media_historical_events",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "declared_allowlisted": false,
+      "sha256": "cfefa7d3518ef8f73b0fb285872d18d93ec6dbea1fd0bf186fa14637002ea9dc",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/media_historical_events_v0_1.json"
+      ]
+    },
+    {
+      "key": "narrative_annotations",
+      "alias": "@current",
+      "file": "research/current/narrative_annotations.json",
+      "family": "narrative_annotations",
+      "version": null,
+      "declared_allowlisted": false,
+      "sha256": "b77bf0c999951d5721276a448d7ccbdb13dec9431534af6cb2076bc2f45cfd4e",
+      "consumers": [
+        "src/data/artifacts.ts",
+        "src/data/timeline/__tests__/currentResearch.test.tsx"
+      ],
+      "imports": [
+        "@current/narrative_annotations.json"
+      ]
+    },
+    {
+      "key": "new_theme_radar_v0_9_evidence",
+      "alias": "@current",
+      "file": "research/current/new_theme_radar_v0_9_evidence.json",
+      "family": "new_theme_radar_v0_9_evidence",
+      "version": null,
+      "declared_allowlisted": false,
+      "sha256": "0c9d62aa423d155727a46ae6f21b12b863060cc22e76593526a40659b9af93d5",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/new_theme_radar_v0_9_evidence.json"
+      ]
+    },
+    {
+      "key": "new_theme_radar_v0_9_view",
+      "alias": "@current",
+      "file": "research/current/new_theme_radar_v0_9_view.json",
+      "family": "new_theme_radar_v0_9_view",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.7"
+      },
+      "declared_allowlisted": false,
+      "sha256": "8b31455879e2ac8c7d5ab733fc10f895258ca0019cf396f503be3928e3591b9d",
+      "consumers": [
+        "src/components/NewThemeRadar/__tests__/newThemeRadar.test.tsx",
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/new_theme_radar_v0_9_view.json"
+      ]
+    },
+    {
+      "key": "participant_evidence",
+      "alias": "@current",
+      "file": "research/current/participant_evidence_v0_4.json",
+      "family": "participant_evidence",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.4"
+      },
+      "declared_allowlisted": false,
+      "sha256": "1fa55dd0654913fa774628e3ddccaad5f3b2349fa3badfdd9f16c5f3b765c2cf",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/participant_evidence_v0_4.json"
+      ]
+    },
+    {
+      "key": "pattern_discovery_summary",
+      "alias": "@current",
+      "file": "research/current/pattern_discovery_summary_v0_1.json",
+      "family": "pattern_discovery_summary",
+      "version": {
+        "field": "filename",
+        "value": "v0_1"
+      },
+      "declared_allowlisted": false,
+      "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "consumers": [
+        "src/components/ForwardObservation/__tests__/candidateTracking.test.tsx",
+        "src/components/ForwardObservation/__tests__/discoveredPatternsLedger.test.tsx",
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/pattern_discovery_summary_v0_1.json"
+      ]
+    },
+    {
+      "key": "phase_declaration_log_v0_1_view",
+      "alias": "@current",
+      "file": "research/current/phase_declaration_log_v0_1_view.json",
+      "family": "phase_declaration_log_v0_1_view",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "declared_allowlisted": false,
+      "sha256": "24164ef2401e87f0dd011277c8a9d1a64013d328bfa14a3da39edae709806652",
+      "consumers": [
+        "src/data/artifacts.ts",
+        "src/workbench/__tests__/workbench.test.tsx"
+      ],
+      "imports": [
+        "@current/phase_declaration_log_v0_1_view.json"
+      ]
+    },
+    {
+      "key": "power_historical_events",
+      "alias": "@current",
+      "file": "research/current/power_historical_events_v0_5.json",
+      "family": "power_historical_events",
+      "version": {
+        "field": "artifact_version",
+        "value": "v0.5"
+      },
+      "declared_allowlisted": false,
+      "sha256": "804f1409c0758451748affe29bb1013f4afa4e7bed0785ebbd55909ea5b02a84",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/power_historical_events_v0_5.json"
+      ]
+    },
+    {
+      "key": "resource_metal_historical_events",
+      "alias": "@current",
+      "file": "research/current/resource_metal_historical_events_v0_3.json",
+      "family": "resource_metal_historical_events",
+      "version": {
+        "field": "artifact_version",
+        "value": "v0.3"
+      },
+      "declared_allowlisted": false,
+      "sha256": "fe0072b053978bf0338df38f7a50185ee00ec8285419b935530af4c07b054f27",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/resource_metal_historical_events_v0_3.json"
+      ]
+    },
+    {
+      "key": "robotics_historical_events",
+      "alias": "@current",
+      "file": "research/current/robotics_historical_events_v0_1.json",
+      "family": "robotics_historical_events",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "declared_allowlisted": false,
+      "sha256": "7666c80fd2b958e29764b4d74d7691f1e08236f9a711ec990dd19edffd1e127b",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/robotics_historical_events_v0_1.json"
+      ]
+    },
+    {
+      "key": "semiconductor_ai_compute_historical_events",
+      "alias": "@current",
+      "file": "research/current/semiconductor_ai_compute_historical_events_v0_6.json",
+      "family": "semiconductor_ai_compute_historical_events",
+      "version": {
+        "field": "artifact_version",
+        "value": "v0.6"
+      },
+      "declared_allowlisted": false,
+      "sha256": "be120c8c095d38e0a0d656c6c86060d176b9c772845d3e64051c23be1d0bf2da",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@current/semiconductor_ai_compute_historical_events_v0_6.json"
+      ]
+    },
+    {
+      "key": "theme_discovery",
+      "alias": "@current",
+      "file": "research/current/theme_discovery_v0_1.json",
+      "family": "theme_discovery",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "declared_allowlisted": false,
+      "sha256": "ed9c1d10f981b9e07931e9a0f7d95fda7dea096c2e31f9c604cbe39ff7ebd093",
+      "consumers": [
+        "src/data/artifacts.ts",
+        "src/workbench/__tests__/workbench.test.tsx"
+      ],
+      "imports": [
+        "@current/theme_discovery_v0_1.json"
+      ]
+    },
+    {
+      "key": "weekly_research",
+      "alias": "@current",
+      "file": "research/current/weekly_research_v0_1.json",
+      "family": "weekly_research",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "declared_allowlisted": false,
+      "sha256": "9cc7a0110d7e801caae319d894335fe6595eb7066862ec6ba208d09e8194e8ea",
+      "consumers": [
+        "src/data/artifacts.ts",
+        "src/workbench/__tests__/workbench.test.tsx"
+      ],
+      "imports": [
+        "@current/weekly_research_v0_1.json"
+      ]
+    },
+    {
+      "key": "workbench_eval_basis",
+      "alias": "@current",
+      "file": "research/current/workbench_eval_basis_v0_1.json",
+      "family": "workbench_eval_basis",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "declared_allowlisted": false,
+      "sha256": "2ec6e54e23bbf4afbed1c0c7e283c4a550c94d3502aabbf64378dfb5a549faab",
+      "consumers": [
+        "src/data/artifacts.ts",
+        "src/workbench/__tests__/workbench.test.tsx"
+      ],
+      "imports": [
+        "@current/workbench_eval_basis_v0_1.json"
+      ]
+    },
+    {
+      "key": "workbench_index",
+      "alias": "@current",
+      "file": "research/current/workbench_index_v0_1.json",
+      "family": "workbench_index",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "declared_allowlisted": false,
+      "sha256": "34edbcad6cff33c74611b410cd3b87b68be14381e3889d526eb34dbba5538d0b",
+      "consumers": [
+        "src/data/artifacts.ts",
+        "src/workbench/__tests__/workbench.test.tsx"
+      ],
+      "imports": [
+        "@current/workbench_index_v0_1.json"
+      ]
+    },
+    {
+      "key": "early_observation",
+      "alias": "@observation",
+      "file": "research/research/reports/early_observation_v0_2.json",
+      "family": "early_observation",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.2"
+      },
+      "declared_allowlisted": true,
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@observation/early_observation_v0_2.json"
+      ]
+    },
+    {
+      "key": "historical_driver_canonicalization",
+      "alias": "@observation",
+      "file": "research/research/reports/historical_driver_canonicalization_v0_1.json",
+      "family": "historical_driver_canonicalization",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "declared_allowlisted": true,
+      "sha256": "0f8bed720cfd3c30eb0d2917b97bbfc3aa7e6074889a1ddd66b911542372301b",
+      "consumers": [
+        "src/data/artifacts.ts",
+        "src/data/timeline/__tests__/historicalCase.test.tsx"
+      ],
+      "imports": [
+        "@observation/historical_driver_canonicalization_v0_1.json"
+      ]
+    },
+    {
+      "key": "kline_confirmation",
+      "alias": "@observation",
+      "file": "research/research/reports/kline_confirmation_v0_2.json",
+      "family": "kline_confirmation",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.2"
+      },
+      "declared_allowlisted": true,
+      "sha256": "4bd2cc3a7e374d056fe5b0a89cfc9e278a5d64dd2b8f0ea9d650fd35bf8effe0",
+      "consumers": [
+        "src/data/artifacts.ts"
+      ],
+      "imports": [
+        "@observation/kline_confirmation_v0_2.json"
+      ]
+    },
+    {
+      "key": "structural_analogy_explanations",
+      "alias": "@observation",
+      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "family": "structural_analogy_explanations",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.14"
+      },
+      "declared_allowlisted": true,
+      "sha256": "71125f4e854d599ed77901526e02ec97e094681b9066c9db90d8eb619e5dd667",
+      "consumers": [
+        "src/components/CurrentTimeLens/__tests__/LifecycleComparisonSection.test.tsx",
+        "src/data/artifacts.ts",
+        "src/data/timeline/__tests__/releaseGateScenarios.test.tsx",
+        "src/data/timeline/__tests__/researchWorkflow.test.tsx",
+        "src/data/timeline/__tests__/structuralAnalogy.test.ts",
+        "src/data/timeline/__tests__/structuralAnalogySection.test.tsx"
+      ],
+      "imports": [
+        "@observation/structural_analogy_explanations_v0_14.json"
+      ]
+    },
+    {
+      "key": "time_observation_patterns",
+      "alias": "@observation",
+      "file": "research/research/reports/time_observation_patterns_v0_2.json",
+      "family": "time_observation_patterns",
+      "version": {
+        "field": "artifact_version",
+        "value": "0.3"
+      },
+      "declared_allowlisted": true,
+      "sha256": "1a95833c7c191f75771c0187697b9157e0f488a27c83520ddb521565b270d1dc",
+      "consumers": [
+        "src/data/artifacts.ts",
+        "src/data/timeline/__tests__/timeObservationPatterns.test.tsx"
+      ],
+      "imports": [
+        "@observation/time_observation_patterns_v0_2.json"
+      ]
+    }
+  ]
+}

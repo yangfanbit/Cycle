@@ -1,0 +1,17 @@
+{
+  "allowlist_version": "v0_1",
+  "note": "同一 artifact 的两个版本同时被 src/ import 时，必须在 here 登记 legacy_reason，否则 audit_consumption_refs.py --check 判红（A-7）。本文件只记录已存在的历史事实，不改变任何消费行为，也不表示承认旧版本为现行版。",
+  "entries": {
+    "flu_historical_events": {
+      "legacy_version": "0.4",
+      "current_version": "0.7",
+      "legacy_consumers": [
+        "src/data/timeline/fluHistoricalEvents.ts"
+      ],
+      "current_consumers": [
+        "src/data/timeline/historicalEventMaps.ts"
+      ],
+      "reason": "FluEventMap 仍消费 v0_4（fluHistoricalEvents.ts），历史题材地图消费 v0_7（historicalEventMaps.ts）。迁移到 v0_7 属研究判断（事件结构可能不同），A-7 只暴露冲突，不顺手改。"
+    }
+  }
+}

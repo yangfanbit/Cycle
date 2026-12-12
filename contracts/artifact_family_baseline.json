@@ -1,0 +1,389 @@
+{
+  "baseline_version": "v0_1",
+  "adopted_at": "2026-12-11",
+  "note": "AGENTS.md §4.1 迁移期口径的执行基线：记录此刻各族在 worktree 里的版本文件清单。此后**出现基线里没有的版本文件即 CI 失败**；归档使版本减少时运行 --seed-baseline 收口。新增版本只能以「新增文件 + 同批更新本文件 + 写明原因」的方式进入。",
+  "policy": "只拦新增（fail on added files）；减少只 WARN（提示收口）。",
+  "additions": [
+    {
+      "family": "research/current::candidate_digest",
+      "file": "candidate_digest_v0_19.json",
+      "added_at": "2026-12-12",
+      "reason": "首屏结论卡需要每张卡一句话 `verdict`；v0_18 无此字段，按「已发布不得就地改写」新增 v0_19（不覆盖 v0_18）。verdict 只复述本卡已登记事实，见产物 verdict_rule。"
+    },
+    {
+      "family": "research/current::candidate_digest",
+      "file": "candidate_digest_v0_20.json",
+      "added_at": "2026-12-12",
+      "reason": "`related_securities` 原读历史 campaign 的 securities 表，导致 5 个当前对象在首屏显示「标的映射未建立」，与 current_candidates.mapping_review_status 及 theme_market reference_stocks 不一致。v0_20 改为投射既有 verified 参照池，逐条附 evidence_id + 原文 + mapping_type + confidence（全部 PROVISIONAL）；不改分组/结论规则，不覆盖 v0_19。"
+    }
+  ],
+  "families": {
+    "research/current::auto_intelligence_historical_events": [
+      "auto_intelligence_historical_events_v0_1.json"
+    ],
+    "research/current::benchmark_parallel": [
+      "benchmark_parallel_v0_1.json"
+    ],
+    "research/current::board_semantics": [
+      "board_semantics_v0_1.json"
+    ],
+    "research/current::candidate_digest": [
+      "candidate_digest_v0_10.json",
+      "candidate_digest_v0_11.json",
+      "candidate_digest_v0_12.json",
+      "candidate_digest_v0_13.json",
+      "candidate_digest_v0_17.json",
+      "candidate_digest_v0_18.json",
+      "candidate_digest_v0_19.json",
+      "candidate_digest_v0_20.json",
+      "candidate_digest_v0_9.json"
+    ],
+    "research/current::candidate_formation_log": [
+      "candidate_formation_log_v0_1.json"
+    ],
+    "research/current::candidate_ledger": [
+      "candidate_ledger_v0_1.json",
+      "candidate_ledger_v0_2.json"
+    ],
+    "research/current::consumer_season_historical_events": [
+      "consumer_season_historical_events_v0_1.json",
+      "consumer_season_historical_events_v0_2.json",
+      "consumer_season_historical_events_v0_3.json"
+    ],
+    "research/current::event_calendar": [
+      "event_calendar_v0_1.json"
+    ],
+    "research/current::external_claim_verification": [
+      "external_claim_verification_v0_1.json"
+    ],
+    "research/current::external_seasonal_calendar": [
+      "external_seasonal_calendar_v0_1.json",
+      "external_seasonal_calendar_v0_2.json"
+    ],
+    "research/current::flu_historical_events": [
+      "flu_historical_events_v0_1.json",
+      "flu_historical_events_v0_2.json",
+      "flu_historical_events_v0_3.json",
+      "flu_historical_events_v0_4.json",
+      "flu_historical_events_v0_5.json",
+      "flu_historical_events_v0_6.json",
+      "flu_historical_events_v0_7.json"
+    ],
+    "research/current::forward_observation": [
+      "forward_observation_v0_1.json",
+      "forward_observation_v0_2.json",
+      "forward_observation_v0_3.json",
+      "forward_observation_v0_4.json",
+      "forward_observation_v0_5.json",
+      "forward_observation_v0_6.json",
+      "forward_observation_v0_7.json"
+    ],
+    "research/current::frontier_board": [
+      "frontier_board_v0_1.json",
+      "frontier_board_v0_2.json"
+    ],
+    "research/current::historical_info_events": [
+      "historical_info_events_v0_1.json"
+    ],
+    "research/current::historical_market_roles": [
+      "historical_market_roles_v0_1.json",
+      "historical_market_roles_v0_10.json",
+      "historical_market_roles_v0_11.json",
+      "historical_market_roles_v0_12.json",
+      "historical_market_roles_v0_13.json",
+      "historical_market_roles_v0_2.json",
+      "historical_market_roles_v0_3.json",
+      "historical_market_roles_v0_4.json",
+      "historical_market_roles_v0_5.json",
+      "historical_market_roles_v0_6.json",
+      "historical_market_roles_v0_7.json",
+      "historical_market_roles_v0_8.json",
+      "historical_market_roles_v0_9.json"
+    ],
+    "research/current::historical_replay": [
+      "historical_replay_v0_1.json",
+      "historical_replay_v0_2.json",
+      "historical_replay_v0_3.json"
+    ],
+    "research/current::industry_board_constituent_pilot": [
+      "industry_board_constituent_pilot_v0_1.json"
+    ],
+    "research/current::mechanism_board_link": [
+      "mechanism_board_link_v0_1.json"
+    ],
+    "research/current::media_historical_events": [
+      "media_historical_events_v0_1.json"
+    ],
+    "research/current::new_theme_radar": [
+      "new_theme_radar_v0_1.json",
+      "new_theme_radar_v0_10.json",
+      "new_theme_radar_v0_11.json",
+      "new_theme_radar_v0_2.json",
+      "new_theme_radar_v0_3.json",
+      "new_theme_radar_v0_4.json",
+      "new_theme_radar_v0_5.json",
+      "new_theme_radar_v0_6.json",
+      "new_theme_radar_v0_7.json",
+      "new_theme_radar_v0_8.json",
+      "new_theme_radar_v0_9.json"
+    ],
+    "research/current::participant_evidence": [
+      "participant_evidence_v0_1.json",
+      "participant_evidence_v0_2.json",
+      "participant_evidence_v0_3.json",
+      "participant_evidence_v0_4.json"
+    ],
+    "research/current::pattern_discovery": [
+      "pattern_discovery_v0_10.json",
+      "pattern_discovery_v0_11.json",
+      "pattern_discovery_v0_12.json",
+      "pattern_discovery_v0_13.json",
+      "pattern_discovery_v0_14.json",
+      "pattern_discovery_v0_15.json"
+    ],
+    "research/current::pattern_discovery_summary": [
+      "pattern_discovery_summary_v0_1.json"
+    ],
+    "research/current::phase_declaration_log": [
+      "phase_declaration_log_v0_1.json"
+    ],
+    "research/current::power_historical_events": [
+      "power_historical_events_v0_1.json",
+      "power_historical_events_v0_2.json",
+      "power_historical_events_v0_3.json",
+      "power_historical_events_v0_4.json",
+      "power_historical_events_v0_5.json"
+    ],
+    "research/current::research_round_2026-11-08": [
+      "research_round_2026-11-08_v0_1.json"
+    ],
+    "research/current::research_round_2026-12-03": [
+      "research_round_2026-12-03_v0_1.json"
+    ],
+    "research/current::resource_metal_historical_events": [
+      "resource_metal_historical_events_v0_1.json",
+      "resource_metal_historical_events_v0_2.json",
+      "resource_metal_historical_events_v0_3.json"
+    ],
+    "research/current::robotics_historical_events": [
+      "robotics_historical_events_v0_1.json"
+    ],
+    "research/current::semiconductor_ai_compute_historical_events": [
+      "semiconductor_ai_compute_historical_events_v0_1.json",
+      "semiconductor_ai_compute_historical_events_v0_2.json",
+      "semiconductor_ai_compute_historical_events_v0_3.json",
+      "semiconductor_ai_compute_historical_events_v0_4.json",
+      "semiconductor_ai_compute_historical_events_v0_5.json",
+      "semiconductor_ai_compute_historical_events_v0_6.json"
+    ],
+    "research/current::theme_admission_log": [
+      "theme_admission_log_v0_1.json"
+    ],
+    "research/current::theme_discovery": [
+      "theme_discovery_v0_1.json"
+    ],
+    "research/current::theme_market": [
+      "theme_market_v0_1.json"
+    ],
+    "research/current::weekly_research": [
+      "weekly_research_v0_1.json"
+    ],
+    "research/current::workbench_eval_basis": [
+      "workbench_eval_basis_v0_1.json"
+    ],
+    "research/current::workbench_index": [
+      "workbench_index_v0_1.json"
+    ],
+    "research/research/reports::data_gap_audit": [
+      "data_gap_audit_v0_1.json"
+    ],
+    "research/research/reports::data_gap_ticker_identity": [
+      "data_gap_ticker_identity_v0_1.json"
+    ],
+    "research/research/reports::driver_keyword_collision_audit": [
+      "driver_keyword_collision_audit_v0_3.json"
+    ],
+    "research/research/reports::early_observation": [
+      "early_observation_v0_1.json",
+      "early_observation_v0_2.json"
+    ],
+    "research/research/reports::flu_events_backfill_report": [
+      "flu_events_backfill_report_v0_1.json"
+    ],
+    "research/research/reports::flu_multiyear_backfill_report": [
+      "flu_multiyear_backfill_report_v0_1.json"
+    ],
+    "research/research/reports::flu_seasonal_fetch_report": [
+      "flu_seasonal_fetch_report_v0_1.json"
+    ],
+    "research/research/reports::flu_window_backfill_report": [
+      "flu_window_backfill_report_v0_1.json"
+    ],
+    "research/research/reports::governance_classification": [
+      "governance_classification_v0_1.json"
+    ],
+    "research/research/reports::hfq_basis_audit": [
+      "hfq_basis_audit_v0_1.json",
+      "hfq_basis_audit_v0_2.json",
+      "hfq_basis_audit_v0_3.json"
+    ],
+    "research/research/reports::historical_coverage_matrix": [
+      "historical_coverage_matrix_v0_1.json",
+      "historical_coverage_matrix_v0_2.json",
+      "historical_coverage_matrix_v0_3.json"
+    ],
+    "research/research/reports::historical_driver_canonicalization": [
+      "historical_driver_canonicalization_v0_1.json",
+      "historical_driver_canonicalization_v0_2.json",
+      "historical_driver_canonicalization_v0_3.json",
+      "historical_driver_canonicalization_v0_4.json"
+    ],
+    "research/research/reports::historical_driver_evidence_ledger": [
+      "historical_driver_evidence_ledger_v0_1.json",
+      "historical_driver_evidence_ledger_v0_2.json",
+      "historical_driver_evidence_ledger_v0_3.json",
+      "historical_driver_evidence_ledger_v0_4.json"
+    ],
+    "research/research/reports::index_data_pilot": [
+      "index_data_pilot_v0_1.json"
+    ],
+    "research/research/reports::intake_security_map_check": [
+      "intake_security_map_check_v0_1.json",
+      "intake_security_map_check_v0_2.json"
+    ],
+    "research/research/reports::jump_guard_audit": [
+      "jump_guard_audit_v0_1.json"
+    ],
+    "research/research/reports::kline_alignment": [
+      "kline_alignment_v0_1.json",
+      "kline_alignment_v0_2.json"
+    ],
+    "research/research/reports::kline_confirmation": [
+      "kline_confirmation_v0_1.json",
+      "kline_confirmation_v0_2.json"
+    ],
+    "research/research/reports::kuochan_semantics_decision": [
+      "kuochan_semantics_decision_v0_3.json"
+    ],
+    "research/research/reports::lifecycle_from_intake": [
+      "lifecycle_from_intake_v0_1.json",
+      "lifecycle_from_intake_v0_2.json"
+    ],
+    "research/research/reports::limit_up_audit": [
+      "limit_up_audit_v0_1.json",
+      "limit_up_audit_v0_10.json",
+      "limit_up_audit_v0_2.json",
+      "limit_up_audit_v0_3.json",
+      "limit_up_audit_v0_4.json",
+      "limit_up_audit_v0_5.json",
+      "limit_up_audit_v0_6.json",
+      "limit_up_audit_v0_7.json",
+      "limit_up_audit_v0_8.json",
+      "limit_up_audit_v0_9.json"
+    ],
+    "research/research/reports::multitheme_backfill_report": [
+      "multitheme_backfill_report_v0_1.json"
+    ],
+    "research/research/reports::peak_referent": [
+      "peak_referent_v0_1.json",
+      "peak_referent_v0_2.json"
+    ],
+    "research/research/reports::peak_referent_overrides": [
+      "peak_referent_overrides_v0_1.json"
+    ],
+    "research/research/reports::peak_referent_review": [
+      "peak_referent_review_v0_1.json",
+      "peak_referent_review_v0_2.json"
+    ],
+    "research/research/reports::price_cross_check": [
+      "price_cross_check_v0_1.json"
+    ],
+    "research/research/reports::rc_export_driver_gap_audit": [
+      "rc_export_driver_gap_audit_v0_3.json"
+    ],
+    "research/research/reports::residual_collision_analysis": [
+      "residual_collision_analysis_v0_3.json"
+    ],
+    "research/research/reports::review_overrides": [
+      "review_overrides_v0_1.json"
+    ],
+    "research/research/reports::seasonal_observation_patterns": [
+      "seasonal_observation_patterns_v0_1.json"
+    ],
+    "research/research/reports::security_list_alignment": [
+      "security_list_alignment_v0_1.json"
+    ],
+    "research/research/reports::structural_analogy_candidate_events": [
+      "structural_analogy_candidate_events_v0_1.json",
+      "structural_analogy_candidate_events_v0_2.json",
+      "structural_analogy_candidate_events_v0_3.json",
+      "structural_analogy_candidate_events_v0_4.json"
+    ],
+    "research/research/reports::structural_analogy_candidate_market_map": [
+      "structural_analogy_candidate_market_map_v0_1.json",
+      "structural_analogy_candidate_market_map_v0_2.json"
+    ],
+    "research/research/reports::structural_analogy_explanations": [
+      "structural_analogy_explanations_v0_1.json",
+      "structural_analogy_explanations_v0_10.json",
+      "structural_analogy_explanations_v0_11.json",
+      "structural_analogy_explanations_v0_12.json",
+      "structural_analogy_explanations_v0_13.json",
+      "structural_analogy_explanations_v0_14.json",
+      "structural_analogy_explanations_v0_2.json",
+      "structural_analogy_explanations_v0_3.json",
+      "structural_analogy_explanations_v0_4.json",
+      "structural_analogy_explanations_v0_5.json",
+      "structural_analogy_explanations_v0_6.json",
+      "structural_analogy_explanations_v0_7.json",
+      "structural_analogy_explanations_v0_8.json",
+      "structural_analogy_explanations_v0_9.json"
+    ],
+    "research/research/reports::structural_analogy_feasibility": [
+      "structural_analogy_feasibility_v0_1.json",
+      "structural_analogy_feasibility_v0_2.json",
+      "structural_analogy_feasibility_v0_3.json"
+    ],
+    "research/research/reports::structural_analogy_research": [
+      "structural_analogy_research_v0_1.json",
+      "structural_analogy_research_v0_10.json",
+      "structural_analogy_research_v0_11.json",
+      "structural_analogy_research_v0_12.json",
+      "structural_analogy_research_v0_13.json",
+      "structural_analogy_research_v0_14.json",
+      "structural_analogy_research_v0_2.json",
+      "structural_analogy_research_v0_3.json",
+      "structural_analogy_research_v0_4.json",
+      "structural_analogy_research_v0_5.json",
+      "structural_analogy_research_v0_6.json",
+      "structural_analogy_research_v0_7.json",
+      "structural_analogy_research_v0_8.json",
+      "structural_analogy_research_v0_9.json"
+    ],
+    "research/research/reports::structural_analogy_robustness": [
+      "structural_analogy_robustness_v0_1.json"
+    ],
+    "research/research/reports::structural_analogy_rule_calibration": [
+      "structural_analogy_rule_calibration_v0_2.json",
+      "structural_analogy_rule_calibration_v0_3.json",
+      "structural_analogy_rule_calibration_v0_4.json",
+      "structural_analogy_rule_calibration_v0_5.json"
+    ],
+    "research/research/reports::time_observation_anchor_verification": [
+      "time_observation_anchor_verification_v0_1.json"
+    ],
+    "research/research/reports::time_observation_candidate_diff_v0_4_to": [
+      "time_observation_candidate_diff_v0_4_to_v0_5.json"
+    ],
+    "research/research/reports::time_observation_candidate_pool": [
+      "time_observation_candidate_pool_v0_2.json",
+      "time_observation_candidate_pool_v0_3.json",
+      "time_observation_candidate_pool_v0_4.json",
+      "time_observation_candidate_pool_v0_5.json"
+    ],
+    "research/research/reports::time_observation_patterns": [
+      "time_observation_patterns_v0_1.json",
+      "time_observation_patterns_v0_2.json"
+    ]
+  }
+}

@@ -42,6 +42,7 @@ import json
 import os
 import subprocess
 import sys
+from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scripts import db  # noqa: E402
@@ -115,9 +116,10 @@ def main(argv):
     #    （本项目对研究产物要求逐字节可复现）。内容**确实变了**才取新时间戳。
     prev = next((r for r in idx["rounds"] if r["snapshot_date"] == snap), None)
     reused = prev is not None and prev.get("sha256") == h and prev.get("archived_at")
+    # ★ 2026-12-10：原实现调用 POSIX `date`，Windows 上直接 FileNotFoundError
+    #   （归档文件已写出但索引没更新）。改用 Python 自带 UTC 时间，跨平台且无外部依赖。
     archived_at = (prev["archived_at"] if reused else
-                   subprocess.run(["date", "-u", "+%Y-%m-%dT%H:%M:%SZ"],
-                                  capture_output=True, text=True).stdout.strip())
+                   datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     idx["rounds"] = [r for r in idx["rounds"] if r["snapshot_date"] != snap]
     idx["rounds"].append({
         "snapshot_date": snap,

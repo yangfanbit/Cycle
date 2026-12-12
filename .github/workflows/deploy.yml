@@ -92,6 +92,79 @@ jobs:
         run: pip install -r research/scripts/requirements.txt
 
       # ----------------------------------------------------------------------
+      # ★★ A-1 / A-7（2026-12-10）：Product 直连 Research 产物的消费清单对账。
+      #
+      #   依据：`AGENTS.md` §5.1 的「允许消费清单」长期只举 7 个例子，而 `src/`
+      #   实际直连 37 个产物文件，且**没有任何脚本校验**。
+      #
+      #   规则（只读）：
+      #     · manifest 与源码不一致（新增未登记直连 import）→ 失败；
+      #     · 同一 artifact 两个版本同时被 import 且未登记 legacy_reason → 失败；
+      #     · 允许清单之外的直连**只 WARN 并逐条打印**（先做到「可见」，A-6b 再迁移）。
+      #
+      #   ★ 2026-12-11（A-8）：新增「消费关系基线」这道锁。
+      #     · manifest 之外还比对 contracts/consumption_baseline.json；
+      #     · 出现基线之外的**新增消费关系**（产物 ← 消费文件）且未在
+      #       contracts/consumption_registrations.json 登记 reason → 失败；
+      #     · `--write` **不写**基线也不写登记表，所以「组件加一条直连 + 跑一次 --write」
+      #       不再能让 CI 变绿（实测：洗白后 --check 仍 exit 1）。
+      #   不改任何 Research 产物 / 冻结文档；manifest 由脚本生成，不手写。
+      # ----------------------------------------------------------------------
+      - name: Consumption manifest + registry (--check)
+        run: |
+          set -euo pipefail
+          python research/scripts/audit_consumption_refs.py --check
+
+      # ----------------------------------------------------------------------
+      # ★★ A-4（2026-12-10）：旧版归档索引 + 引用回归校验。
+      #
+      #   规则（只读）：
+      #     · MANIFEST.json 与 research/archive/ 不一致 → 失败；
+      #     · 归档文件 sha256 被改动 / 缺失 / **原路径又出现同名文件** → 失败；
+      #     · 归档文件仍被 src/ 或非测试脚本引用（「归档了但还有引用」）→ 失败。
+      #
+      #   不删任何字节；恢复方式 = 按 MANIFEST 的 sha256 校验后 `git mv` 反向。
+      # ----------------------------------------------------------------------
+      - name: Archive manifest (--check)
+        run: |
+          set -euo pipefail
+          python research/scripts/build_archive_manifest_v0_1.py --check
+
+      # ----------------------------------------------------------------------
+      # ★★ A-8（2026-12-11）：§4.1「同族版本数不得增加」。
+      #
+      #   背景：§4.1 原写「工作树内同一个 artifact 只保留一个现行版本」，但仓库至今
+      #   仍有 30+ 族多版本并存 —— 条文与事实不符。2026-12-11 改为**迁移期口径**：
+      #   按族逐步归档，清完一批再收口，但「同族版本数不得增加」必须可机器判定。
+      #
+      #   规则（只读）：
+      #     · 出现 contracts/artifact_family_baseline.json 之外的版本文件 → 失败；
+      #     · 版本文件减少（已归档）→ 只 WARN，提示 --seed-baseline 收口；
+      #     · 新族一次出现多版本 → 失败（新产物应从单版本开始）。
+      #
+      #   ★ 只拦新增，不要求一次清干净 —— 否则这条门禁第一天就全红，等于逼人放宽它。
+      # ----------------------------------------------------------------------
+      - name: Family version count (--check)
+        run: |
+          set -euo pipefail
+          python research/scripts/check_family_version_count.py --check
+
+      # ----------------------------------------------------------------------
+      # ★★ A-5（2026-12-10）：docs/INDEX.md 由 front-matter 生成。
+      #
+      #   规则（只读）：
+      #     · INDEX.md 不是最新 → 失败（运行 --write）；
+      #     · **新增**文档没有合法 front-matter（status: current/audit/frozen/deprecated）
+      #       → 失败。启用时已有的历史文档登记在 docs/index_baseline.json，不强制回填。
+      #
+      #   只写 INDEX.md；不改任何既有文档正文。
+      # ----------------------------------------------------------------------
+      - name: Docs index (--check)
+        run: |
+          set -euo pipefail
+          python research/scripts/build_docs_index_v0_1.py --check
+
+      # ----------------------------------------------------------------------
       # ★★ 行情数据库恢复（2026-10-16 拆分）
       #
       # 背景：`market_daily`（373k 行）/ `market_series` / `trading_calendar` 已从
@@ -113,7 +186,8 @@ jobs:
           python research/scripts/restore_market_data.py --apply
           echo "::endgroup::"
           echo "::group::restore_market_data --check"
-          python research/scripts/restore_market_data.py --check
+          python research/scripts/gate.py --id restore_market_data_check -- \
+            python research/scripts/restore_market_data.py --check
           echo "::endgroup::"
 
       # ----------------------------------------------------------------------
@@ -134,7 +208,8 @@ jobs:
         run: |
           set -euo pipefail
           echo "::group::build_theme_market_performance --check"
-          python research/scripts/build_theme_market_performance.py --check
+          python research/scripts/gate.py --id theme_market_performance -- \
+            python research/scripts/build_theme_market_performance.py --check
           echo "::endgroup::"
           echo "::group::theme market performance contract tests"
           python research/scripts/test_build_theme_market_performance.py
@@ -151,7 +226,8 @@ jobs:
         run: |
           set -euo pipefail
           echo "::group::build_participant_evidence --check"
-          python research/scripts/build_participant_evidence_v0_1.py --check
+          python research/scripts/gate.py --id participant_evidence -- \
+            python research/scripts/build_participant_evidence_v0_1.py --check
           echo "::endgroup::"
           echo "::group::participant evidence invariants"
           python research/scripts/test_build_participant_evidence.py
@@ -172,7 +248,8 @@ jobs:
         run: |
           set -euo pipefail
           echo "::group::audit_market_limit_up"
-          python research/scripts/audit_market_limit_up_v0_1.py --check
+          python research/scripts/gate.py --id market_limit_up_audit -- \
+            python research/scripts/audit_market_limit_up_v0_1.py --check
           echo "::endgroup::"
           echo "::group::ST rule invariants"
           python research/scripts/test_audit_market_limit_up.py
@@ -184,7 +261,8 @@ jobs:
         run: |
           set -euo pipefail
           echo "::group::build_historical_market_roles --check"
-          python research/scripts/build_historical_market_roles_v0_1.py --check
+          python research/scripts/gate.py --id historical_market_roles -- \
+            python research/scripts/build_historical_market_roles_v0_1.py --check
           echo "::endgroup::"
           echo "::group::market roles PIT invariants"
           python research/scripts/test_build_historical_market_roles.py
@@ -199,9 +277,12 @@ jobs:
       - name: Forward observation + seasonal discovery (--check)
         run: |
           set -euo pipefail
-          python research/scripts/build_forward_observation_v0_1.py --check
-          python research/scripts/discover_seasonal_patterns_v0_5.py --check
-          python research/scripts/build_pattern_summary_v0_1.py --check
+          python research/scripts/gate.py --id forward_observation -- \
+            python research/scripts/build_forward_observation_v0_1.py --check
+          python research/scripts/gate.py --id seasonal_patterns_v0_5 -- \
+            python research/scripts/discover_seasonal_patterns_v0_5.py --check
+          python research/scripts/gate.py --id pattern_summary -- \
+            python research/scripts/build_pattern_summary_v0_1.py --check
           python research/scripts/test_discover_seasonal_patterns_v0_5.py
 
           # ★ v0.51：候选形成日志（追加式）+ 滚动结算账本。
@@ -209,7 +290,8 @@ jobs:
           #   CI 无 `history_scan.db` → 结算部分**显式 SKIP**，但**形成稳定性照常校验**，
           #   不会被静默跳过；有库时（本地）才重算结算数字。
           echo "::group::build_candidate_ledger_v0_2 --check"
-          python research/scripts/build_candidate_ledger_v0_2.py --check
+          python research/scripts/gate.py --id candidate_ledger_v0_2 -- \
+            python research/scripts/build_candidate_ledger_v0_2.py --check
           echo "::endgroup::"
           python research/scripts/test_candidate_ledger_v0_2.py
 
@@ -219,7 +301,8 @@ jobs:
           #   行情复算在 CI 里**显式 SKIP**（无 1.3GB history_scan.db），不会被静默通过。
           # ★ v0.67：口径回归（保守时点 / 正文提及不建关联 / 多板块 / 增量保留）。
           echo "::group::build_new_theme_radar_v0_1 --check"
-          python research/scripts/build_new_theme_radar_v0_1.py --check
+          python research/scripts/gate.py --id new_theme_radar -- \
+            python research/scripts/build_new_theme_radar_v0_1.py --check
           echo "::endgroup::"
           python research/scripts/test_build_new_theme_radar.py
 
@@ -227,44 +310,52 @@ jobs:
           #   CI 无 1.3GB history_scan.db → 行情复算与词表→库内序列存在性**显式 SKIP 并打印范围**；
           #   互斥计数 / 事件 URL / 成分与角色缺口原因 / 禁用字段与措辞**照常校验**，不静默通过。
           echo "::group::build_theme_discovery_v0_1 --check"
-          python research/scripts/build_theme_discovery_v0_1.py --check
+          python research/scripts/gate.py --id theme_discovery -- \
+            python research/scripts/build_theme_discovery_v0_1.py --check
           echo "::endgroup::"
 
       - name: Research read-only gates
         run: |
           set -euo pipefail
           echo "::group::validate_db"
-          python research/scripts/validate_db.py
+          python research/scripts/gate.py --id validate_db -- \
+            python research/scripts/validate_db.py
           echo "::endgroup::"
           echo "::group::validate_timeline_export"
-          python research/scripts/validate_timeline_export.py
+          python research/scripts/gate.py --id validate_timeline_export -- \
+            python research/scripts/validate_timeline_export.py
           echo "::endgroup::"
 
           echo "::group::validate_market_snapshot"
-          python research/current/market_snapshots/scripts/validate_market_snapshot_v0_1.py
+          python research/scripts/gate.py --id validate_market_snapshot -- \
+            python research/current/market_snapshots/scripts/validate_market_snapshot_v0_1.py
           echo "::endgroup::"
 
           echo "::group::validate_historical_research_intake (infrastructure)"
-          python research/scripts/validate_historical_research_intake.py --check
+          python research/scripts/gate.py --id validate_historical_intake -- \
+            python research/scripts/validate_historical_research_intake.py --check
           echo "::endgroup::"
 
           # ★ 这条最关键：C0–C10 覆盖「DB↔export 同步」「产品引用最新 SA」
           #   「快照回指」「themeColors↔根主题」「lifecycle 覆盖」等**跨层一致性**。
-          echo "::group::refresh_downstream --check (C0–C10)"
-          python research/scripts/refresh_downstream.py --check
+          echo "::group::refresh_downstream --check (C0–C11)"
+          python research/scripts/gate.py --id refresh_downstream -- \
+            python research/scripts/refresh_downstream.py --check
           echo "::endgroup::"
 
           # ★ v0.83：周更派生链「声明 vs 实际」对账。把依赖与重算顺序写进注册表，
           #   逐项核对上游 sha256，专治「账本重算后摘要指纹未同步」这类 CI 首跑变红
           #   （v0.81 的实际故障）。不读 1.3GB 大库；产物缺失时显式 SKIP 并打印范围。
           echo "::group::check_derived_chain_v0_1 --check"
-          python research/scripts/check_derived_chain_v0_1.py --check
+          python research/scripts/gate.py --id check_derived_chain -- \
+            python research/scripts/check_derived_chain_v0_1.py --check
           echo "::endgroup::"
 
           # ★ v0.83：真实使用验证协议的事前判定规则指纹锁定。
           #   CI 无 .tmp/real_use/（gitignore）→ 显式打印 NO_RECORDS，不下结论、不静默通过。
           echo "::group::check_real_use_protocol_v0_1 --check"
-          python research/scripts/check_real_use_protocol_v0_1.py --check
+          python research/scripts/gate.py --id check_real_use_protocol -- \
+            python research/scripts/check_real_use_protocol_v0_1.py --check
           echo "::endgroup::"
 
           # ★ v0.89：主题池「入池自动 / 退出人工」的治理不变量
@@ -273,7 +364,8 @@ jobs:
           #   RETIRED 必须带 approved_by/approved_at —— 机器不得自行关掉一个研究对象。
           #   ★ 只读：不联网、不写 current_candidates。
           echo "::group::admit_new_themes_v0_1 --check"
-          python research/scripts/admit_new_themes_v0_1.py --check
+          python research/scripts/gate.py --id admit_new_themes -- \
+            python research/scripts/admit_new_themes_v0_1.py --check
           echo "::endgroup::"
 
           # ★ v0.84：历史冻结重放的口径与 PIT 不变量。CI 无 1.3GB history_scan.db
@@ -289,13 +381,32 @@ jobs:
           #   ★ CI 绝不联网：采集脚本只跑 --check（页级指纹 / 覆盖守恒 / 三层映射
           #   双向校验 / 事后检索声明），重抓 --fetch 只在本地人工执行并升版。
           echo "::group::build_historical_info_events_v0_1 --check"
-          python research/scripts/build_historical_info_events_v0_1.py --check
+          python research/scripts/gate.py --id historical_info_events -- \
+            python research/scripts/build_historical_info_events_v0_1.py --check
           echo "::endgroup::"
           #   v0.3 直接复用 v0.2 模块常量与检验族，--check 逐项对账继承常量、
           #   v0.1+v0.2 六份基线指纹、C1 阈值 0.05 未被改动。
           echo "::group::build_historical_replay_v0_3 --check"
-          python research/scripts/build_historical_replay_v0_3.py --check
+          python research/scripts/gate.py --id historical_replay_v0_3 -- \
+            python research/scripts/build_historical_replay_v0_3.py --check
           echo "::endgroup::"
+
+      # ★★ A-2：门禁分级汇总。每个 gate 已把结果写入 .tmp/gates.jsonl；
+      #   这里只做只读汇总，**不改变**任何 gate 的判定（error 仍已让前面的 step 失败）。
+      #   目的：日志末尾直接看到「谁的问题」——环境缺失 / 上游未同步 / 内容错误。
+      - name: Gate severity summary
+        if: always()
+        run: |
+          set -euo pipefail
+          python research/scripts/gate.py --summarize .tmp/gates.jsonl || true
+
+      - name: Upload gate report (severity JSONL)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-report
+          path: .tmp/gates.jsonl
+          if-no-files-found: ignore
 
       # GITHUB_ACTIONS 由 GitHub 内置，vite.config.ts 据此取 base = /Cycle/
       - name: Build (base = /Cycle/)

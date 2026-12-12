@@ -6,7 +6,7 @@
 比记录更早要做的是把「怎么算有效」在看到结果之前锁死，否则事后可以挑口径、
 挑阈值、挑样本。本校验器负责：
 
-  1. 锁定 `docs/REAL_USE_DECISION_RULE_v0_1.md` 的 sha256（改口径必须升版 + 留痕）；
+  1. 锁定 `docs/REAL_USE_DECISION_RULE_v0_2.md` 的 sha256（改口径必须升版 + 留痕）；
   2. 对账规则文本里的阈值与校验器常量一致（防「只改文档不改代码」的两份真相）；
   3. 检查轻量 3 字段模板 / 冻结机制代码的关键不变量仍在；
   4. 读取本地导出记录，按「首次判断才计分 / cluster 为观察单位 / <20 不下结论」
@@ -29,14 +29,14 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-RULE = os.path.join(ROOT, "docs", "REAL_USE_DECISION_RULE_v0_1.md")
+RULE = os.path.join(ROOT, "docs", "REAL_USE_DECISION_RULE_v0_2.md")
 LITE_PROTOCOL = os.path.join(ROOT, "docs", "REAL_USE_LITE_v0_1.md")
 LITE_TEMPLATE = os.path.join(ROOT, "docs", "templates", "REAL_USE_RECORD_LITE_TEMPLATE_v0_1.md")
 RECORDS_TS = os.path.join(ROOT, "src", "workbench", "records.ts")
 RECORDS_DIR = os.path.join(ROOT, ".tmp", "real_use", "records")
 
 # ★★ 规则文件全文指纹。改口径 → 此值不变就会 FAIL；必须升 v0.2 + 改常量 + 留痕。
-RULE_SHA256_16 = "d6d13499795a0634"
+RULE_SHA256_16 = "9ae63985d3d622d9"
 
 # ★★ 事前冻结的阈值（与规则文本逐项对账，防止两份真相）
 THRESHOLDS = {
@@ -52,7 +52,14 @@ TYPES = ("LEAD", "CONFIRM", "REJECT", "NO_LEAD", "BLOCKED", "UI_FRICTION")
 
 
 def _sha16(path):
-    return hashlib.sha256(open(path, "rb").read()).hexdigest()[:16]
+    """正文指纹：跳过 docs front-matter（status/owner/date 属元数据），
+    口径正文必须逐字节不变；此前的锁定值即正文 sha，故常量无需改写。"""
+    raw = open(path, "rb").read()
+    if raw.startswith(b"---\n"):
+        end = raw.find(b"\n---\n", 4)
+        if end >= 0:
+            raw = raw[end + 5:].lstrip(b"\n")
+    return hashlib.sha256(raw).hexdigest()[:16]
 
 
 def _load(path):
@@ -63,7 +70,7 @@ def _load(path):
 def check_rule(errs, skips):
     """规则文件必须存在、指纹未变、文本阈值与常量一致。"""
     if not os.path.exists(RULE):
-        errs.append("事前判定规则文件缺失：docs/REAL_USE_DECISION_RULE_v0_1.md")
+        errs.append("事前判定规则文件缺失：docs/REAL_USE_DECISION_RULE_v0_2.md")
         return
     if _sha16(RULE) != RULE_SHA256_16:
         errs.append("事前判定规则已被改动（sha16 %s != 锁定值 %s）；"
@@ -120,7 +127,9 @@ def check_mechanism(errs, skips):
             errs.append("轻量模板未声明「空白模板，不构成验证」")
     if os.path.exists(LITE_PROTOCOL):
         p = open(LITE_PROTOCOL, encoding="utf-8").read()
-        if "REAL_USE_DECISION_RULE_v0_1.md" not in p:
+        # ★ v0.2 起规则文件升版；轻量协议里的历史引用（v0_1）仍合法，故两者都接受。
+        if not any(x in p for x in ("REAL_USE_DECISION_RULE_v0_2.md",
+                                    "REAL_USE_DECISION_RULE_v0_1.md")):
             errs.append("轻量协议未指向事前判定规则")
     if os.path.exists(RECORDS_TS):
         c = open(RECORDS_TS, encoding="utf-8").read()

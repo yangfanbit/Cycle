@@ -36,7 +36,7 @@ from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))))))
-SA_ARTIFACT_REL = "research/research/reports/structural_analogy_explanations_v0_13.json"
+SA_ARTIFACT_REL = "research/research/reports/structural_analogy_explanations_v0_14.json"
 SA_ARTIFACT = os.path.join(ROOT, SA_ARTIFACT_REL)
 
 FROZEN_RULE_SET = "structural-analogy-ruleset-v0.3"

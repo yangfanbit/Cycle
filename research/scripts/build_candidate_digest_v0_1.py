@@ -42,46 +42,55 @@ STOCK_GAP_TEXT = {
     "HYPOTHESIS_NO_SECURITY_LINK":
         "专项假设未接入个股列表 → 不列个股",
 }
-# ★★ 当前研究主题的**可核验**标的映射（v0.65 新增）。
-#   每条 = (security_id, 名称, 出处字段)。构建时逐条校验：
-#     ① security_id 必须存在于 `securities` 注册表，且名称与注册表**完全一致**；
-#     ② 名称必须在指定出处文本里**逐字出现**（出处 = `core_narrative` 或某个 `evidence_id`）。
-#   校验不过 → 丢弃并写入 `dropped[]`（含原因），**绝不**静默输出。
+# ★★ 当前研究主题的**可核验**标的映射（v0_20）。
+#   唯一来源：既有 `theme_market_v0_1.json` 的**人工声明参照池**（reference_stocks）。
+#   同一来源也派生 `current_candidates.mapping_review_status`（见 refresh_theme_pool_v0_3.py），
+#   因此 digest 不再另建一份名单，也不读历史 campaign 的 `securities` 表。
+#
+#   构建时逐条校验（任一不过 → 丢弃并写入 `dropped[]`，绝不静默输出）：
+#     ① 只取 reference_stocks 中 `verified == true` 的条目；
+#     ② 名称必须在既有 `evidence[].claim` / `core_narrative` / `stage_review.basis`
+#        正文中**逐字出现**；简称映射按参照池 basis 里登记的「正文「X」」解析，
+#        单独标 `ENTITY_MAPPED`（不当作逐字点名）；
+#     ③ 每条附 evidence_id（或字段名）+ 原文片段 + mapping_type + confidence。
+#
 #   ★ 只收「研究正文点名的公司」，**不是**历史代表股、不是推荐、不参与排序。
-#   ★ 不用子串匹配自动抽取：实测会把「智元机器人」误判为新松机器人（300024）、
-#     把「东方财富网」当成分股 —— 名字比对没有证明力。
-RELATED_SECURITIES_BY_CANDIDATE = {
-    "CC-2026-OPTICAL-LINK": [
-        ("EOPTOLINK", "新易盛", "core_narrative"),
-        ("INNOLIGHT", "中际旭创", "core_narrative"),
-        ("TFC", "天孚通信", "core_narrative"),
-        ("ACCELINK", "光迅科技", "core_narrative"),
-    ],
-    "CC-2026-AUTO-SMARTDRIVE": [
-        ("BIDI", "比亚迪", "E-AUTO-03"),
-    ],
+#   ★ 不自动抽取同段并列的其他公司：参照池是人工登记边界，避免把一段并列名单扩成标的清单。
+THEME_MARKET = os.path.join(CURRENT, "theme_market_v0_1.json")
+
+MAPPING_TYPE_RULE = {
+    "EXPLICIT_IN_NARRATIVE": "直接点名公司：名称在研究正文中逐字出现",
+    "EXPLICIT_IN_STAGE_REVIEW": "直接点名公司：名称在阶段复审正文中逐字出现",
+    "RESEARCHER_DECLARED_SUPPLY_CHAIN":
+        "产业链环节明确可对应：既有参照池人工声明 + 名称在证据正文中逐字出现",
+    "NARRATIVE_ENTITY_MAPPED": "正文以简称出现，实体对应到参照池名称（如「长安」→ 长安汽车）",
+}
+MAPPING_TYPE_LABEL = {
+    "EXPLICIT_IN_NARRATIVE": "直接点名公司",
+    "EXPLICIT_IN_STAGE_REVIEW": "直接点名公司",
+    "RESEARCHER_DECLARED_SUPPLY_CHAIN": "产业链环节明确可对应",
+    "NARRATIVE_ENTITY_MAPPED": "正文简称实体对应",
+}
+CONFIDENCE_GRADE_RULE = {
+    "HIGH": "出处 evidence_strength=STRONG，且名称逐字出现",
+    "MEDIUM": "出处 evidence_strength=MEDIUM，或名称只出现在 core_narrative / stage_review",
+    "LOW": "出处 evidence_strength=WEAK（含单日行情列举），或简称实体对应",
+}
+REASON_CODES = {
+    "POLICY_ONLY_NO_NAMED_COMPANY": "证据均为政策文件，正文只列设施 / 环节，未点名任何公司或证券",
+    "CROSS_INDUSTRY": "事件跨多个行业，单一题材无法对应到可核证券",
+    "NO_EVIDENCE": "没有可核证据条目",
+    "NAMED_NOT_IN_REFERENCE_POOL": "正文点名了公司，但均未进入既有 verified 参照池",
 }
 
 
-def load_securities():
-    """只读打开 canonical 研究库取证券注册表；库不存在时返回 {}（不崩、不静默通过）。"""
-    if not os.path.exists(SEC_DB):
+def load_theme_market():
+    """只读既有主题市场产物，取人工声明的 reference_stocks（不联网、不重算）。"""
+    if not os.path.exists(THEME_MARKET):
         return {}
-    con = sqlite3.connect("file:%s?mode=ro" % SEC_DB, uri=True)
-    try:
-        return {r[0]: {"name": r[1], "ticker": r[2]}
-                for r in con.execute("SELECT security_id, name, ticker FROM securities")}
-    finally:
-        con.close()
-
-
-def _field_text(x, field):
-    if field == "core_narrative":
-        return x.get("core_narrative") or ""
-    for e in (x.get("evidence") or []):
-        if e.get("evidence_id") == field:
-            return e.get("claim") or ""
-    return ""
+    with open(THEME_MARKET, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    return {t.get("candidate_id"): t for t in (doc.get("themes") or [])}
 
 
 def _quote(text, name, pad=14):
@@ -91,43 +100,136 @@ def _quote(text, name, pad=14):
     return text[max(0, i - pad): i + len(name) + pad]
 
 
-def related_securities_of(x, secs):
-    """当前研究主题 → 可核验的「当前相关标的」；无映射时给出**为什么**与下一步。"""
+def _alias_of(stock):
+    """参照池 basis 里「正文「X」」是人工登记的简称；没有则按全名逐字校验。"""
+    m = re.search(r"正文「([^」]+)」", stock.get("basis") or "")
+    return m.group(1) if m else (stock.get("name") or "")
+
+
+def _basis_code_of(stock):
+    """沿用 `theme_market` 既有枚举：EXPLICIT_IN_NARRATIVE / EXPLICIT_IN_STAGE_REVIEW /
+    RESEARCHER_DECLARED_SUPPLY_CHAIN / NARRATIVE_ENTITY_MAPPED。"""
+    return (stock.get("basis") or "").split("（")[0].strip()
+
+
+def _locate(x, needle):
+    """在既有正文里定位名称：先 evidence（按文件顺序），再 core_narrative，再 stage_review.basis。
+
+    同名在多条 evidence 出现时，优先非「反向证据」、再按证据强度、再按文件顺序。
+    返回 (evidence_id, field, quote, evidence_strength)；找不到返回四个 None。
+    """
+    rank = {"STRONG": 3, "MEDIUM": 2, "WEAK": 1}
+    hits = []
+    for i, e in enumerate(x.get("evidence") or []):
+        claim = e.get("claim") or ""
+        q = _quote(claim, needle)
+        if q:
+            hits.append((("反向证据" not in claim), rank.get(e.get("evidence_strength"), 0), -i,
+                         e.get("evidence_id"), q, e.get("evidence_strength")))
+    if hits:
+        _, _, _, ev_id, q, strength = max(hits, key=lambda h: h[:3])
+        return ev_id, "evidence", q, strength
+    q = _quote(x.get("core_narrative") or "", needle)
+    if q:
+        return None, "core_narrative", q, None
+    q = _quote((x.get("stage_review") or {}).get("basis") or "", needle)
+    if q:
+        return None, "stage_review", q, None
+    return None, None, None, None
+
+
+def _grade(mapping_type, field, strength):
+    """映射置信分级（不是概率；只反映出处强度与名称对应方式）。"""
+    if mapping_type == "NARRATIVE_ENTITY_MAPPED":
+        return "LOW"
+    if field == "evidence":
+        return {"STRONG": "HIGH", "MEDIUM": "MEDIUM", "WEAK": "LOW"}.get(strength, "MEDIUM")
+    return "MEDIUM"
+
+
+def _reason_code_of(x, theme):
+    """无映射时给出**可机读**的原因码；这是合法结论，不为好看而填。"""
+    ev = x.get("evidence") or []
+    types = {e.get("source_type") for e in ev if e.get("source_type")}
+    if not ev:
+        return "NO_EVIDENCE"
+    if types == {"POLICY"}:
+        return "POLICY_ONLY_NO_NAMED_COMPANY"
+    if (theme or {}).get("reference_stocks"):
+        return "NAMED_NOT_IN_REFERENCE_POOL"
+    if "POLICY" in types:
+        return "POLICY_ONLY_NO_NAMED_COMPANY"
+    return "NO_EVIDENCE"
+
+
+def related_securities_of(x, theme):
+    """当前研究主题 → 投射既有 verified 参照池；无映射时给出原因码与下一步。"""
     items, dropped = [], []
-    for sid, name, field in RELATED_SECURITIES_BY_CANDIDATE.get(x.get("candidate_id"), []):
-        reg = secs.get(sid)
-        text = _field_text(x, field)
-        if not reg:
-            dropped.append({"security_id": sid, "reason": "securities 注册表中无该 security_id"})
+    for s in ((theme or {}).get("reference_stocks") or []):
+        series_id, name = s.get("series_id") or "", s.get("name") or ""
+        if not s.get("verified"):
+            dropped.append({"name": name or series_id,
+                            "reason": "参照池条目未经既有行情库校验（verified=false）"})
             continue
-        if reg["name"] != name:
-            dropped.append({"security_id": sid,
-                            "reason": "注册表名称与映射不一致（%s ≠ %s）" % (reg["name"], name)})
+        if not series_id or not name:
+            dropped.append({"name": name or series_id,
+                            "reason": "参照池条目缺 series_id 或 name"})
             continue
-        q = _quote(text, name)
-        if q is None:
-            dropped.append({"security_id": sid, "reason": "出处文本中未逐字出现该名称（%s）" % field})
+        alias = _alias_of(s)
+        mapping_type = _basis_code_of(s)
+        if mapping_type not in MAPPING_TYPE_RULE:
+            dropped.append({"name": name,
+                            "reason": "参照池 basis 不在既有枚举内（%s）" % (s.get("basis"),)})
             continue
+        ev_id, field, quote, strength = _locate(x, alias)
+        if not quote:
+            dropped.append({"name": name,
+                            "reason": "既有 evidence / core_narrative / stage_review 正文未逐字出现「%s」"
+                                      % alias})
+            continue
+        ticker = series_id[2:] if series_id[:2] in ("sh", "sz") else series_id
         items.append({
-            "security_id": sid, "name": name, "ticker": reg["ticker"],
-            "basis": ("研究正文枚举点名" if field == "core_narrative" else "证据条目点名"),
-            "evidence_id": (None if field == "core_narrative" else field),
-            "quote": q,
+            "security_id": series_id,
+            "name": name,
+            "ticker": ticker,
+            "basis": ("研究正文枚举点名" if field == "core_narrative"
+                      else "阶段复审正文点名" if field == "stage_review"
+                      else "证据条目点名"),
+            "mapping_type": mapping_type,
+            "mapping_type_label": MAPPING_TYPE_LABEL[mapping_type],
+            "evidence_id": ev_id,
+            "quote": quote,
+            "confidence": {
+                "grade": _grade(mapping_type, field, strength),
+                "basis": "参照池 verified=true；出处=%s%s" % (
+                    field, ("（%s，%s）" % (ev_id, strength)) if ev_id else ""),
+                "is_probability": False,
+            },
+            "review_status": "PROVISIONAL",
         })
     out = {
         "status": "MAPPED" if items else "NOT_MAPPED",
         "label": "当前相关标的",
-        "nature": "研究正文点名的公司；**不是**历史代表股，不是推荐，也不参与排序",
-        "basis_rule": ("仅收录能在 securities 注册表按名称精确对应、且名称在研究正文中逐字出现的公司；"
-                       "每条附出处字段与原文片段"),
+        "nature": "研究正文点名的公司；**不是**历史代表股，也不是选股清单，不参与排序",
+        "basis_rule": ("只投射既有 theme_market_v0_1.reference_stocks（人工声明并 verified 的参照池）；"
+                       "每条必须在既有 evidence / core_narrative / stage_review 正文中逐字出现"
+                       "（简称映射按参照池登记的「正文「X」」解析，标 NARRATIVE_ENTITY_MAPPED）；"
+                       "附 evidence_id + 原文片段 + mapping_type + confidence。"
+                       "未进参照池的公司不自动纳入；不选股、不打分、不排序。"),
         "as_of": iso(x.get("snapshot_date")),
+        "mapping_type_rule": MAPPING_TYPE_RULE,
+        "confidence_grade_rule": CONFIDENCE_GRADE_RULE,
+        "review_status": "PROVISIONAL",
+        "review_note": ("本轮投射/复核的映射均为 PROVISIONAL：出处与原文可核，"
+                        "但未由 ThreeC Agent 审查；不改阶段、不打分、不排序。"),
         "items": items,
     }
     if not items:
-        out["reason"] = ("本主题研究正文未出现可与 securities 注册表精确对应的公司名 "
-                         "→ 尚未建立标的映射")
-        out["what_is_needed"] = ("需把正文点名的公司解析为证券代码并登记到 securities 注册表，"
-                                 "再逐条标注出处；未解析前不列个股")
+        code = _reason_code_of(x, theme)
+        out["reason_code"] = code
+        out["reason"] = "%s → 尚未建立标的映射" % REASON_CODES[code]
+        out["what_is_needed"] = ("若后续研究正文给出具名公司 / 证券，需由人工登记到 "
+                                 "theme_market REFERENCE_STOCKS 并附出处；不以行业常识代填")
     if dropped:
         out["dropped"] = dropped
     return out
@@ -141,6 +243,198 @@ def _has_stocks(card):
     if card.get("kind") == "CURRENT_OBJECT":
         return (card.get("related_securities") or {}).get("status") == "MAPPED"
     return bool(card.get("representative_stocks"))
+
+
+# ================================================================ 一句话结论（v0_19）
+#
+# ★★ 目的：首页要回答「这张卡说明了什么」，而不是让使用者自己从十几个字段里拼。
+# `verdict` 是**本卡已登记事实的一句话复述**，不是新增研究判断：
+#   · 只能读本卡已有字段（见 `VERDICT_BASIS_*`）；
+#   · 不引入新数字、不引入概率 / 评分 / 排序含义；
+#   · 证据不足时必须写「证据不足，暂不判断」；
+#   · 不得出现买卖措辞。
+# 生成方式与来源逐卡写在 `basis`（字段路径，可被 `--check` 逐条解析验证）。
+VERDICT_RULE_VERSION = "candidate_verdict_v0_1"
+
+# 禁止出现在 verdict 文本里的词（判据见 `_verdict_forbidden`）
+VERDICT_FORBIDDEN = (
+    "命中率", "胜率", "概率", "评分", "打分", "排名", "推荐", "买入", "卖出",
+    "加仓", "减仓", "目标价", "超额收益", "预测", "大概率", "有望", "必涨",
+)
+
+STAGE_LABEL = {
+    "THEME_FORMING": "主题形成中", "BROAD_CONFIRMATION": "广泛确认",
+    "EXPANSION": "扩散中", "COOLING": "降温", "DORMANT": "沉寂",
+}
+ATTENTION_UNKNOWN = "阶段未标注"
+
+_CURRENT_BASIS = [
+    "evidence[].evidence_strength",
+    "evidence[].source_url",
+    "related_securities.status",
+    "sa_status.status",
+    "tracking.criteria_result",
+    "tracking.core_unknown_fields",
+    "watchboard.attention_state",
+    "dates.evidence_as_of",
+    "dates.stage_reviewed_at",
+    "dates.tracking_as_of",
+]
+_SEASONAL_BASIS = [
+    "history.n_years",
+    "history.oos_status",
+    "history.pit_eligible_years",
+    "history.tier",
+]
+_HYPOTHESIS_BASIS = ["time_position", "history", "discovery.as_of"]
+
+
+def _evidence_stats(card):
+    """证据条数 / 强证据条数 / 有链接条数（只数本卡已登记的 evidence 行）。"""
+    ev = card.get("evidence") or []
+    strong = sum(1 for e in ev if (e.get("evidence_strength") or "") == "STRONG")
+    urls = sum(1 for e in ev if (e.get("source_url") or "").strip())
+    return len(ev), strong, urls
+
+
+def _critical_triggered(card):
+    """C1 / C2 / C3 的**已触发**与**未判定**清单（原样读 research 侧 criteria_result）。"""
+    crit = ((card.get("tracking") or {}).get("criteria_result") or {})
+    triggered, undecided = [], []
+    for key, val in crit.items():
+        code = key.split("_")[0]
+        if val is True:
+            triggered.append(code)
+        elif val is None:
+            undecided.append(code)
+    return sorted(triggered), sorted(undecided)
+
+
+def verdict_of_current(card):
+    """当前研究对象：阶段 + 证据量 + 映射 / SA + 退出判据 + 日期缺口。"""
+    n, strong, urls = _evidence_stats(card)
+    d = card.get("dates") or {}
+    rel = (card.get("related_securities") or {}).get("status")
+    sa = (card.get("sa_status") or {}).get("status")
+    stage = STAGE_LABEL.get((card.get("watchboard") or {}).get("attention_state") or "", ATTENTION_UNKNOWN)
+    state = (card.get("tracking") or {}).get("state")
+    triggered, undecided = _critical_triggered(card)
+    core_unknown = (card.get("tracking") or {}).get("core_unknown_fields") or []
+
+    gaps = []
+    if rel != "MAPPED":
+        gaps.append("无标的映射")
+    if sa != "RECORDED":
+        gaps.append("SA 不适用" if sa == "NOT_APPLICABLE" else "无 SA 记录")
+    if not d.get("tracking_as_of"):
+        gaps.append("无行情跟踪日")
+    if isinstance(core_unknown, list) and core_unknown:
+        gaps.append("核心字段未定（%s）" % " / ".join(str(x) for x in core_unknown))
+
+    if n <= 1 or strong == 0:
+        text = ("证据不足，暂不判断：仅 %d 条证据（强证据 %d 条、有链接 %d 条）%s。"
+                % (n, strong, urls, ("；缺口：" + "、".join(gaps)) if gaps else ""))
+        return {"text": text, "judgement": "INSUFFICIENT", "basis": _CURRENT_BASIS}
+
+    parts = ["阶段「%s」" % stage,
+             "%d 条证据（强 %d · 有链接 %d）" % (n, strong, urls),
+             "标的映射%s" % ("已建立" if rel == "MAPPED" else "未建立"),
+             "SA %s" % ("已记录" if sa == "RECORDED" else
+                        "不适用" if sa == "NOT_APPLICABLE" else "未记录")]
+    if triggered or undecided:
+        parts.append("退出判据 %d/3 已触发%s%s" % (
+            len(triggered),
+            ("（%s）" % " / ".join(triggered)) if triggered else "",
+            ("，%s 未判定" % " / ".join(undecided)) if undecided else ""))
+    tail = ("；本卡仍在本轮跟踪，缺口：%s。" % "、".join(gaps)) if gaps else \
+        ("；本卡仍在本轮跟踪，三日期齐全。" if state == "ACTIVE" else "；本卡已退出跟踪。")
+    if state != "ACTIVE":
+        tail = ("；本卡已退出跟踪，缺口：%s。" % "、".join(gaps)) if gaps else "；本卡已退出跟踪。"
+    return {"text": "，".join(parts) + tail, "judgement": "DESCRIPTIVE", "basis": _CURRENT_BASIS}
+
+
+def verdict_of_seasonal(card):
+    """季节窗口：只复述历史样本年数 / 样本外可报告 / 时点可发现年数。"""
+    h = card.get("history") or {}
+    n_years = h.get("n_years") or 0
+    oos = h.get("oos_status")
+    pit = h.get("pit_eligible_years") or 0
+    tier = h.get("tier")
+    if not n_years or n_years < 3:
+        text = ("证据不足，暂不判断：历史仅 %d 个可比年份%s。"
+                % (n_years, "、样本外未报告" if oos != "REPORTED" else ""))
+        judgement = "INSUFFICIENT"
+    else:
+        text = ("历史 %d 个可比年份（%s），样本外%s，时点可发现 %d 年；"
+                "本卡只说明该月窗口是否反复出现，不含方向结论。"
+                % (n_years, tier or "未分档",
+                   "已报告" if oos == "REPORTED" else "未报告", pit))
+        judgement = "DESCRIPTIVE"
+    return {"text": text, "judgement": judgement, "basis": _SEASONAL_BASIS}
+
+
+def verdict_of_hypothesis(card):
+    """专项假设：人工预设，只说明当前是否进入观察窗口。"""
+    pos = card.get("time_position")
+    if pos == "PRE_OBSERVATION":
+        text = "人工预设假设，当前处于观察前窗口；本卡只有预设与统计口径，尚未产生观察结果。"
+        judgement = "DESCRIPTIVE"
+    elif pos in ("INSUFFICIENT", None):
+        text = "证据不足，暂不判断：该假设尚未进入可观察窗口。"
+        judgement = "INSUFFICIENT"
+    else:
+        text = "人工预设假设，当前状态「%s」；本卡只登记假设与观察窗口，不是通用主题挖掘结果。" % pos
+        judgement = "DESCRIPTIVE"
+    return {"text": text, "judgement": judgement, "basis": _HYPOTHESIS_BASIS}
+
+
+def verdict_of(card):
+    kind = card.get("kind")
+    if kind == "CURRENT_OBJECT":
+        return verdict_of_current(card)
+    if kind == "SPECIAL_HYPOTHESIS":
+        return verdict_of_hypothesis(card)
+    return verdict_of_seasonal(card)
+
+
+def _resolve(card, path):
+    """解析 `a.b.c` / `evidence[]` 形式的字段路径；返回 (found, value)。"""
+    cur = card
+    for seg in path.split("."):
+        is_list = seg.endswith("[]")
+        key = seg[:-2] if is_list else seg
+        if not isinstance(cur, dict) or key not in cur:
+            return False, None
+        cur = cur[key]
+        if is_list:
+            if not isinstance(cur, list):
+                return False, None
+            return True, cur     # 列表只校验「字段存在且是数组」
+    return True, cur
+
+
+def verdict_problems(card):
+    """`--check` 用：verdict 必须在、可追溯、不含被禁措辞。"""
+    errs = []
+    v = card.get("verdict")
+    if not isinstance(v, dict) or not (v.get("text") or "").strip():
+        return ["%s 缺 verdict.text" % card["id"]]
+    text = v["text"]
+    for word in VERDICT_FORBIDDEN:
+        if word in text:
+            errs.append("%s verdict 含被禁措辞「%s」" % (card["id"], word))
+    if len(text) > 140:
+        errs.append("%s verdict 超过一句话长度（%d 字）" % (card["id"], len(text)))
+    basis = v.get("basis") or []
+    if not basis:
+        errs.append("%s verdict 缺 basis（无法追溯）" % card["id"])
+    for path in basis:
+        ok, _ = _resolve(card, path)
+        if not ok:
+            errs.append("%s verdict.basis 指向不存在字段：%s" % (card["id"], path))
+    if v.get("judgement") not in ("DESCRIPTIVE", "INSUFFICIENT"):
+        errs.append("%s verdict.judgement 非法（%s）" % (card["id"], v.get("judgement")))
+    return errs
 
 
 def discovery_of(kind, src, method_version, as_of, coverage, tracking, horizons=None):
@@ -289,19 +583,42 @@ def main(argv):
         })
 
     # ③ 当前研究对象
-    secs = load_securities()
+    theme_market = load_theme_market()
     for x in (cand or {}).get("candidates", []):
         refs = x.get("reference_cases") or []
         drivers = x.get("drivers") or []
         scheduled = [d for d in drivers if d.get("category") in ("POLICY", "INDUSTRY", "STANDARD", "EVENT")]
         g = "G2" if refs else "G3"
-        rel = related_securities_of(x, secs)
+        rel = related_securities_of(x, theme_market.get(x.get("candidate_id")))
+        # ★ 对象级日期分列：内容/阶段复审日 与 行情跟踪日 不得由数据集日期顶替。
+        #   `tracking_as_of` 显式为 null 时保持 null（无映射 ≠ 行情日期为零/最新）。
+        content_as_of = iso(x.get("content_as_of") or x.get("snapshot_date")
+                            or (cand or {}).get("snapshot_date"))
+        stage_reviewed_at = iso((x.get("stage_review") or {}).get("reviewed_at"))
+        if "tracking_as_of" in x:
+            tracking_as_of = iso(x.get("tracking_as_of"))
+        else:
+            tracking_as_of = iso(
+                ((x.get("tracking_review") or {}).get("evidence") or {}).get("as_of")
+                or (cand or {}).get("tracking_snapshot_date"))
+        ev_rows = [{
+            "evidence_id": e.get("evidence_id"),
+            "source_date": iso(e.get("source_date") or e.get("event_date")),
+            "source_type": e.get("source_type"),
+            "evidence_strength": e.get("evidence_strength"),
+            "direction": e.get("direction"),
+            "source_title": e.get("source_title"),
+            "source_url": e.get("source_url"),
+        } for e in (x.get("evidence") or [])]
+        ev_dates = sorted(r["source_date"] for r in ev_rows if r.get("source_date"))
         cards.append({
             "id": x["candidate_id"], "source": ["current_candidates"], "kind": "CURRENT_OBJECT",
             "title": x.get("display_name"), "subtitle": x.get("theme_type") or "",
             "why_now": x.get("core_narrative") or "",   # ★ 保留全文（首页用 CSS line-clamp 控制行数）
             "time_position": x.get("attention_state") or "UNKNOWN", "group": g,
             "history": {"reference_cases": refs},
+            # ★ 证据标题与可点 URL：产品辅助区不必再回读 current_candidates 才能显示来源
+            "evidence": ev_rows,
             # ★★ v0.65：当前研究主题的「当前相关标的」（可核验、带出处）+ 缺股原因
             "related_securities": rel,
             "stock_gap_reason": (None if rel["status"] == "MAPPED" else "NO_SECURITY_MAPPING"),
@@ -330,8 +647,31 @@ def main(argv):
                 "source_summary": x.get("source_summary"),
                 "reference_cases": x.get("reference_cases"),
             },
-            "dates": {"research_as_of": iso(x.get("snapshot_date") or (cand or {}).get("generated_at")),
-                      "price_as_of": None},
+            # ★★ v0_19：把**已落库**的 SA 适用性与跟踪判据原样暴露给产品层，
+            #   让「可信度」可以列出缺口（无映射 / 无 SA / 核心字段未定），
+            #   也让 `verdict` 的每一句都有可追溯字段。**不新增判定、不改阈值。**
+            "sa_status": (x.get("sa_applicability") or None),
+            "tracking": {
+                "state": x.get("tracking_state"),
+                "tier": x.get("tracking_tier"),
+                "tier_status": x.get("tracking_tier_status"),
+                "criteria_result": ((x.get("tracking_review") or {}).get("criteria_result") or None),
+                "criteria_version": (x.get("tracking_review") or {}).get("criteria_version"),
+                "review_verdict": (x.get("tracking_review") or {}).get("verdict"),
+                "reviewed_at": iso((x.get("tracking_review") or {}).get("reviewed_at")),
+                "core_unknown_fields": (
+                    (((x.get("tier_basis") or {}).get("criteria") or {})
+                     .get("CORE_no_core_field_unknown") or {}).get("value") or []),
+                "tier_basis_rule_version": (x.get("tier_basis") or {}).get("rule_version"),
+            },
+            "dates": {
+                "evidence_as_of": (ev_dates[-1] if ev_dates else None),
+                "content_as_of": content_as_of,
+                "stage_reviewed_at": stage_reviewed_at,
+                "tracking_as_of": tracking_as_of,
+                "research_as_of": content_as_of,
+                "price_as_of": None,
+            },
             "evidence_ref": {"artifact": "current_candidates.json", "candidate_id": x["candidate_id"]},
         })
 
@@ -346,6 +686,8 @@ def main(argv):
             n = None   # ★ 研究记录日晚于行情基准 → 不作为「陈旧天数」，也不显示负数
         c["dates"]["research_days_old"] = n
         c["dates"]["research_stale"] = bool(n is not None and n > 7)
+        # ★★ v0_19：每张卡的一句话结论（只复述本卡已登记事实，见 verdict_of_*）
+        c["verdict"] = verdict_of(c)
     order = {"G1": 0, "G2": 1, "G3": 2, "G4": 3}
 
     def rank_key(c):
@@ -416,7 +758,9 @@ def main(argv):
                  "**结算结果不在本产物**，见候选账本 `candidate_ledger_v0_2.json`。"),
     }
     doc = {
-        "artifact": "candidate_digest", "artifact_version": "0.1",
+        "artifact": "candidate_digest",
+        # ★ v0_20：related_securities 改投射既有 theme_market verified 参照池（v0_19 及更早读 securities 表）
+        "artifact_version": "0.20",
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "as_of": iso(pd["as_of"]),
         "group_rule": {
@@ -445,9 +789,18 @@ def main(argv):
             "market_strip_note": "市场状态条行情截至 %s；最新已签发快照 %s" % (
                 iso(pd["as_of"]), (canonical[-1] or {}).get("snapshot_date") if canonical else "—"),
         },
+        # ★ 对象级日期口径：数据集级 snapshot_date 不得替代任一对象的内容/跟踪日期
+        "date_semantics": {
+            "evidence_as_of": "该对象 evidence 中最新 source_date/event_date；不代表阶段复审日",
+            "content_as_of": "该对象内容与阶段复审的截至日（对象级）",
+            "stage_reviewed_at": "stage_review.reviewed_at",
+            "tracking_as_of": "行情跟踪日（tracking_review.evidence.as_of；无行情映射时为 null）",
+            "dataset_snapshot_date": "数据集级日期；不得替代任一对象的 content_as_of / tracking_as_of",
+            "research_as_of": "= content_as_of；research_stale 由行情基准日与该日期比较",
+        },
         "sources": [
             {"id": "current_candidates", "file": "current_candidates.json", "count": len((cand or {}).get("candidates", [])),
-             "date": (cand or {}).get("generated_at", "")[:10]},
+             "date": iso((cand or {}).get("snapshot_date") or (cand or {}).get("generated_at"))},
             {"id": "forward_observation", "file": fwd_file,
              "count": len((fwd or {}).get("candidates", [])), "date": (fwd or {}).get("as_of")},
             {"id": "pattern_discovery", "file": pd_file, "count": len(pd["current_windows"]), "date": pd["as_of"]},
@@ -455,6 +808,28 @@ def main(argv):
              "date": (snaps[-1] or {}).get("snapshot_date") if snaps else None},
         ],
         "cards": cards,
+        # ★★ v0_19：一句话结论的**生成规则**（产品只渲染，不重算）
+        "verdict_rule": {
+            "rule_version": VERDICT_RULE_VERSION,
+            "generated_by": "research/scripts/build_candidate_digest_v0_1.py",
+            "what": "每张卡的一句话 `verdict.text`：只复述本卡已登记事实",
+            "allowed_inputs": [
+                "evidence 条数 / evidence_strength 计数 / source_url 有无",
+                "dates.evidence_as_of · dates.stage_reviewed_at · dates.tracking_as_of",
+                "related_securities.status（标的映射）",
+                "sa_status.status（RECORDED / NOT_APPLICABLE）",
+                "tracking.criteria_result（C1 / C2 / C3）· tracking.core_unknown_fields",
+                "history.n_years / oos_status / pit_eligible_years / tier",
+            ],
+            "forbidden": [
+                "新增数字（只能复述本卡已有计数）",
+                "概率 / 胜率 / 评分 / 排序含义",
+                "买卖措辞",
+            ],
+            "insufficient_phrasing": "证据不足，暂不判断",
+            "traceability": "每张卡 verdict.basis 列出所用字段路径，--check 逐条解析验证",
+            "not_a": ["预测", "概率", "推荐", "排序依据"],
+        },
         # ★★ v0.65：三个入口各自成段（取代原 `featured` 单一 6 条混合精选）
         "sections": sections,
         # ★ 全量规模：避免「只有 6 条精选」被读成「系统只发现了 6 条」
@@ -466,6 +841,9 @@ def main(argv):
             "卡片按 `stock_gap_reason` 分别说明，不统一写成「没有成分」。",
             "★ 当前相关标的是**研究正文点名的公司**（附出处），不是历史代表股，也不参与排序。",
             "★ 外部线索的内部同月结构支持 ≠ 外部报告已验证。",
+            "★ v0_19 `verdict` 是一句话**事实复述**，不是新增研究判断："
+            "它只读本卡已登记的证据 / 日期 / 映射 / SA / 退出判据字段，"
+            "不含概率、评分、排序含义与买卖措辞；证据不足时明确写「证据不足，暂不判断」。",
         ],
     }
 
@@ -477,6 +855,9 @@ def main(argv):
             return 1
         d = json.load(open(os.path.join(CURRENT, files[-1]), encoding="utf-8"))
         errs = []
+        # ★★ v0_19：每张卡必须有可追溯的一句话结论（缺 = 「首屏没有结论」）
+        for c in d["cards"]:
+            errs.extend(verdict_problems(c))
         for c in d["cards"]:
             if c["group"] not in ("G1", "G2", "G3", "G4"):
                 errs.append("%s 分组非法" % c["id"])
@@ -503,9 +884,20 @@ def main(argv):
                 rel = c.get("related_securities") or {}
                 if rel.get("status") == "MAPPED" and not (rel.get("items") or []):
                     errs.append("%s 标的映射标 MAPPED 但 items 为空" % c["id"])
+                if rel.get("status") == "NOT_MAPPED" and rel.get("reason_code") not in REASON_CODES:
+                    errs.append("%s NOT_MAPPED 缺合法 reason_code（%s）" % (c["id"], rel.get("reason_code")))
+                if rel.get("review_status") != "PROVISIONAL":
+                    errs.append("%s 标的映射未标 PROVISIONAL" % c["id"])
                 for it in (rel.get("items") or []):
                     if not it.get("ticker") or not it.get("quote"):
                         errs.append("%s 标的 %s 缺 ticker 或原文出处" % (c["id"], it.get("name")))
+                    if it.get("mapping_type") not in MAPPING_TYPE_RULE:
+                        errs.append("%s 标的 %s mapping_type 非法（%s）"
+                                    % (c["id"], it.get("name"), it.get("mapping_type")))
+                    if (it.get("confidence") or {}).get("grade") not in CONFIDENCE_GRADE_RULE:
+                        errs.append("%s 标的 %s 缺合法置信分级" % (c["id"], it.get("name")))
+                    if it.get("review_status") != "PROVISIONAL":
+                        errs.append("%s 标的 %s 未标 PROVISIONAL" % (c["id"], it.get("name")))
         # ★ 三个入口必须覆盖全部同类对象（当前主题不得被精选挤出）
         sec = d.get("sections") or {}
         for key, kind in (("current_objects", "CURRENT_OBJECT"),

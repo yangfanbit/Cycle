@@ -38,6 +38,8 @@ OUT = os.path.join(REPO, "research", "current", "theme_market_v0_1.json")
 HORIZONS = (5, 10, 20)
 STALE_DAYS = 7
 DIVERGENCE_PP = -10.0
+# ★ v0.90（THEME_POOL_LIFECYCLE_v0_3 §3）：阶段复审 SLA —— 超期只提示，不改状态。
+REVIEW_SLA_DAYS = 60
 
 PHASE_LABEL = {
     "THEME_FORMING": "主题形成中", "BROAD_CONFIRMATION": "广泛确认",
@@ -219,10 +221,13 @@ def build():
         for c in cand["candidates"]:
             cid = c["candidate_id"]
             declared = c.get("attention_state") or "UNKNOWN"
+            tr = c.get("tracking_review") or {}
             sr = c.get("stage_review") or {}
-            reviewed = c.get("snapshot_date") or sr.get("reviewed_at") or c.get("last_updated")
+            # ★ v0.90：SLA 的基准是「阶段复审日」本身，不能被数据集/快照日顶替。
+            reviewed = sr.get("reviewed_at") or c.get("snapshot_date") or c.get("last_updated")
             days_old = (date.fromisoformat(as_of[:4] + "-" + as_of[4:6] + "-" + as_of[6:])
                         - date.fromisoformat(reviewed)).days if reviewed else None
+            review_overdue = days_old is not None and days_old > REVIEW_SLA_DAYS
             stocks = []
             for sid, name, basis in REFERENCE_STOCKS.get(cid, []):
                 actual = name_by_id.get(sid)
@@ -254,6 +259,11 @@ def build():
             if days_old is not None and days_old > STALE_DAYS:
                 signals.append({"id": "REVIEW_STALE", "detail": "阶段判定距今 %d 天（> %d）→ 待人工重评"
                                 % (days_old, STALE_DAYS)})
+            if review_overdue:
+                signals.append({"id": "REVIEW_OVERDUE",
+                                "detail": "阶段复审距今 %d 天（> %d 天 SLA）→ 仅提示，"
+                                          "不改 attention_state / tracking_state"
+                                          % (days_old, REVIEW_SLA_DAYS)})
             ex20 = basket["20"]["equal_weight_excess_pp"]
             if declared in EXPANSIVE and ex20 is not None and ex20 < DIVERGENCE_PP:
                 signals.append({"id": "DIVERGENCE_INDUSTRY_VS_MARKET",
@@ -265,6 +275,9 @@ def build():
                     "declared": declared, "label": PHASE_LABEL.get(declared, declared),
                     "source": "研究侧人工声明（ai-offline），不是行情推导",
                     "reviewed_at": reviewed, "research_days_old": days_old,
+                    # ★ v0.90：阶段复审 SLA（只提示；review_overdue 不改任何状态）
+                    "review_sla_days": REVIEW_SLA_DAYS,
+                    "review_overdue": review_overdue,
                     "review_status": sr.get("status"), "review_round": sr.get("review_round"),
                     "basis": sr.get("basis"),
                     "phase_evidence": c.get("phase_evidence"),
@@ -287,10 +300,16 @@ def build():
                 },
                 "tracking": {
                     "state": c.get("tracking_state") or "ACTIVE",
-                    "reviewed_at": (c.get("tracking_review") or {}).get("reviewed_at"),
-                    "verdict": (c.get("tracking_review") or {}).get("verdict"),
-                    "basis": (c.get("tracking_review") or {}).get("basis"),
-                    "criteria_version": (c.get("tracking_review") or {}).get("criteria_version"),
+                    # ★ v0.90：双档（v0.3 §1）—— 只有 CORE 进主结论；RETIRED 不参与分档
+                    "tier": c.get("tracking_tier"),
+                    "main_conclusion_eligible": bool(c.get("main_conclusion_eligible")),
+                    "reviewed_at": tr.get("reviewed_at"),
+                    "verdict": tr.get("verdict"),
+                    # ★ v0.90：与 current_candidates / change_log 逐字段同源（v0.3 §4）
+                    "as_of": tr.get("as_of"),
+                    "criteria_result": tr.get("criteria_result"),
+                    "basis": tr.get("basis"),
+                    "criteria_version": tr.get("criteria_version"),
                     "note": "研究跟踪状态；RETIRED ≠ 产业机制结束 ≠ 看空",
                 },
                 "reference_stocks": stocks,
@@ -315,8 +334,14 @@ def build():
                                           for s in t["signals"])),
             "with_stale_review": sum(1 for t in themes
                                      if any(s["id"] == "REVIEW_STALE" for s in t["signals"])),
+            # ★ v0.90：阶段复审超 SLA（只提示）
+            "with_review_overdue": sum(1 for t in themes
+                                       if any(s["id"] == "REVIEW_OVERDUE" for s in t["signals"])),
             "active": sum(1 for t in themes if t["tracking"]["state"] == "ACTIVE"),
             "retired": sum(1 for t in themes if t["tracking"]["state"] == "RETIRED"),
+            # ★ v0.90：双档计数（v0.3 §1）
+            "core": sum(1 for t in themes if t["tracking"].get("tier") == "CORE"),
+            "observe": sum(1 for t in themes if t["tracking"].get("tier") == "OBSERVE"),
             # ★ v0.89：无行情映射的主题数（入池与映射解耦后的显式口径）
             "unmapped": sum(1 for t in themes
                             if (t["market_layer"] or {}).get("status") == "NO_MAPPED_SERIES"),
@@ -340,6 +365,8 @@ def check():
         print("FAIL 产物不存在：%s" % OUT)
         return 1
     cur, want = json.load(open(OUT, encoding="utf-8")), build()
+    cand = json.load(open(CANDIDATES, encoding="utf-8"))
+    by_id = {c.get("candidate_id"): c for c in cand.get("candidates") or []}
     def norm(o):
         o = dict(o); o.pop("generated_at", None)
         return json.dumps(o, ensure_ascii=False, sort_keys=True)
@@ -349,6 +376,25 @@ def check():
         errs.append("有标的未通过库内校验")
     for t in cur["themes"]:
         ml = t["market_layer"] or {}
+        # ★ v0.90：tracking 是 current_candidates.tracking_review 的只读投影，三字段必须同源
+        c = by_id.get(t["candidate_id"]) or {}
+        ctr = c.get("tracking_review") or {}
+        kt = t.get("tracking") or {}
+        for k in ("criteria_result", "verdict", "as_of"):
+            if kt.get(k) != ctr.get(k):
+                errs.append("%s tracking.%s 与 current_candidates.tracking_review 不一致"
+                            % (t["candidate_id"], k))
+        if t["industry_phase"].get("review_sla_days") != REVIEW_SLA_DAYS:
+            errs.append("%s industry_phase 缺 SLA=%d" % (t["candidate_id"], REVIEW_SLA_DAYS))
+        if kt.get("tier") not in (None, "OBSERVE", "CORE"):
+            errs.append("%s tracking.tier 非法：%r" % (t["candidate_id"], kt.get("tier")))
+        # ★ v0.3 §1.3：RETIRED 不参与分档；ACTIVE 必须落在 OBSERVE / CORE
+        if kt.get("state") == "RETIRED" and kt.get("tier") is not None:
+            errs.append("%s 已 RETIRED 却仍被分档" % t["candidate_id"])
+        if kt.get("state") == "ACTIVE" and kt.get("tier") not in ("OBSERVE", "CORE"):
+            errs.append("%s ACTIVE 未落在 OBSERVE / CORE" % t["candidate_id"])
+        if kt.get("main_conclusion_eligible") != (kt.get("tier") == "CORE"):
+            errs.append("%s main_conclusion_eligible 与档位不一致" % t["candidate_id"])
         if not t["reference_stocks"]:
             # ★ v0.89：允许无映射，但必须显式声明原因，且**不得**据此判退出
             if ml.get("status") != "NO_MAPPED_SERIES":

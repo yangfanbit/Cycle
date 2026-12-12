@@ -1,0 +1,37 @@
+{
+  "registry_version": "v0_1",
+  "adopted_at": "2026-12-11",
+  "note": "新增消费关系（产物文件 ← 消费文件）必须在此登记 reason，否则 audit_consumption_refs.py --check 失败。基线见 contracts/consumption_baseline.json；--write 只写 manifest，不写本表也不写基线 —— 这是防止「组件加一条直连 + 跑一次 --write」把 §5.1 消费边界洗掉的那道锁。正常做法是改走 src/data/artifacts.ts；只有确实不能走单一访问层时（例如测试对照、构建期脚本）才登记。",
+  "entries": [
+    {
+      "file": "research/current/candidate_digest_v0_19.json",
+      "consumer": "src/data/artifacts.ts",
+      "reason": "单一访问层转发新现行版（v0_18 → v0_19）；POINTERS.json candidate_digest 同步指向 v0_19。"
+    },
+    {
+      "file": "research/current/candidate_digest_v0_19.json",
+      "consumer": "src/components/Candidates/__tests__/candidateSections.test.tsx",
+      "reason": "测试对照：直接读产物断言当前候选面（§5.1 允许 __tests__ 直读并登记）。"
+    },
+    {
+      "file": "research/current/candidate_digest_v0_19.json",
+      "consumer": "src/components/ForwardObservation/__tests__/discoveredPatternsLedger.test.tsx",
+      "reason": "测试对照：核对季节窗口预览 id 与候选账本的对应关系（§5.1 允许 __tests__ 直读并登记）。"
+    },
+    {
+      "file": "research/current/candidate_digest_v0_20.json",
+      "consumer": "src/data/artifacts.ts",
+      "reason": "单一访问层转发新现行版（v0_19 → v0_20）；POINTERS.json candidate_digest 同步指向 v0_20。v0_20 只补 related_securities（投射既有 theme_market verified 参照池），不改分组/结论规则。"
+    },
+    {
+      "file": "research/current/candidate_digest_v0_20.json",
+      "consumer": "src/components/Candidates/__tests__/candidateSections.test.tsx",
+      "reason": "测试对照：直接读产物断言当前候选面与新增标的映射的出处/置信展示（§5.1 允许 __tests__ 直读并登记）。"
+    },
+    {
+      "file": "research/current/candidate_digest_v0_20.json",
+      "consumer": "src/components/ForwardObservation/__tests__/discoveredPatternsLedger.test.tsx",
+      "reason": "测试对照：核对季节窗口预览 id 与候选账本的对应关系（§5.1 允许 __tests__ 直读并登记）。"
+    }
+  ]
+}

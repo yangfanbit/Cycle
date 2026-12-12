@@ -1,0 +1,276 @@
+{
+  "baseline_version": "v0_1",
+  "adopted_at": "2026-12-11",
+  "note": "A-6b 之后新增的消费关系基线：记录此刻 src/ 里全部 (产物文件, 消费文件)。此后**出现基线之外的新增关系即 --check 失败**，除非在 contracts/consumption_registrations.json 登记理由。本文件只能由 --seed-baseline 更新（人工动作），--write 不会动它。",
+  "policy": "fail on added pairs；removed 只 WARN（提示收口）。",
+  "pairs": [
+    {
+      "file": "exports/timeline_export_v1.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/auto_intelligence_historical_events_v0_1.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/benchmark_parallel_v0_1.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/candidate_digest_v0_18.json",
+      "consumer": "src/components/Candidates/__tests__/candidateSections.test.tsx"
+    },
+    {
+      "file": "research/current/candidate_digest_v0_18.json",
+      "consumer": "src/components/ForwardObservation/__tests__/discoveredPatternsLedger.test.tsx"
+    },
+    {
+      "file": "research/current/candidate_digest_v0_18.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/consumer_season_historical_events_v0_3.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/current_candidates.json",
+      "consumer": "src/components/CurrentTimeLens/__tests__/LifecycleComparisonSection.test.tsx"
+    },
+    {
+      "file": "research/current/current_candidates.json",
+      "consumer": "src/components/DirectionLookup/__tests__/draftInteraction.test.tsx"
+    },
+    {
+      "file": "research/current/current_candidates.json",
+      "consumer": "src/components/DirectionLookup/__tests__/externalLeadSeed.interaction.test.tsx"
+    },
+    {
+      "file": "research/current/current_candidates.json",
+      "consumer": "src/components/__tests__/taxonomyScope.test.tsx"
+    },
+    {
+      "file": "research/current/current_candidates.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/current_candidates.json",
+      "consumer": "src/data/timeline/__tests__/currentResearch.test.tsx"
+    },
+    {
+      "file": "research/current/current_candidates.json",
+      "consumer": "src/data/timeline/__tests__/currentResearchRefresh.test.tsx"
+    },
+    {
+      "file": "research/current/current_candidates.json",
+      "consumer": "src/data/timeline/__tests__/currentWatchboard.test.tsx"
+    },
+    {
+      "file": "research/current/current_candidates.json",
+      "consumer": "src/data/timeline/__tests__/directionLookup.test.tsx"
+    },
+    {
+      "file": "research/current/current_candidates.json",
+      "consumer": "src/data/timeline/__tests__/researchRequestDraft.test.tsx"
+    },
+    {
+      "file": "research/current/event_calendar_v0_1.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/event_calendar_v0_1.json",
+      "consumer": "src/workbench/__tests__/workbench.test.tsx"
+    },
+    {
+      "file": "research/current/external_claim_verification_v0_1.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/external_seasonal_calendar_v0_2.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/fixtures/example_candidates.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/fixtures/example_candidates.json",
+      "consumer": "src/data/timeline/__tests__/currentResearch.test.tsx"
+    },
+    {
+      "file": "research/current/flu_historical_events_v0_4.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/flu_historical_events_v0_7.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/forward_observation_v0_6.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/frontier_board_v0_2.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/frontier_board_v0_2.json",
+      "consumer": "src/workbench/__tests__/workbench.test.tsx"
+    },
+    {
+      "file": "research/current/historical_event_maps_index.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/historical_market_roles_v0_13.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/market_snapshots/index.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/media_historical_events_v0_1.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/narrative_annotations.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/narrative_annotations.json",
+      "consumer": "src/data/timeline/__tests__/currentResearch.test.tsx"
+    },
+    {
+      "file": "research/current/new_theme_radar_v0_9_evidence.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/new_theme_radar_v0_9_view.json",
+      "consumer": "src/components/NewThemeRadar/__tests__/newThemeRadar.test.tsx"
+    },
+    {
+      "file": "research/current/new_theme_radar_v0_9_view.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/participant_evidence_v0_4.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/pattern_discovery_summary_v0_1.json",
+      "consumer": "src/components/ForwardObservation/__tests__/candidateTracking.test.tsx"
+    },
+    {
+      "file": "research/current/pattern_discovery_summary_v0_1.json",
+      "consumer": "src/components/ForwardObservation/__tests__/discoveredPatternsLedger.test.tsx"
+    },
+    {
+      "file": "research/current/pattern_discovery_summary_v0_1.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/phase_declaration_log_v0_1_view.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/phase_declaration_log_v0_1_view.json",
+      "consumer": "src/workbench/__tests__/workbench.test.tsx"
+    },
+    {
+      "file": "research/current/power_historical_events_v0_5.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/resource_metal_historical_events_v0_3.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/robotics_historical_events_v0_1.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/semiconductor_ai_compute_historical_events_v0_6.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/theme_discovery_v0_1.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/theme_discovery_v0_1.json",
+      "consumer": "src/workbench/__tests__/workbench.test.tsx"
+    },
+    {
+      "file": "research/current/weekly_research_v0_1.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/weekly_research_v0_1.json",
+      "consumer": "src/workbench/__tests__/workbench.test.tsx"
+    },
+    {
+      "file": "research/current/workbench_eval_basis_v0_1.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/workbench_eval_basis_v0_1.json",
+      "consumer": "src/workbench/__tests__/workbench.test.tsx"
+    },
+    {
+      "file": "research/current/workbench_index_v0_1.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/current/workbench_index_v0_1.json",
+      "consumer": "src/workbench/__tests__/workbench.test.tsx"
+    },
+    {
+      "file": "research/research/reports/early_observation_v0_2.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/research/reports/historical_driver_canonicalization_v0_1.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/research/reports/historical_driver_canonicalization_v0_1.json",
+      "consumer": "src/data/timeline/__tests__/historicalCase.test.tsx"
+    },
+    {
+      "file": "research/research/reports/kline_confirmation_v0_2.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "consumer": "src/components/CurrentTimeLens/__tests__/LifecycleComparisonSection.test.tsx"
+    },
+    {
+      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "consumer": "src/data/timeline/__tests__/releaseGateScenarios.test.tsx"
+    },
+    {
+      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "consumer": "src/data/timeline/__tests__/researchWorkflow.test.tsx"
+    },
+    {
+      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "consumer": "src/data/timeline/__tests__/structuralAnalogy.test.ts"
+    },
+    {
+      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "consumer": "src/data/timeline/__tests__/structuralAnalogySection.test.tsx"
+    },
+    {
+      "file": "research/research/reports/time_observation_patterns_v0_2.json",
+      "consumer": "src/data/artifacts.ts"
+    },
+    {
+      "file": "research/research/reports/time_observation_patterns_v0_2.json",
+      "consumer": "src/data/timeline/__tests__/timeObservationPatterns.test.tsx"
+    }
+  ]
+}

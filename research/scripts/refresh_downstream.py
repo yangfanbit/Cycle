@@ -61,6 +61,7 @@ DB = os.path.join(ROOT, "research", "database", "cycle_research.db")
 REPORTS = os.path.join(ROOT, "research", "research", "reports")
 SNAPDIR = os.path.join(ROOT, "research", "current", "market_snapshots")
 EXPORT = os.path.join(ROOT, "exports", "timeline_export_v1.json")
+POINTERS = os.path.join(ROOT, "research", "current", "POINTERS.json")
 
 OK, FAIL, WARN = "PASS", "FAIL", "WARN"
 _results = []
@@ -106,6 +107,44 @@ def db_object_ids():
     roots = sorted(r[0] for r in cur.fetchall())
     conn.close()
     return c, rc, rules, roots
+
+
+def check_pointers():
+    """C11（A-3 / B-1）：POINTERS.json 的每个 key 必须解析到存在文件，且与 src 实际 import 一致。
+
+    ★ B-1 已把 POINTERS.json 升为 AGENTS.md §4 的唯一指针，故本项默认 `error`；
+      过渡期可用 `THREEC_C11_SEVERITY=warn` 临时降级（不改变判定，只改报红方式）。
+    ★ 只增检查：不触碰 C0–C10，也不改任何产物。
+    """
+    severity = os.environ.get("THREEC_C11_SEVERITY", "error").strip().lower()
+    bad = []
+    if not os.path.isfile(POINTERS):
+        bad.append("POINTERS.json 不存在（%s）" % os.path.relpath(POINTERS, ROOT))
+    else:
+        pointers = (load(POINTERS) or {}).get("pointers") or {}
+        if not pointers:
+            bad.append("POINTERS.json 没有任何 pointer")
+        imported = set()
+        try:
+            sys.path.insert(0, SCRIPT_DIR)
+            import audit_consumption_refs as audit
+            imported = {r["file"] for r in audit.scan()["artifacts"]}
+        except Exception as exc:  # noqa: BLE001
+            bad.append("无法扫描 src/ 消费清单：%s" % exc)
+        for key, entry in sorted(pointers.items()):
+            rel = entry.get("file")
+            if not rel:
+                bad.append("%s 缺 file 字段" % key)
+                continue
+            if not os.path.isfile(os.path.join(ROOT, rel)):
+                bad.append("%s 指向的文件不存在：%s" % (key, rel))
+                continue
+            if entry.get("must_match_src_import") and imported and rel not in imported:
+                bad.append("%s 指向 %s，但 src/ 没有 import（指针与消费不一致）" % (key, rel))
+    if bad:
+        rep(FAIL if severity == "error" else WARN, "C11", "指针一致性：%s" % "；".join(bad))
+    else:
+        rep(OK, "C11", "POINTERS.json 全部 key 解析到存在文件，且与 src/ 实际 import 一致")
 
 
 # ================================================================ 前置自检（只读）
@@ -349,6 +388,10 @@ def preflight():
         else:
             rep(OK, "C10", "%s 覆盖全部 %d 个 campaign" % (_art, len(_camp_set)))
     _conn2.close()
+
+    # ---- C11（A-3 / B-1）：POINTERS.json 指针 ↔ 存在文件 ↔ src 实际 import ----
+    #   ★ B-1 后本项默认 ERROR；过渡期可用 `THREEC_C11_SEVERITY=warn` 临时降级。
+    check_pointers()
 
     # ---- 一致性基线（供跑后比对）----
     print()
