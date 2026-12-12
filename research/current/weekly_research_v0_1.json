@@ -297,11 +297,11 @@
   "window_source": "feed_window 取自 frontier_board.tracks.mechanism.feed_window，两处同源"
  },
  "source_sha256_16": {
-  "current_candidates.json": "f511d5b36a78f9c3",
+  "current_candidates.json": "752fecf367fc31fa",
   "event_calendar_v0_1.json": "02f100aa26eb8a4e",
   "frontier_board_v0_1.json": "fdb0a89a1ae8af0e",
   "new_theme_radar_v0_11_view.json": "15597ef0b3a87942",
-  "research_round_2026-12-03_v0_1.json": "27951f162e8bc3b9"
+  "research_round_2026-12-03_v0_1.json": "65c620e2fcbf0a81"
  },
  "theme_index": {
   "CC-2026-AUTO-SMARTDRIVE": {

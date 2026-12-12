@@ -592,7 +592,7 @@
         "value": "0.1"
       },
       "declared_allowlisted": false,
-      "sha256": "9cc7a0110d7e801caae319d894335fe6595eb7066862ec6ba208d09e8194e8ea",
+      "sha256": "924b4f33d3bab3aa829ed214ff9e7e0316fd6f82c30a0d0a44779237aebc6142",
       "consumers": [
         "src/data/artifacts.ts",
         "src/workbench/__tests__/workbench.test.tsx"
