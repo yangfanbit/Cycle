@@ -92,24 +92,63 @@ ThreeC **可以**研究：历史频率 · 条件概率 · 阶段变化概率 · 
 
 ★ ② **不得**被写成「未来概率」「大概率」；③ 未建立前，任何文案**不得**暗示模型已验证。
 
-## 4. Frozen 基座
+## 4. Frozen 基座与现行指针
 
-除非明确授权，不修改：
+**冻结语义，不冻结文件名或版本号。** 以下四条永不改写：
 
-- Research Model v1.0
-- `research/schema/schema.sql`
-- `contracts/timeline_export_v1.md` 与 canonical export v1.0
-- 已冻结历史研究结论
-- 既有轮次产物的 provenance
+1. 不编造历史事实、日期、涨幅、代表股或统计结论；UNKNOWN / NOT_AVAILABLE /
+   INSUFFICIENT 是合法状态。
+2. Point-in-Time / Temporal Firewall：任何进入比较的特征必须能证明其在观察时点可得。
+3. Research 生产结论，Product 只消费版本化产物；Product 运行时无网络、不调用 LLM。
+4. 已发布结论不得就地改写：修订只能新增版本，旧版本逐字节保留。
 
-新增研究轮次必须新建 round / artifact，**不得覆盖旧轮次**。
+**结构冻结**：`research/schema/schema.sql` 不得就地修改；结构变更只能新增迁移脚本，
+并在 `docs/decisions/` 留一条记录。
+
+**现行指针**是唯一权威，位于 `research/current/POINTERS.json`，
+由 `research/scripts/refresh_downstream.py --check` 的 **C11** 校验
+（`audit_consumption_refs.py` **只复核消费清单，不读 POINTERS** —— 归口不要写错）：
+
+| key | 现行版本 | 状态 |
+|---|---|---|
+| timeline_export | 1.2 | CURRENT |
+| structural_analogy_rule_set | v0.3 | CURRENT |
+| structural_analogy_explanations | 0.14 | CURRENT |
+| market_snapshot | MS-2026-10-23-01（索引 `index.json`） | CURRENT |
+| current_candidates | 无版本字段 | CURRENT |
+| candidate_digest | 0.20 | CURRENT |
+
+指针指向的文件不存在、或产品实际 import 与指针不一致时，CI 失败。
+
+★ **例外（必须知道）**：`structural_analogy_rule_set` 是 `.md` 方法论文档，产品不 import，
+故该指针的 `must_match_src_import` 为 `false` —— 对它**只校验文件存在**，不校验 import 一致性。
+其余指针均为 `true`，按上面的规则判红。
+
+历史版本永不删除，只登记 sha256 并归档到 `research/archive/`。
+`Research Model v1.0` 无独立文件，其语义由本节前四条承载，故不单列指针。
 
 Canonical Macro Theme Resolution = **CMTR v1**，唯一实现：
 `research/scripts/theme_taxonomy.py`。
 
-Structural Analogy 当前冻结规则以：
-`research/research/methodology/structural_analogy_rule_set_v0_2.md`
-为准，后续执行不得擅自调规则。
+### 4.1 版本保留（迁移期口径）
+
+★ **2026-12-11 改成诚实的迁移期口径**：工作树内「同一个 artifact 只保留一个现行版本」
+是**目标状态**，不是当前事实。`research/current/` 与 `research/research/reports/` 至今仍有
+多族版本并存（现状基线见 `contracts/artifact_family_baseline.json`）。
+因此本节的可执行约束是**下面这几条**，而不是一句「只保留一个版本」：
+
+- **迁移期按族逐步归档**：每批只清一族，清完一批再收口；优先清引用关系明确的族。
+- **同族版本数不得增加**：`research/current/` 与 `research/research/reports/` 下
+  同一族的版本数**出现增加即 CI 失败**（`research/scripts/check_family_version_count.py --check`
+  对照基线判定）。新增版本只能以「新增文件 + 同批更新基线 + 写明原因」的方式进入，
+  不允许悄悄躺在目录里。
+- 历史版本移入 `research/archive/<kind>/`，并在 `research/archive/MANIFEST.json`
+  登记 path / sha256 / 生成脚本 / 生成日期 / 取代关系。
+- 不删除任何字节；不就地修改；需要时按 sha256 校验后可恢复到工作树。
+- 同一 artifact 有两个版本同时被 Product import → CI 失败
+  （`legacy_reason` 白名单除外）。
+- ★ **有引用的版本不得硬归档**：归档前逐条确认 `src/`、脚本、测试、文档中的可复现命令
+  都不再引用它；只要还有引用就保留，并在本文件或 `docs/` 写明原因。
 
 ## 5. Product 语义边界
 
@@ -122,15 +161,29 @@ Structural Analogy 当前冻结规则以：
 
 “相似”必须说明**为什么**，不能只给一个分数。
 
-### 5.1 Product 允许 / 禁止消费清单（ThreeC 1.1 固化）
+### 5.1 Product 消费边界（ThreeC 1.2 固化）
 
-实测入口共 4 个（详见 `docs/THREEC_REPOSITORY_ARCHITECTURE_REVIEW_v1.1.md`）。
+Product 读取研究产物的**唯一入口**是 `src/data/artifacts.ts` 的具名 key；
+不得在组件或数据层直接 import `@current` / `@observation` / `@exports` / `@market` 路径。
+（`src/**/__tests__/` 为对照测试，可直接读取产物，但必须登记在消费清单中。）
 
-**允许消费**（版本化 · 只读 · 静态 import，无运行时网络）：
+`research/scripts/audit_consumption_refs.py` 从源码生成
+`contracts/consumption_manifest.json`（key → 文件 → 版本 → 消费模块）。
+CI 规则：
+- 源码出现未登记的直连 import → 失败；
+- manifest 中**已登记在** `POINTERS.json` 的 key，必须解析到指针的现行版本 → 失败；
+- 新增消费点必须在同一次提交中更新 manifest（脚本生成，不手写）。
 
-- `exports/timeline_export_v1.json` —— canonical export（Contract v1.0）
+允许消费的目录（版本化 · 只读 · 静态 import，无运行时网络）：
+
+- `exports/timeline_export_v1.json` —— canonical export（版本以 §4 指针表为准）
 - `research/current/` 下的 Product-facing artifact（`current_candidates.json` · `market_snapshots/`）
-- `research/research/reports/` 下被正式指定的 Product-facing artifact（SA · TO · Driver canonicalization · **K-Line Confirmation** · **Early Observation**）
+- `research/research/reports/` 下被正式指定的 Product-facing artifact
+  （SA · TO · Driver canonicalization · K-Line Confirmation · Early Observation）
+
+禁止消费：`research/scripts` · `research/database` · `research/intake` · 任何中间结果。
+同一 artifact 的两个版本同时被消费 → 失败，除非在
+`contracts/consumption_legacy_allowlist.json` 登记 `legacy_reason`。
 
 > ★ **2026-10-08 新增指定**：`research/research/reports/early_observation_v0_2.json` ——
 > 「**启动前观察**」：每个历史 Campaign **启动前多检查点**（T-60/40/20/10/5/1 交易日）的量价状态
@@ -184,6 +237,13 @@ Structural Analogy 当前冻结规则以：
 > ★ **G-1（ThreeC 1.1）**：旧「历史相似阶段」视图（`currentSimilarity.ts` 自算 tier / stars）**已退役，不得再进入任何 UI**。
 > `currentSimilarity.ts` 文件保留为 LEGACY（仅供 `researchQuestionsOf` 引用历史案例），但**不得**恢复其分档 / 星级展示。
 > 正式「当前 → 历史」入口**唯一** = `StructuralAnalogySection`（冻结 SA 解释）。
+
+### 5.2 当前对象（CC-*）不是档案
+
+- CC-* 是**查询**，不是**历史档案**：不得进入 Timeline 的一等历史行，
+  不得与历史行并列渲染，不得计入历史分母。
+- 当前对象必须有独立的查询入口；其唯一的结构映射出口是 Structural Analogy。
+- 这不是临时留白，是长期设计：把查询与档案混排，等价于把「答案」和「题库」放在一起。
 
 ## 6. Git 安全
 

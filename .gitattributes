@@ -22,3 +22,8 @@ contracts/**           -text
 # Workflow 文件若被 CRLF 化，部分 runner 的 YAML 解析会出现
 # 「unexpected character」/ 键解析异常。显式锁定 LF。
 .github/workflows/**   text eol=lf
+
+# ── 真实使用规则：sha256 逐字节锁定，禁止 EOL 转换 ──
+# 该文件的 sha256_16 固化在校验器常量里；若被 autocrlf 改写为 CRLF，
+# 任何 Windows checkout 都会让 --check 变红（v0_1 已发生过）。
+docs/REAL_USE_DECISION_RULE_v0_*.md   -text

@@ -1,4 +1,4 @@
-# Timeline Export Contract v1.1（Research → Cycle 唯一接口）
+# Timeline Export Contract v1.2（Research → Cycle 唯一接口）
 
 > 本文件定义 Cycle-Research → Cycle Timeline 的**唯一**数据交换契约（`timeline_export_v1.json`）。
 > 版本：`timeline_export_version = "1.2"`。未来修改走 1.3 / 2.0，保持向后兼容。
@@ -43,7 +43,7 @@
 
 ## 2. Version
 
-- 当前：`"1.1"`（canonical）。
+- 当前：`"1.2"`（canonical）。
 - 只允许一个版本字段；禁止新旧版本并存。
 - 历史：`1.0` —— **仍被接受**（读取方必须同时接受 1.0 与 1.1）。
 - 历史：`1.1` —— **仍被接受**（读取方必须同时接受 1.0 / 1.1 / 1.2）。
