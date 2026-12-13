@@ -212,9 +212,9 @@ const SOURCE_LABEL: Record<string, string> = {
 export const CHAIN_SOURCES = {
   evidence: 'candidate_digest_v0_20 · evidence[]',
   mapping: 'candidate_digest_v0_20 · related_securities',
-  analogy: 'structural_analogy_explanations_v0_14 · explanations[]',
-  aftermath: 'timeline_export_v1 · phases / peak · kline_confirmation_v0_2',
-  diff: 'structural_analogy_explanations_v0_14 · why_not_similar / dimensions',
+  analogy: 'structural_analogy_explanations_v0_15 · explanations[]',
+  aftermath: 'timeline_export_v1 · phases / peak · kline_confirmation_v0_5',
+  diff: 'structural_analogy_explanations_v0_15 · why_not_similar / dimensions',
 } as const;
 
 function stageLabelOf(card: DigestCard): string {

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import canonicalJson from '@observation/structural_analogy_explanations_v0_14.json';
+import canonicalJson from '@observation/structural_analogy_explanations_v0_15.json';
 import {
   DIMENSION_LABEL,
   DIMENSION_STATUS_LABEL,
@@ -24,7 +24,7 @@ const dataset = parseStructuralAnalogyDataset(canonicalJson);
 
 describe('structuralAnalogy · 解析与覆盖度', () => {
   it('从静态 Artifact 解析出完整数据集（无网络请求）', () => {
-    expect(dataset.artifactVersion).toBe('0.14');
+    expect(dataset.artifactVersion).toBe('0.15');
     expect(dataset.ruleSetVersion).toBe('structural-analogy-ruleset-v0.3');
     expect(dataset.snapshotDate).toBe('2026-12-03');
     expect(dataset.candidates).toHaveLength(7);
@@ -192,7 +192,7 @@ describe('structuralAnalogy · identity（统一稳定引用）', () => {
     }
   });
 
-  it('kind 与两个 identity 字段一一对应（campaign 434 / research_candidate 189）', () => {
+  it('kind 与两个 identity 字段一一对应（campaign 476 / research_candidate 147）', () => {
     let campaign = 0;
     let rc = 0;
     for (const c of dataset.candidates) {
@@ -208,8 +208,8 @@ describe('structuralAnalogy · identity（统一稳定引用）', () => {
         }
       }
     }
-    expect(campaign).toBe(434);   // 62 Campaign × 7 候选
-    expect(rc).toBe(189);         // 27 Research Candidate × 7 候选
+    expect(campaign).toBe(476);   // 68 Campaign × 7 候选
+    expect(rc).toBe(147);         // 21 Research Candidate × 7 候选
   });
 
   it('navigationTargetOf：campaign 可导航；research_candidate 不可导航到 Campaign', () => {

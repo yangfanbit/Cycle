@@ -49,8 +49,8 @@ describe('粒度 = 分组口径，不是新的研究对象', () => {
   it('★★★ 两种粒度的对象集合与窗口集合**完全一致**（一个都不多、一个都不少）', () => {
     expect(objectsOf(macroAll)).toBe(89);
     expect(objectsOf(subAll)).toBe(89);
-    expect(windowsOf(macroAll)).toBe(78);
-    expect(windowsOf(subAll)).toBe(78);
+    expect(windowsOf(macroAll)).toBe(80);
+    expect(windowsOf(subAll)).toBe(80);
 
     // 更强：对象 id 集合逐个相等（不是只有计数相等）
     const ids = (rows: typeof macroAll) =>
@@ -183,15 +183,16 @@ describe('★★ 样本门槛不因换粒度而放宽', () => {
     expect(semi.statement).toBeNull();
   });
 
-  it('★ macro 下达到判据的 3 行是汽车 / 金融 / 信息通信（换粒度不影响既有结论）', () => {
+  it('★ macro 下达到判据的 4 行是汽车 / 金融 / 信息通信 / 高端装备（换粒度不影响既有结论）', () => {
     // ★★ 2026-10-11（R02-03 入库后）由 3 行 → 2 行：
     // `资源` 因新增煤炭窗口（2021-08~10）落在集中带（03-02~05-02）外 → 3/5 < 2/3，不再达标。
     // ★★ 2026-10-13（R02-05 入库后）2 行 → **3 行**：新增 **信息通信** ——
     //    T1 补入 `C-2017-COMM-5G-SPECTRUM` 后，该主题由 2 个对象增至 **3 个**，
     //    **跨过样本门槛**（MIN_WINDOWS_FOR_CONCENTRATION = 3）且年内窗口集中。
     //    ★ 这正是「让季节性可评估」这一任务目标的直接兑现。
+    // ★★ 2026-12-13：3 行 → **4 行**，新增 **高端装备**（人形机器人量产段升级后样本跨过门槛）。
     const conc = macroMap.filter((r) => seasonalityOf(r).concentrated).map((r) => r.theme);
-    expect(conc.sort()).toEqual(['汽车', '金融', '信息通信'].sort());
+    expect(conc.sort()).toEqual(['汽车', '金融', '信息通信', '高端装备'].sort());
   });
 });
 
@@ -280,8 +281,8 @@ describe('SeasonalMap · 粒度切换渲染', () => {
     expect(macroHtml).not.toContain('样本不足时一律不做集中标注');
   });
 
-  it('★ 集中标注随粒度重算：macro 3 个、sub 2 个', () => {
-    expect((macroHtml.match(/sm-seasonal-flag/g) ?? []).length).toBe(3);
+  it('★ 集中标注随粒度重算：macro 4 个、sub 2 个', () => {
+    expect((macroHtml.match(/sm-seasonal-flag/g) ?? []).length).toBe(4);
     expect((subHtml.match(/sm-seasonal-flag/g) ?? []).length).toBe(2);
     expect(subHtml).toContain('银行');
   });

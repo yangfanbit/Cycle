@@ -13,7 +13,7 @@ import { HistoricalPanorama } from '../../../components/HistoricalPanorama/Histo
  *
  * 锁定三条契约（防止后续轮次无声回退到旧 verified 首页）：
  *   1. 首页**默认**数据源 = canonical Research export（`researchTimelineSource()`），
- *      覆盖 62 Campaign + 27 Research Candidate，而非空置的 `data/verified`；
+ *      覆盖 68 Campaign + 21 Research Candidate，而非空置的 `data/verified`；
  *   2. `researchTimelineSource()` 与 `verifiedTimelineSource()` 是**不同**来源，
  *      且 Research Candidate 以 `kind === 'candidate'` 与正式 Campaign 区分（不伪装）；
  *   3. Today 视觉：全景只输出**一根**贯穿细红线（`.today-span`），
@@ -21,23 +21,23 @@ import { HistoricalPanorama } from '../../../components/HistoricalPanorama/Histo
  */
 
 describe('Product 1.1 · 首页默认数据源 = canonical Research export', () => {
-  it('researchTimelineSource() 覆盖 62 Campaign + 27 Research Candidate', () => {
+  it('researchTimelineSource() 覆盖 68 Campaign + 21 Research Candidate', () => {
     const src = researchTimelineSource();
     const ids = new Map<string, 'campaign' | 'candidate'>();
     for (const y of src.years()) {
       for (const c of src.yearData(y).campaigns) ids.set(c.campaign_id, c.kind);
     }
     const kinds = [...ids.values()];
-    expect(kinds.filter((k) => k === 'campaign')).toHaveLength(62);
-    expect(kinds.filter((k) => k === 'candidate')).toHaveLength(27);
+    expect(kinds.filter((k) => k === 'campaign')).toHaveLength(68);
+    expect(kinds.filter((k) => k === 'candidate')).toHaveLength(21);
     expect(ids.size).toBe(89);
   });
 
-  it('年份覆盖 2015–2025（Historical Universe 实际区间）', () => {
+  it('年份覆盖 2015–2026（Historical Universe 实际区间）', () => {
     const years = researchTimelineSource().years();
     expect(years[0]).toBe(2015);
-    expect(years[years.length - 1]).toBe(2025);
-    expect(years).toHaveLength(11);
+    expect(years[years.length - 1]).toBe(2026);
+    expect(years).toHaveLength(12);
   });
 
   it('默认源与 verified 源不同：verified 当前为空（不得把二者混同）', () => {
@@ -85,7 +85,7 @@ describe('Product 1.1 · Historical Opportunity Panorama 结构', () => {
   it('渲染历史年份行（纵向 = 年份，横向 = 1–12 月）', () => {
     const html = render();
     // 每一年一行
-    expect(html.match(/class="pan-row/g)?.length).toBe(11);
+    expect(html.match(/class="pan-row/g)?.length).toBe(12);
     // 月份轴存在
     expect(html).toContain('1月');
     expect(html).toContain('12月');

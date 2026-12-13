@@ -67,22 +67,22 @@ describe('snapshotAdapter · 索引与门禁', () => {
   });
 
   /**
-   * ★★ 2026-12-10：产品 SA 消费点已切到 v0_14，而仓库里唯一的 CANONICAL 快照
+   * ★★ 2026-12-13：产品 SA 消费点已切到 v0_15，而仓库里唯一的 CANONICAL 快照
    *   （MS-2026-10-13-01）仍绑定 `artifact_version = "0.13"`。
-   *   按门禁契约，读取方**不得**把 v0_14 的细节静默合并进 v0.13 快照 →
+   *   按门禁契约，读取方**不得**把 v0_15 的细节静默合并进 v0.13 快照 →
    *   正确结果是「诚实未解析」，而不是显示可能对不上的明细。
    *
-   *   「版本匹配 → 正常合并」由 `snapshotVersionGate.test.ts` 用 0.14 夹具覆盖。
+   *   「版本匹配 → 正常合并」由 `snapshotVersionGate.test.ts` 用 0.15 夹具覆盖。
    */
-  it('★★ 真实 CANONICAL 快照绑定 v0.13，产品消费 v0.14 → 门禁拒绝合并（诚实未解析）', async () => {
+  it('★★ 真实 CANONICAL 快照绑定 v0.13，产品消费 v0.15 → 门禁拒绝合并（诚实未解析）', async () => {
     const v = await loadCurrentSnapshot(true);
     expect(v.detailsByObject).toHaveLength(6);
     for (const d of v.detailsByObject) {
-      expect(d.resolved, `${d.objectId}：v0.13 快照不得与 v0.14 细节混版`).toBe(false);
+      expect(d.resolved, `${d.objectId}：v0.13 快照不得与 v0.15 细节混版`).toBe(false);
       // ★ A-6a：不是含糊的「未解析」，而是显式的「快照陈旧」，并带两个版本号。
       expect(d.resolutionState).toBe('SNAPSHOT_STALE');
       expect(d.snapshotArtifactVersion).toBe('0.13');
-      expect(d.currentArtifactVersion).toBe('0.14');
+      expect(d.currentArtifactVersion).toBe('0.15');
       expect(d.details).toHaveLength(0);
       expect(d.profile).toBeNull();
     }

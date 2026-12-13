@@ -394,9 +394,15 @@ describe('Cycle Map · 集成与返回', () => {
 describe('Cycle Map · 语义修复（真实使用发现）', () => {
   const map = historicalCycleMap(source, TODAY);
 
-  it('Fix1 当前年份 5 周全空时给出明确说明（≠ 历史上没有周期）', () => {
-    expect(map.weeks.every((w) => w.entries.length === 0)).toBe(true);
-    const html = renderMap();
+  it('Fix1 未来年份 5 周全空时给出明确说明（≠ 历史上没有周期）', () => {
+    // ★ 2026 年已有跨年结构（铜 / BD 出海 / 人形机器人延伸至 2026-11），
+    //   故空态改用尚无对象的未来年份 2027 验证。
+    const futureToday = '2027-06-16';
+    const future = historicalCycleMap(source, futureToday);
+    expect(future.weeks.every((w) => w.entries.length === 0)).toBe(true);
+    const html = renderToStaticMarkup(
+      <HistoricalCycleMapSection dataSource={source} today={futureToday} onSelect={noop} />,
+    );
     expect(html).toContain('该年份尚未纳入历史研究');
     expect(html).toContain('不代表历史上这一周附近没有周期');
     expect(html).toContain('历史时间窗口');

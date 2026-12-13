@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import canonicalJson from '@observation/structural_analogy_explanations_v0_14.json';
+import canonicalJson from '@observation/structural_analogy_explanations_v0_15.json';
 import currentCandidatesJson from '@current/current_candidates.json';
 import { researchTimelineSource } from '../../../data/timeline/timelineAdapter';
 import { parseStructuralAnalogyDataset, type StructuralAnalogyDataset } from '../../../data/timeline/structuralAnalogy';

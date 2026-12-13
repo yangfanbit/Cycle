@@ -215,12 +215,13 @@ describe('4. 汽车（单年度）年份覆盖不变化', () => {
     const years = previewTimelineSource().years();
     expect(years).toEqual([...years].sort((a, b) => a - b));
     for (let i = 1; i < years.length; i += 1) expect(years[i] - years[i - 1]).toBe(1);
-    const allYears = [
-      ...timelineExportData.campaigns.map((c) => c.year),
-      ...timelineExportData.research_candidates.map((r) => r.year),
-    ];
-    expect(years[0]).toBe(Math.min(...allYears));
-    expect(years[years.length - 1]).toBe(Math.max(...allYears));
+    // ★ 2026-12-13：跨年对象延伸至 2026，区间改用 start/end 的年份跨度（不再是 campaign_year）。
+    const dateYears = [
+      ...timelineExportData.campaigns.flatMap((c) => [c.start_date, c.end_date]),
+      ...timelineExportData.research_candidates.flatMap((r) => [r.start_date, r.end_date]),
+    ].filter(Boolean).map((d) => Number(String(d).slice(0, 4)));
+    expect(years[0]).toBe(Math.min(...dateYears));
+    expect(years[years.length - 1]).toBe(Math.max(...dateYears));
   });
 });
 

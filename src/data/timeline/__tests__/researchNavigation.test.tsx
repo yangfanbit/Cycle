@@ -290,24 +290,27 @@ describe('4. Current Time Lens v2：A / B / C 三层 + 诚实空态（NO LOOK-AH
     expect(html).not.toContain('推荐');
   });
 
-  it('Layer B：无 2026 数据 → 诚实空态；不把 2025 历史数据伪装成 2026 当前状态', () => {
-    const v2 = buildCurrentLensV2(previewTimelineSource(), TODAY);
-    expect(v2.currentYear).toBe(2026);
+  it('Layer B：无 2027 数据 → 诚实空态；不把历史数据伪装成当前状态', () => {
+    // ★ 2026 年已有跨年结构（铜 / BD 出海 / 人形机器人延伸至 2026-11），
+    //   空态改用尚无对象的未来年份 2027 验证。
+    const future = '2027-06-01';
+    const v2 = buildCurrentLensV2(previewTimelineSource(), future);
+    expect(v2.currentYear).toBe(2027);
     expect(v2.layerB.hasCurrentData).toBe(false);
-    // ★ 数据驱动：研究覆盖区间 = 导出对象的 min/max year（不写死具体年份）
-    const allYears = [
-      ...timelineExportData.campaigns.map((c) => c.year),
-      ...timelineExportData.research_candidates.map((r) => r.year),
-    ];
-    expect(v2.layerB.coverage).toEqual({ from: Math.min(...allYears), to: Math.max(...allYears) });
-    expect(v2.layerB.note).toContain('暂无 2026');
-    expect(v2.layerB.note).toContain('研究覆盖至 2025');
+    // ★ 数据驱动：研究覆盖区间 = 导出对象 start/end 的 min/max year（不写死具体年份）
+    const dateYears = [
+      ...timelineExportData.campaigns.flatMap((c) => [c.start_date, c.end_date]),
+      ...timelineExportData.research_candidates.flatMap((r) => [r.start_date, r.end_date]),
+    ].filter(Boolean).map((d) => Number(String(d).slice(0, 4)));
+    expect(v2.layerB.coverage).toEqual({ from: Math.min(...dateYears), to: Math.max(...dateYears) });
+    expect(v2.layerB.note).toContain('暂无 2027');
+    expect(v2.layerB.note).toContain('研究覆盖至 2026');
     expect(v2.layerB.note).toContain('不将历史数据伪装成当前状态');
     // 研究覆盖内的 Theme Cycle 只作历史参考，不冒充「当前主题周期」
     expect(v2.layerB.cycles.length).toBeGreaterThan(0);
 
     const html = renderToStaticMarkup(
-      <CurrentTimeLens dataSource={previewTimelineSource()} today={TODAY} selection={null} onSelect={() => {}} />,
+      <CurrentTimeLens dataSource={previewTimelineSource()} today={future} selection={null} onSelect={() => {}} />,
     );
     expect(html).toContain('结构类比');
     expect(html).toContain('当前研究对象（7 个）');
@@ -508,9 +511,11 @@ describe('7. Macro Theme 聚合接口（仅 View / Adapter）', () => {
     const pharma = groups.find((g) => g.macroTheme === '医药健康')!;
     // ★ 2026-10-07：医药健康由 1 个增至 2 个 campaign（R02-01 入库 C-2023-PHARMA-GLP1）
     // ★ 2026-10-11：再增至 3 个（R02-03 入库 C-2023-PHARMA-FLU，挂 `流感疫苗` 子主题）
-    // ★ 2026-10-11（Contract v1.1）：医药健康 3 → **5**（concept-only 对象归位）
-    expect(pharma.campaigns.length).toBe(5);
-    for (const id of [PHARMA, 'C-2023-PHARMA-GLP1', 'C-2023-PHARMA-FLU']) {
+    // ★ 2026-10-11（Contract v1.1）：医药健康 3 → 5（concept-only 对象归位）
+    // ★ 2026-12-13：药审 2017–2018 / BD 出海 2025–2026 升级 → **7**
+    expect(pharma.campaigns.length).toBe(7);
+    for (const id of [PHARMA, 'C-2023-PHARMA-GLP1', 'C-2023-PHARMA-FLU',
+      'C-2017-PHARMA-REVIEW', 'C-2025-PHARMA-BDOUT']) {
       expect(pharma.campaigns.map((c) => c.campaign_id)).toContain(id);
     }
     // ★ 2026-10-11（Contract v1.1）：concept-only 对象归位后，医药健康的子题材也变多

@@ -13,8 +13,8 @@ import type { TimelineCampaign } from '../timelineTypes';
 /**
  * 「K 线证实状态」的不变量测试。
  *
- * ★ 用**真实数据**锁住 2026-10-08 的实测结论（53 个历史对象）：
- *   **32 已证实 · 5 真问题 · 12 不适用股价检验 · 4 未标注峰值**（±7 日 = 周粒度）。
+ * ★ 用**真实数据**锁住当前结论（62 个历史对象，±7 日 = 周粒度）：
+ *   **20 已证实 · 3 真问题 · 32 不适用股价检验 · 5 未标注峰值 · 2 无数据**。
  *
  * ★★ 本文件锁住的是**语义边界**，这是 v0_2 存在的前提：
  *
@@ -87,11 +87,12 @@ describe('klineConfirmation · 五状态判定（真实数据）', () => {
     expect(equip.referent.code).toBe('SECTOR_INDEX_HIGH');
     expect(equip.anchors.some((a) => a.excerpt.includes('申万半导体板块指数'))).toBe(true);
 
-    // ★ 2026-10-08 状态变化记录：C-2024-SEMI-MEMORY 原为 NOT_APPLICABLE，
-    //   修好「开放式 campaign 窗口」后变为 **CONFIRMED**（其已登记标的在记录峰值附近亦创高点）。
+    // ★ 2026-12-13（v0_4）：C-2024-SEMI-MEMORY 的记录峰值由申万半导体板块指数创指数新高
+    //   定义，不适用股价检验 —— 原先仅因已登记标的同周创高就被记 CONFIRMED，属同一类误判。
     const mem = klineConfirmationOf('C-2024-SEMI-MEMORY')!;
-    expect(mem.status).toBe('CONFIRMED');
-    expect(mem.nearest!.deltaDays).toBeLessThanOrEqual(7);
+    expect(mem.status).toBe('NOT_APPLICABLE');
+    expect(mem.referent.code).toBe('SECTOR_INDEX_HIGH');
+    expect(mem.anchors.some((a) => a.excerpt.includes('申万半导体板块指数'))).toBe(true);
 
     // 商品 / 行业**产品价格**高点
     const panel = klineConfirmationOf('C-2020-PANEL-CYCLE')!;
@@ -114,6 +115,42 @@ describe('klineConfirmation · 五状态判定（真实数据）', () => {
     const robotDown = klineConfirmationOf('C-2018-HIEQ-ROBOT-DOWN')!;
     expect(robotDown.status).toBe('NOT_APPLICABLE');
     expect(robotDown.referent.code).toBe('INDUSTRY_INDICATOR');
+
+    // ★ 2026-12-13 参照物矛盾修复：2017 5G 机制段的 peak 参照物是**板块指数**（931079），
+    //   原先仅因中兴通讯股价高点差 1 日被记 CONFIRMED；按 §5.1 改为 NOT_APPLICABLE。
+    const g5 = klineConfirmationOf('C-2017-COMM-5G-SPECTRUM')!;
+    expect(g5.status).toBe('NOT_APPLICABLE');
+    expect(g5.referent.code).toBe('SECTOR_INDEX_HIGH');
+    expect(g5.nearest!.securityId).toBe('ZTE');
+  });
+
+  it('★★ 2026-12-13 同类问题系统修正：15 个「参照物非股价」对象全部 NOT_APPLICABLE', () => {
+    // v0_3 里这 15 个仍是 CONFIRMED（仅因已登记标的恰好同周创价格高点）；
+    // v0_4 按 AGENTS.md §5.1 把参照物门禁前置后全部改为 NOT_APPLICABLE。
+    const expected = [
+      ['C-2018-MEDIA-GAMELICENSE', 'SECTOR_INDEX_HIGH'],
+      ['C-2019-SEMI-LOCALIZATION', 'SECTOR_INDEX_HIGH'],
+      ['C-2020-MIL-EQUIP-ORDER', 'SECTOR_INDEX_HIGH'],
+      ['C-2020-RES-NONFERROUS', 'SECTOR_INDEX_HIGH'],
+      ['C-2023-AI-COMPUTE-SEMI', 'SECTOR_INDEX_HIGH'],
+      ['C-2023-PHARMA-GLP1', 'SECTOR_INDEX_HIGH'],
+      ['C-2024-SEMI-MEMORY', 'SECTOR_INDEX_HIGH'],
+      ['C-2019-RES-DYE-SHOCK', 'POLICY_EVENT'],
+      ['C-2022-RE-POLICY-THREE', 'POLICY_EVENT'],
+      ['C-2020-HIEQ-AUTOMATION', 'INDUSTRY_INDICATOR'],
+      ['C-2021-RES-CHEM-DUALCTRL', 'PRICE_HIGH'],
+      ['C-2023-FIN-SOE-VALUATION', 'SECTOR_MOVE'],
+      ['C-2024-FIN-BROKER-POLICY', 'SECTOR_MOVE'],
+      ['C-2024-ROBOTAXI', 'SECTOR_MOVE'],
+      ['C-2024-V2X', 'SECTOR_MOVE'],
+    ] as const;
+    for (const [cid, ref] of expected) {
+      const k = klineConfirmationOf(cid)!;
+      expect(k.status, cid).toBe('NOT_APPLICABLE');
+      expect(k.referent.code, cid).toBe(ref);
+      // 依据原文必须随状态一起给出（否则无法复核为什么「不适用」）
+      expect(k.anchors.length, cid).toBeGreaterThan(0);
+    }
   });
 
   it('记录**未标注峰值**是合法空状态，不等于「未通过证实」', () => {
@@ -128,7 +165,7 @@ describe('klineConfirmation · 五状态判定（真实数据）', () => {
     expect(klineConfirmationOf('')).toBeNull();
   });
 
-  it('★ 汇总为**计数事实**：36 已证实 / 3 未证实 / 16 不适用 / 5 未标注峰值 / 2 无数据', () => {
+  it('★ 汇总为**计数事实**：22 已证实 / 4 未证实 / 34 不适用 / 5 未标注峰值 / 3 无数据', () => {
     // ★ 2026-10-08：修正 R01-04 标的映射错位 + 对照器开放式窗口后，
     //   已证实 32→34、未证实 5→3；剩余 3 个全部是「无依据、无参照物」。
     // ★★ 2026-10-13（宇宙 53 → 59 + 参照物覆盖层）：34→**35** · 12→**16** · 4→**5**。
@@ -138,15 +175,43 @@ describe('klineConfirmation · 五状态判定（真实数据）', () => {
     //   ★ 未证实仍为 3 —— **没有**因为扩容而增加（这是对的：§5.1 不允许把
     //     「参照物非股价」错记为 UNCONFIRMED）。
     // ★★ 2026-10-13（R02-05 三条机制段入库 · 宇宙 59 → 62）：35 → **36** · 0 → **2**。
-    //   · `C-2017-COMM-5G-SPECTRUM` → **CONFIRMED**（标的 中兴通讯 同周创价格高点，已抓到行情）
+    //   · `C-2017-COMM-5G-SPECTRUM` 当时 → **CONFIRMED**（标的 中兴通讯 同周创价格高点）
     //   · `C-2021-MEDIA-METAVERSE` / `C-2023-POWEROP-THERMAL` → **NO_DATA**
     //     —— ★ 其标的 **ticker 留空**（R02-05 包未取得代码来源，审查裁定「不得凭常识补」）
     //       → 无行情 → 如实记 `NO_DATA`。**这不是缺陷，是「不编造」的直接后果。**
-    expect(klineConfirmationSummary.CONFIRMED).toBe(36);
-    expect(klineConfirmationSummary.UNCONFIRMED).toBe(3);
-    expect(klineConfirmationSummary.NOT_APPLICABLE).toBe(16);
+    // ★★ 2026-12-13（参照物矛盾修复 · v0_2 → v0_3）：已证实 36 → **35** · 不适用 16 → **17**。
+    //   · `C-2017-COMM-5G-SPECTRUM` 的 peak 参照物是**板块指数**（931079；campaign
+    //     research_notes 明确「不得因指数创高记 CONFIRMED」）→ 按 §5.1 应为 **NOT_APPLICABLE**。
+    // ★★ 2026-12-13（同类问题系统修正 · v0_3 → v0_4）：已证实 35 → **20** · 不适用 17 → **32**。
+    //   · 还有 15 个对象「参照物不是股价、却被 K 线记 CONFIRMED」（板块指数 7 / 政策事件 2 /
+    //     行业指标 1 / 商品价格 1 / 板块级异动 4）—— 根因是 v0_2 先判同周标的、参照物门禁
+    //     只在未同周时生效。v0_4 把门禁前置，15 个全部改为 NOT_APPLICABLE。
+    // ★★ 2026-12-13（覆盖 68 · v0_4 → v0_5）：新增 6 个对象；其中药审峰值与恒瑞同周 → CONFIRMED，
+    //     铜 / 阅兵 / BD / 人形为 NOT_APPLICABLE，铝 / 阅兵 / BD 无 canonical 行情 → NO_DATA。
+    //   · 2 个旧对象因 market_daily 覆盖增加：POWEROP NO_DATA → CONFIRMED（参照物 UNSPECIFIED）、
+    //     另一对象 NO_DATA → UNCONFIRMED；均记录在 artifact 的 data_coverage_changes。
+    expect(klineConfirmationSummary.CONFIRMED).toBe(22);
+    expect(klineConfirmationSummary.UNCONFIRMED).toBe(4);
+    expect(klineConfirmationSummary.NOT_APPLICABLE).toBe(34);
     expect(klineConfirmationSummary.NO_PEAK_RECORDED).toBe(5);
-    expect(klineConfirmationSummary.NO_DATA).toBe(2);
+    expect(klineConfirmationSummary.NO_DATA).toBe(3);
+  });
+
+  it('★★ 不变量：CONFIRMED 的参照物必须是股价或未界定（v0_4 门禁前置）', () => {
+    const listed = new Set<string>();
+    for (const y of source.years()) {
+      for (const c of source.yearData(y).campaigns) {
+        const k = klineConfirmationOf(c.campaign_id);
+        if (k?.status !== 'CONFIRMED') continue;
+        expect(['SECURITY_HIGH', 'UNSPECIFIED'], c.campaign_id).toContain(k.referent.code);
+        // 同一 campaign 可能出现在多个年份档案层 → 按 id 去重再计数
+        listed.add(c.campaign_id);
+      }
+    }
+    // 已证实的 22 个对象全部是股价 / 未界定参照物；明确非股价参照物一个都不在名单里
+    expect([...listed]).toHaveLength(22);
+    expect([...listed]).not.toContain('C-2024-SEMI-MEMORY');
+    expect([...listed]).not.toContain('C-2024-V2X');
   });
 
   it('★ 参照物声明覆盖全部 62 个历史对象（含 8 种取值）', () => {

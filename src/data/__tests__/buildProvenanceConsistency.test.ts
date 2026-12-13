@@ -89,7 +89,7 @@ describe('★ 部署溯源一致性（deploy.yml ↔ 产品实际消费）', () 
       (a, b) => Number(a.match(/_v\d+_(\d+)\.json$/)![1]) - Number(b.match(/_v\d+_(\d+)\.json$/)![1]),
     );
     const byLexical = [...names].sort();
-    expect(byNumeric[byNumeric.length - 1], '数值比较应取到 v0_14').toBe(latest.file);
+    expect(byNumeric[byNumeric.length - 1], '数值比较应取到 v0_15').toBe(latest.file);
     // ★ 证明「字典序」在真实数据上会给出**不同**（且错误）的答案 —— 这条断言是规则的**反例锚点**
     expect(byLexical[byLexical.length - 1]).not.toBe(latest.file);
   });

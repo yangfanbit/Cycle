@@ -157,11 +157,13 @@ describe('5b. F-MED-1 跨年 Campaign 年份语义（回归）', () => {
     const result = themeRowsOf(previewTimelineSource(), SEPT);
     const row = result.rows.find((r) => r.themeKey === '创新药');
     expect(row).toBeDefined();
-    expect(row!.campaigns.map((e) => e.year)).toEqual([2019, 2020, 2021, 2022]);
+    // 2026-12-13：创新药行现含 3 个 Campaign（2017 / 2019–2022 / 2025–2026）
+    expect(row!.campaigns.map((e) => e.year)).toEqual([2017, 2019, 2020, 2021, 2022, 2025, 2026]);
 
-    const e2021 = row!.campaigns.find((e) => e.year === 2021);
+    const pharma = row!.campaigns.filter((e) => e.campaign_id === 'C-2019-PHARMA-INNOV');
+    expect(pharma.map((e) => e.year)).toEqual([2019, 2020, 2021, 2022]);
+    const e2021 = pharma.find((e) => e.year === 2021);
     expect(e2021).toBeDefined();
-    expect(e2021!.campaign_id).toBe('C-2019-PHARMA-INNOV');
     // 2021 窗口（08-15 ~ 10-15）落在退潮段（2021-07-02 ~ 2022-10-31）
     expect(e2021!.phaseLabel).toBe('退潮');
   });
@@ -169,7 +171,9 @@ describe('5b. F-MED-1 跨年 Campaign 年份语义（回归）', () => {
   it('明细 year 取展示年份，但底层 Campaign 数据不被改写', () => {
     const result = themeRowsOf(previewTimelineSource(), SEPT);
     const row = result.rows.find((r) => r.themeKey === '创新药')!;
-    for (const e of row.campaigns) {
+    const pharma = row.campaigns.filter((e) => e.campaign_id === 'C-2019-PHARMA-INNOV');
+    expect(pharma).toHaveLength(4);
+    for (const e of pharma) {
       expect(e.campaign.campaign_id).toBe('C-2019-PHARMA-INNOV');
       expect(e.campaign.year).toBe(2019); // 历史事实不被改写
       expect(e.start).toBe('2019-01-02');
@@ -181,11 +185,13 @@ describe('5b. F-MED-1 跨年 Campaign 年份语义（回归）', () => {
     const result = themeRowsOf(previewTimelineSource(), SEPT);
     const row = result.rows.find((r) => r.themeKey === '创新药')!;
     // 对照：phaseLabel 本就按行年份计算，不受该缺陷影响
-    expect(row.campaigns.map((e) => e.phaseLabel)).toEqual([null, '主升', '退潮', '退潮']);
-    // 聚合：退潮 62 + 62 天 > 主升 62 天 → 退潮；行覆盖 4 个展示年份
+    expect(row.campaigns.map((e) => e.phaseLabel)).toEqual(
+      ['主升', null, '主升', '退潮', '退潮', '退潮', '退潮'],
+    );
+    // 聚合：退潮 5 年 > 主升 2 年 → 退潮；行覆盖 7 个展示年份
     expect(row.primaryPhase).toBe('退潮');
-    expect(row.phaseSummary).toBe('退潮 · 4 个年份');
-    expect(row.years).toEqual([2019, 2020, 2021, 2022]);
+    expect(row.phaseSummary).toBe('退潮 · 7 个年份');
+    expect(row.years).toEqual([2017, 2019, 2020, 2021, 2022, 2025, 2026]);
   });
 
   it('汽车（单年度）各行零变化：years / primaryPhase 保持修复前取值', () => {
@@ -249,8 +255,8 @@ describe('8. 与 samePeriodCampaigns 完全同口径（不发明新日期逻辑�
 
 /* ---------------- IA 9 / 产品 10–11 ---------------- */
 
-describe('9. IA（2026-12-08 裁决 A）：Timeline > Calendar Lens > Lifecycle Lens > Structural Analogy', () => {
-  it('App.tsx 顺序：Timeline → SamePeriodView → HistoricalSimilarPhase → CurrentTimeLens', () => {
+describe('9. IA（2026-12-12 用户决定）：月份轴地图 > 档案层 Timeline > Lifecycle > Structural Analogy', () => {
+  it('App.tsx 顺序：SeasonalMap → Timeline（档案层）→ HistoricalSimilarPhase → CurrentTimeLens', () => {
     // 直接检验 App.tsx 源码顺序，避免依赖 jsdom 渲染
     const fs = require('node:fs') as typeof import('node:fs');
     const path = require('node:path') as typeof import('node:path');
@@ -258,13 +264,15 @@ describe('9. IA（2026-12-08 裁决 A）：Timeline > Calendar Lens > Lifecycle 
       path.resolve(__dirname, '../../../App.tsx'),
       'utf-8',
     );
-    // ① Timeline 仍是第一视觉（在任何其余三视角之前）
-    expect(indexOfFirst(appSrc, '<Timeline')).toBeLessThan(indexOfFirst(appSrc, '<SamePeriodView'));
-    // ② 历史同期（Calendar Lens）在生命周期（Lifecycle Lens）之前
-    expect(indexOfFirst(appSrc, '<SamePeriodView')).toBeLessThan(
+    // ① 第一视觉 = 月份轴机会地图（SeasonalMap）
+    expect(indexOfFirst(appSrc, '<SeasonalMap')).toBeLessThan(indexOfFirst(appSrc, '<Timeline'));
+    // ② Calendar 的「本月同期」并入月图，不再由 App 渲染 SamePeriodView
+    expect(appSrc).not.toContain('<SamePeriodView');
+    // ③ 档案层 Timeline 在生命周期之前
+    expect(indexOfFirst(appSrc, '<Timeline')).toBeLessThan(
       indexOfFirst(appSrc, '<HistoricalSimilarPhase'),
     );
-    // ③ 生命周期（Lifecycle Lens）在结构类比（Structural Analogy）之前
+    // ④ 生命周期（Lifecycle Lens）在结构类比（Structural Analogy）之前
     expect(indexOfFirst(appSrc, '<HistoricalSimilarPhase')).toBeLessThan(
       indexOfFirst(appSrc, '<CurrentTimeLens'),
     );

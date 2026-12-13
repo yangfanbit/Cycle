@@ -21,10 +21,10 @@ import { conclusionCardsOf, isoWeekOf } from '../../../data/timeline/firstScreen
 
 const html = renderToStaticMarkup(<App />);
 
-/** 首屏区段：`#first-screen` → 第一个四视角 */
+/** 首屏区段：`#first-screen` → 月份轴机会地图（第一视觉） */
 function firstScreenHtml(): string {
   const start = html.indexOf('id="first-screen"');
-  const end = html.indexOf('data-core-view="view-timeline"');
+  const end = html.indexOf('data-primary-view="map"');
   expect(start).toBeGreaterThan(-1);
   expect(end).toBeGreaterThan(start);
   return html.slice(start, end);
@@ -36,9 +36,10 @@ function insideDetails(pos: number): boolean {
 }
 
 describe('首屏（方案 B）：位置带 + 结论卡', () => {
-  it('★ 位置带唯一，且在四视角之前', () => {
+  it('★ 位置带唯一，且在月份轴地图 / 档案层之前', () => {
     expect((html.match(/data-position-band="1"/g) ?? []).length).toBe(1);
     const bandPos = html.indexOf('data-position-band="1"');
+    expect(bandPos).toBeLessThan(html.indexOf('data-primary-view="map"'));
     expect(bandPos).toBeLessThan(html.indexOf('data-core-view="view-timeline"'));
     expect(bandPos).toBeGreaterThan(-1);
   });
@@ -100,26 +101,44 @@ describe('首屏（方案 B）：位置带 + 结论卡', () => {
     }
   });
 
-  it('★★ 当前对象不与 Timeline 历史行并列；四视角锚点仍可达', () => {
-    const timelineStart = html.indexOf('data-core-view="view-timeline"');
-    const calendarStart = html.indexOf('data-core-view="view-calendar"');
-    const timeline = html.slice(timelineStart, calendarStart);
+  it('★★ 当前对象不与档案层 Timeline 历史行并列；锚点仍可达', () => {
+    // 档案层：按年 Timeline 已降级为默认折叠的 <details>（内容仍在）
+    const archivePos = html.indexOf('data-core-view="view-timeline"');
+    expect(archivePos).toBeGreaterThan(-1);
+    const archiveTagStart = html.lastIndexOf('<details', archivePos);
+    const archiveOpeningTag = html.slice(archiveTagStart, html.indexOf('>', archivePos) + 1);
+    expect(archiveOpeningTag).toContain('archive-layer');
+    expect(archiveOpeningTag).not.toMatch(/\sopen(=|\s|>)/);
+    const lifecyclePos = html.indexOf('data-core-view="view-lifecycle"');
+    const timeline = html.slice(archivePos, lifecyclePos);
+    expect(timeline).toContain('class="timeline"');
     expect(timeline).not.toContain('data-conclusion-card');
 
-    for (const id of ['view-timeline', 'view-calendar', 'view-lifecycle', 'view-analogy']) {
+    // 第一视觉 = 月份轴地图；Calendar 的「本月同期」并入该图（旧锚点保留为别名）
+    expect(html).toContain('id="view-map"');
+    expect(html).toContain('data-primary-view="map"');
+    expect(html).toContain('id="view-calendar"');
+    for (const id of ['view-map', 'view-timeline', 'view-lifecycle', 'view-analogy']) {
       expect(html).toContain(`id="${id}"`);
       expect(html).toContain(`href="#${id}"`);
     }
-    // Calendar / Lifecycle / SA 标题降级为「推导链展开目标」，但语义与锚点保留
-    for (const id of ['view-calendar', 'view-lifecycle', 'view-analogy']) {
+    // Lifecycle / SA 仍为推导链展开目标（标题降级），但不在 <details> 里
+    for (const id of ['view-lifecycle', 'view-analogy']) {
       expect(html).toMatch(new RegExp(`data-core-view="${id}"[^>]*data-demoted="1"`));
     }
   });
 
-  it('★ Timeline 默认只展开 Campaign 层；事件 / 规律 / 时间观察折叠但内容仍在 DOM 内', () => {
+  it('★ 档案层 Timeline：外层默认折叠；展开后只显示 Campaign 层，其余层折叠但内容仍在', () => {
     const campaignsPos = html.indexOf('data-timeline-layer="campaigns"');
     expect(campaignsPos).toBeGreaterThan(-1);
-    expect(insideDetails(campaignsPos)).toBe(false);
+    // 2026-12-12：Timeline 降为档案层，整段包在默认折叠的 <details> 内（契约变更）
+    expect(insideDetails(campaignsPos)).toBe(true);
+    const archiveMarker = html.lastIndexOf('data-archive-layer="1"', campaignsPos);
+    expect(archiveMarker).toBeGreaterThan(-1);
+    const outerStart = html.lastIndexOf('<details', archiveMarker);
+    const outerTag = html.slice(outerStart, html.indexOf('>', archiveMarker) + 1);
+    expect(outerTag).toContain('archive-layer');
+    expect(outerTag).not.toMatch(/\sopen(=|\s|>)/);
 
     for (const layer of ['events', 'rules', 'time-observation']) {
       const pos = html.indexOf(`data-timeline-layer="${layer}"`);

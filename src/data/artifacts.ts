@@ -59,9 +59,9 @@ export { default as externalSeasonalCalendar } from '@current/external_seasonal_
 export { default as marketSnapshotIndex } from '@market/index.json';
 
 // ---- Research reports（已指定的 Product-facing artifact）----
-export { default as structuralAnalogyExplanations } from '@observation/structural_analogy_explanations_v0_14.json';
+export { default as structuralAnalogyExplanations } from '@observation/structural_analogy_explanations_v0_15.json';
 export { default as timeObservationPatterns } from '@observation/time_observation_patterns_v0_2.json';
-export { default as klineConfirmation } from '@observation/kline_confirmation_v0_2.json';
+export { default as klineConfirmation } from '@observation/kline_confirmation_v0_5.json';
 export { default as earlyObservation } from '@observation/early_observation_v0_2.json';
 
 // ---- 按需加载（保留代码分割；调用方不再直接写产物路径）----
@@ -70,7 +70,7 @@ export const loadNewThemeRadarEvidence = () =>
 export const loadHistoricalDriverCanonicalization = () =>
   import('@observation/historical_driver_canonicalization_v0_1.json');
 export const loadStructuralAnalogyExplanations = () =>
-  import('@observation/structural_analogy_explanations_v0_14.json');
+  import('@observation/structural_analogy_explanations_v0_15.json');
 export const loadBenchmarkParallel = () =>
   import('@current/benchmark_parallel_v0_1.json');
 export const loadWorkbenchEvalBasis = () =>

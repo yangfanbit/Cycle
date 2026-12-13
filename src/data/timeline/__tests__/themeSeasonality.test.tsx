@@ -39,14 +39,15 @@ describe('themeSeasonality · 年内集中度（真实数据）', () => {
     expect(s.statement).toBe('年内窗口 7 个 · 其中 6 个落在 05-23 ~ 07-23');
   });
 
-  it('★ 金融：4/3 达到判据；资源（R02-03 后 5/3）· 电子 / 消费（分散）**不**标注', () => {
-    // ★★ 2026-10-11（R02-03 入库后）：`资源` 由 3/4 → **5/3** ——
+  it('★ 金融：4/3 达到判据；资源（2026-12-13 后 4/2）· 电子 / 消费（分散）**不**标注', () => {
+    // ★★ 2026-10-11（R02-03 入库后）：`资源` 由 3/4 → 5/3 ——
     //     新增的 `C-2021-RES-COAL` 窗口（2021-08~10）落在原集中带（03-02~05-02）**之外**，
     //     3/5 = 0.6 < 2/3 → **不再达标**。这正是「新增对象会改变集中度」的正常后果，
     //     不是缺陷：集中度是**计数的确定性派生**，样本变了结论就该变。
+    // ★★ 2026-12-13：铜 2024-03 段并入 2025-06 新结构 → `资源` 变为 **4/2**（0.5 < 2/3），仍不达标。
     const zy = seasonalityOf(byLabel.get('资源')!);
-    expect(zy.windowCount).toBe(5);
-    expect(zy.inBand).toBe(3);
+    expect(zy.windowCount).toBe(4);
+    expect(zy.inBand).toBe(2);
     expect(zy.concentrated).toBe(false);
     expect(zy.statement).toBeNull();
     expect(seasonalityOf(byLabel.get('金融')!).concentrated).toBe(true);
@@ -120,9 +121,10 @@ describe('SeasonalMap · 集中度标注渲染', () => {
     <SeasonalMap rows={rows} today="2026-10-08" openTheme={null} onOpenTheme={() => {}} />,
   );
 
-  it('★ 行内标注带**计数**（N 个窗口中的 M 个），不只是区间', () => {
-    expect(html).toContain('个年内窗口中的');
-    expect(html).toContain('7 个年内窗口中的 6 个');
+  it('★ 行内标注带**计数**（M/N），不只是区间', () => {
+    // 2026-12-12：行内文字压缩为「集中 MM-DD–MM-DD（M/N）」，计数语义不变。
+    expect(html).toContain('集中 05-23–07-23');
+    expect(html).toContain('（6/7）');
   });
 
   it('★ 达到判据的主题有标记；未达到的没有', () => {
@@ -131,8 +133,9 @@ describe('SeasonalMap · 集中度标注渲染', () => {
     // 达标者 = 汽车（6/6）· 金融（4/3）。
     // ★★ 2026-10-13（R02-05 入库后）2 → **3**：新增 **信息通信**
     //   （T1 补入 C-2017-COMM-5G-SPECTRUM → 对象数 2 → 3，跨过样本门槛）。
+    // ★★ 2026-12-13：3 → **4**，新增 **高端装备**（人形机器人量产段升级后跨过门槛）。
     const flags = (html.match(/sm-seasonal-flag/g) ?? []).length;
-    expect(flags).toBe(3);
+    expect(flags).toBe(4);
   });
 
   it('★★ 集中区间在地图上**画出来**，且与行内计数一致', () => {

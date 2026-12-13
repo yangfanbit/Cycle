@@ -3,7 +3,7 @@
  *
  * ## 来源与规范
  *
- * - 数据：`research/research/reports/kline_confirmation_v0_2.json`（Research-only 只读产物）
+ * - 数据：`research/research/reports/kline_confirmation_v0_5.json`（Research-only 只读产物）
  * - 规范：`AGENTS.md` §5.1「Product 允许消费」清单中**正式指定**的 Product-facing artifact
  *
  * ## ★★ 这一层解决什么
@@ -17,9 +17,9 @@
  *
  * | 状态 | 含义 |
  * |---|---|
- * | `CONFIRMED` | 有已登记标的在同周（±7 日）创出价格高点 |
+ * | `CONFIRMED` | 有已登记标的在同周（±7 日）创出价格高点，**且参照物是股价或未界定** |
  * | `UNCONFIRMED` | 未同周，**且参照物是股价或未界定** → ★ 真问题 |
- * | `NOT_APPLICABLE` | 未同周，但**参照物不是股价**（指数 / 商品价 / 政策事件…）→ K 线不是合适的检验工具 |
+ * | `NOT_APPLICABLE` | **参照物不是股价**（指数 / 商品价 / 政策事件…）→ K 线不是合适的检验工具 |
  * | `NO_PEAK_RECORDED` | 记录未标注峰值（合法空状态） |
  * | `NO_DATA` | 无行情数据 |
  *

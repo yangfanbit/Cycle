@@ -120,17 +120,17 @@ describe('外部 × 历史对照 · 空态与未映射', () => {
  * ================================================================ */
 
 describe('外部×历史对照 · 计数语义（v0.14 修正）', () => {
-  it('★★ EXT-05 国防军工：段数 2，但窗口只涉及 1 Campaign + 1 RC（不是 2 + 5）', () => {
+  it('★★ EXT-05 国防军工：段数 2，但窗口只涉及 2 Campaign + 0 RC（不是 3 + 2）', () => {
     const cmp = compareExternalToTheme(entryOf('EXT-05'), macroRows);
     expect(cmp.status).toBe('matched');
     expect(cmp.windows.length).toBe(2);                 // 投影段数
-    expect(cmp.windowCounts.campaign).toBe(1);          // 去重后
-    expect(cmp.windowCounts.candidate).toBe(1);         // 去重后
-    // 旧文案错误地把全主题计数（2 Campaign + 5 RC）当成窗口计数 —— 现在分开报
-    expect(cmp.counts.campaign + cmp.counts.candidate).toBe(7);
+    expect(cmp.windowCounts.campaign).toBe(2);          // 去重后
+    expect(cmp.windowCounts.candidate).toBe(0);         // 2025 阅兵升级后，8 月窗口全部是 Campaign
+    // 全主题计数 = 3 Campaign（装备订单 / 集团重组 / 2025 阅兵） + 2 RC（军工混改 / 商业航天）
+    expect(cmp.counts.campaign + cmp.counts.candidate).toBe(5);
     expect(cmp.windowCounts.campaign + cmp.windowCounts.candidate).toBe(2);
     // 未进入窗口的对象逐条列出，且都带原因
-    expect(cmp.objectsOutsideWindows.length).toBe(5);
+    expect(cmp.objectsOutsideWindows.length).toBe(3);
     for (const o of cmp.objectsOutsideWindows) {
       expect(o.reason).toBe('no-main-rise');
       expect(o.objectId.length).toBeGreaterThan(0);
@@ -142,13 +142,13 @@ describe('外部×历史对照 · 计数语义（v0.14 修正）', () => {
     expect(plain).toContain('未进入窗口');
   });
 
-  it('★★ EXT-12 医药健康：4 段窗口 → 3 Campaign + 1 RC；1 个 RC 无 MAIN_RISE', () => {
+  it('★★ EXT-12 医药健康：6 段窗口 → 5 Campaign + 1 RC；1 个 RC 无 MAIN_RISE', () => {
     const cmp = compareExternalToTheme(entryOf('EXT-12'), macroRows);
-    expect(cmp.windows.length).toBe(4);
-    expect(cmp.windowCounts.campaign).toBe(3);
+    expect(cmp.windows.length).toBe(6);
+    expect(cmp.windowCounts.campaign).toBe(5);
     expect(cmp.windowCounts.candidate).toBe(1);
     expect(cmp.objectsOutsideWindows.map((o) => o.objectId)).toEqual(['RC-2021-TCM']);
-    expect(cmp.counts.campaign + cmp.counts.candidate).toBe(5);
+    expect(cmp.counts.campaign + cmp.counts.candidate).toBe(7);
   });
 
   it('★★ 跨年对象多段投影：段数 > 对象数时**不得**把段数当对象数', () => {
@@ -172,10 +172,10 @@ describe('外部×历史对照 · 计数语义（v0.14 修正）', () => {
     const cmp = compareExternalToTheme(entryOf('EXT-05'), macroRows);
     // 逐条原因与汇总计数同源（数据层保证一致）
     expect(cmp.objectsOutsideWindows.every((o) => o.reason === 'no-main-rise')).toBe(true);
-    expect(cmp.outsideByReason['no-main-rise']).toBe(5);
+    expect(cmp.outsideByReason['no-main-rise']).toBe(3);
     expect(cmp.outsideByReason['main-rise-not-projected']).toBe(0);
     const plain = cmp.note.split('**').join('');
-    expect(plain).toContain('5 个没有 MAIN_RISE 记录');
+    expect(plain).toContain('3 个没有 MAIN_RISE 记录');
     // 没有第二类原因时，不得出现「投影为空（待核对）」
     expect(plain).not.toContain('投影为空');
   });

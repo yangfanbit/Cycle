@@ -62,21 +62,26 @@ describe('1. timelineEntryId()：唯一 identity 规则', () => {
 /* ---------------- 2. themeRows 的 identity（真实导出数据） ---------------- */
 
 describe('2. 跨年 Campaign 在 themeRows 的 identity（真实导出数据）', () => {
-  it('C-2019-PHARMA-INNOV 生成 2019/2020/2021/2022 四个互不相同的 entryId', () => {
+  it('创新药行包含三个药物的逐年 entryId（2017 / 2019–2022 / 2025–2026）', () => {
     const result = themeRowsOf(previewTimelineSource(), SEPT);
     const row = result.rows.find((r) => r.themeKey === '创新药');
     expect(row).toBeDefined();
     expect(row!.campaigns.map((e) => e.entryId)).toEqual([
+      'C-2017-PHARMA-REVIEW@2017',
       'C-2019-PHARMA-INNOV@2019',
       'C-2019-PHARMA-INNOV@2020',
       'C-2019-PHARMA-INNOV@2021',
       'C-2019-PHARMA-INNOV@2022',
+      'C-2025-PHARMA-BDOUT@2025',
+      'C-2025-PHARMA-BDOUT@2026',
     ]);
-    // 四个 identity 必须不同
-    expect(new Set(row!.campaigns.map((e) => e.entryId)).size).toBe(4);
-    // 但它们都属于【同一个】Campaign
-    expect(new Set(row!.campaigns.map((e) => e.campaign_id)).size).toBe(1);
-    expect(row!.campaigns.every((e) => e.campaign_id === PHARMA)).toBe(true);
+    // 七个 identity 必须不同
+    expect(new Set(row!.campaigns.map((e) => e.entryId)).size).toBe(7);
+    // 它们分属三个 Campaign（不再是单一 Campaign）
+    expect(new Set(row!.campaigns.map((e) => e.campaign_id)).size).toBe(3);
+    expect(new Set(row!.campaigns.map((e) => e.campaign_id))).toEqual(
+      new Set([PHARMA, 'C-2017-PHARMA-REVIEW', 'C-2025-PHARMA-BDOUT']),
+    );
   });
 
   it('entryId 与 (campaign_id, 展示年份) 严格一一对应', () => {

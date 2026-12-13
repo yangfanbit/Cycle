@@ -39,14 +39,14 @@ describe('E2E 场景 · 快照与 SA 解析（真实数据）', () => {
     expect(v.preview).toBe(false);
   });
 
-  it('★★ 真实快照仍绑定 SA v0.13、产品消费 v0.14 → 明细诚实未解析（不混版）', async () => {
+  it('★★ 真实快照仍绑定 SA v0.13、产品消费 v0.15 → 明细诚实未解析（不混版）', async () => {
     const v = await loadCurrentSnapshot(false);
     expect(v.detailsByObject).toHaveLength(6);
     for (const d of v.detailsByObject) {
-      expect(d.resolved, `${d.objectId}：v0.13 快照不得与 v0.14 细节混版`).toBe(false);
+      expect(d.resolved, `${d.objectId}：v0.13 快照不得与 v0.15 细节混版`).toBe(false);
       expect(d.resolutionState, d.objectId).toBe('SNAPSHOT_STALE');
       expect(d.snapshotArtifactVersion).toBe('0.13');
-      expect(d.currentArtifactVersion).toBe('0.14');
+      expect(d.currentArtifactVersion).toBe('0.15');
       expect(d.details.length, d.objectId).toBe(0);
     }
   });

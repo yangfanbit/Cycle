@@ -154,10 +154,10 @@ describe('对照面板 · 数量语义与详情跳转（v0.14 · jsdom 真点）
     const t = counts?.textContent ?? '';
     expect(t).toContain('历史窗口投影段数');
     expect(t).toContain('2 段');
-    expect(t).toContain('1 个 Campaign + 1 个 Research Candidate');
+    expect(t).toContain('2 个 Campaign + 0 个 Research Candidate');
     expect(t).toContain('同一对象跨年可有多段投影，段数不是对象数');
-    // 未进入窗口的 5 个对象可展开查看
-    expect(t).toContain('5 个（该主题共 7 个对象）');
+    // 未进入窗口的 3 个对象可展开查看（该主题共 5 个对象）
+    expect(t).toContain('3 个（该主题共 5 个对象）');
     expect(t).toContain('没有 MAIN_RISE 记录 → 无法投影');
   });
 

@@ -28,8 +28,8 @@ function cloneExport(): TimelineExportV1 {
 /**
  * 数据快照回归：锁定当前消费的 Research 导出版本。
  * 注意：这不是永久业务常量——Research 导出更新后需同步更新此快照值。
- * 本快照 = **Research Core Release**（R01-01~06 全部入库：62 Campaign / 27 Research Candidate /
- * 79 Historical Objects；Driver Canonicalization v0.4 · SA v0.4 · Time Observation v0.2）。
+ * 本快照 = **Research Core Release**（R01-01~06 全部入库：68 Campaign / 21 Research Candidate /
+ * 89 Historical Objects；Driver Canonicalization v0.4 · SA v0.15 · Time Observation v0.3）。
  * JSON 内嵌 source_commit 按 Research 生成约定指向生成时的父 commit。
  */
 describe('数据快照回归：timeline_export_v1 版本', () => {
@@ -39,19 +39,19 @@ describe('数据快照回归：timeline_export_v1 版本', () => {
     expect(timelineExportData.source_commit).toMatch(/^[0-9a-f]{40}$/);
   });
 
-  it('数据量快照：62 Campaign / 27 Candidate / 22 Signal / 143 Event / 284 Security', () => {
-    expect(timelineExportData.campaigns).toHaveLength(62);
-    expect(timelineExportData.research_candidates).toHaveLength(27);
+  it('数据量快照：68 Campaign / 21 Candidate / 22 Signal / 157 Event / 281 Security', () => {
+    expect(timelineExportData.campaigns).toHaveLength(68);
+    expect(timelineExportData.research_candidates).toHaveLength(21);
     expect(timelineExportData.signals).toHaveLength(22);
-    expect(timelineExportData.events).toHaveLength(143);
-    expect(timelineExportData.securities).toHaveLength(284);
+    expect(timelineExportData.events).toHaveLength(157);
+    expect(timelineExportData.securities).toHaveLength(281);
   });
 });
 
 describe('V1.7.1：lifecycle / drivers 新字段（Research V1.7 同步）', () => {
-  it('全部 62 个 Campaign 均携带非空 lifecycle', () => {
+  it('全部 68 个 Campaign 均携带非空 lifecycle', () => {
     // ★ 契约（Research Core Release）：
-    //   · **Campaign**：全部必须携带非空 lifecycle（62 / 62）。
+    //   · **Campaign**：全部必须携带非空 lifecycle（68 / 68）。
     //   · **Research Candidate**：**允许为空** —— 但当前 27 个中有 16 个为空，
     //     而它们的 **intake 包内均有 lifecycle**，说明这是 **export 映射表
     //     `CANDIDATE_LIFECYCLE` 覆盖不全（11 / 27）** 造成的 **Research 侧数据缺口**，
@@ -64,8 +64,8 @@ describe('V1.7.1：lifecycle / drivers 新字段（Research V1.7 同步）', () 
     const rcWithLifecycle = timelineExportData.research_candidates.filter(
       (rc) => (rc.lifecycle ?? []).length > 0,
     );
-    expect(rcWithLifecycle).toHaveLength(23);
-    expect(timelineExportData.research_candidates).toHaveLength(27);
+    expect(rcWithLifecycle).toHaveLength(17);
+    expect(timelineExportData.research_candidates).toHaveLength(21);
   });
 
   it('全部主体均携带 drivers 四问（start / accelerator / turning / ending）', () => {
@@ -169,17 +169,19 @@ describe('年份推导与空态年份', () => {
     expect(new Set(years).size).toBe(years.length);
     // 连续（步长 1）
     for (let i = 1; i < years.length; i += 1) expect(years[i] - years[i - 1]).toBe(1);
-    // 区间 = 导出中全部对象的 min/max year（不写死具体年份，避免与 universe 耦合）
-    const allYears = [
-      ...timelineExportData.campaigns.map((c) => c.year),
-      ...timelineExportData.research_candidates.map((rc) => rc.year),
-    ];
-    expect(years[0]).toBe(Math.min(...allYears));
-    expect(years[years.length - 1]).toBe(Math.max(...allYears));
+    // 区间 = 导出中全部对象 start/end 的 min/max year（不写死具体年份，避免与 universe 耦合）
+    // ★ 2026-12-13：跨年对象（铜 / BD 出海 / 人形机器人）延伸至 2026，
+    //   因此必须用 start/end 的年份跨度，而不是 campaign_year。
+    const dateYears = [
+      ...timelineExportData.campaigns.flatMap((c) => [c.start_date, c.end_date]),
+      ...timelineExportData.research_candidates.flatMap((rc) => [rc.start_date, rc.end_date]),
+    ].filter(Boolean).map((d) => Number(String(d).slice(0, 4)));
+    expect(years[0]).toBe(Math.min(...dateYears));
+    expect(years[years.length - 1]).toBe(Math.max(...dateYears));
   });
 
   it('范围外年份：campaigns 为空数组（空态合法，不编造行情）', () => {
-    // ★ 当前 universe（79 objects）覆盖 2015–2025，**每个年份都有对象** ——
+    // ★ 当前 universe（89 objects）覆盖 2015–2026，**每个年份都有对象** ——
     //   因此「空态」不能用覆盖范围内的年份验证，必须用**范围外**年份。
     const source = previewTimelineSource();
     const years = source.years();
