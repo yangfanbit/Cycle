@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { MONTHS, MonthGrid, TodaySpan, monthFractions, pct } from '../Timeline/trackPrimitives';
 import type {
   ThemeAnnualRow,
@@ -16,25 +16,36 @@ import {
   SEASONALITY_NOTE,
   isTodayInConcentrationWindow,
 } from '../../data/timeline/themeSeasonality';
+import {
+  clusterMonthLabel,
+  clusterSampleLabel,
+  clusterSpanLabel,
+  clusterYearsLabel,
+  windowClustersOf,
+  type MonthlyWindowCluster,
+} from '../../data/timeline/monthlyWindowClusters';
+import { monthFractionRange, themesOverlappingMonth } from '../../data/timeline/firstScreen';
 import { themeColorOf, themeOnsetColorOf } from './themeColors';
 import { dayOfYearISO, daysInYear } from '../../utils';
 
 /**
- * 历史季节性机会地图（Product 1.1 第二轮 · 首页第一视觉）。
+ * 月份轴历史机会地图（2026-12-12 起 = **第一视觉**）。
  *
- * 回答的问题是：**一年中历史上哪些时间窗口反复出现过什么类型的题材炒作**。
+ * 回答的问题是：**一年中历史上哪些月份反复出现过什么类型的题材炒作**。
  *
  * - 横轴 = 1–12 月；纵轴 = **主题（一主题一行）**，粒度可切换：
  *   `macro` = 大主题（默认，样本厚）· `sub` = 主题材（具体方向，样本薄）。
- *   不是一 Campaign 一行，也不是一年一行 —— 同主题的历史多次出现**聚合在同一行**。
  * - 每条只画 Research `MAIN_RISE`（主要炒作）在年内的投影；
  *   **不画**完整生命周期 / Decline / End 跨度（那些在主题附页与 CampaignDetail）。
  * - 长周期（跨年、总跨度 > 183 天）只投影**起始月-日**一次，极淡呈现，不铺满首页。
- * - Research Candidate 仅在有 MAIN_RISE 时以弱化样式参与，**不伪装成正式 Campaign**。
- * - Today 只有**一根**贯穿全图的细红线 + 表头一个日期标记，不逐行重复 `TODAY`。
+ * - 每个主题下方列出**按起始月聚类的窗口**：月份范围 + n（几个年份）+ 年份摊开。
+ *   `n ≤ 2` 一律写「仅出现过 N 年」，不让 2/2 看起来像规律。
+ * - 点窗口 → 就地列出那几年具体历史对象 → 可进入 CampaignDetail（链路不再停在主题）。
+ * - 点主题行 → 主题附页（按年份列出全部对象）。
+ * - Today 只有**一根**贯穿全图的细红线 + 表头一个日期标记；今天所在**月份**有淡色列底。
  *
- * 统计口径：「历史 N 次 / 覆盖 N 个可比年份」是**计数事实**，
- * 不是概率、不是胜率、不是推荐分、不是预测。
+ * 统计口径：「历史 N 次 / 覆盖 N 个年份 / 窗口 n 年」是**计数事实**，
+ * 不是概率、不是胜率、不是推荐分、不是预测；本层不出现任何概率数值或热力色阶。
  */
 
 interface SeasonalMapProps {
@@ -55,6 +66,11 @@ interface SeasonalMapProps {
    * 与首屏位置带同源。这里只显示，不另行计算（否则会出现「位置带 12 / 地图 14」）。
    */
   monthThemeCount?: number;
+  /**
+   * ★ 2026-12-12：窗口下钻 → 进入具体历史对象（CampaignDetail）。
+   * 只做导航；解析不了的空实现即可（地图不判断对象是否可打开）。
+   */
+  onOpenObject?: (id: string, year: number) => void;
 }
 
 const LANE_H = 9;
@@ -95,6 +111,24 @@ function packLanes(windows: AnnualWindow[]): { w: AnnualWindow; lane: number }[]
   });
 }
 
+/** 备忘：窗口内对象按年份排序，同一年保留原始顺序（不合并对象） */
+function clusterObjects(cluster: MonthlyWindowCluster): {
+  key: string;
+  year: number;
+  object: AnnualWindow['object'];
+  window: AnnualWindow;
+}[] {
+  const seen = new Set<string>();
+  const out: { key: string; year: number; object: AnnualWindow['object']; window: AnnualWindow }[] = [];
+  for (const w of cluster.windows) {
+    const key = `${w.object.campaign_id}@${w.year}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ key, year: w.year, object: w.object, window: w });
+  }
+  return out.sort((a, b) => a.year - b.year || a.window.startFrac - b.window.startFrac);
+}
+
 export function SeasonalMap({
   rows,
   today,
@@ -103,14 +137,42 @@ export function SeasonalMap({
   granularity = 'macro',
   onGranularity,
   monthThemeCount,
+  onOpenObject,
 }: SeasonalMapProps) {
   // ★ 年内时间集中度（**纯计数**派生；不新增研究结论、不给强度）
   const seasonality = useMemo(() => seasonalityByTheme(rows), [rows]);
+  // ★ 窗口聚类（按起始月；n = 年份数）
+  const clustersByTheme = useMemo(() => {
+    const m = new Map<string, MonthlyWindowCluster[]>();
+    for (const row of rows) m.set(themeKey(row), windowClustersOf(row));
+    return m;
+  }, [rows]);
+  const monthThemes = useMemo(() => {
+    const { from, to } = monthFractionRange(today);
+    return themesOverlappingMonth(rows, today).map((r) => {
+      const regular = r.windows.some(
+        (w) => w.kind === 'window' && w.startFrac <= to && w.endFrac >= from,
+      );
+      return { label: r.label, regular };
+    });
+  }, [rows, today]);
+  const todayMonth = Number(today.slice(5, 7));
   // Today 的年内位置（月-日）：季节性地图的横轴是「一年」，与具体年份无关
   const todayFrac = useMemo(() => {
     const y = Number(today.slice(0, 4));
     return (dayOfYearISO(today) - 1) / daysInYear(y);
   }, [today]);
+  // 今天所在月份在轨道上的区间（淡色列底，不是热力色阶）
+  const nowMonth = useMemo(() => {
+    const fracs = monthFractions(2025);
+    const i = Math.min(Math.max(todayMonth, 1), 12) - 1;
+    const from = fracs[i];
+    const to = i < 11 ? fracs[i + 1] : 1;
+    return { from, to };
+  }, [todayMonth]);
+
+  // 展开的窗口：key = `${themeKey}|${cluster.key}`（本地交互，不改主题附页状态）
+  const [openClusterKey, setOpenClusterKey] = useState<string | null>(null);
 
   const packed = useMemo(
     () => rows.map((row) => ({ row, items: packLanes(row.windows) })),
@@ -118,9 +180,15 @@ export function SeasonalMap({
   );
 
   return (
-    <section className="seasonal-block" aria-label="历史季节性机会地图">
+    <section className="seasonal-block" aria-label="月份轴历史机会地图">
       <div className="seasonal-head">
-        <h2 className="seasonal-title">历史季节性机会地图</h2>
+        <h2 className="seasonal-title">月份轴历史机会地图</h2>
+        <p className="seasonal-sub">
+          横轴 1–12 月 · 一行一个{granularityAxis(granularity)}：条形是该主题历史
+          <strong>主要炒作</strong>在年内的投影；条形下方是「起始月窗口」——
+          <strong>n = 出现在几个年份</strong>，年份逐条摊开，<strong>n ≤ 2 一律写「仅出现过」</strong>。
+          这是计数事实，不是概率。
+        </p>
 
         {/* ★ 粒度切换（ThreeC 1.2 · Usage-Driven）
             用户的原话：「很多小主题，比如煤炭、电力、流感疫苗、文化传媒……现在是大主题展示，
@@ -154,8 +222,13 @@ export function SeasonalMap({
         </p>
         {typeof monthThemeCount === 'number' && (
           <p className="seasonal-month-count" data-month-theme-count={monthThemeCount}>
-            本月在窗主题 <strong>{monthThemeCount}</strong> 个（共 {rows.length} 个主题行；
+            本月（{todayMonth} 月）在窗主题 <strong>{monthThemeCount}</strong> 个（共 {rows.length} 个主题行；
             与首屏位置带<strong>同一计数</strong>）
+            {monthThemes.length > 0 ? (
+              <span className="seasonal-month-themes" data-month-themes="1">
+                ：{monthThemes.map((t) => `${t.label}${t.regular ? '' : '（长周期起始）'}`).join(' · ')}
+              </span>
+            ) : null}
           </p>
         )}
       </div>
@@ -167,7 +240,11 @@ export function SeasonalMap({
             <div className="sm-axis">{granularityAxis(granularity)}</div>
             <div className="sm-months">
               {monthFractions(2025).map((f, i) => (
-                <span key={i} className="month-label" style={{ left: pct(f) }}>
+                <span
+                  key={i}
+                  className={`month-label${i + 1 === todayMonth ? ' is-now' : ''}`}
+                  style={{ left: pct(f) }}
+                >
                   {MONTHS[i]}
                 </span>
               ))}
@@ -185,108 +262,225 @@ export function SeasonalMap({
             const key = themeKey(row);
             const sea = seasonality.get(row.label);
             const open = openTheme === key;
+            const clusters = clustersByTheme.get(key) ?? [];
             // 每个大主题一个分类色（颜色只表示「属于哪个主题」，不表示强弱 / 涨跌）
             const rowColor = themeColorOf(row.theme);
             const rowOnsetColor = themeOnsetColorOf(row.theme);
+            const activeCluster = clusters.find((c) => `${key}|${c.key}` === openClusterKey) ?? null;
             return (
-              <div
-                className={`sm-row${open ? ' on' : ''}`}
-                key={key}
-                onClick={() => onOpenTheme(open ? null : key)}
-                role="button"
-                tabIndex={0}
-                aria-expanded={open}
-                title="查看该主题的历史年度明细"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onOpenTheme(open ? null : key);
-                  }
-                }}
-              >
-                <div className="sm-axis">
-                  <span className="sm-theme">{row.label}</span>
-                  <span className="sm-stat">
-                    历史 {row.occurrences} 次 · 覆盖 {row.comparableYears} 个年份
-                    {sea && sea.band
-                      ? ` · 集中 ${sea.band.from}–${sea.band.to}（${sea.windowCount} 个年内窗口中的 ${sea.inBand} 个）`
-                      : ''}
-                    {/* ★ 时间集中度：**纯计数**。达到判据者加标记，但不给强度 / 评分 */}
-                    {sea?.concentrated && (
-                      <span className="sm-seasonal-flag" title={SEASONALITY_NOTE}>
-                        年内集中
-                      </span>
-                    )}
-                    {/* ★★ 「今天是否落在窗口内」—— 项目落脚点在**时间**，这是最直接的兑现。
-                        ★ 只在**已达集中判据**时才有意义（未达判据时 band 只是「覆盖最多的两个月」，
-                          据此说「在窗口内」会过度声称）。
-                        ★ 纯日期比较：在 / 不在，**不含**概率、强度、排序或「值得关注」。 */}
-                    {sea && isTodayInConcentrationWindow(sea, today) && (
-                      <span
-                        className="sm-in-window"
-                        title={
-                          `今天 ${today.slice(5)} 落在该主题的年内集中窗口 ` +
-                          `${sea.band!.from} ~ ${sea.band!.to} 之内` +
-                          `（${sea.windowCount} 个年内窗口中的 ${sea.inBand} 个在此区间）`
-                        }
-                      >
-                        今天在窗口内
-                      </span>
-                    )}
-                  </span>
-                </div>
+              <div key={key} className="sm-theme-group">
                 <div
-                  className="sm-track"
-                  style={{ height: lanes * LANE_H + (lanes - 1) * LANE_GAP + ROW_PAD * 2 }}
+                  className={`sm-row${open ? ' on' : ''}`}
+                  data-theme={row.theme}
+                  data-month-axis="1"
+                  onClick={() => onOpenTheme(open ? null : key)}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={open}
+                  title="查看该主题的历史年度明细"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onOpenTheme(open ? null : key);
+                    }
+                  }}
                 >
-                  <MonthGrid year={2025} />
-                  {/* ★★ 集中区间：该主题年内窗口**最集中的约两个月**。
-                      ★ 与行内文字「集中 X–Y（M/N 个）」**同源**（同一 `bandFrac`）——
-                        避免「画的带」与「说的计数」不一致。
-                      ★ 未达到集中判据时**也画**（它就是覆盖最多窗口的那个区间），
-                        只是文字里不叫「集中」、也不加标记。 */}
-                  {sea?.bandFrac && (
-                    <span
-                      className={`sm-band${sea.concentrated ? ' concentrated' : ''}`}
-                      title={
-                        sea.concentrated
-                          ? `年内窗口 ${sea.windowCount} 个，其中 ${sea.inBand} 个落在 ${sea.band!.from} ~ ${sea.band!.to}`
-                          : `覆盖窗口最多的两个月：${sea.band!.from} ~ ${sea.band!.to}（${sea.windowCount} 个中的 ${sea.inBand} 个）`
-                      }
-                      style={{
-                        left: pct(sea.bandFrac.startFrac),
-                        width: pct(Math.max(sea.bandFrac.endFrac - sea.bandFrac.startFrac, 0.004)),
-                      }}
-                    />
-                  )}
-                  {items.map(({ w, lane }) => {
-                    const isRc = w.object.kind === 'candidate';
-                    const cls = ['sm-bar', w.kind === 'onset' ? 'onset' : 'win', isRc ? 'rc' : '']
-                      .filter(Boolean)
-                      .join(' ');
-                    const tip =
-                      w.kind === 'onset'
-                        ? `${w.object.title} · ${w.year}（长周期起始，真实区间 ${w.mainRise?.start} → ${w.mainRise?.end}）`
-                        : `${w.object.title} · ${w.year}（主要炒作 ${w.mainRise?.start} → ${w.mainRise?.end}）`;
-                    return (
+                  <div className="sm-rmain">
+                    <div className="sm-axis">
+                      <span className="sm-theme">{row.label}</span>
+                      <span className="sm-stat">
+                        历史 {row.occurrences} 次 · {row.comparableYears} 年
+                        {sea && sea.band
+                          ? ` · ${sea.concentrated ? '集中' : '最多'} ${sea.band.from}–${sea.band.to}（${sea.inBand}/${sea.windowCount}）`
+                          : ''}
+                        {/* ★ 时间集中度：**纯计数**。达到判据者加标记，但不给强度 / 评分 */}
+                        {sea?.concentrated && (
+                          <span className="sm-seasonal-flag" title={SEASONALITY_NOTE}>
+                            年内集中
+                          </span>
+                        )}
+                        {/* ★★ 「今天是否落在窗口内」—— 项目落脚点在**时间**，这是最直接的兑现。
+                            ★ 只在**已达集中判据**时才有意义（未达判据时 band 只是「覆盖最多的两个月」，
+                              据此说「在窗口内」会过度声称）。
+                            ★ 纯日期比较：在 / 不在，**不含**概率、强度、排序或「值得关注」。 */}
+                        {sea && isTodayInConcentrationWindow(sea, today) && (
+                          <span
+                            className="sm-in-window"
+                            title={
+                              `今天 ${today.slice(5)} 落在该主题的年内集中窗口 ` +
+                              `${sea.band!.from} ~ ${sea.band!.to} 之内` +
+                              `（${sea.windowCount} 个年内窗口中的 ${sea.inBand} 个在此区间）`
+                            }
+                          >
+                            今天在窗口内
+                          </span>
+                        )}
+                      </span>
+                    </div>
+                    <div
+                      className="sm-track"
+                      style={{ height: lanes * LANE_H + (lanes - 1) * LANE_GAP + ROW_PAD * 2 }}
+                    >
+                      {/* 今天所在月份：淡色列底（不是热力色阶，只标位置） */}
                       <span
-                        key={`${w.object.campaign_id}@${w.year}`}
-                        className={cls}
-                        title={tip}
+                        className="sm-now-col"
+                        aria-hidden="true"
                         style={{
-                          left: pct(w.startFrac),
-                          width: pct(Math.max(w.endFrac - w.startFrac, 0.004)),
-                          top: ROW_PAD + lane * (LANE_H + LANE_GAP),
-                          height: LANE_H,
-                          // Research Candidate 保持「未晋升」语义：透明填充 + 该主题色虚线描边
-                          ...(isRc
-                            ? { borderColor: rowColor }
-                            : { background: w.kind === 'onset' ? rowOnsetColor : rowColor }),
+                          left: pct(nowMonth.from),
+                          width: pct(Math.max(nowMonth.to - nowMonth.from, 0.004)),
                         }}
                       />
-                    );
-                  })}
+                      <MonthGrid year={2025} />
+                      {/* ★★ 集中区间：该主题年内窗口**最集中的约两个月**。
+                          ★ 与行内文字「集中 X–Y（M/N 个）」**同源**（同一 `bandFrac`）——
+                            避免「画的带」与「说的计数」不一致。
+                          ★ 未达到集中判据时**也画**（它就是覆盖最多窗口的那个区间），
+                            只是文字里不叫「集中」、也不加标记。 */}
+                      {sea?.bandFrac && (
+                        <span
+                          className={`sm-band${sea.concentrated ? ' concentrated' : ''}`}
+                          title={
+                            sea.concentrated
+                              ? `年内窗口 ${sea.windowCount} 个，其中 ${sea.inBand} 个落在 ${sea.band!.from} ~ ${sea.band!.to}`
+                              : `覆盖窗口最多的两个月：${sea.band!.from} ~ ${sea.band!.to}（${sea.windowCount} 个中的 ${sea.inBand} 个）`
+                          }
+                          style={{
+                            left: pct(sea.bandFrac.startFrac),
+                            width: pct(Math.max(sea.bandFrac.endFrac - sea.bandFrac.startFrac, 0.004)),
+                          }}
+                        />
+                      )}
+                      {items.map(({ w, lane }) => {
+                        const isRc = w.object.kind === 'candidate';
+                        const cls = ['sm-bar', w.kind === 'onset' ? 'onset' : 'win', isRc ? 'rc' : '']
+                          .filter(Boolean)
+                          .join(' ');
+                        const tip =
+                          w.kind === 'onset'
+                            ? `${w.object.title} · ${w.year}（长周期起始，真实区间 ${w.mainRise?.start} → ${w.mainRise?.end}）`
+                            : `${w.object.title} · ${w.year}（主要炒作 ${w.mainRise?.start} → ${w.mainRise?.end}）`;
+                        return (
+                          <span
+                            key={`${w.object.campaign_id}@${w.year}`}
+                            className={cls}
+                            title={tip}
+                            role={onOpenObject ? 'button' : undefined}
+                            tabIndex={onOpenObject ? 0 : undefined}
+                            onClick={(e) => {
+                              if (!onOpenObject) return;
+                              e.stopPropagation();
+                              onOpenObject(w.object.campaign_id, w.year);
+                            }}
+                            onKeyDown={(e) => {
+                              if (!onOpenObject) return;
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                onOpenObject(w.object.campaign_id, w.year);
+                              }
+                            }}
+                            style={{
+                              left: pct(w.startFrac),
+                              width: pct(Math.max(w.endFrac - w.startFrac, 0.004)),
+                              top: ROW_PAD + lane * (LANE_H + LANE_GAP),
+                              height: LANE_H,
+                              // Research Candidate 保持「未晋升」语义：透明填充 + 该主题色虚线描边
+                              ...(isRc
+                                ? { borderColor: rowColor }
+                                : { background: w.kind === 'onset' ? rowOnsetColor : rowColor }),
+                            }}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* ★ 月份轴窗口：把「哪几个月 / 哪几年 / 几年样本」摊开在行内。
+                      ★ n ≤ 2 用虚线胶囊 + 「仅出现过」表述；不出现热力色阶与概率数值。 */}
+                  <div
+                    className="sm-cluster-strip"
+                    onClick={(e) => e.stopPropagation()}
+                    onKeyDown={(e) => e.stopPropagation()}
+                  >
+                    {clusters.length > 0 ? (
+                      clusters.map((c) => {
+                        const ck = `${key}|${c.key}`;
+                        const active = openClusterKey === ck;
+                        const spanNote = clusterSpanLabel(c);
+                        return (
+                          <button
+                            key={c.key}
+                            type="button"
+                            className={`sm-cluster${c.thin ? ' is-thin' : ''}${active ? ' is-open' : ''}`}
+                            data-window-cluster="1"
+                            data-cluster-start={c.startMonth}
+                            data-cluster-n={c.n}
+                            aria-expanded={active}
+                            onClick={() => setOpenClusterKey(active ? null : ck)}
+                            title={`${clusterMonthLabel(c)} · ${clusterSampleLabel(c)} · 年份 ${clusterYearsLabel(c)}`}
+                          >
+                            <span className="sm-c-months">{clusterMonthLabel(c)}</span>
+                            <span className="sm-c-n">{clusterSampleLabel(c)}</span>
+                            <span className="sm-c-years">{clusterYearsLabel(c)}</span>
+                            {spanNote ? <span className="sm-c-span">{spanNote}</span> : null}
+                          </button>
+                        );
+                      })
+                    ) : (
+                      <span className="sm-cluster-empty">
+                        年内无常规窗口（长周期仅标起始，不按季节窗口计数）
+                      </span>
+                    )}
+                  </div>
                 </div>
+
+                {activeCluster && (
+                  <div className="sm-cluster-detail" data-window-detail="1">
+                    <div className="sm-wd-head">
+                      <strong className="sm-wd-title">
+                        {row.label} · {clusterMonthLabel(activeCluster)} · {clusterSampleLabel(activeCluster)}
+                      </strong>
+                      <span className="sm-wd-years">年份：{clusterYearsLabel(activeCluster)}</span>
+                      <button
+                        type="button"
+                        className="sm-wd-close"
+                        onClick={() => setOpenClusterKey(null)}
+                      >
+                        收起
+                      </button>
+                    </div>
+                    <ul className="sm-wd-list">
+                      {clusterObjects(activeCluster).map(({ key: ok, year, object, window }) => (
+                        <li key={ok} className="sm-wd-item">
+                          <span className="sm-wd-year">{year}</span>
+                          <span className="sm-wd-name">
+                            {object.kind === 'candidate' && <em className="rc-badge">RC</em>}
+                            {object.title}
+                          </span>
+                          <span className="sm-wd-dates">
+                            {window.segStart}
+                            {window.segEnd ? ` → ${window.segEnd}` : ''}
+                          </span>
+                          {onOpenObject ? (
+                            <button
+                              type="button"
+                              className="sm-wd-open"
+                              onClick={() => onOpenObject(object.campaign_id, year)}
+                            >
+                              查看历史案例 →
+                            </button>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="sm-wd-note">
+                      {activeCluster.span >= 4
+                        ? `该窗口跨 ${activeCluster.span} 个月，时长跨度较大，不构成集中窗口；`
+                        : ''}
+                      只列该窗口内已登记的 {activeCluster.occurrences} 条历史记录；n = 覆盖的年份数，同年多个对象仍记 1 年。不构成概率、胜率或预测，也不代表明年仍会出现。
+                    </p>
+                  </div>
+                )}
               </div>
             );
           })}
@@ -306,7 +500,9 @@ export function SeasonalMap({
         <p className="seasonal-hint sm-granularity-note">{SUB_GRANULARITY_NOTE}</p>
       )}
 
-      <p className="seasonal-hint">点击任一主题 → 查看该主题按年份的历史明细（完整生命周期在对象详情页）。</p>
+      <p className="seasonal-hint">
+        点窗口 → 展开那几年的具体历史对象（可进入完整案例）；点主题行 → 按年份查看该主题全部明细。
+      </p>
     </section>
   );
 }

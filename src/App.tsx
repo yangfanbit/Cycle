@@ -19,7 +19,6 @@ import {
 import { HistoricalSimilarPhase } from './components/HistoricalSimilarPhase/HistoricalSimilarPhase';
 import { MacroThemeSheet } from './components/MacroThemeSheet/MacroThemeSheet';
 import { RuleDetail } from './components/RuleDetail/RuleDetail';
-import { SamePeriodView } from './components/SamePeriodView/SamePeriodView';
 import { SeasonalMap } from './components/SeasonalMap/SeasonalMap';
 import { Timeline, type Selection } from './components/Timeline/Timeline';
 import { allCampaigns, campaignById, ruleById } from './data';
@@ -296,13 +295,15 @@ export default function App() {
   }, [dataSource]);
 
   /**
-   * ★ v0.14：外部×历史窗口对照 → 进入**具体对象**详情。
+   * ★ v0.14：外部×历史窗口对照 / 月份轴窗口下钻 → 进入**具体对象**详情。
    * 复用同一套 selection / CampaignDetail 流程（不建第二个详情弹窗）；
    * Research Candidate 与 Campaign 都走这里，**保持原身份**（详情内部自己呈现 kind）。
+   * 传入年份且该年份在数据源内 → 同步档案层年份（档案层默认折叠，不影响第一视觉）。
    */
-  const openHistoricalObject = useCallback((id: string, _year?: number) => {
+  const openHistoricalObject = useCallback((id: string, year?: number) => {
+    if (typeof year === 'number' && availableYears.includes(year)) setYear(year);
     setSelection({ kind: 'campaign', id });
-  }, []);
+  }, [availableYears]);
   /**
    * 该历史对象能否通过现有详情流程解析。
    * 解析不了 → 对照面板不渲染「查看对象详情」按钮（不放无效按钮）。
@@ -340,19 +341,18 @@ export default function App() {
       <header className="app-header">
         {/* ★★ 2026-12-08 产品定义裁决（A）：本页 = 主产品。
             历史机会地图 / 时间轴 + 四视角是主路径；研究工作台只承载当前侧，降为辅助入口。 */}
-        <h1 className="app-title">A股历史机会时间轴</h1>
+        <h1 className="app-title">A股历史机会地图</h1>
         <p className="app-subtitle">
-          历史机会地图 / 时间轴为主视图：今天的位置 → 历史同期 → 生命周期 → 结构类比
+          月份轴机会地图为第一视觉：今天的位置 → 本月在窗窗口 → 历史对象；按年 Timeline 为档案层
         </p>
         <div className="app-today">
           <span className="today-chip">Today {today}</span>
         </div>
         <nav className="app-viewnav" aria-label="核心视角">
-          <a href="#view-timeline">① 时间轴 Timeline</a>
-          <a href="#view-calendar">② 历史同期 Calendar Lens</a>
+          <a href="#view-map">① 月份轴机会地图（第一视觉）</a>
+          <a href="#view-timeline">② 按年档案 Timeline</a>
           <a href="#view-lifecycle">③ 生命周期 Lifecycle Lens</a>
           <a href="#view-analogy">④ 结构类比 Structural Analogy</a>
-          <a href="#view-map">历史机会地图</a>
           <a className="app-aux-link" href="./workbench.html">
             辅助入口：研究工作台（当前侧前瞻排程）↗
           </a>
@@ -371,44 +371,111 @@ export default function App() {
             ★ 结论卡只列当前研究对象（AGENTS.md §5.2），历史对象只出现在推导链里。 */}
         <FirstScreen band={positionBand} campaignsById={researchCampaignsById} />
 
-        {/* ═════════ 四视角 · 主产品路径（常驻展开，不折叠） ═════════
-            ★★ 2026-12-08 产品定义裁决（A）：历史机会地图 / 时间轴 + 四视角 = 主产品。
-               Timeline 为第一视觉；Calendar Lens · Lifecycle Lens · Structural Analogy
-               均为主视图，不再收进「历史档案 / 钻取区」。
-            ★ 各视角内部语义不变（AGENTS.md §5 / §5.1），此处只调入口与信息架构。 */}
-        <CoreView
-          id="view-timeline"
-          title="历史时间轴（Timeline）"
-          note={`${year} 年 · 第一视觉 · 规律窗口 / 冲突 / Peak Window`}
-        >
-          <div className="drill-yearbar">
-            <YearSwitch year={year} setYear={setYear} availableYears={availableYears} />
+        {/* ═════════ 月份轴机会地图 · **第一视觉**（2026-12-12 用户决定） ═════════
+            ★ 真正的时间轴是**月份轴**：同一主题历史上在几月反复出现。
+              按年 Timeline 降为**档案层**（下方 `<details>`，内容一项不删）。
+            ★ 本区保留历史题材 / 事件标签（来源与季节窗口相同），默认停在「月份轴」。
+            ★ `id="view-calendar"` 作为旧锚点别名保留：Calendar 的「本月同期」
+              已并入本图页头（本月在窗主题 + 主题名），不再单列一个大区块。 */}
+        <section className="core-view" id="view-map" data-primary-view="map" aria-label="月份轴历史机会地图">
+          <span id="view-calendar" />
+        {/* ★★ B. 历史机会地图（标签切换：月份轴 / 历史题材·事件） */}
+        <div className="hm-tabs" role="tablist" aria-label="历史机会地图视图">
+          <button type="button" role="tab" aria-selected={mapTab === 'seasonal'}
+                  className={`hm-tab${mapTab === 'seasonal' ? ' is-active' : ''}`}
+                  data-map-tab="seasonal" onClick={() => setMapTab('seasonal')}>
+            月份轴机会地图
+          </button>
+          <button type="button" role="tab" aria-selected={mapTab === 'events'}
+                  className={`hm-tab${mapTab === 'events' ? ' is-active' : ''}`}
+                  data-map-tab="events" onClick={() => setMapTab('events')}>
+            历史题材 / 事件
+          </button>
+        </div>
+
+        <div hidden={mapTab !== 'seasonal'}>
+        {!verifiedMode && mapRows.length > 0 && (
+          <SeasonalMap
+            rows={mapRows}
+            today={today}
+            openTheme={openTheme}
+            onOpenTheme={setOpenTheme}
+            granularity={granularity}
+            onGranularity={changeGranularity}
+            monthThemeCount={positionBand.monthThemeCount}
+            onOpenObject={openHistoricalObject}
+          />
+        )}
+
+        </div>
+        {/* 一句数据语义说明（首页唯一的数据口径声明）
+            ★★ v0.64：这段只描述**年内窗口图**（横轴 1–12 月 / 条形 = 历史炒作窗口），
+            必须只在 `seasonal` 标签下出现；原实现无条件渲染，切到「历史题材 / 事件」
+            仍显示只适用于季节图的解释 → 与当前视图不符。 */}
+        {mapTab === 'seasonal' && !verifiedMode && mapRows.length > 0 && (
+          <p className="seasonal-note">
+            横轴 1–12 月、每行一个{granularityNoun(granularity)}；条形为该主题历史<strong>主要炒作</strong>
+            在年内的窗口（长周期仅标起始位置）；窗口的 <strong>n = 覆盖的年份数</strong>，
+            年份逐条摊开，<strong>n ≤ 2 只写「仅出现过」</strong>。「历史 N 次 / 覆盖 N 个年份」是
+            <strong>计数事实</strong>，不是概率、胜率或预测。共 {mapSummary.themeCount} 个
+            {granularityNoun(granularity)} / {mapSummary.objectCount} 个研究对象
+            {mapSummary.yearFrom !== null && mapSummary.yearTo !== null
+              ? `（${mapSummary.yearFrom}–${mapSummary.yearTo}）`
+              : ''}
+            ，来自 Cycle-Research canonical export，研究对象含 PROVISIONAL / CONFLICT，
+            <strong>非正式历史事实</strong>。
+          </p>
+        )}
+
+        {/* ★★ 历史题材地图（v0.10 新增 · **直接入口**）——
+            5 个题材的历史事后重建（索引驱动），首屏可切换，**不需要**先展开外部线索。
+            ★ 复用 `HistoricalEventMap`（事件卡 / 跨年份比较 / 经验基准概率原样），
+              题材清单由 `historical_event_maps_index.json` 驱动。
+            ★ 与下方外部雷达**职责分离**：本区 = ThreeC 从历史数据得到；雷达 = 外部资料声称。 */}
+        <div hidden={mapTab !== 'events'}>
+        {!verifiedMode && (
+          <HistoricalThemeMaps
+            activeThemeId={mapTheme ?? undefined}
+            onSelectTheme={setMapTheme}
+            onOpenObject={openHistoricalObject}
+            canOpenObject={canOpenHistoricalObject}
+            onOpenCurrentObject={focusObject}
+            canOpenCurrentObject={canOpenCurrentObject}
+          />
+        )}
+        </div>
+        </section>
+
+        {/* ═════════ 按年 Timeline · **档案层**（2026-12-12 降级） ═════════
+            ★ 用户决定：真正的时间轴是月份轴；按年 Timeline 只是档案层。
+              保留、可访问、内容一项不删 —— 只是默认折叠、不在第一屏、不再占第一视觉。
+            ★ 页头导航仍用 `#view-timeline` 锚到这里（原生 `<details>`，点开即用）。 */}
+        <details className="archive-layer" id="view-timeline" data-core-view="view-timeline" data-archive-layer="1">
+          <summary className="archive-summary">
+            <span className="archive-title">按年档案（Timeline）</span>
+            <span className="archive-note">
+              {year} 年 · 档案层 · 按年份查看历史对象 / 事件 / 规律窗口（默认折叠）
+            </span>
+          </summary>
+          <div className="archive-body">
+            <div className="drill-yearbar">
+              <YearSwitch year={year} setYear={setYear} availableYears={availableYears} />
+            </div>
+            <Timeline
+              year={year}
+              today={today}
+              selection={selection}
+              onSelect={setSelection}
+              campaigns={yearData.campaigns}
+              researchEvents={yearData.researchEvents}
+              sourceKind={dataSource.kind}
+            />
           </div>
-          <Timeline
-            year={year}
-            today={today}
-            selection={selection}
-            onSelect={setSelection}
-            campaigns={yearData.campaigns}
-            researchEvents={yearData.researchEvents}
-            sourceKind={dataSource.kind}
-          />
-        </CoreView>
+        </details>
 
-        <CoreView
-          id="view-calendar"
-          title="历史同期（Calendar Lens）"
-          note="日历同期 · 主题级 · 不是统计模型 / 不是预测"
-          demoted
-        >
-          <SamePeriodView
-            dataSource={dataSource}
-            today={today}
-            selection={selection}
-            onSelect={setSelection}
-          />
-        </CoreView>
-
+        {/* ═════════ 推导链展开目标：生命周期 / 结构类比 ═════════
+            ★ Calendar Lens 的「本月同期」已并入月份轴地图页头，不再单列。
+            ★ Lifecycle / SA 语义不变（AGENTS.md §5 / §5.1），仍为常驻但标题降级。 */}
         <CoreView
           id="view-lifecycle"
           title="生命周期（Lifecycle Lens）"
@@ -441,78 +508,6 @@ export default function App() {
             focusCandidateId={focusCandidateId}
           />
         </CoreView>
-
-        {/* ★★ 历史机会地图（季节性窗口 / 历史题材·事件）—— 主产品的组成部分，
-            紧接四视角之后；第一视觉已改为 Timeline。 */}
-        <section className="core-view" id="view-map" data-primary-view="map" aria-label="历史机会地图">
-          <div className="core-view-head">
-            <h2 className="core-view-title">历史机会地图</h2>
-            <span className="core-view-note">季节性窗口 · 历史题材 / 事件 · 按主题聚合</span>
-          </div>
-        {/* ★★ B. 历史机会地图（标签切换：年内窗口 / 历史题材·事件） */}
-        <div className="hm-tabs" role="tablist" aria-label="历史机会地图视图">
-          <button type="button" role="tab" aria-selected={mapTab === 'seasonal'}
-                  className={`hm-tab${mapTab === 'seasonal' ? ' is-active' : ''}`}
-                  data-map-tab="seasonal" onClick={() => setMapTab('seasonal')}>
-            年内窗口
-          </button>
-          <button type="button" role="tab" aria-selected={mapTab === 'events'}
-                  className={`hm-tab${mapTab === 'events' ? ' is-active' : ''}`}
-                  data-map-tab="events" onClick={() => setMapTab('events')}>
-            历史题材 / 事件
-          </button>
-        </div>
-
-        <div hidden={mapTab !== 'seasonal'}>
-        {!verifiedMode && mapRows.length > 0 && (
-          <SeasonalMap
-            rows={mapRows}
-            today={today}
-            openTheme={openTheme}
-            onOpenTheme={setOpenTheme}
-            granularity={granularity}
-            onGranularity={changeGranularity}
-            monthThemeCount={positionBand.monthThemeCount}
-          />
-        )}
-
-        </div>
-        {/* 一句数据语义说明（首页唯一的数据口径声明）
-            ★★ v0.64：这段只描述**年内窗口图**（横轴 1–12 月 / 条形 = 历史炒作窗口），
-            必须只在 `seasonal` 标签下出现；原实现无条件渲染，切到「历史题材 / 事件」
-            仍显示只适用于季节图的解释 → 与当前视图不符。 */}
-        {mapTab === 'seasonal' && !verifiedMode && mapRows.length > 0 && (
-          <p className="seasonal-note">
-            横轴 1–12 月、每行一个{granularityNoun(granularity)}；条形为该主题历史<strong>主要炒作</strong>
-            在年内的窗口（长周期仅标起始位置）；「历史 N 次 / 覆盖 N 个年份」是<strong>计数事实</strong>
-            ，不是概率、胜率或预测。共 {mapSummary.themeCount} 个{granularityNoun(granularity)} /{' '}
-            {mapSummary.objectCount} 个研究对象
-            {mapSummary.yearFrom !== null && mapSummary.yearTo !== null
-              ? `（${mapSummary.yearFrom}–${mapSummary.yearTo}）`
-              : ''}
-            ，来自 Cycle-Research canonical export，研究对象含 PROVISIONAL / CONFLICT，
-            <strong>非正式历史事实</strong>。
-          </p>
-        )}
-
-        {/* ★★ 历史题材地图（v0.10 新增 · **直接入口**）——
-            5 个题材的历史事后重建（索引驱动），首屏可切换，**不需要**先展开外部线索。
-            ★ 复用 `HistoricalEventMap`（事件卡 / 跨年份比较 / 经验基准概率原样），
-              题材清单由 `historical_event_maps_index.json` 驱动。
-            ★ 与下方外部雷达**职责分离**：本区 = ThreeC 从历史数据得到；雷达 = 外部资料声称。 */}
-        <div hidden={mapTab !== 'events'}>
-        {!verifiedMode && (
-          <HistoricalThemeMaps
-            activeThemeId={mapTheme ?? undefined}
-            onSelectTheme={setMapTheme}
-            onOpenObject={openHistoricalObject}
-            canOpenObject={canOpenHistoricalObject}
-            onOpenCurrentObject={focusObject}
-            canOpenCurrentObject={canOpenCurrentObject}
-          />
-        )}
-        </div>
-        </section>
 
         {/* ★★ 2026-12-12 方案 B：新题材线索从「当前侧」拆出，成为独立「线索池」，默认折叠。
             它回答「外部公开事件里有没有还没进研究的新线索」，与当前研究对象是**两类东西**；

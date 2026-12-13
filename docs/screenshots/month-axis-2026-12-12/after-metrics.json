@@ -1,0 +1,77 @@
+{
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "scrollHeight": 6384,
+    "bodyScrollHeight": 6332,
+    "firstScreen": {
+      "top": 255,
+      "height": 974,
+      "bottom": 1229
+    },
+    "cards": 6,
+    "map": {
+      "top": 1339,
+      "height": 1854,
+      "bottom": 3193
+    },
+    "mapRows": 14,
+    "clusters": 38,
+    "archive": {
+      "top": 3324,
+      "height": 68,
+      "bottom": 3392
+    },
+    "archiveOpen": false,
+    "navFirst": "① 月份轴机会地图（第一视觉）",
+    "monthCount": "本月（12 月）在窗主题 6 个（共 14 个主题行； 与首屏位置带同一计数）：消费 · 电子（长周期起始） · 金融 · 信息通信 · 文化传媒 · 电力设备（长周期起始）"
+  },
+  "carClusterLabels": [
+    "5–6月 仅出现过 1 年 2022",
+    "6–8月 在 3 个年份出现 2020 · 2021 · 2025",
+    "7月 仅出现过 2 年（样本薄） 2023 · 2024",
+    "8–9月 仅出现过 1 年 2019"
+  ],
+  "drilldown": {
+    "title": "汽车 · 6–8月 · 在 3 个年份出现",
+    "years": "年份：2020 · 2021 · 2025",
+    "items": [
+      "2020 汽车 · 新能源汽车/电池 2020-06-11 → 2020-07-13 查看历史案例 →",
+      "2021 汽车 · 新能源汽车/电池 2021-06-01 → 2021-08-06 查看历史案例 →",
+      "2025 汽车 · Robotaxi/无人驾驶/智能网约车 2025-06-22 → 2025-06-24 查看历史案例 →"
+    ],
+    "note": "只列该窗口内已登记的 3 条历史记录；n = 覆盖的年份数，同年多个对象仍记 1 年。不构成概率、胜率或预测，也不代表明年仍会出现。"
+  },
+  "campaignDetail": "× 历史行情 · 2020 初步核验 Research Preview 本条为 Cycle-Research 研究预览数据，非正式 Verified 数据；尚未完成人工最终核验，仅供界面与历史模式探索。 历史对象类型 Historical Campaign Macro Theme 汽车 Theme Cycle auto_nev_2020 行情 汽车 · 新能源汽车/电池 完整日期 2020-06-01 → 2020-09-30（共 12",
+  "mobile": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "scrollHeight": 9945,
+    "bodyScrollHeight": 9907,
+    "firstScreen": {
+      "top": 602,
+      "height": 2301,
+      "bottom": 2903
+    },
+    "cards": 6,
+    "map": {
+      "top": 3007,
+      "height": 2285,
+      "bottom": 5292
+    },
+    "mapRows": 14,
+    "clusters": 38,
+    "archive": {
+      "top": 5499,
+      "height": 110,
+      "bottom": 5609
+    },
+    "archiveOpen": false,
+    "navFirst": "① 月份轴机会地图（第一视觉）",
+    "monthCount": "本月（12 月）在窗主题 6 个（共 14 个主题行； 与首屏位置带同一计数）：消费 · 电子（长周期起始） · 金融 · 信息通信 · 文化传媒 · 电力设备（长周期起始）"
+  }
+}

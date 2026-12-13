@@ -1,0 +1,68 @@
+{
+  "desktop": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "scrollHeight": 9733,
+    "firstScreen": {
+      "top": 255,
+      "height": 974,
+      "bottom": 1229
+    },
+    "cards": 6,
+    "timeline": {
+      "top": 1261,
+      "height": 963,
+      "bottom": 2224
+    },
+    "calendar": {
+      "top": 2248,
+      "height": 2991,
+      "bottom": 5239
+    },
+    "map": {
+      "top": 7575,
+      "height": 1483,
+      "bottom": 9058
+    },
+    "mapHeight": 1278,
+    "mapRows": 14,
+    "archive": null,
+    "nav": "① 时间轴 Timeline ② 历史同期 Calendar Lens ③ 生命周期 Lifecycle Lens ④ 结构类比 Structural Analogy 历史机会地图 辅助入口：研究工作台（当前侧前瞻排程）↗",
+    "monthCount": "本月在窗主题 6 个（共 14 个主题行； 与首屏位置带同一计数）"
+  },
+  "mobile": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "scrollHeight": 14009,
+    "firstScreen": {
+      "top": 556,
+      "height": 2301,
+      "bottom": 2858
+    },
+    "cards": 6,
+    "timeline": {
+      "top": 2890,
+      "height": 1030,
+      "bottom": 3919
+    },
+    "calendar": {
+      "top": 3935,
+      "height": 3907,
+      "bottom": 7843
+    },
+    "map": {
+      "top": 11421,
+      "height": 1822,
+      "bottom": 13243
+    },
+    "mapHeight": 1525,
+    "mapRows": 14,
+    "archive": null,
+    "nav": "① 时间轴 Timeline ② 历史同期 Calendar Lens ③ 生命周期 Lifecycle Lens ④ 结构类比 Structural Analogy 历史机会地图 辅助入口：研究工作台（当前侧前瞻排程）↗",
+    "monthCount": "本月在窗主题 6 个（共 14 个主题行； 与首屏位置带同一计数）"
+  }
+}
