@@ -313,6 +313,8 @@ def main(argv):
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--start-year", type=int, default=START_YEAR)
     ap.add_argument("--end-year", type=int, default=2026)
+    ap.add_argument("--datalen", type=int, default=3000,
+                    help="个股单次抓取根数上限（新浪 datalen，实测可到 6000，回溯至 2001-11-28）")
     ap.add_argument("--report", action="store_true")
     a = ap.parse_args(argv)
     if a.report:
@@ -323,7 +325,7 @@ def main(argv):
     if a.boards:
         backfill_boards(c, range(a.start_year, a.end_year + 1))
     if a.stocks:
-        backfill_stocks(c, limit=a.limit, force=a.force)
+        backfill_stocks(c, limit=a.limit, force=a.force, datalen=a.datalen)
     c.close()
     return report()
 

@@ -144,6 +144,13 @@ THEME_CYCLE = {
     # 001 装备订单景气（2020-2022）与 002 集团战略重组（2019）**机制不同、窗口不重叠** → 各自独立 Cycle
     "C-2020-MIL-EQUIP-ORDER": "military_equipment_order_cycle_2020_2022",
     "C-2019-MIL-GROUP-RESTRUCTURE": "military_group_restructure_2019",
+    # ---- 2026-12-13 六个 RC → Campaign（各自独立 Cycle；机制/窗口均不同）----
+    "C-2017-RES-ALUMINUM": "aluminum_capacity_cut_2017",
+    "C-2025-RES-COPPER": "copper_structural_deficit_2025_2026",
+    "C-2025-MIL-PARADE-80": "military_parade_event_2025",
+    "C-2017-PHARMA-REVIEW": "pharma_review_2017_2018",
+    "C-2025-PHARMA-BDOUT": "pharma_bd_out_2025_2026",
+    "C-2024-HIEQ-HUMANOID-MASS": "humanoid_mass_production_2024_2026",
 }
 
 # 研究信号（research-level，来自 theme_lifecycle_v0_2 三案例建模；其余年份按 annual 研究记录）
@@ -589,112 +596,6 @@ RESEARCH_CANDIDATES = [
         "notes": "① 无法确立商品与 A 股主题的完整因果证据链（结论降级为「证据不足 / 无法确认」）：E075 显示 A 股「化肥」概念板块 2021-01-04 至 2021-12-31 区间涨跌幅 +24.24%（区间最高 1048.07 点，2021-09-28），板块级响应确实存在，故不能据此断定「商品上行期板块未同步走强」；但 E075 的 +24.24% 与其峰值（2021-09-28）仅覆盖 2021 年，与本候选观测到的商品 peak 窗口（2022-03—2022-04，E071）存在约半年的领先滞后错位，包内现有证据无法判定二者是否属同一结构或存在领先滞后关系。② 本候选现有全部 evidence 均为 subsequent 口径（E071 FAO 2022-12-05、E072 USDA 2022-04-06、E073/E074 商务部 2023-01-13），无一条同期可观察证据可直接锁定 A 股主题启动；S047 的市场响应数据为 2026-09-19 采集、published_at 为空，作为「同期催化」的效力亦有限。③ 因此本候选的核心缺口不是「存在反例」，而是「无法确认传导」，需 Intake Review 或后续轮次补齐 2022 年逐月板块序列与同期政策/价格锚点后方可判定。④ 是否属「农业/粮食安全」主题（R01-04）而非本任务的资源/化工机制，仍需边界裁定。"
     },
     {
-        "campaign_id": "RC-2025-RES-COPPER",
-        "rule_id": "rule_resources",
-        "year": 2025,
-        "title": "2024–2025 铜：矿端结构性供给缺口与电网/新能源需求",
-        "start_date": "2024-03-01",
-        "peak_date": "2025-12-31",
-        "end_date": None,
-        "themes": [
-            {
-                "name": "资源",
-                "theme_type": "industry",
-                "role": "related"
-            },
-            {
-                "name": "有色金属",
-                "theme_type": "industry",
-                "role": "main"
-            }
-        ],
-        "securities": [
-            {
-                "security_id": "JXCOPPER",
-                "name": "江西铜业",
-                "ticker": "600362",
-                "exchange": "SH",
-                "role": "representative"
-            },
-            {
-                "security_id": "ZIJIN",
-                "name": "紫金矿业",
-                "ticker": "601899",
-                "exchange": "SH",
-                "role": "representative"
-            },
-            {
-                "security_id": "CMOC",
-                "name": "洛阳钼业",
-                "ticker": "603993",
-                "exchange": "SH",
-                "role": "representative"
-            }
-        ],
-        "events": [],
-        "signals": [],
-        "early_signal": None,
-        "theme_formation": None,
-        "broad_confirmation": None,
-        "research_status": "INSUFFICIENT",
-        "theme_cycle_id": "copper_mine_gap_2024_2025",
-        "conflicts": [],
-        "notes": "① 与 C1 同属铜价周期，存在「一个铜长周期 vs 两个独立阶段」的边界争议；② 商品与 A 股铜板块的传导证据不足（本任务未收集到足够的板块行情证据）；③ classification 在 theme_campaign 与 industry_trend 之间存在歧义。"
-    },
-    {
-        "campaign_id": "RC-2017-RES-ALUMINUM",
-        "rule_id": "rule_resources",
-        "year": 2017,
-        "title": "2017 电解铝清理违规产能（有色·行政去产能）",
-        "start_date": "2017-04-12",
-        "peak_date": "2017-08-09",
-        "end_date": "2017-12-31",
-        "themes": [
-            {
-                "name": "资源",
-                "theme_type": "industry",
-                "role": "related"
-            },
-            {
-                "name": "有色金属",
-                "theme_type": "industry",
-                "role": "main"
-            }
-        ],
-        "securities": [
-            {
-                "security_id": "CHALCO",
-                "name": "中国铝业",
-                "ticker": "601600",
-                "exchange": "SH",
-                "role": "representative"
-            },
-            {
-                "security_id": "YUNAL",
-                "name": "云铝股份",
-                "ticker": "000807",
-                "exchange": "SZ",
-                "role": "representative"
-            },
-            {
-                "security_id": "SHENHUO",
-                "name": "神火股份",
-                "ticker": "000933",
-                "exchange": "SZ",
-                "role": "representative"
-            }
-        ],
-        "events": [],
-        "signals": [],
-        "early_signal": None,
-        "theme_formation": None,
-        "broad_confirmation": None,
-        "research_status": "INSUFFICIENT",
-        "theme_cycle_id": "aluminum_capacity_cut_2017",
-        "conflicts": [],
-        "notes": "Priority B 资料密度低于 Priority A：缺少可引用的电解铝板块指数与个股行情序列，A 股市场扩散证据弱于商品端；且与 2016 年煤炭/钢铁供给侧改革行情存在机制同源性但 scope 不同（煤炭/钢铁不在本任务 scope）。"
-    },
-    {
         "campaign_id": "RC-2016-RES-CHEM-ENV",
         "rule_id": "rule_resources",
         "year": 2016,
@@ -899,7 +800,7 @@ RESEARCH_CANDIDATES = [
         "research_status": "INSUFFICIENT",
         "theme_cycle_id": "crypto_spillover_2017",
         "conflicts": [],
-        "notes": "主题边界不清：2017 年 A 股的主要映射是「区块链/数字货币」概念，而区块链概念不属本任务 scope；本包只保留与半导体（GPU、显存、芯片设计）直接相关的部分，但证据不足以支撑其作为独立半导体 Campaign。"
+        "notes": "主题边界不清：2017 年 A 股的主要映射是「区块链/数字货币」概念，而区块链概念不属本任务 scope；本包只保留与半导体（GPU、显存、芯片设计）直接相关的部分，但证据不足以支撑其作为独立半导体 Campaign。★ 2026-12-13 复核后**维持 RESEARCH_ONLY**（不升级）。仍缺：① A 股「矿机」专属标的（本包 **0 个**；景嘉微为**军用 GPU**，不能代表矿机需求）；② 显卡/矿机芯片的价格与出货序列（未取得）；③ 比特币价格周期 → 半导体公司业绩的传导证据。★ 2017 年 A 股半导体上涨（+22.6%）由**大基金一期 / 国产替代**驱动，不是矿机需求 → 补齐上述三项后方可重评。｜R01-02 intake"
     },
     # ==== 高端装备（Wave R01-01）：RESEARCH_ONLY，**不进入 campaigns 表** ====
     {
@@ -971,95 +872,6 @@ RESEARCH_CANDIDATES = [
         "theme_cycle_id": "hieq_equip_update_2024",
         "conflicts": [],
         "notes": "RESEARCH_ONLY（INSUFFICIENT）：市场侧证据 0 条 → Campaign Independence Gate Q1 无法验证；行业口径过宽（11 个重点行业）与 R01-03 / 电力设备重叠；政策与需求间缺少可验证传导证据；标的与 C-2016-HIEQ-CONSTR 完全重合。**不进入 campaigns**。｜R01-01 intake"
-    },
-    {
-        "campaign_id": "RC-2024-HIEQ-HUMANOID-MASS",
-        "rule_id": "rule_high_end_equipment",
-        "year": 2024,
-        "title": "人形机器人量产预期与国产产业链加速段（2024-09 至 2025）",
-        "start_date": "2024-09-01",
-        "peak_date": "2025-07-01",
-        "end_date": None,
-        "themes": [
-            {
-                "name": "高端装备",
-                "theme_type": "industry",
-                "role": "related"
-            },
-            {
-                "name": "人形机器人",
-                "theme_type": "concept",
-                "role": "main"
-            }
-        ],
-        "securities": [
-            {
-                "security_id": "LEADERDRIVE",
-                "name": "绿的谐波",
-                "ticker": "688017",
-                "exchange": "上海证券交易所科创板",
-                "role": "representative"
-            },
-            {
-                "security_id": "KINCO",
-                "name": "步科股份",
-                "ticker": "688160",
-                "exchange": "上海证券交易所科创板",
-                "role": "representative"
-            },
-            {
-                "security_id": "LEADSHINE",
-                "name": "雷赛智能",
-                "ticker": "002979",
-                "exchange": "深圳证券交易所",
-                "role": "follow"
-            },
-            {
-                "security_id": "ZHAOWEI",
-                "name": "兆威机电",
-                "ticker": None,
-                "exchange": "深圳证券交易所",
-                "role": "representative"
-            },
-            {
-                "security_id": "EFORT",
-                "name": "埃夫特",
-                "ticker": None,
-                "exchange": "上海证券交易所科创板",
-                "role": "representative"
-            },
-            {
-                "security_id": "TOPSTAR",
-                "name": "拓斯达",
-                "ticker": "300607",
-                "exchange": "深圳证券交易所",
-                "role": "follow"
-            }
-        ],
-        "events": [
-            {
-                "event_id": "EV-RC-2024-HIEQ-HUMANOID-01",
-                "name": "华为具身智能创新中心运营，与 16 家企业签约",
-                "date": "2024-11-15",
-                "event_type": "company",
-                "role": "catalyst"
-            },
-            {
-                "event_id": "EV-RC-2024-HIEQ-HUMANOID-02",
-                "name": "智元、宇树中标中国移动人形双足机器人代工服务采购项目（合计 1.24 亿元）",
-                "date": "2025-07-31",
-                "event_type": "company",
-                "role": "trigger"
-            }
-        ],
-        "signals": [],
-        "early_signal": None,
-        "theme_formation": None,
-        "broad_confirmation": None,
-        "research_status": "INSUFFICIENT",
-        "theme_cycle_id": "hieq_humanoid_mass_2024_2025",
-        "conflicts": [],
-        "notes": "RESEARCH_ONLY（INSUFFICIENT）：市场侧证据 0 条 → Q1 无法验证；E033 与 E034 实为同源（仅 1 个有效 independence_group）；start/end 均依赖回顾性来源；与 C-2023-HIEQ-HUMANOID 边界未切分（CONFLICT CF008 UNRESOLVED）。**不进入 campaigns**。｜R01-01 intake"
     },
     # ==== 金融 / 房地产（Wave R01-05）：RESEARCH_ONLY，**不进入 campaigns 表** ====
     {
@@ -1193,57 +1005,6 @@ RESEARCH_CANDIDATES = [
     },
     # ==== 国防军工（Wave R01-06）：RESEARCH_ONLY，**不进入 campaigns 表** ====
     {
-        "campaign_id": "RC-2019-MIL-PARADE-70",
-        "rule_id": "rule_defense_military",
-        "year": 2019,
-        "title": "2019 年国庆 70 周年阅兵行情（事件驱动候选，资料不足）",
-        "start_date": "2019-08-07",
-        "peak_date": "2019-09-03",
-        "end_date": None,
-        "themes": [
-            {"name": "国防军工", "theme_type": "industry", "role": "related"},
-            {"name": "航空装备", "theme_type": "industry", "role": "main"},
-        ],
-        "securities": [
-            {"security_id": "SWMIL", "name": "申万国防军工指数", "ticker": "801740.SI", "exchange": "申万宏源（指数编制）", "role": "representative"},
-        ],
-        "events": [],
-        "signals": [],
-        "early_signal": None,
-        "theme_formation": None,
-        "broad_confirmation": None,
-        "research_status": "INSUFFICIENT",
-        "theme_cycle_id": "military_parade_event_2019",
-        "conflicts": [],
-        "notes": "RESEARCH_ONLY（不进 campaigns 表）。**Gate 不成立**：① **Q2 = 否** —— 仅 1 个宽基指数（申万国防军工指数），**无独立代表标的组**；② **Q3 = 否** —— 持续性仅约 4 周（2019-08-07 → 2019-09-03），事件驱动型持续性不足；③ **Q4 = 否** —— **全部 3 条证据均为 2025 年发布的 retrospective 复盘材料，无任何同期一手证据**（`support_kind` 含 `retrospective_context`，已逐条填 `point_in_time_note`）；④ 与 002 的 Q1 Anti-example（同一资金池）无法排除。★ 本包自述「**不应作为已成立的历史 Campaign 使用**」→ 本裁决一致。★ **未因「国庆 70 周年阅兵」事件重大而默认形成 Campaign**。｜R01-06 intake"
-    },
-    {
-        "campaign_id": "RC-2025-MIL-PARADE-80",
-        "rule_id": "rule_defense_military",
-        "year": 2025,
-        "title": "2025 年抗战胜利 80 周年阅兵 / 军贸与新质战斗力主题（复合机制候选）",
-        "start_date": "2025-06-24",
-        "peak_date": None,
-        "end_date": None,
-        "themes": [
-            {"name": "国防军工", "theme_type": "industry", "role": "related"},
-            {"name": "航空装备", "theme_type": "industry", "role": "main"},
-        ],
-        "securities": [
-            {"security_id": "CSIMIL", "name": "中证军工指数", "ticker": "399967.SZ", "exchange": "深圳证券交易所", "role": "representative"},
-            {"security_id": "SWMIL", "name": "申万国防军工指数", "ticker": "801740.SI", "exchange": "申万宏源（指数编制）", "role": "representative"},
-        ],
-        "events": [],
-        "signals": [],
-        "early_signal": None,
-        "theme_formation": None,
-        "broad_confirmation": None,
-        "research_status": "PROVISIONAL",
-        "theme_cycle_id": "military_parade_event_2025",
-        "conflicts": [],
-        "notes": "RESEARCH_ONLY（不进 campaigns 表）。**CF007 裁决：不通过 Gate → 无需在 `theme_campaign` vs `event_driven` 之间选择（两者皆不成立）**。① **Q2 = 否** —— 仅 2 个宽基指数，**无独立代表标的组**；② **Q3 = 弱** —— 窗口约 2.5 个月；③ **Q4 = 否** —— **生命周期未闭合**：`peak` 不可考、阅兵后走向无任何可复核材料；④ **Q5 = 否** —— 去掉阅兵事件，「军贸」（无订单数据）与「十五五」（无落地证据）**均无法独立构成 Campaign**。★ **机制复合（阅兵事件 + 军贸外需 + 十五五政策预期）无法形成统一生命周期** → **不强行合并、也不为保持 Candidate 结构而机械 Promote**；本包 `why_not` 亦自述「若严格按机制必须明确的要求，可能应拆分为不同结构或降级为 OBSERVATION_ONLY」。★ **未因「2025 新结构」而机械 Promote**。★ 阅兵事件有 Tier 1 官方锚点（2025-06-24 国新办官宣、2025-08-20 阅兵准备发布会），但**市场响应证据仅 Tier 3 相对强弱描述**。｜R01-06 intake"
-    },
-    {
         "campaign_id": "RC-2017-MIL-MIXED-REFORM",
         "rule_id": "rule_defense_military",
         "year": 2017,
@@ -1265,31 +1026,7 @@ RESEARCH_CANDIDATES = [
         "research_status": "PROVISIONAL",
         "theme_cycle_id": "military_mixed_reform_2017",
         "conflicts": [],
-        "notes": "RESEARCH_ONLY（不进 campaigns 表）。**需补证后重新评估**。Gate：① **Q1 = 是**（政策文本驱动：2017-01-04 兵器工业集团混改指导意见 → 2017-01-22 中央军民融合发展委员会设立）；② **Q2 = 否** —— 仅 1 个宽基指数，**无独立代表标的组**；③ **Q3 = 无法判定**（2017 年 2 月之后走势不可考）；④ **Q4 = 否** —— **生命周期无法闭合**：`peak` / `end` 均不可考；⑤ **Q5 = 无法执行**。→ **多数否 / 无法判定 → 不成立**。★ **只能证明「政策存在」**（同期政策原文 + 1 月市场响应：1-09 板块集体启动、近 10 只涨停、1-20 行业排名第 2），**不能证明市场结构**（2017 年全年军工涨跌数据缺失）→ **保持 Research Only**。★ 本包自述「**没有任何证据显示 2017 年混改已转化为订单或业绩**」。★ **CF009（军民融合 vs 混改 是否同一机制）保留 UNRESOLVED**，不影响存废判定。★ 补证方向：2017 年军工板块全年 / 分月行情序列 + 混改落地公告。｜R01-06 intake"
-    },
-    {
-        "campaign_id": "RC-2015-MIL-REFORM-BULL",
-        "rule_id": "rule_defense_military",
-        "year": 2015,
-        "title": "2015 年军工改革 / 资产证券化行情（改革牛，Beta 不可分离）",
-        "start_date": None,
-        "peak_date": "2015-06-04",
-        "end_date": None,
-        "themes": [
-            {"name": "国防军工", "theme_type": "industry", "role": "related"},
-        ],
-        "securities": [
-            {"security_id": "CNIMIL", "name": "国证军工指数（深圳证券信息有限公司编制，50只成分股）", "ticker": None, "exchange": "深圳证券信息有限公司", "role": "representative"},
-        ],
-        "events": [],
-        "signals": [],
-        "early_signal": None,
-        "theme_formation": None,
-        "broad_confirmation": None,
-        "research_status": "PROVISIONAL",
-        "theme_cycle_id": "military_reform_bull_2015",
-        "conflicts": [],
-        "notes": "RESEARCH_ONLY（不进 campaigns 表）。**CF006 裁决：Beta 无法排除 → 保持 Research Only**。① **Q2 = 否** —— 仅 1 个指数（国证军工指数，且 `ticker` 缺失），**无独立代表标的组**；② **Q3 = 否**（启动与结束日期均不可考）；③ **Q4 = 否** —— `start` / `end` 均不可考（无法把军工的结束与全市场 Beta 的结束分离）；④ **Q5 = 无法执行**。★ 本包自述「**无法证明这是军工 Campaign 而不是市场 Beta 在军工板块的投射**」、「**没有任何证据可以把 2015 年军工涨幅与市场 Beta 分离**」、「**若 ThreeC Agent 判定 Beta 无法排除，应降级为 OBSERVATION_ONLY**」→ **本裁决采纳降级**。★ **未因 2015 是历史回填空缺年份而降低标准**；按 `historical_campaign_validation_v1.md §4.3`，无法排除 Beta 污染时必须保持低置信度。★ `peak = 2015-06-04`（国证军工指数年初至该日累计 **+117.36%**，中国新闻网 T2）—— **是报道口径的区间终点，不是严格意义的行情峰值日**，且含大量 Beta。｜R01-06 intake"
+        "notes": "RESEARCH_ONLY（不进 campaigns 表）。**需补证后重新评估**。Gate：① **Q1 = 是**（政策文本驱动：2017-01-04 兵器工业集团混改指导意见 → 2017-01-22 中央军民融合发展委员会设立）；② **Q2 = 否** —— 仅 1 个宽基指数，**无独立代表标的组**；③ **Q3 = 无法判定**（2017 年 2 月之后走势不可考）；④ **Q4 = 否** —— **生命周期无法闭合**：`peak` / `end` 均不可考；⑤ **Q5 = 无法执行**。→ **多数否 / 无法判定 → 不成立**。★ **只能证明「政策存在」**（同期政策原文 + 1 月市场响应：1-09 板块集体启动、近 10 只涨停、1-20 行业排名第 2），**不能证明市场结构**（2017 年全年军工涨跌数据缺失）→ **保持 Research Only**。★ 本包自述「**没有任何证据显示 2017 年混改已转化为订单或业绩**」。★ **CF009（军民融合 vs 混改 是否同一机制）保留 UNRESOLVED**，不影响存废判定。★ 补证方向：2017 年军工板块全年 / 分月行情序列 + 混改落地公告。★ 2026-12-13 复核**维持 RESEARCH_ONLY**（不升级）；仍缺：① 2017 年军工板块逐月 / 全年行情序列（peak / end 仍不可考）；② 混改落地公告与订单 / 业绩兑现证据；③ 独立代表标的组（当前仅 1 个宽基指数）。→ 补齐三项后方可重评。★ 同族 `RC-2015-MIL-REFORM-BULL`（Beta 不可分离、起止不可考，原判「建议 Observation」）已于 2026-12-13 **退役为历史对象**；本 RC 仍维持 RESEARCH_ONLY，退役原因见本轮报告，不静默。｜R01-06 intake"
     },
     {
         "campaign_id": "RC-2024-MIL-COMMERCIAL-SPACE",
@@ -1645,6 +1382,32 @@ CAMPAIGN_LIFECYCLE = {
         {"stage": "MAIN_RISE", "start": "2019-07-02", "end": None, "precision": "PHASE_WINDOW"},
         {"stage": "SECONDARY", "start": "2019-10-25", "end": "2019-10-28", "precision": "EXACT_DATE"},
     ],
+
+    # ---- 2026-12-13 升级的六个 Campaign（lifecycle 与 canonical `campaign_phases` 一致）----
+    "C-2017-RES-ALUMINUM": [
+        {"stage": "MAIN_RISE", "start": "2017-04-12", "end": "2017-09-20", "precision": "EXACT_DATE"},
+        {"stage": "RETRACEMENT", "start": "2017-09-21", "end": "2017-12-31", "precision": "PHASE_WINDOW"},
+    ],
+    "C-2025-RES-COPPER": [
+        {"stage": "MAIN_RISE", "start": "2025-06-01", "end": "2026-01-29", "precision": "EXACT_DATE"},
+        {"stage": "DECLINING", "start": "2026-01-30", "end": "2026-11-25", "precision": "PHASE_WINDOW"},
+    ],
+    "C-2025-MIL-PARADE-80": [
+        {"stage": "MAIN_RISE", "start": "2025-06-24", "end": "2025-08-13", "precision": "EXACT_DATE"},
+        {"stage": "RETRACEMENT", "start": "2025-08-14", "end": "2025-09-30", "precision": "PHASE_WINDOW"},
+    ],
+    "C-2017-PHARMA-REVIEW": [
+        {"stage": "MAIN_RISE", "start": "2017-10-08", "end": "2018-05-28", "precision": "EXACT_DATE"},
+        {"stage": "DECLINING", "start": "2018-05-29", "end": "2018-07-23", "precision": "PHASE_WINDOW"},
+    ],
+    "C-2025-PHARMA-BDOUT": [
+        {"stage": "MAIN_RISE", "start": "2025-01-01", "end": "2025-08-25", "precision": "EXACT_DATE"},
+        {"stage": "DECLINING", "start": "2025-08-26", "end": "2026-11-26", "precision": "PHASE_WINDOW"},
+    ],
+    "C-2024-HIEQ-HUMANOID-MASS": [
+        {"stage": "MAIN_RISE", "start": "2024-09-01", "end": "2026-06-18", "precision": "EXACT_DATE"},
+        {"stage": "RETRACEMENT", "start": "2026-06-19", "end": "2026-11-26", "precision": "PHASE_WINDOW"},
+    ],
 }
 
 CANDIDATE_LIFECYCLE = {
@@ -1677,26 +1440,10 @@ CANDIDATE_LIFECYCLE = {
         {"stage": "MAIN_RISE", "start": "2024-03-07", "end": "2024-07-23", "precision": "PHASE_WINDOW"},
         {"stage": "PEAK", "start": "2024-07-24", "end": "2024-07-26", "precision": "PHASE_WINDOW"},
     ],
-    "RC-2024-HIEQ-HUMANOID-MASS": [
-        {"stage": "MAIN_RISE", "start": "2025-01-01", "end": "2025-06-30", "precision": "PHASE_WINDOW"},
-        {"stage": "PEAK", "start": "2025-07-01", "end": "2025-09-05", "precision": "PHASE_WINDOW"},
-    ],
     # ---- 国防军工（Wave R01-06，Research Candidate）----
     # ★ 结束日期不可考处一律 end=null，不制造精确日期（用户明确要求）。
-    "RC-2019-MIL-PARADE-70": [
-        {"stage": "MAIN_RISE", "start": "2019-08-07", "end": "2019-09-03", "precision": "EXACT_DATE"},
-        {"stage": "PEAK", "start": "2019-09-03", "end": "2019-09-03", "precision": "EXACT_DATE"},
-        {"stage": "DECLINING", "start": "2019-09-04", "end": None, "precision": "PHASE_WINDOW"},
-    ],
-    "RC-2025-MIL-PARADE-80": [
-        {"stage": "MAIN_RISE", "start": "2025-06-24", "end": None, "precision": "PHASE_WINDOW"},
-    ],
     "RC-2017-MIL-MIXED-REFORM": [
         {"stage": "MAIN_RISE", "start": "2017-01-09", "end": None, "precision": "PHASE_WINDOW"},
-    ],
-    "RC-2015-MIL-REFORM-BULL": [
-        {"stage": "MAIN_RISE", "start": None, "end": "2015-06-04", "precision": "PHASE_WINDOW"},
-        {"stage": "DECLINING", "start": "2015-06-05", "end": None, "precision": "PHASE_WINDOW"},
     ],
     "RC-2024-MIL-COMMERCIAL-SPACE": [
         {"stage": "MAIN_RISE", "start": "2024-08-06", "end": None, "precision": "PHASE_WINDOW"},
@@ -2611,6 +2358,98 @@ CAMPAIGN_DRIVERS = {
             "★ **市场侧行情证据完全缺失**（涨幅 / 峰值 / 持续时间均不可考）→ **无行情核验**",
         ],
     },
+
+    # ---- 2026-12-13 升级的六个 Campaign：driver 四问**只复述已入库证据**，不新增研究事实 ----
+    "C-2017-RES-ALUMINUM": {
+        "start": [
+            "2017-04-12 四部委《清理整顿电解铝行业违法违规项目专项行动工作方案》；2017-04-16 新疆昌吉州率先停止 3 家违规在建项目（E-RES-41）",
+        ],
+        "accelerator": [
+            "2017-07-24 山东责令魏桥、信发关停违规产能 321 万吨，约占全国运行产能 1/11（E-RES-42）",
+        ],
+        "turning": [
+            "2017-09-20 工业金属板块 BK881168 与云铝股份同日收于区间最高（云铝 +110.0%）；商品口径峰值 2017-08-09（E-RES-43 / E-RES-44）",
+        ],
+        "ending": [
+            "2017-09-21→2017-12-31 回撤段为研究窗口末端（非结构终局日）；商品 peak 先于 A 股 peak（E-RES-43）",
+        ],
+    },
+    "C-2025-RES-COPPER": {
+        "start": [
+            "2025-06-01 作为新结构起点；2024-03 段已在 2024-08 前完全回撤，保留为前一轮候选（不并入本段）",
+        ],
+        "accelerator": [
+            "2025-09 印尼 Grasberg 不可抗力、El Teniente、Kamoa-Kakula 矿震；全球铜矿产量增速预期 2.3%→1.4%，铜精矿长单加工费降至 21.3 美元/吨（E-RES-46，subsequent）",
+            "2025-10-09 铜价突破的当日记录（商品口径，E-RES-47）",
+        ],
+        "turning": [
+            "2026-01-29 铜板块 BK884054 区间最高（2025-06-03→2026-01-29 +150.4%）（E-RES-48，subsequent）",
+        ],
+        "ending": [
+            "2026-01-29→2026-11-25 回撤 -50.0% 属**事后观察（subsequent）**，不是 2025 年当时已知信息（E-RES-48）",
+        ],
+    },
+    "C-2025-MIL-PARADE-80": {
+        "start": [
+            "2025-06-24 国新办发布会宣布 9 月 3 日纪念大会（含阅兵）—— 官方宣布日，非阅兵举办日（E-MIL-43）",
+        ],
+        "accelerator": [
+            "2025-08-20 阅兵准备发布会，主题在 8 月被持续关注（E-MIL-44）",
+            "2025-08-07 券商专题指出地面兵装自 2025-06 以来相对走强（E-MIL-45，Tier 3 仅相对强弱）",
+        ],
+        "turning": [
+            "2025-08-13 代理指数地面兵装 BK884182 收于区间最高（2025-06-24→2025-08-13 +69.5%）（E-MIL-46）",
+        ],
+        "ending": [
+            "阅兵后市场走向 UNKNOWN；2025-09-30 为研究窗口末端，不声称终局日",
+            "复合机制中的军贸 / 十五五**无订单兑现证据**，不以本行情单独证明（E-MIL-46）",
+        ],
+    },
+    "C-2017-PHARMA-REVIEW": {
+        "start": [
+            "2017-10-08 中办国办《关于深化审评审批制度改革鼓励药品医疗器械创新的意见》（E-MED-13，Tier 1 政策原文）",
+        ],
+        "accelerator": [
+            "2017-12-24 创新研发企业获政策利好，恒瑞医药、复星医药等表现突出（E-MED-14，媒体转述）",
+        ],
+        "turning": [
+            "2018-05-28 医疗服务板块 BK881175 区间最高（+37.1%），恒瑞医药同日区间最高（+63.5%）（E-MED-17）",
+        ],
+        "ending": [
+            "2018-07-15 药监局通告疫苗记录造假 → 2018-07-23 医药板块领跌 4.83%（E-MED-15 / E-MED-16）；07-23 为降温窗口，非终局日",
+        ],
+    },
+    "C-2025-PHARMA-BDOUT": {
+        "start": [
+            "2025-01-01 起点为窗口左沿（date_confidence = low）；2025 上半年科创板创新药出海 BD 掀起新高潮（E-MED-19）",
+        ],
+        "accelerator": [
+            "2025-08-25 化学制药板块 BK881140 区间最高（2025-01-02→2025-08-25 +58.1%）（E-MED-22，subsequent）",
+        ],
+        "turning": [
+            "恒瑞医药自身峰值 2025-09-05（+61.2%），晚于板块峰值（E-MED-22）",
+        ],
+        "ending": [
+            "2025-08-25→2026-11-26 回撤 -33.3% 属**事后观察（subsequent）**；2026 年 BD / 财务数据不得写成 2025 年当时已知（E-MED-18 / E-MED-20 / E-MED-21）",
+        ],
+    },
+    "C-2024-HIEQ-HUMANOID-MASS": {
+        "start": [
+            "2024-09-01 起点为 **retrospective** 标注；2024-11 华为具身智能创新中心运营并与 16 家企业签署合作备忘录（E-HIEQ-42，retrospective）",
+        ],
+        "accelerator": [
+            "2025-01 特斯拉提高 Optimus 量产指引、宇树亮相春晚（E-HIEQ-43，retrospective）",
+            "2025-07 智元 / 宇树中标中国移动 1.24 亿元代工订单，行业大订单超 2 亿元（E-HIEQ-44）",
+            "2025-09 头部厂商量产量能规划（智元千台/月、宇树 5000 台）（E-HIEQ-45）",
+        ],
+        "turning": [
+            "2026-06-18 代理指数自动化设备 BK881171 区间最高（2024-09-02→2026-06-18 +198.6%）（E-HIEQ-46，subsequent）",
+        ],
+        "ending": [
+            "2026-06-19→2026-11-26 为研究窗口末端，结构是否终结仍属 UNKNOWN",
+            "代理指数含大量非人形机器人自动化标的，**不等于**人形机器人产业指数（E-HIEQ-46）",
+        ],
+    },
 }
 
 CANDIDATE_DRIVERS = {
@@ -2647,22 +2486,6 @@ CANDIDATE_DRIVERS = {
                    "2022-12-30 收于 28.36（自高点回落）；窗口末端，未确认结束"],
     },
     # ---- 国防军工（Wave R01-06，Research Candidate）----
-    "RC-2019-MIL-PARADE-70": {
-        "start": ["国庆 70 周年阅兵预期（重大纪念事件的注意力驱动）"],
-        "accelerator": ["阅兵准备期的官方信息与装备展示预期"],
-        "turning": ["阅兵事件兑现（2019-10-01），事件驱动型叙事的注意力衰减"],
-        "ending": ["阅兵结束后注意力迁移（复盘口径，日期不可考）",
-                   "★ 全部证据为 2025 年 retrospective 复盘，**无同期一手证据**"],
-    },
-    "RC-2025-MIL-PARADE-80": {
-        "start": ["2025-06-24 国新办官宣 9 月 3 日纪念大会（含阅兵）（Tier 1 官方发布）"],
-        "accelerator": ["2025-08-20 国新办阅兵准备发布会（Tier 1）",
-                        "券商归纳的复合叙事：阅兵 + 军贸 + 景气反转 +「十五五」",
-                        "「参阅装备突出智能化」等新型作战力量叙事"],
-        "turning": ["未知：本包未取得阅兵后的行情转折证据"],
-        "ending": ["未知；★ **不得把阅兵事件结束直接等同于 Campaign 结束**",
-                   "★ 市场响应证据仅 Tier 3 相对强弱描述，无绝对涨幅 / 无指数点位"],
-    },
     "RC-2017-MIL-MIXED-REFORM": {
         "start": ["2017-01-04 中国兵器工业集团《关于发展混合所有制经济的指导意见（试行）》（26 条、4 家试点）",
                   "军工被列为 2017 年中央经济工作会议确定的七大重点改革行业之一"],
@@ -2670,15 +2493,6 @@ CANDIDATE_DRIVERS = {
         "turning": ["未知"],
         "ending": ["未知；2017 年 2 月之后走势、峰值与结束完全不可考 → **生命周期无法闭合**",
                    "★ **无任何证据显示 2017 年混改已转化为订单或业绩**"],
-    },
-    "RC-2015-MIL-REFORM-BULL": {
-        "start": ["军工改革与资产证券化预期（券商事后复盘：改革预期 + 低估值标的涨幅居前）",
-                  "2015-03 军民融合发展上升为国家战略",
-                  "★ 2013–2014 年以来军工板块已持续跑赢沪深300（行情延续而非 2015 年新起）"],
-        "accelerator": ["★ 2015 年 A 股杠杆资金推动的全面牛市（**市场 Beta，无法分离**）"],
-        "turning": ["2015 年 6 月中旬起 A 股系统性去杠杆"],
-        "ending": ["★ 与 A 股系统性调整同步，**军工自身机制层面的结束点不可考**",
-                   "★ 无法把军工的结束与全市场 Beta 的结束分离"],
     },
     "RC-2024-MIL-COMMERCIAL-SPACE": {
         "start": ["2024-08-06 千帆星座首批 18 星入轨（低轨星座进入批量组网阶段）",
@@ -2773,29 +2587,6 @@ CANDIDATE_DRIVERS = {
         ],
         "ending": [
             "显卡需求与价格同步转弱",
-        ],
-    },
-    "RC-2017-RES-ALUMINUM": {
-        "start": [
-            "2017-04-12 四部委联合发布《清理整顿电解铝行业违法违规项目专项行动工作方案的通知》",
-            "2013 年起国家已不再审批电解铝新增产能，政策延续性强",
-            "2017-02《京津冀及周边地区 2017 年大气污染防治工作方案》确立去产能基调",
-        ],
-        "accelerator": [
-            "2017-07-24 山东责令魏桥、信发关停违规产能 321 万吨（约占全国运行产能 1/11）",
-            "2017-04-16 新疆昌吉州停止 3 家违规在建项目，此后各地陆续公布关停清单",
-            "2017-07-25 发改委与能源局要求全面清理自备电厂欠缴政府性基金及附加，抬高成本",
-            "2017 年 7、8 月中国铝产量同比下降 0.3% 和 7.3%，前 6 个月为 +8.8%",
-        ],
-        "turning": [
-            "库存高企（报道称库存达 160 万吨）与产量数据背离",
-            "市场预期已充分定价去产能影响",
-            "供暖季限产的实际影响低于预期（测算最大影响产量 88 万吨以内）",
-        ],
-        "ending": [
-            "「遇事实而跌」，去产能政策效果已被价格消化",
-            "供暖季结束后关停企业存在复产预期",
-            "板块资金转向其他方向",
         ],
     },
     "RC-2019-RE-EASING": {
@@ -2947,29 +2738,6 @@ CANDIDATE_DRIVERS = {
             "ending 一栏仅记录边界争议与证据不足两点，不构成结束判断",
         ],
     },
-    "RC-2024-HIEQ-HUMANOID-MASS": {
-        "start": [
-            "量产预期提升：2024-07 马斯克量产表述；2025-01 特斯拉在 2024Q4 业绩会提高 Optimus 量产指引并超出市场预期（第三代预计 2025 年推出、次年量产、5 年内年产 100 万台目标）",
-            "国产产业链组织化：2024-11-15 华为具身智能创新中心正式运营并与乐聚机器人、拓斯达、埃夫特、兆威机电等 16 家企业签署合作备忘录",
-            "技术能力承接：AI 大模型与具身智能在 2023 年形成的技术基础在本段进入工程化与产业链匹配阶段",
-            "公众曝光度提升：2025-01 宇树科技机器人亮相央视春晚",
-        ],
-        "accelerator": [
-            "规模化量产的产能规划落地：智元上海临港工厂月均产能可达千台；宇树 2025 年计划量产超 5000 台；海外特斯拉 2025 年计划生产 Optimus 1 万台、1X Technologies 预计量产数千台、Figure AI 预计未来 4 年量产 10 万台",
-            "订单驱动机制形成：2025-07 之后智元、宇树中标中国移动人形双足机器人代工服务采购项目（合计 1.24 亿元，国内人形机器人市场首笔上亿大单），随后优必选中标觅亿（上海）汽车科技 9051 万元机器人设备采购项目，大订单总额超 2 亿元、远超此前行业全年订单规模",
-            "机制转换被市场叙事确认：卖方描述板块由「概念驱动」向「业绩驱动」过渡，2025 年被媒体定调为「人形机器人量产和商业化元年」",
-            "国产厂商在全球叙事中获得独立地位：宇树、智元等国产厂商的量产计划与中标事件，使「国产加速」成为独立于特斯拉叙事的第二条驱动线",
-        ],
-        "turning": [
-            "本包未在该段内识别到明确的转折催化，机制转换（预期→订单）方向为正而非转负",
-            "潜在风险（本包证据不足，仅作线索）：量产计划属厂商计划口径，本包未取得实际交付与收入确认数据；若实际交付显著低于计划，则存在预期修正风险",
-            "订单集中于少数买方与少数厂商（如中国移动、觅亿等），订单结构的可持续性本包无法评估",
-        ],
-        "ending": [
-            "本包不主张该段已结束；end 因证据采集边界（2025-09）而标为 UNKNOWN",
-            "ending 一栏仅记录采集边界与未切分边界两点",
-        ],
-    },
     "RC-2024-RE-POLICY-517": {
         "start": [
             "中央层面定调：2024-04-30 政治局会议“消化存量房产、优化增量住房”+ 保交房",
@@ -3005,10 +2773,35 @@ CANDIDATE_DRIVERS = {
             "叙事并入 2025 存储 / AI 算力主线，未独立结束",
         ],
     },
-    "RC-2025-RES-COPPER": {
+
+    # ---- 2026-12-13 升级的六个 Campaign（driver 转写自原 RC / intake，未新造机制）----
+    "C-2017-RES-ALUMINUM": {
         "start": [
+            "2017-04-12 四部委联合发布《清理整顿电解铝行业违法违规项目专项行动工作方案的通知》",
+            "2013 年起国家已不再审批电解铝新增产能，政策延续性强",
+            "2017-02《京津冀及周边地区 2017 年大气污染防治工作方案》确立去产能基调",
+        ],
+        "accelerator": [
+            "2017-07-24 山东责令魏桥、信发关停违规产能 321 万吨（约占全国运行产能 1/11）",
+            "2017-04-16 新疆昌吉州停止 3 家违规在建项目，此后各地陆续公布关停清单",
+            "2017-07-25 发改委与能源局要求全面清理自备电厂欠缴政府性基金及附加，抬高成本",
+            "2017 年 7、8 月中国铝产量同比下降 0.3% 和 7.3%，前 6 个月为 +8.8%",
+        ],
+        "turning": [
+            "库存高企（报道称库存达 160 万吨）与产量数据背离",
+            "市场预期已充分定价去产能影响（★ 商品 peak 2017-08-09 与 A 股 peak 2017-09-20 不同步）",
+            "供暖季限产的实际影响低于预期（测算最大影响产量 88 万吨以内）",
+        ],
+        "ending": [
+            "「遇事实而跌」，去产能政策效果已被价格消化",
+            "供暖季结束后关停企业存在复产预期",
+            "板块资金转向其他方向（end=2017-12-31 为研究窗口末端，不是结构终局日）",
+        ],
+    },
+    "C-2025-RES-COPPER": {
+        "start": [
+            "2024-03→2024-05 第一段已于 2024-08 前完全回撤；2025-06 作为新结构起点",
             "美联储降息预期前移，美元走弱",
-            "2024 年上半年铜矿停产与供应担忧",
             "国内多家冶炼厂检修造成供给扰动",
         ],
         "accelerator": [
@@ -3016,15 +2809,64 @@ CANDIDATE_DRIVERS = {
             "智利 El Teniente 安全事故、刚果(金) Kamoa-Kakula 矿震，嘉能可等下调产量指引",
             "2025 年全球铜矿产量增速预期由 2.3% 下调至 1.4%；前 20 家铜企前三季度产量平均增速约 -1.2%",
             "铜精矿长单加工费由 2023 年约 88 美元/吨降至 2025 年 21.3 美元/吨，进口散单加工费转负",
-            "中国电网投资保持双位数增长（截至 2024-10 完成额 4502 亿元）；新能源汽车单车用铜量约 83 公斤",
+            "中国电网投资保持双位数增长；新能源汽车单车用铜量约 83 公斤",
         ],
         "turning": [
             "2024 年高价抑制消费，下游普遍去库存",
             "美国关税政策预期引发经济与需求担忧，美元走强压制铜价",
-            "2024-06 至 2024-09 铜价自高点回落超 15%",
+            "2026-01-29 后 A 股铜板块见顶回落（2026-11-25 较峰值 -50.0%，事后观察）",
         ],
         "ending": [
-            "窗口结束时结构未结束（unknown）；2026 年缺口预期仍存",
+            "★ end = 2026-11-25 属**事后观察（subsequent）**，不是 2025 年当时可知信息",
+            "不主张矿端结构性缺口已终结；2026 年缺口预期仍存",
+        ],
+    },
+    "C-2025-MIL-PARADE-80": {
+        "start": ["2025-06-24 国新办官宣 9 月 3 日纪念大会（含阅兵）（Tier 1 官方发布）"],
+        "accelerator": ["2025-08-20 国新办阅兵准备发布会（Tier 1）",
+                        "券商归纳的复合叙事：阅兵 + 军贸 + 景气反转 +「十五五」",
+                        "「参阅装备突出智能化」等新型作战力量叙事"],
+        "turning": ["未知：未取得阅兵后的行情转折证据"],
+        "ending": ["未知；★ 不得把阅兵事件结束直接等同于 Campaign 结束",
+                   "★ 代理指数为地面兵装（BK884182），非全军工指数；市场响应仅 Tier 3 相对强弱描述"],
+    },
+    "C-2017-PHARMA-REVIEW": {
+        "start": ["2017-10-08 中办国办《关于深化审评审批制度改革鼓励药品医疗器械创新的意见》（Tier 1）"],
+        "accelerator": ["创新研发企业获政策利好，恒瑞医药、复星医药等表现突出（2017-12 同期报道）",
+                        "A 股医疗服务板块 2017-10-09→2018-05-28 +37.1%，恒瑞医药 +63.5%（行情库复核）"],
+        "turning": ["2018-07-15 国家药监局通告长春长生狂犬病疫苗生产记录造假，直接冲击疫苗与医药板块"],
+        "ending": ["2018-07-23 医药板块领跌 4.83%；长生生物自 07-16 起连续五个交易日跌停",
+                   "★ end 为降温窗口，不声称是终局日"],
+    },
+    "C-2025-PHARMA-BDOUT": {
+        "start": ["海外药企对中国创新管线（尤其 ADC / 双抗 / GLP-1 类）的引进需求上升",
+                  "2025H1 科创板创新药企业出海 BD 掀起新高潮（起涨日为窗口，非精确日期）"],
+        "accelerator": ["逐笔 BD 交易密集披露；2026-09-29 恒瑞与诺和诺德 HRS-1596 潜在总额最高 26 亿美元（事后观察）",
+                        "商业化兑现：A 股创新药板块 2026H1 营收 620.63 亿元（+32.54%），Q2 单季归母净利同比 +390.19%（事后观察）"],
+        "turning": ["★ 未识别该段的转折信号（截至研究窗口末端）；按 OPEN_ENDED 处理，不推断"],
+        "ending": ["★ 未界定。2025-08-25 后至 2026-11-26 回撤 -33.3% 属事后观察（subsequent）",
+                   "不声称 BD 周期已结束"],
+    },
+    "C-2024-HIEQ-HUMANOID-MASS": {
+        "start": [
+            "量产预期提升：2024-07 马斯克量产表述；2025-01 特斯拉提高 Optimus 量产指引",
+            "国产产业链组织化：2024-11 华为具身智能创新中心运营并与 16 家企业签约",
+            "技术能力承接：AI 大模型与具身智能在 2023 年形成的技术基础进入工程化阶段",
+            "公众曝光度提升：2025-01 宇树科技机器人亮相央视春晚",
+        ],
+        "accelerator": [
+            "规模化量产的产能规划落地：智元临港工厂月均千台；宇树 2025 年计划量产超 5000 台；海外特斯拉 1 万台等",
+            "订单驱动机制形成：2025-07 后智元、宇树中标中国移动项目（合计 1.24 亿元，国内首笔上亿大单），优必选中标 9051 万元项目",
+            "机制转换被市场叙事确认：卖方描述板块由「概念驱动」向「业绩驱动」过渡，2025 年被媒体定调为「量产和商业化元年」",
+        ],
+        "turning": [
+            "本段内未识别到明确的转折催化；机制转换（预期→订单）方向为正",
+            "潜在风险：量产计划属厂商计划口径，未取得实际交付与收入确认数据（本包证据不足）",
+            "订单集中于少数买方与厂商，可持续性无法评估",
+        ],
+        "ending": [
+            "不主张该段已结束；2026-06-18 后回撤为研究窗口末端观察",
+            "★ 代理指数为自动化设备（BK881171），含大量非人形机器人标的，不能等同于产业指数",
         ],
     },
 }
@@ -3108,6 +2950,22 @@ PROXY_NOTE = {
     "C-2019-MIL-GROUP-RESTRUCTURE": ("本地 market_series 无军工指数 / 船舶系标的前复权序列 → 行情快照 unavailable。"
                                      "★ **市场侧行情证据完全缺失**（涨幅 / 峰值 / 持续时间均不可考）→ **无行情核验**；"
                                      "★ peak_date 为 NULL（不制造精确日期）"),
+    # ---- 2026-12-13 升级的六个 Campaign：canonical market_data.db 未覆盖其窗口 ----
+    "C-2017-RES-ALUMINUM": ("canonical market_data.db 的 CHALCO/YUNAL 日线自 2019-01 起，未覆盖 2017 年窗口 → "
+                            "行情快照 unavailable。峰值与区间涨跌见 E-RES-44（只读板块扫描库，收盘口径）；"
+                            "★ 商品 peak 2017-08-09 与 A 股 peak 2017-09-20 不同步"),
+    "C-2025-RES-COPPER": ("canonical market_data.db 未覆盖 2025-2026 窗口 → 行情快照 unavailable。"
+                          "峰值与区间涨跌见 E-RES-48（只读板块扫描库）；★ end=2026-11-25 为事后观察（subsequent）"),
+    "C-2025-MIL-PARADE-80": ("canonical market_data.db 无地面兵装板块序列、军工个股仅覆盖 2019-2022 → 行情快照 unavailable。"
+                             "代理指数峰值与区间涨跌见 E-MIL-46（只读板块扫描库）；★ 复合机制，strength 未取最高档"),
+    "C-2017-PHARMA-REVIEW": ("canonical market_data.db 的 HENGRUI 日线自 2018-01 起，未覆盖 2017-10 起涨段 → "
+                             "行情快照 unavailable。峰值与区间涨跌见 E-MED-17（只读板块扫描库）"),
+    "C-2025-PHARMA-BDOUT": ("canonical market_data.db 的 HENGRUI 日线止于 2022-12 → 未覆盖 2025-2026 窗口，"
+                            "行情快照 unavailable。峰值与回撤见 E-MED-22（只读板块扫描库）；"
+                            "★ end=2026-11-26 为事后观察（subsequent）"),
+    "C-2024-HIEQ-HUMANOID-MASS": ("canonical market_data.db 的自动化个股仅部分覆盖 2024-2026 → 不提供统一代理快照。"
+                                  "代理指数峰值与区间涨跌见 E-HIEQ-46（只读板块扫描库）；"
+                                  "★ 代理指数为自动化设备，非人形机器人产业指数"),
 }
 
 
@@ -3378,8 +3236,13 @@ def main():
         PHARMA_RULE: {
             "definition": ("Historical Observation Window（历史观察窗口）：医药产业由仿制药/销售驱动"
                            "转向创新驱动 + 产业链专业化；非固定买入窗口，不构成交易建议"),
-            "observation_window": ("结构性（非季节性）：2019–2022。Formation 2019-07-22（科创板）、"
-                                   "Broad Confirmation 2019-11-28（医保谈判）、Peak Window 2020-12-25~2021-07-01"),
+            "observation_window": ("结构性（非季节性）：2017–2026。三条机制主线："
+                                   "① 药品 + 医疗器械审评审批制度改革 2017-10-08~2018-07-23"
+                                   "（Peak 2018-05-28 医疗服务 +37.1% / 恒瑞 +63.5%）；"
+                                   "② 创新药研发与产业链 2019-07-22~2022（Formation 2019-07-22、"
+                                   "Broad Confirmation 2019-11-28、Peak Window 2020-12-25~2021-07-01）；"
+                                   "③ 创新药 BD 出海 2025-01-01~2026-11-26（Peak 2025-08-25 化学制药 +58.1%；"
+                                   "★ end 为事后观察 subsequent）"),
         },
         POWER_RULE: {
             "definition": ("Historical Observation Window（历史观察窗口）：电力设备（新能源发电设备 / "
@@ -3415,11 +3278,14 @@ def main():
             "definition": ("Historical Observation Window（历史观察窗口）：资源 / 有色 / 化工（工业金属 / 贵金属 / 稀有金属·稀土 / "
                            "能源金属 / 基础化工 / 农化）在供给收缩、行政限产、环保约束、安全事故冲击、成本与地缘冲击、"
                            "新能源需求、以及黄金资产属性驱动下形成的结构性行情；非固定买入窗口，不构成交易建议"),
-            "observation_window": ("结构性（非季节性）：2016–2025。四条机制主线："
+            "observation_window": ("结构性（非季节性）：2016–2026。五条机制主线："
                                    "① 再通胀 / 需求复苏（工业金属 2020-03-23~2021-12-31，Peak 2021-09-13 = 8603.88）；"
                                    "② 新能源需求拉动（锂 2020-10-27~2022-11-11，A 股 Peak 2021-09-13 / 商品 Peak 2022-11-11）；"
-                                   "③ 供给收缩五子类型（行政去产能 / 能耗双控 / 环保约束 / 配额控制 / 安全事故冲击）；"
-                                   "④ 黄金资产属性（2024-02-01 起，Peak 未确认 —— CF009 商品与 A 股背离未决）"),
+                                   "③ 供给收缩五子类型（行政去产能 / 能耗双控 / 环保约束 / 配额控制 / 安全事故冲击；"
+                                   "电解铝 2017-04-12~2017-12-31，A 股 Peak 2017-09-20）；"
+                                   "④ 黄金资产属性（2024-02-01 起，Peak 未确认 —— CF009 商品与 A 股背离未决）；"
+                                   "⑤ 矿端结构性缺口（铜 2025-06-01~2026-11-25，Peak 2026-01-29；"
+                                   "★ end 为事后观察 subsequent）"),
         },
         SEMI_RULE: {
             "definition": ("Historical Observation Window（历史观察窗口）：半导体 / 电子产业链（设计 / 制造 / 封测 / 设备 / 材料 / 被动元件 / 面板）在国产替代、资本开支、供给约束与下游需求周期驱动下形成的结构性行情；非固定买入窗口，不构成交易建议"),
@@ -3433,12 +3299,14 @@ def main():
             "definition": ("Historical Observation Window（历史观察窗口）：高端装备 / 机器人（工程机械 / "
                            "工业自动化 / 机器人本体与核心零部件 / 轨道交通装备）在设备更新、制造业资本开支、"
                            "产业政策与产业叙事驱动下形成的结构性行情；非固定买入窗口，不构成交易建议"),
-            "observation_window": ("结构性（非季节性）：2016–2022。两个 Sequential Theme Cycle："
+            "observation_window": ("结构性（非季节性）：2016–2026。三个 Sequential Theme Cycle："
                                    "① 工程机械更新+基建+环保 2016-08-01~2021-12-31"
                                    "（Peak 2021-01-25 资产价格 / 2021-03-31 产业销量）；"
                                    "② 工业机器人与自动化 2018-09-30~2022-12-31"
-                                   "（含 2018-2019 下行段与 2020-2021 复苏段）。"
-                                   "另：2023 机器人政策段与人形机器人叙事段（hieq_robot_2023）"),
+                                   "（含 2018-2019 下行段与 2020-2021 复苏段）；"
+                                   "③ 人形机器人量产预期 2024-09-01~2026-11-26"
+                                   "（代理指数自动化设备 Peak 2026-06-18，+198.6%；★ strength 未取最高档）。"
+                                   "另：2023 机器人政策段（hieq_robot_2023）"),
         },
         FINRE_RULE: {
             "definition": ("Historical Observation Window（历史观察窗口）：金融 / 房地产（房地产开发 / 银行 / 非银金融 / 保险）"
@@ -3455,14 +3323,17 @@ def main():
                                    "相对收益**不得直接解释为行业 Alpha**，Beta 中性验证未完成"),
         },
         MIL_RULE: {
-            "definition": ("Historical Observation Window（历史观察窗口）：国防军工（航空装备 / 航天装备 / 船舶制造 / 军工电子）"
-                           "在装备采购与订单释放（含甲方预付款 / 合同负债）、军工集团改革与资产重组、"
+            "definition": ("Historical Observation Window（历史观察窗口）：国防军工（航空装备 / 航天装备 / 船舶制造 / "
+                           "军工电子 / 地面兵装）在装备采购与订单释放（含甲方预付款 / 合同负债）、军工集团改革与资产重组、"
                            "重大纪念事件注意力驱动下形成的结构性行情；"
                            "非固定买入窗口，不构成交易建议"),
-            "observation_window": ("结构性（非季节性）：2019–2022。两条机制主线（**机制不同、窗口不重叠**）："
+            "observation_window": ("结构性（非季节性）：2019–2025。三条机制主线（**机制不同、窗口不重叠**）："
                                    "① 装备采购订单景气 2020-06-25~2022-12-31（「十四五」装备放量；"
                                    "2021-03-30 主机厂关联交易预计公告为订单层可验证锚点；Peak 2021-12-01 = 14748 点）；"
-                                   "② 军工集团战略重组 2019-07-01~2019-11-26（「南北船」合并：筹划→批准→揭牌；**peak 不可考**）。"
+                                   "② 军工集团战略重组 2019-07-01~2019-11-26（「南北船」合并：筹划→批准→揭牌；**peak 不可考**）；"
+                                   "③ 纪念事件注意力 2025-06-24~2025-09-30（抗战胜利 80 周年阅兵；"
+                                   "代理指数地面兵装 BK884182 Peak 2025-08-13，+69.5%；"
+                                   "★ 复合机制 —— 阅兵 + 军贸 + 十五五预期；strength 未取最高档）。"
                                    "★ **CF008 军费传导时滞**：国防预算（2021-03-08）→ 订单披露（2021-03-30）→ 市场主升（2021-05-11，"
                                    "**距预算公布约 9 周**）→ 区间高点（2021-12-01，**约 9 个月**）；"
                                    "★ **反向对照 E042**：2022 年国防预算 +7.1%（阶段新高）而军工板块全年 -23.63% → "

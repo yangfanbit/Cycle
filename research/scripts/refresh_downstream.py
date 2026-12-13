@@ -210,7 +210,8 @@ def preflight():
         rep(OK, "C2", "产品/测试的 SA 版本引用全部指向 %s" % want)
 
     # ---- 坑 3：投影器 SA_ARTIFACT_REL ----
-    projs = sorted(glob.glob(os.path.join(SNAPDIR, "scripts", "project_sa_to_candidates_v0_*.py")))
+    projs = sorted(glob.glob(os.path.join(SNAPDIR, "scripts", "project_sa_to_candidates_v0_*.py")),
+                   key=lambda p: int(re.search(r"_v0_(\d+)\.py$", p).group(1)))
     if projs:
         latest_proj = projs[-1]
         rel = re.search(r'SA_ARTIFACT_REL\s*=\s*"([^"]+)"', read(latest_proj))
@@ -363,8 +364,8 @@ def preflight():
     #   → 判据：覆盖数必须等于 DB campaign 数；不等则 WARN（**不静默**）。
     _conn2 = _sq.connect(DB)
     _camp_set = {r[0] for r in _conn2.execute("SELECT campaign_id FROM campaigns")}
-    for _art, _fn in (("early_observation", "early_observation_v0_2.json"),
-                      ("kline_confirmation", "kline_confirmation_v0_2.json")):
+    for _art, _fn in (("early_observation", "early_observation_v0_3.json"),
+                      ("kline_confirmation", "kline_confirmation_v0_5.json")):
         _p = os.path.join(REPORTS, _fn)
         if not os.path.isfile(_p):
             rep(WARN, "C10", "%s 产物不存在：%s" % (_art, _fn))

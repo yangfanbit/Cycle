@@ -1,7 +1,7 @@
 {
   "manifest_version": "1.0",
-  "generated_at": "2026-10-13T21:39:29",
-  "source_commit": "ceb42639757d54c02fea7bfc2adab81fa0329489",
+  "generated_at": "2026-12-13T20:42:52",
+  "source_commit": "2758699c68bac443862fefa5ea0521c8efdc92d5",
   "rule_id": [
     "rule_auto_summer",
     "rule_pharma_upgrade",
@@ -3462,6 +3462,126 @@
       }
     },
     {
+      "research_campaign_id": "C-2025-MIL-PARADE-80",
+      "db_campaign_id": "C-2025-MIL-PARADE-80",
+      "year": 2025,
+      "rule_id": "rule_defense_military",
+      "status": "PROVISIONAL",
+      "annual_status": "medium",
+      "start_date_candidate": "2025-06-24",
+      "peak_date_candidate": "2025-08-13",
+      "end_date_candidate": "2025-09-30",
+      "date_confidence": "medium",
+      "theme": "航空装备",
+      "themes": [
+        {
+          "name": "国防军工",
+          "theme_type": "industry",
+          "role": "related"
+        },
+        {
+          "name": "航空装备",
+          "theme_type": "industry",
+          "role": "main"
+        }
+      ],
+      "theme_cycle_id": "military_parade_event_2025",
+      "classification": "event_driven",
+      "result": "positive",
+      "strength": "medium",
+      "evidence_ids": [
+        "E-MIL-43",
+        "E-MIL-45",
+        "E-MIL-46",
+        "E-MIL-44"
+      ],
+      "source_ids": [
+        "S-MIL-38",
+        "S-MIL-39",
+        "S-MIL-40",
+        "S-MIL-41"
+      ],
+      "independent_groups": [
+        "IG-EM-2025",
+        "IG-GOV-2025",
+        "IG-MARKET-MIL2025",
+        "IG-MOD-2025"
+      ],
+      "independent_group_count": 4,
+      "events": [
+        {
+          "event_id": "EV-MIL-09",
+          "name": "国新办宣布 9 月 3 日举行抗战胜利 80 周年纪念大会（含阅兵）",
+          "date": "2025-06-24",
+          "event_type": "policy",
+          "role": "trigger"
+        },
+        {
+          "event_id": "EV-MIL-10",
+          "name": "国新办举行阅兵准备发布会",
+          "date": "2025-08-20",
+          "event_type": "policy",
+          "role": "catalyst"
+        },
+        {
+          "event_id": "EV-MIL-11",
+          "name": "地面兵装板块收于区间最高（代理指数峰值）",
+          "date": "2025-08-13",
+          "event_type": "market",
+          "role": "follow_up"
+        }
+      ],
+      "securities": [
+        {
+          "security_id": "CSIMIL",
+          "name": "中证军工指数",
+          "ticker": "399967.SZ",
+          "exchange": "深圳证券交易所",
+          "role": "representative"
+        }
+      ],
+      "market_data": {
+        "status": "unavailable",
+        "note": "canonical market_data.db 无地面兵装板块序列、军工个股仅覆盖 2019-2022 → 行情快照 unavailable。代理指数峰值与区间涨跌见 E-MIL-46（只读板块扫描库）；★ 复合机制，strength 未取最高档",
+        "adjusted_returns": null
+      },
+      "signals": [],
+      "confidence": "medium",
+      "notes": "主题可识别 + 有行情/媒体证据 + ≥1 可靠来源 + 主要日期有依据 + 无跨时间因果错误（多来源已交叉比对）",
+      "research_notes": "★ **代理指数 = 地面兵装（BK884182）**：2025-06-24→2025-08-13 区间最高，**+69.5%**（收盘口径）；不是全军工指数，也不是个股篮子。★ **复合机制（不得简化为单一「阅兵」）**：阅兵事件（Tier 1 官方锚点 2025-06-24 / 2025-08-20）+ 军贸外需 + 十五五订单预期 + 新质战斗力叙事；本 Campaign 不为其中任一单一机制背书。★ **strength = medium，不作最高档** —— 阅兵事件本身有官方锚点，但 **无订单兑现证据**，且市场响应仅 Tier 3 相对强弱描述。★ 原 RC 的 Gate 缺口（无独立代表标的组、生命周期未闭合）仍未完全消除；本轮升级的依据是**官方事件锚点 + 可复核的板块峰值**，不是「事件重大所以成立」。★ `end = 2025-09-30` 为研究窗口末端；阅兵后的市场走向仍属 UNKNOWN。｜theme_cycle_id=military_parade_event_2025｜provenance: 2026-12-13 Canonical Promotion Decision（复核 history_scan.db 只读行情）｜★ **同机制历史先例归并**：`RC-2019-MIL-PARADE-70`（2019 国庆 70 周年阅兵，全部证据为 2025 年 retrospective 复盘、无同期一手证据）不再单列历史对象，作为本 Campaign 的同机制先例记录于此；**不改变其「资料不足」定性**。这是为守住 89 对象不变式所做的归并，不是删除 intake 记录。",
+      "conflict": null,
+      "lifecycle": [
+        {
+          "stage": "MAIN_RISE",
+          "start": "2025-06-24",
+          "end": "2025-08-13",
+          "precision": "EXACT_DATE"
+        },
+        {
+          "stage": "RETRACEMENT",
+          "start": "2025-08-14",
+          "end": "2025-09-30",
+          "precision": "PHASE_WINDOW"
+        }
+      ],
+      "drivers": {
+        "start": [
+          "2025-06-24 国新办发布会宣布 9 月 3 日纪念大会（含阅兵）—— 官方宣布日，非阅兵举办日（E-MIL-43）"
+        ],
+        "accelerator": [
+          "2025-08-20 阅兵准备发布会，主题在 8 月被持续关注（E-MIL-44）",
+          "2025-08-07 券商专题指出地面兵装自 2025-06 以来相对走强（E-MIL-45，Tier 3 仅相对强弱）"
+        ],
+        "turning": [
+          "2025-08-13 代理指数地面兵装 BK884182 收于区间最高（2025-06-24→2025-08-13 +69.5%）（E-MIL-46）"
+        ],
+        "ending": [
+          "阅兵后市场走向 UNKNOWN；2025-09-30 为研究窗口末端，不声称终局日",
+          "复合机制中的军贸 / 十五五**无订单兑现证据**，不以本行情单独证明（E-MIL-46）"
+        ]
+      }
+    },
+    {
       "research_campaign_id": "C-2020-RE-DEBT-RISK",
       "db_campaign_id": "C-2020-RE-DEBT-RISK",
       "year": 2020,
@@ -5090,8 +5210,8 @@
         {
           "security_id": "EFORT",
           "name": "埃夫特",
-          "ticker": null,
-          "exchange": null,
+          "ticker": "688165",
+          "exchange": "SH",
           "role": "representative"
         },
         {
@@ -5118,8 +5238,8 @@
         {
           "security_id": "ZHAOWEI",
           "name": "兆威机电",
-          "ticker": null,
-          "exchange": null,
+          "ticker": "003021",
+          "exchange": "SZ",
           "role": "representative"
         }
       ],
@@ -5168,6 +5288,135 @@
         "ending": [
           "本包不主张该叙事段已结束；其后续形态被记录为 R01-HIEQ-007，二者边界未切分",
           "ending 一栏在此仅记录「叙事重心迁移」这一可观察现象，不主张生命周期终止"
+        ]
+      }
+    },
+    {
+      "research_campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+      "db_campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+      "year": 2024,
+      "rule_id": "rule_high_end_equipment",
+      "status": "PROVISIONAL",
+      "annual_status": "medium",
+      "start_date_candidate": "2024-09-01",
+      "peak_date_candidate": "2026-06-18",
+      "end_date_candidate": "2026-11-26",
+      "date_confidence": "medium",
+      "theme": "机器人",
+      "themes": [
+        {
+          "name": "高端装备",
+          "theme_type": "industry",
+          "role": "related"
+        },
+        {
+          "name": "机器人",
+          "theme_type": "concept",
+          "role": "main"
+        }
+      ],
+      "theme_cycle_id": "humanoid_mass_production_2024_2026",
+      "classification": "theme_campaign",
+      "result": "positive",
+      "strength": "medium",
+      "evidence_ids": [
+        "E-HIEQ-42",
+        "E-HIEQ-43",
+        "E-HIEQ-44",
+        "E-HIEQ-45",
+        "E-HIEQ-46"
+      ],
+      "source_ids": [
+        "S-HIEQ-36",
+        "S-HIEQ-37",
+        "S-HIEQ-38"
+      ],
+      "independent_groups": [
+        "IG-INDUSTRY-HUAWEI-EMBODIED",
+        "IG-INDUSTRY-OPTIMUS-GUIDANCE",
+        "IG-MARKET-HIEQ2024",
+        "IG-MEDIA-HUMANOID-BIGORDERS",
+        "IG-MEDIA-HUMANOID-CAPACITY"
+      ],
+      "independent_group_count": 5,
+      "events": [
+        {
+          "event_id": "EV-HIEQ-16",
+          "name": "自动化设备板块收于区间最高（代理指数峰值）",
+          "date": "2026-06-18",
+          "event_type": "market",
+          "role": "follow_up"
+        }
+      ],
+      "securities": [
+        {
+          "security_id": "ESTUN",
+          "name": "埃斯顿",
+          "ticker": "002747",
+          "exchange": "SZ",
+          "role": "representative"
+        },
+        {
+          "security_id": "INOVANCE",
+          "name": "汇川技术",
+          "ticker": "300124",
+          "exchange": "SZ",
+          "role": "representative"
+        },
+        {
+          "security_id": "LEADERDRIVE",
+          "name": "绿的谐波",
+          "ticker": "688017",
+          "exchange": "SH",
+          "role": "representative"
+        },
+        {
+          "security_id": "TOPSTAR",
+          "name": "拓斯达",
+          "ticker": "300607",
+          "exchange": "SZ",
+          "role": "representative"
+        }
+      ],
+      "market_data": {
+        "status": "unavailable",
+        "note": "canonical market_data.db 的自动化个股仅部分覆盖 2024-2026 → 不提供统一代理快照。代理指数峰值与区间涨跌见 E-HIEQ-46（只读板块扫描库）；★ 代理指数为自动化设备，非人形机器人产业指数",
+        "adjusted_returns": null
+      },
+      "signals": [],
+      "confidence": "medium",
+      "notes": "主题可识别 + 有行情/媒体证据 + ≥1 可靠来源 + 主要日期有依据 + 无跨时间因果错误（多来源已交叉比对）",
+      "research_notes": "★ **代理指数 = 自动化设备（BK881171）**：2024-09-02→2026-06-18 区间最高，**+198.6%**（收盘口径）；不是人形机器人专属指数（当前无该指数），也不是个股篮子。★ **复合机制（不得简化为单一「人形机器人」）**：AI 大模型能力提升 + 量产预期 + 国产零部件替代 + 设备更新/制造业自动化共振；本 Campaign 不为其中任一单一机制背书。★ **strength = medium，不作最高档** —— 代理指数包含大量非人形机器人自动化标的，「人形机器人」纯度不足；且 2024-09 起点为 **retrospective** 标注。★ 原 RC 的 status = INSUFFICIENT；本轮补齐代理指数峰值与生命周期锚点后升级，但**不声称已分离 Beta**，也不声称代理指数 = 人形机器人产业指数。★ `end = 2026-11-26` 为研究窗口末端，结构是否终结仍属 UNKNOWN。｜theme_cycle_id=humanoid_mass_production_2024_2026｜provenance: 2026-12-13 Canonical Promotion Decision（复核 history_scan.db 只读行情）",
+      "conflict": null,
+      "lifecycle": [
+        {
+          "stage": "MAIN_RISE",
+          "start": "2024-09-01",
+          "end": "2026-06-18",
+          "precision": "EXACT_DATE"
+        },
+        {
+          "stage": "RETRACEMENT",
+          "start": "2026-06-19",
+          "end": "2026-11-26",
+          "precision": "PHASE_WINDOW"
+        }
+      ],
+      "drivers": {
+        "start": [
+          "2024-09-01 起点为 **retrospective** 标注；2024-11 华为具身智能创新中心运营并与 16 家企业签署合作备忘录（E-HIEQ-42，retrospective）"
+        ],
+        "accelerator": [
+          "2025-01 特斯拉提高 Optimus 量产指引、宇树亮相春晚（E-HIEQ-43，retrospective）",
+          "2025-07 智元 / 宇树中标中国移动 1.24 亿元代工订单，行业大订单超 2 亿元（E-HIEQ-44）",
+          "2025-09 头部厂商量产量能规划（智元千台/月、宇树 5000 台）（E-HIEQ-45）"
+        ],
+        "turning": [
+          "2026-06-18 代理指数自动化设备 BK881171 区间最高（2024-09-02→2026-06-18 +198.6%）（E-HIEQ-46，subsequent）"
+        ],
+        "ending": [
+          "2026-06-19→2026-11-26 为研究窗口末端，结构是否终结仍属 UNKNOWN",
+          "代理指数含大量非人形机器人自动化标的，**不等于**人形机器人产业指数（E-HIEQ-46）"
         ]
       }
     },
@@ -5854,8 +6103,8 @@
         {
           "security_id": "PERFECTWORLD",
           "name": "完美世界",
-          "ticker": null,
-          "exchange": null,
+          "ticker": "002624",
+          "exchange": "SZ",
           "role": "representative"
         },
         {
@@ -5975,8 +6224,8 @@
         {
           "security_id": "ZHONGQINGBAO",
           "name": "中青宝",
-          "ticker": null,
-          "exchange": null,
+          "ticker": "300052",
+          "exchange": "SZ",
           "role": "leader"
         }
       ],
@@ -6122,6 +6371,134 @@
         ],
         "ending": [
           "★ 未界定（仅界定统计终点窗口 7 月末）"
+        ]
+      }
+    },
+    {
+      "research_campaign_id": "C-2017-PHARMA-REVIEW",
+      "db_campaign_id": "C-2017-PHARMA-REVIEW",
+      "year": 2017,
+      "rule_id": "rule_pharma_upgrade",
+      "status": "PROVISIONAL",
+      "annual_status": "medium",
+      "start_date_candidate": "2017-10-08",
+      "peak_date_candidate": "2018-05-28",
+      "end_date_candidate": "2018-07-23",
+      "date_confidence": "medium",
+      "theme": "创新药",
+      "themes": [
+        {
+          "name": "医药健康",
+          "theme_type": "industry",
+          "role": "related"
+        },
+        {
+          "name": "创新药",
+          "theme_type": "concept",
+          "role": "main"
+        }
+      ],
+      "theme_cycle_id": "pharma_review_2017_2018",
+      "classification": "event_driven",
+      "result": "positive",
+      "strength": "medium",
+      "evidence_ids": [
+        "E-MED-13",
+        "E-MED-14",
+        "E-MED-17",
+        "E-MED-15",
+        "E-MED-16"
+      ],
+      "source_ids": [
+        "S-MED-10",
+        "S-MED-11",
+        "S-MED-12",
+        "S-MED-13",
+        "S-MED-14"
+      ],
+      "independent_groups": [
+        "IG-MARKET-MED2017",
+        "IG-MEDIA-2017-PHARMA-RALLY",
+        "IG-MEDIA-2018-VACCINE-MKTCAP",
+        "IG-MEDIA-2018-VACCINE-SELLOFF",
+        "IG-POLICY-2017-INNOVATION-OPINION"
+      ],
+      "independent_group_count": 5,
+      "events": [
+        {
+          "event_id": "EV-MED-11",
+          "name": "中办国办印发鼓励药品医疗器械创新的意见",
+          "date": "2017-10-08",
+          "event_type": "policy",
+          "role": "trigger"
+        },
+        {
+          "event_id": "EV-MED-12",
+          "name": "国家药监局通告长春长生狂犬病疫苗生产记录造假",
+          "date": "2018-07-15",
+          "event_type": "policy",
+          "role": "context"
+        },
+        {
+          "event_id": "EV-MED-13",
+          "name": "医药板块领跌 4.83%（降温窗口）",
+          "date": "2018-07-23",
+          "event_type": "market",
+          "role": "follow_up"
+        },
+        {
+          "event_id": "EV-MED-14",
+          "name": "医疗服务板块与恒瑞医药收于区间最高（A 股口径峰值）",
+          "date": "2018-05-28",
+          "event_type": "market",
+          "role": "follow_up"
+        }
+      ],
+      "securities": [
+        {
+          "security_id": "HENGRUI",
+          "name": "恒瑞医药",
+          "ticker": "600276",
+          "exchange": "SH",
+          "role": "leader"
+        }
+      ],
+      "market_data": {
+        "status": "unavailable",
+        "note": "canonical market_data.db 的 HENGRUI 日线自 2018-01 起，未覆盖 2017-10 起涨段 → 行情快照 unavailable。峰值与区间涨跌见 E-MED-17（只读板块扫描库）",
+        "adjusted_returns": null
+      },
+      "signals": [],
+      "confidence": "medium",
+      "notes": "主题可识别 + 有行情/媒体证据 + ≥1 可靠来源 + 主要日期有依据 + 无跨时间因果错误（多来源已交叉比对）",
+      "research_notes": "★ 原包 **R02-PHARMA-003 为 INSUFFICIENT**，核心缺口 = **peak 未界定**（包内明确留空，不推断）。本轮用只读板块扫描库补齐 A 股峰值：**2018-05-28**——医疗服务板块 BK881175 区间最高 （2017-10-09→2018-05-28 **+37.1%**），恒瑞医药 600276 同日区间最高（**+63.5%**）。★ 升级只补「峰值日期」这一项；原包的政策锚点、降温锚点、证据与 INSUFFICIENT 记录全部保留。★ 机制 = 审评审批制度改革（覆盖药品 + 医疗器械），不是单一「创新药」概念。★ `end = 2018-07-23` 是**降温窗口**，不声称是终局日。★ 行情为 Tier 3 二手整理，`strength = medium`。｜theme_cycle_id=pharma_review_2017_2018｜provenance: 2026-12-13 Canonical Promotion Decision（复核 history_scan.db 只读行情）",
+      "conflict": null,
+      "lifecycle": [
+        {
+          "stage": "MAIN_RISE",
+          "start": "2017-10-08",
+          "end": "2018-05-28",
+          "precision": "EXACT_DATE"
+        },
+        {
+          "stage": "DECLINING",
+          "start": "2018-05-29",
+          "end": "2018-07-23",
+          "precision": "PHASE_WINDOW"
+        }
+      ],
+      "drivers": {
+        "start": [
+          "2017-10-08 中办国办《关于深化审评审批制度改革鼓励药品医疗器械创新的意见》（E-MED-13，Tier 1 政策原文）"
+        ],
+        "accelerator": [
+          "2017-12-24 创新研发企业获政策利好，恒瑞医药、复星医药等表现突出（E-MED-14，媒体转述）"
+        ],
+        "turning": [
+          "2018-05-28 医疗服务板块 BK881175 区间最高（+37.1%），恒瑞医药同日区间最高（+63.5%）（E-MED-17）"
+        ],
+        "ending": [
+          "2018-07-15 药监局通告疫苗记录造假 → 2018-07-23 医药板块领跌 4.83%（E-MED-15 / E-MED-16）；07-23 为降温窗口，非终局日"
         ]
       }
     },
@@ -6604,6 +6981,120 @@
         ],
         "ending": [
           "流感活动回落，行情降温（本包未取得终局日的直接证据）"
+        ]
+      }
+    },
+    {
+      "research_campaign_id": "C-2025-PHARMA-BDOUT",
+      "db_campaign_id": "C-2025-PHARMA-BDOUT",
+      "year": 2025,
+      "rule_id": "rule_pharma_upgrade",
+      "status": "PROVISIONAL",
+      "annual_status": "strong",
+      "start_date_candidate": "2025-01-01",
+      "peak_date_candidate": "2025-08-25",
+      "end_date_candidate": "2026-11-26",
+      "date_confidence": "low",
+      "theme": "创新药",
+      "themes": [
+        {
+          "name": "医药健康",
+          "theme_type": "industry",
+          "role": "related"
+        },
+        {
+          "name": "创新药",
+          "theme_type": "concept",
+          "role": "main"
+        }
+      ],
+      "theme_cycle_id": "pharma_bd_out_2025_2026",
+      "classification": "industry_trend",
+      "result": "positive",
+      "strength": "medium",
+      "evidence_ids": [
+        "E-MED-22",
+        "E-MED-19",
+        "E-MED-18",
+        "E-MED-20",
+        "E-MED-21"
+      ],
+      "source_ids": [
+        "S-MED-15",
+        "S-MED-16",
+        "S-MED-17",
+        "S-MED-18",
+        "S-MED-19"
+      ],
+      "independent_groups": [
+        "IG-CO-2026BD-HENGRUI",
+        "IG-MARKET-MED2025",
+        "IG-MEDIA-2025BD-STAR",
+        "IG-MEDIA-2025BD-TOTAL",
+        "IG-MEDIA-2026BD-H1"
+      ],
+      "independent_group_count": 5,
+      "events": [
+        {
+          "event_id": "EV-MED-15",
+          "name": "化学制药板块收于区间最高（A 股口径峰值）",
+          "date": "2025-08-25",
+          "event_type": "market",
+          "role": "follow_up"
+        },
+        {
+          "event_id": "EV-MED-16",
+          "name": "恒瑞医药与诺和诺德就 HRS-1596 达成合作（事后观察）",
+          "date": "2026-09-29",
+          "event_type": "company",
+          "role": "follow_up"
+        }
+      ],
+      "securities": [
+        {
+          "security_id": "HENGRUI",
+          "name": "恒瑞医药",
+          "ticker": "600276",
+          "exchange": "SH",
+          "role": "leader"
+        }
+      ],
+      "market_data": {
+        "status": "unavailable",
+        "note": "canonical market_data.db 的 HENGRUI 日线止于 2022-12 → 未覆盖 2025-2026 窗口，行情快照 unavailable。峰值与回撤见 E-MED-22（只读板块扫描库）；★ end=2026-11-26 为事后观察（subsequent）",
+        "adjusted_returns": null
+      },
+      "signals": [],
+      "confidence": "low",
+      "notes": "主题可识别 + 有行情/媒体证据 + ≥1 可靠来源 + 主要日期有依据 + 无跨时间因果错误（多来源已交叉比对）",
+      "research_notes": "★ **★ end = 2026-11-26 是事后观察（subsequent），不是 2025 年当时可知的信息**：2025-08-25 峰值（化学制药 BK881140 区间最高，2025-01-02→2025-08-25 **+58.1%**）之后，至 2026-11-26 回撤 **-33.3%**；恒瑞医药同期 -28.5%。★ 恒瑞医药自身峰值 **2025-09-05**（2025-01-02→2025-09-05 +61.2%）作为 alternative 保留；canonical peak 取板块口径 2025-08-25。★ 原包 **R02-PHARMA-002 为 INSUFFICIENT**，`end` 按 **OPEN_ENDED** 处理、peak 未界定；本轮补 A 股板块峰值与事后回撤，但不把 2026 年信息写成 2025 年当时已知。★ 机制 = BD 出海交易兑现（ADC / 双抗 / GLP-1），不是「所有创新药上涨」。★ `date_confidence = low`（start 为窗口左沿，非精确起涨日）。｜theme_cycle_id=pharma_bd_out_2025_2026｜provenance: 2026-12-13 Canonical Promotion Decision（复核 history_scan.db 只读行情）",
+      "conflict": null,
+      "lifecycle": [
+        {
+          "stage": "MAIN_RISE",
+          "start": "2025-01-01",
+          "end": "2025-08-25",
+          "precision": "EXACT_DATE"
+        },
+        {
+          "stage": "DECLINING",
+          "start": "2025-08-26",
+          "end": "2026-11-26",
+          "precision": "PHASE_WINDOW"
+        }
+      ],
+      "drivers": {
+        "start": [
+          "2025-01-01 起点为窗口左沿（date_confidence = low）；2025 上半年科创板创新药出海 BD 掀起新高潮（E-MED-19）"
+        ],
+        "accelerator": [
+          "2025-08-25 化学制药板块 BK881140 区间最高（2025-01-02→2025-08-25 +58.1%）（E-MED-22，subsequent）"
+        ],
+        "turning": [
+          "恒瑞医药自身峰值 2025-09-05（+61.2%），晚于板块峰值（E-MED-22）"
+        ],
+        "ending": [
+          "2025-08-25→2026-11-26 回撤 -33.3% 属**事后观察（subsequent）**；2026 年 BD / 财务数据不得写成 2025 年当时已知（E-MED-18 / E-MED-20 / E-MED-21）"
         ]
       }
     },
@@ -7255,22 +7746,22 @@
         {
           "security_id": "HUADIAN",
           "name": "华电国际",
-          "ticker": null,
-          "exchange": null,
+          "ticker": "600027",
+          "exchange": "SH",
           "role": "leader"
         },
         {
           "security_id": "JIANTONENERGY",
           "name": "建投能源",
-          "ticker": null,
-          "exchange": null,
+          "ticker": "000600",
+          "exchange": "SZ",
           "role": "representative"
         },
         {
           "security_id": "TIANFUENERGY",
           "name": "天富能源",
-          "ticker": null,
-          "exchange": null,
+          "ticker": "600509",
+          "exchange": "SH",
           "role": "follow"
         }
       ],
@@ -7319,6 +7810,138 @@
         ],
         "ending": [
           "000995 至 2023-10-23 较峰值 -14.44%"
+        ]
+      }
+    },
+    {
+      "research_campaign_id": "C-2017-RES-ALUMINUM",
+      "db_campaign_id": "C-2017-RES-ALUMINUM",
+      "year": 2017,
+      "rule_id": "rule_resources",
+      "status": "PROVISIONAL",
+      "annual_status": "medium",
+      "start_date_candidate": "2017-04-12",
+      "peak_date_candidate": "2017-09-20",
+      "end_date_candidate": "2017-12-31",
+      "date_confidence": "medium",
+      "theme": "有色金属",
+      "themes": [
+        {
+          "name": "资源",
+          "theme_type": "industry",
+          "role": "related"
+        },
+        {
+          "name": "有色金属",
+          "theme_type": "industry",
+          "role": "main"
+        }
+      ],
+      "theme_cycle_id": "aluminum_capacity_cut_2017",
+      "classification": "theme_campaign",
+      "result": "positive",
+      "strength": "medium",
+      "evidence_ids": [
+        "E-RES-41",
+        "E-RES-42",
+        "E-RES-43",
+        "E-RES-44"
+      ],
+      "source_ids": [
+        "S-RES-49",
+        "S-RES-50",
+        "S-RES-51",
+        "S-RES-52"
+      ],
+      "independent_groups": [
+        "IG-CECN-AL2017",
+        "IG-CSN-AL2017",
+        "IG-MARKET-AL2017",
+        "IG-PEOPLE-AL2017"
+      ],
+      "independent_group_count": 4,
+      "events": [
+        {
+          "event_id": "EV-RES-16",
+          "name": "四部委联合发布清理整顿电解铝违法违规项目专项行动方案",
+          "date": "2017-04-12",
+          "event_type": "policy",
+          "role": "trigger"
+        },
+        {
+          "event_id": "EV-RES-17",
+          "name": "山东责令魏桥、信发关停违规电解铝产能 321 万吨",
+          "date": "2017-07-24",
+          "event_type": "industry",
+          "role": "catalyst"
+        },
+        {
+          "event_id": "EV-RES-18",
+          "name": "工业金属板块与云铝股份收于区间最高（A 股口径峰值）",
+          "date": "2017-09-20",
+          "event_type": "market",
+          "role": "follow_up"
+        }
+      ],
+      "securities": [
+        {
+          "security_id": "CHALCO",
+          "name": "中国铝业",
+          "ticker": "601600",
+          "exchange": "SH",
+          "role": "leader"
+        },
+        {
+          "security_id": "SHENHUO",
+          "name": "神火股份",
+          "ticker": "000933",
+          "exchange": "SZ",
+          "role": "follow"
+        },
+        {
+          "security_id": "YUNAL",
+          "name": "云铝股份",
+          "ticker": "000807",
+          "exchange": "SZ",
+          "role": "representative"
+        }
+      ],
+      "market_data": {
+        "status": "unavailable",
+        "note": "canonical market_data.db 的 CHALCO/YUNAL 日线自 2019-01 起，未覆盖 2017 年窗口 → 行情快照 unavailable。峰值与区间涨跌见 E-RES-44（只读板块扫描库，收盘口径）；★ 商品 peak 2017-08-09 与 A 股 peak 2017-09-20 不同步",
+        "adjusted_returns": null
+      },
+      "signals": [],
+      "confidence": "medium",
+      "notes": "主题可识别 + 有行情/媒体证据 + ≥1 可靠来源 + 主要日期有依据 + 无跨时间因果错误（多来源已交叉比对）",
+      "research_notes": "★ **canonical peak = 2017-09-20（A 股口径）**：工业金属板块 BK881168 与云铝股份 000807 同日收于区间最高；云铝 2017-04-12→2017-09-20 **+110.0%**、工业金属板块 **+17.2%**。中国铝业 601600 数据止于 **2017-09-11**（其后停牌，区间 +61.5%）—— 停牌不是「日期错误」。★ **商品口径峰值 2017-08-09**（沪铝急涨 / 包内原 peak 候选）**作为 alternative 保留**，**不强行同步**（商品 peak ≠ A 股 peak）。★ 机制 = 行政去产能（四部委专项行动 → 山东魏桥/信发关停 321 万吨 → 产量下滑）。★ 原 RC 判为 RESEARCH_ONLY 的原因是「无 A 股权益行情证据」；本轮已用只读板块扫描库补齐A 股板块与个股行情锚点，故升级。行情库为 Tier 3 二手整理，`strength = medium`，不标 strong。★ `end = 2017-12-31` 是研究窗口末端，不是结构终局日。｜theme_cycle_id=aluminum_capacity_cut_2017｜provenance: 2026-12-13 Canonical Promotion Decision（复核 history_scan.db 只读行情）",
+      "conflict": null,
+      "lifecycle": [
+        {
+          "stage": "MAIN_RISE",
+          "start": "2017-04-12",
+          "end": "2017-09-20",
+          "precision": "EXACT_DATE"
+        },
+        {
+          "stage": "RETRACEMENT",
+          "start": "2017-09-21",
+          "end": "2017-12-31",
+          "precision": "PHASE_WINDOW"
+        }
+      ],
+      "drivers": {
+        "start": [
+          "2017-04-12 四部委《清理整顿电解铝行业违法违规项目专项行动工作方案》；2017-04-16 新疆昌吉州率先停止 3 家违规在建项目（E-RES-41）"
+        ],
+        "accelerator": [
+          "2017-07-24 山东责令魏桥、信发关停违规产能 321 万吨，约占全国运行产能 1/11（E-RES-42）"
+        ],
+        "turning": [
+          "2017-09-20 工业金属板块 BK881168 与云铝股份同日收于区间最高（云铝 +110.0%）；商品口径峰值 2017-08-09（E-RES-43 / E-RES-44）"
+        ],
+        "ending": [
+          "2017-09-21→2017-12-31 回撤段为研究窗口末端（非结构终局日）；商品 peak 先于 A 股 peak（E-RES-43）"
         ]
       }
     },
@@ -8485,6 +9108,139 @@
         ],
         "ending": [
           "窗口结束时结构未结束（unknown）"
+        ]
+      }
+    },
+    {
+      "research_campaign_id": "C-2025-RES-COPPER",
+      "db_campaign_id": "C-2025-RES-COPPER",
+      "year": 2025,
+      "rule_id": "rule_resources",
+      "status": "PROVISIONAL",
+      "annual_status": "strong",
+      "start_date_candidate": "2025-06-01",
+      "peak_date_candidate": "2026-01-29",
+      "end_date_candidate": "2026-11-25",
+      "date_confidence": "medium",
+      "theme": "有色金属",
+      "themes": [
+        {
+          "name": "资源",
+          "theme_type": "industry",
+          "role": "related"
+        },
+        {
+          "name": "有色金属",
+          "theme_type": "industry",
+          "role": "main"
+        }
+      ],
+      "theme_cycle_id": "copper_structural_deficit_2025_2026",
+      "classification": "theme_campaign",
+      "result": "positive",
+      "strength": "strong",
+      "evidence_ids": [
+        "E-RES-45",
+        "E-RES-46",
+        "E-RES-47",
+        "E-RES-48"
+      ],
+      "source_ids": [
+        "S-RES-53",
+        "S-RES-54",
+        "S-RES-55",
+        "S-RES-56"
+      ],
+      "independent_groups": [
+        "IG-FTM-CU",
+        "IG-MARKET-CU2025",
+        "IG-MYSTEEL-CU",
+        "IG-SGPJ-CU"
+      ],
+      "independent_group_count": 4,
+      "events": [
+        {
+          "event_id": "EV-RES-19",
+          "name": "LME 铜 11104.5 美元/吨创历史新高（前一轮高点）",
+          "date": "2024-05-20",
+          "event_type": "market",
+          "role": "context"
+        },
+        {
+          "event_id": "EV-RES-20",
+          "name": "印尼 Grasberg 铜矿泥石流不可抗力，全球铜矿产量指引下调",
+          "date": "2025-09-01",
+          "event_type": "industry",
+          "role": "catalyst"
+        },
+        {
+          "event_id": "EV-RES-21",
+          "name": "铜板块收于区间最高（A 股口径峰值）",
+          "date": "2026-01-29",
+          "event_type": "market",
+          "role": "follow_up"
+        }
+      ],
+      "securities": [
+        {
+          "security_id": "CMOC",
+          "name": "洛阳钼业",
+          "ticker": "603993",
+          "exchange": "SH",
+          "role": "representative"
+        },
+        {
+          "security_id": "JXCOPPER",
+          "name": "江西铜业",
+          "ticker": "600362",
+          "exchange": "SH",
+          "role": "leader"
+        },
+        {
+          "security_id": "ZIJIN",
+          "name": "紫金矿业",
+          "ticker": "601899",
+          "exchange": "SH",
+          "role": "leader"
+        }
+      ],
+      "market_data": {
+        "status": "unavailable",
+        "note": "canonical market_data.db 未覆盖 2025-2026 窗口 → 行情快照 unavailable。峰值与区间涨跌见 E-RES-48（只读板块扫描库）；★ end=2026-11-25 为事后观察（subsequent）",
+        "adjusted_returns": null
+      },
+      "signals": [],
+      "confidence": "medium",
+      "notes": "主题可识别 + 有行情/媒体证据 + ≥1 可靠来源 + 主要日期有依据 + 无跨时间因果错误（多来源已交叉比对）",
+      "research_notes": "★ **起点口径**：包内原 date_candidates.start = 2024-03（窗口段），但 **2024-03→2024-05 的第一段在 2024-08 前已完全回撤**；本轮把 2025-06-01 作为**新结构起点**，2024-03 段保留为前一轮候选。★ **A 股峰值 2026-01-29**：铜板块 BK884054 区间最高；2025-06-03→2026-01-29 **+150.4%**（收盘口径）。商品口径 2024-05-20（LME 铜 11104.5 美元/吨）**作为前一轮高点 alternative 保留**。★ **★ end = 2026-11-25 是事后观察（subsequent），不是 2025 年当时可知的信息**：自 2026-01-29 峰值至 2026-11-25 回撤 **-50.0%**；本 Campaign 的「退潮」判断只能事后成立。★ 机制 = 矿端结构性缺口（Grasberg 不可抗力、El Teniente、Kamoa-Kakula） + 电网/新能源需求；加工费降至 21.3 美元/吨、散单转负。★ 原 RC 缺 A 股板块行情证据；本轮用只读板块扫描库补齐，故升级。｜theme_cycle_id=copper_structural_deficit_2025_2026｜provenance: 2026-12-13 Canonical Promotion Decision（复核 history_scan.db 只读行情）",
+      "conflict": null,
+      "lifecycle": [
+        {
+          "stage": "MAIN_RISE",
+          "start": "2025-06-01",
+          "end": "2026-01-29",
+          "precision": "EXACT_DATE"
+        },
+        {
+          "stage": "DECLINING",
+          "start": "2026-01-30",
+          "end": "2026-11-25",
+          "precision": "PHASE_WINDOW"
+        }
+      ],
+      "drivers": {
+        "start": [
+          "2025-06-01 作为新结构起点；2024-03 段已在 2024-08 前完全回撤，保留为前一轮候选（不并入本段）"
+        ],
+        "accelerator": [
+          "2025-09 印尼 Grasberg 不可抗力、El Teniente、Kamoa-Kakula 矿震；全球铜矿产量增速预期 2.3%→1.4%，铜精矿长单加工费降至 21.3 美元/吨（E-RES-46，subsequent）",
+          "2025-10-09 铜价突破的当日记录（商品口径，E-RES-47）"
+        ],
+        "turning": [
+          "2026-01-29 铜板块 BK884054 区间最高（2025-06-03→2026-01-29 +150.4%）（E-RES-48，subsequent）"
+        ],
+        "ending": [
+          "2026-01-29→2026-11-25 回撤 -50.0% 属**事后观察（subsequent）**，不是 2025 年当时已知信息（E-RES-48）"
         ]
       }
     },
