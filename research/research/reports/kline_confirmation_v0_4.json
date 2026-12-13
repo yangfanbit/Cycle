@@ -1,0 +1,2537 @@
+{
+ "artifact": "kline_confirmation",
+ "artifact_version": "0.4",
+ "generated_by": "research/scripts/build_kline_confirmation_v0_4.py",
+ "source_alignment": "research/research/reports/kline_alignment_v0_2.json",
+ "source_referent": "research/research/reports/peak_referent_v0_4.json",
+ "position": "Research-only 只读产物 —— 供产品与研究侧**看见**「记录峰值是否被 K 线证实」。**不改动任何研究数据**；**不含** score / ranking / probability。",
+ "supersedes": "research/research/reports/kline_confirmation_v0_3.json",
+ "v0_3_to_v0_4": {
+  "changed_campaigns": [
+   "C-2018-MEDIA-GAMELICENSE",
+   "C-2019-SEMI-LOCALIZATION",
+   "C-2020-MIL-EQUIP-ORDER",
+   "C-2020-RES-NONFERROUS",
+   "C-2023-AI-COMPUTE-SEMI",
+   "C-2023-PHARMA-GLP1",
+   "C-2024-SEMI-MEMORY",
+   "C-2019-RES-DYE-SHOCK",
+   "C-2022-RE-POLICY-THREE",
+   "C-2020-HIEQ-AUTOMATION",
+   "C-2021-RES-CHEM-DUALCTRL",
+   "C-2023-FIN-SOE-VALUATION",
+   "C-2024-FIN-BROKER-POLICY",
+   "C-2024-ROBOTAXI",
+   "C-2024-V2X"
+  ],
+  "delta": {
+   "confirmation": {
+    "CONFIRMED → NOT_APPLICABLE": 15
+   },
+   "summary": {
+    "CONFIRMED": "35 → 20",
+    "UNCONFIRMED": "3 → 3",
+    "NOT_APPLICABLE": "17 → 32",
+    "NO_PEAK_RECORDED": "5 → 5",
+    "NO_DATA": "2 → 2"
+   }
+  },
+  "rule_change": "v0_2 / v0_3 先找「同周是否有已登记标的创价格高点」，命中即 CONFIRMED，参照物只在未同周时才影响状态。这使参照物为板块指数 / 政策事件 / 行业指标 / 商品价格 / 板块级异动的对象，只要碰巧有标的高点同周就被记成 CONFIRMED。v0_4 把参照物门禁前置：参照物不是股价 → 一律 NOT_APPLICABLE。",
+  "why_not_unconfirmed": "UNCONFIRMED 表示「参照物是股价或未界定，而股价不支持」。这 15 个对象的参照物明确不是股价，K 线不是合适的检验工具，不能判为「未通过」。",
+  "scope": "只改这 15 个对象；其余 47 个对象与 v0_3 逐字节一致。v0_2 / v0_3 保留未删。",
+  "unspecified_check": "复核 v0_3 的 35 个 CONFIRMED：20 个参照物为 SECURITY_HIGH，15 个为非股价参照物，0 个为 UNSPECIFIED —— 不存在「参照物未界定却记 CONFIRMED」的第三类问题。"
+ },
+ "rules": {
+  "price_basis": "原始价 high（盘中最高）—— 与 evidence 表述一致",
+  "tolerance_days": 7,
+  "states": {
+   "CONFIRMED": "有已登记标的在同周（±7 日）创出价格高点，**且参照物是股价或未界定**",
+   "UNCONFIRMED": "未同周，**且参照物是股价或未界定** → 真问题",
+   "NOT_APPLICABLE": "**参照物不是股价**（无论是否有标的同周创高）→ K 线不是合适的检验工具",
+   "NO_PEAK_RECORDED": "记录未标注峰值（合法空状态）",
+   "NO_DATA": "无行情数据"
+  },
+  "referent_gate": "★ v0_4 起门禁**前置**：参照物 ∈ ('SECURITY_HIGH', 'UNSPECIFIED') 时股价检验才适用；其余参照物一律 NOT_APPLICABLE（即使已登记标的恰好同周创高）。未同周时 SECURITY_HIGH / UNSPECIFIED → UNCONFIRMED。",
+  "excerpt_rule": "evidence 取 `evidences.description`、event 取 `events.name`（实测 R01 导入把来源指针写进了 events.description）；均截去来源标注尾巴，上限 220 字。规则显式记录。",
+  "no_score": "只有证实状态与原文依据，无评分 / 排序 / 概率",
+  "gate_order": "先判参照物是否适用，再判是否同周 —— v0_2 / v0_3 的顺序相反，是本次 15 处误判的根因。"
+ },
+ "summary": {
+  "CONFIRMED": 20,
+  "UNCONFIRMED": 3,
+  "NOT_APPLICABLE": 32,
+  "NO_PEAK_RECORDED": 5,
+  "NO_DATA": 2
+ },
+ "by_campaign": {
+  "C-2016-CONS-BAIJIU-UPGRADE": {
+   "campaign_id": "C-2016-CONS-BAIJIU-UPGRADE",
+   "campaign_year": 2016,
+   "recorded": {
+    "start": "2016-06-01",
+    "peak": "2018-01-31",
+    "end": "2018-12-31"
+   },
+   "peak_referent": "UNSPECIFIED",
+   "peak_referent_label": "未界定",
+   "referent_basis": "peak 日 ±7 日内无 evidence / event；最近标的差 15 日",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 2
+   },
+   "nearest": {
+    "security_id": "LUZHOULAOJIAO",
+    "peak_date": "2018-01-16",
+    "delta_days": 15
+   },
+   "confirmation": "UNCONFIRMED",
+   "evidence_anchors": []
+  },
+  "C-2016-HIEQ-CONSTR": {
+   "campaign_id": "C-2016-HIEQ-CONSTR",
+   "campaign_year": 2016,
+   "recorded": {
+    "start": "2016-08-01",
+    "peak": "2021-01-25",
+    "end": "2021-12-31"
+   },
+   "peak_referent": "UNSPECIFIED",
+   "peak_referent_label": "未界定",
+   "referent_basis": "peak 日 ±7 日内无 evidence / event；最近标的差 17 日",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "HENGLI",
+    "peak_date": "2021-01-08",
+    "delta_days": 17
+   },
+   "confirmation": "UNCONFIRMED",
+   "evidence_anchors": []
+  },
+  "C-2016-PANEL-CYCLE": {
+   "campaign_id": "C-2016-PANEL-CYCLE",
+   "campaign_year": 2016,
+   "recorded": {
+    "start": "2016-02-01",
+    "peak": "2017-06-30",
+    "end": "2017-06-30"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "已登记标的 BOE 于同日创区间高点；记录内该日无 evidence",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 1,
+    "with_data": 1
+   },
+   "nearest": {
+    "security_id": "BOE",
+    "peak_date": "2017-06-30",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2017-COMM-5G-SPECTRUM": {
+   "campaign_id": "C-2017-COMM-5G-SPECTRUM",
+   "campaign_year": 2017,
+   "recorded": {
+    "start": "2017-08-31",
+    "peak": "2017-11-21",
+    "end": "2018-02-09"
+   },
+   "peak_referent": "SECTOR_INDEX_HIGH",
+   "peak_referent_label": "板块 / 行业指数高点",
+   "referent_basis": "campaign research_notes 明确参照物为板块指数（非股价），并写明不得因指数创高记 CONFIRMED；end_date_basis 以 931079 收盘 1133.22 复算该段峰值。",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 2,
+    "with_data": 1
+   },
+   "nearest": {
+    "security_id": "ZTE",
+    "peak_date": "2017-11-22",
+    "delta_days": 1
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2017-11-15",
+     "type": "官方政策文件（一手）",
+     "excerpt": "该段峰值前 6 日的政策催化，Tier 1 一手。 ｜ ★ support_kind=historical_fact_support,point_in_time_support",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2017-11-21",
+     "type": "指数日行情（一手指数口径）",
+     "excerpt": "本段上行幅度的一手口径。审查方可按同一 URL 复算。 ｜ ★ support_kind=historical_fact_support,point_in_time_support",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2017-11-21",
+     "type": "指数日行情（一手指数口径 · 基准对照）",
+     "excerpt": "基准对照：同期全市场 +12.91%，5G 主题（+24.88%，E001）相对全市场超额约 +11.97pp。 ｜ ★ support_kind=historical_fact_support,point_in_time_support",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2017-11-21",
+     "type": "指数日行情（一手指数口径 · 基准对照）",
+     "excerpt": "★ 基准对照显示 2017 年大盘本身上行明显（沪深300 全年 +20.6%），故本段超额收益**含 Beta 成分**，本包不声称其为纯 Alpha。 ｜ ★ support_kind=historical_fact_support,point_in_time_support",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2017-11-21",
+     "type": "媒体同期报道（转述个股表现）",
+     "excerpt": "峰值日市场状态佐证。★ 该报道为港股口径，与 A 股代码不可直接对应。 ｜ ★ support_kind=historical_fact_support",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2017-11-22",
+     "type": "指数日行情（一手指数口径）",
+     "excerpt": "以「全指通信服务」这一更宽口径交叉验证 931079 的上行；两指数峰值相邻一日（11-21 / 11-22），已记入 conflicts。 ｜ ★ support_kind=historical_fact_support,point_in_time_support",
+     "source_field": "evidences.description"
+    }
+   ],
+   "confirmation_overridden": {
+    "from": "CONFIRMED",
+    "to": "NOT_APPLICABLE",
+    "basis": "peak 参照物为板块指数（931079），AGENTS.md §5.1：参照物非股价时 K 线不是合适的检验工具，不因指数创高记 CONFIRMED。",
+    "review_ref": "research/research/reports/peak_referent_v0_3.json",
+    "overridden_by": "ThreeC Agent（矛盾修复）· 2026-12-13",
+    "source": "research/research/reports/kline_confirmation_v0_2.json → kline_confirmation_v0_3.json"
+   }
+  },
+  "C-2018-CONS-HOG-AFRICAN": {
+   "campaign_id": "C-2018-CONS-HOG-AFRICAN",
+   "campaign_year": 2018,
+   "recorded": {
+    "start": "2018-08-03",
+    "peak": "2020-03-09",
+    "end": "2021-12-31"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录写明牧原股份当日盘中触及历史最高价（不复权）",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "MUYUAN",
+    "peak_date": "2020-03-09",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2018-HIEQ-ROBOT-DOWN": {
+   "campaign_id": "C-2018-HIEQ-ROBOT-DOWN",
+   "campaign_year": 2018,
+   "recorded": {
+    "start": "2018-09-30",
+    "peak": "2019-09-30",
+    "end": "2019-12-31"
+   },
+   "peak_referent": "INDUSTRY_INDICATOR",
+   "peak_referent_label": "行业指标拐点",
+   "referent_basis": "记录为工业机器人产量同比下滑，次月转正（下行段结束）",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "INOVANCE",
+    "peak_date": "2020-01-16",
+    "delta_days": 108
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2019-09-30",
+     "type": "财经媒体（统计数据 + 公司业绩）",
+     "excerpt": "2019 年上半年前三季度中国工业机器人产量同比下滑 9.1%；新松机器人、埃斯顿、华中数控等机器人相关上市公司业绩不乐观。2023 年 1-2 月国内工业机器人产量 6.2 万套、同比下降 19.2%。",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "event",
+     "date": "2019-10-01",
+     "type": "industry",
+     "excerpt": "2019 年 10 月中国工业机器人产量转为正增长（+1.7%），下行段结束",
+     "source_field": "events.name"
+    }
+   ]
+  },
+  "C-2018-MEDIA-GAMELICENSE": {
+   "campaign_id": "C-2018-MEDIA-GAMELICENSE",
+   "campaign_year": 2018,
+   "recorded": {
+    "start": "2018-12-21",
+    "peak": "2019-03-12",
+    "end": "2019-08-09"
+   },
+   "peak_referent": "SECTOR_INDEX_HIGH",
+   "peak_referent_label": "板块 / 行业指数高点",
+   "referent_basis": "campaign research_notes 明确参照物为板块指数（中证传媒指数 399971 收盘高点 2019-03-12）；peak 日 ±7 日内的两条证据均为指数日行情与基准对照，未点名任何已登记标的的股价高点。",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 2
+   },
+   "nearest": {
+    "security_id": "GIANTNET",
+    "peak_date": "2019-03-19",
+    "delta_days": 7
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2019-03-12",
+     "type": "指数日行情（官方指数机构一手口径）",
+     "excerpt": "中证传媒指数（399971）2019 年内最低收盘 1072.63（2019-01-31）、最高收盘 1569.91（2019-03-12）；2018-12-21 收 1121.99、2019-08-09 收 1116.74。\n\n【Temporal Firewall（DB 无对应列，追加于此以免丢失）】temporal_relation=contemporaneous · support_kind=historical_fact_sup",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2019-03-12",
+     "type": "指数日行情（官方指数机构一手口径）+ 本包计算",
+     "excerpt": "2019-01-31 至 2019-03-12，沪深300 自 3201.63 升至 3755.35（+17.29%），上证综指自 2584.57 升至 3060.31（+18.41%）；同期中证传媒指数 +46.36%、中证动漫游戏指数 +42.48%。\n\n【Temporal Firewall（DB 无对应列，追加于此以免丢失）】temporal_relation=contemporaneous · support_kind=hist",
+     "source_field": "evidences.description"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "SECTOR_INDEX_HIGH",
+     "label": "板块 / 行业指数高点",
+     "changed": false
+    },
+    "basis_fields": [
+     "campaigns.research_notes",
+     "evidences.description"
+    ],
+    "excerpts": [
+     {
+      "source_field": "campaigns.research_notes",
+      "excerpt": "参照物 = 板块指数（中证传媒指数 399971 收盘高点 2019-03-12）"
+     },
+     {
+      "source_field": "evidences.description",
+      "excerpt": "中证传媒指数（399971）2019 年内最低收盘 1072.63（2019-01-31）、最高收盘 1569.91（2019-03-12）"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "GIANTNET",
+     "peak_date": "2019-03-19",
+     "delta_days": 7
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 GIANTNET 的价格高点 2019-03-19 与记录峰值相差 7 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是板块 / 行业指数高点，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2019-AD": {
+   "campaign_id": "C-2019-AD",
+   "campaign_year": 2019,
+   "recorded": {
+    "start": "2019-08-15",
+    "peak": "2019-09-24",
+    "end": "2019-09-30"
+   },
+   "peak_referent": "UNSPECIFIED",
+   "peak_referent_label": "未界定",
+   "referent_basis": "peak 日 ±7 日内无 evidence / event；最近标的差 84 日",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "ROUTE",
+    "peak_date": "2019-07-02",
+    "delta_days": 84
+   },
+   "confirmation": "UNCONFIRMED",
+   "evidence_anchors": []
+  },
+  "C-2019-COMM-5G": {
+   "campaign_id": "C-2019-COMM-5G",
+   "campaign_year": 2019,
+   "recorded": {
+    "start": "2019-06-06",
+    "peak": "2020-02-25",
+    "end": "2022-10-11"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录为逐只标的的行情复核（前复权），逐只给出区间高点日",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 5,
+    "with_data": 5
+   },
+   "nearest": {
+    "security_id": "INNOLIGHT",
+    "peak_date": "2020-02-25",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2019-CONS-AESTHETICS": {
+   "campaign_id": "C-2019-CONS-AESTHETICS",
+   "campaign_year": 2019,
+   "recorded": {
+    "start": "2019-11-06",
+    "peak": "2021-07-05",
+    "end": "2022-12-31"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录写明三只个股的盘中最高价；★ 点名的标的未登记进本 campaign",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "BLOOMAGE",
+    "peak_date": "2021-07-05",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2019-CONS-BAIJIU-CORE": {
+   "campaign_id": "C-2019-CONS-BAIJIU-CORE",
+   "campaign_year": 2019,
+   "recorded": {
+    "start": "2019-03-01",
+    "peak": "2021-02-18",
+    "end": "2021-12-31"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "★ 平局：同一 evidence 既记指数亦记个股，且点名的茅台/五粮液/泸州老窖均已登记 → 按平局规则判股价",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 6,
+    "with_data": 6
+   },
+   "nearest": {
+    "security_id": "LUZHOULAOJIAO",
+    "peak_date": "2021-02-18",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2019-CONSUMER-TWS": {
+   "campaign_id": "C-2019-CONSUMER-TWS",
+   "campaign_year": 2019,
+   "recorded": {
+    "start": "2019-01-04",
+    "peak": "2020-10-13",
+    "end": "2021-03-31"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录写明立讯精密月内最高价",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "LUXSHARE",
+    "peak_date": "2020-10-13",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2019-MIL-GROUP-RESTRUCTURE": {
+   "campaign_id": "C-2019-MIL-GROUP-RESTRUCTURE",
+   "campaign_year": 2019,
+   "recorded": {
+    "start": "2019-07-01",
+    "peak": null,
+    "end": "2019-11-26"
+   },
+   "peak_referent": "UNSPECIFIED",
+   "peak_referent_label": "未界定",
+   "referent_basis": "记录未标注 peak",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "confirmation": "NO_PEAK_RECORDED"
+  },
+  "C-2019-PHARMA-INNOV": {
+   "campaign_id": "C-2019-PHARMA-INNOV",
+   "campaign_year": 2019,
+   "recorded": {
+    "start": "2019-01-02",
+    "peak": "2021-07-01",
+    "end": "2022-10-31"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录为逐只标的的行情复核，给出药明康德 / 泰格医药前复权区间最高",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "TIGERMED",
+    "peak_date": "2021-07-01",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2019-RES-DYE-SHOCK": {
+   "campaign_id": "C-2019-RES-DYE-SHOCK",
+   "campaign_year": 2019,
+   "recorded": {
+    "start": "2019-03-21",
+    "peak": "2019-04-04",
+    "end": "2019-07-30"
+   },
+   "peak_referent": "POLICY_EVENT",
+   "peak_referent_label": "政策事件日",
+   "referent_basis": "记录为江苏盐城市委常委会决定关闭响水化工园区",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 2,
+    "with_data": 2
+   },
+   "nearest": {
+    "security_id": "RUNTE",
+    "peak_date": "2019-04-09",
+    "delta_days": 5
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2019-04-04",
+     "type": "policy",
+     "excerpt": "江苏盐城市委常委会决定彻底关闭响水化工园区",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2019-04-04",
+     "type": "行业文件",
+     "excerpt": "2019-04-04 江苏盐城市委常委会决定彻底关闭响水化工园区；江苏省随后下发《江苏省化工行业整治提升方案(征求意见稿)》，拟大幅压减化工生产企业数量（到 2020 年底或减至 2000 家、2022 年不超 1000 家）。响水事故后分散黑 ETC 300% 报价涨至 60 元/公斤，染料在印染企业成本中占比由约 10% 升至 20%~25%。",
+     "source_field": "evidences.description"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "POLICY_EVENT",
+     "label": "政策事件日",
+     "changed": false
+    },
+    "basis_fields": [
+     "campaigns.research_notes",
+     "events.name"
+    ],
+    "excerpts": [
+     {
+      "source_field": "campaigns.research_notes",
+      "excerpt": "★ peak = 2019-04-04（园区彻底关闭决定，政策冲击高点）"
+     },
+     {
+      "source_field": "events.name",
+      "excerpt": "江苏盐城市委常委会决定彻底关闭响水化工园区"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "RUNTE",
+     "peak_date": "2019-04-09",
+     "delta_days": 5
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 RUNTE 的价格高点 2019-04-09 与记录峰值相差 5 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是政策事件日，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2019-SEMI-LOCALIZATION": {
+   "campaign_id": "C-2019-SEMI-LOCALIZATION",
+   "campaign_year": 2019,
+   "recorded": {
+    "start": "2019-05-16",
+    "peak": "2020-07-14",
+    "end": "2020-09-30"
+   },
+   "peak_referent": "SECTOR_INDEX_HIGH",
+   "peak_referent_label": "板块 / 行业指数高点",
+   "referent_basis": "记录只提申万半导体板块指数的年内最高",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 8,
+    "with_data": 8
+   },
+   "nearest": {
+    "security_id": "JCET",
+    "peak_date": "2020-07-14",
+    "delta_days": 0
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2020-07-14",
+     "type": "market",
+     "excerpt": "申万半导体板块指数创 2020 年内最高 5869.83",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2020-07-14",
+     "type": "行情数据",
+     "excerpt": "申万半导体板块指数 2020-07-14 创 5869.83 的年内最高，2020 年全年区间涨幅 61.29%。",
+     "source_field": "evidences.description"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "SECTOR_INDEX_HIGH",
+     "label": "板块 / 行业指数高点",
+     "changed": false
+    },
+    "basis_fields": [
+     "campaigns.research_notes",
+     "evidences.description"
+    ],
+    "excerpts": [
+     {
+      "source_field": "campaigns.research_notes",
+      "excerpt": "★ peak = 2020-07-14（申万半导体 5869.83，E011 同期行情数据）"
+     },
+     {
+      "source_field": "evidences.description",
+      "excerpt": "申万半导体板块指数 2020-07-14 创 5869.83 的年内最高"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "JCET",
+     "peak_date": "2020-07-14",
+     "delta_days": 0
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 JCET 的价格高点 2020-07-14 与记录峰值相差 0 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是板块 / 行业指数高点，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2020-CONS-BEAUTY-CN": {
+   "campaign_id": "C-2020-CONS-BEAUTY-CN",
+   "campaign_year": 2020,
+   "recorded": {
+    "start": "2020-06-29",
+    "peak": "2021-10-29",
+    "end": "2022-12-31"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录写明珀莱雅盘中历史最高；★ 点名的标的未登记进本 campaign",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 2,
+    "with_data": 2
+   },
+   "nearest": {
+    "security_id": "PROYA",
+    "peak_date": "2021-10-29",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2020-CONS-DUTYFREE": {
+   "campaign_id": "C-2020-CONS-DUTYFREE",
+   "campaign_year": 2020,
+   "recorded": {
+    "start": "2020-06-01",
+    "peak": "2021-02-18",
+    "end": "2022-12-31"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录写明中国中免当日盘中最高为历史最高价",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 1,
+    "with_data": 1
+   },
+   "nearest": {
+    "security_id": "CTGDF",
+    "peak_date": "2021-02-18",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2020-CONS-WHITE-GOODS": {
+   "campaign_id": "C-2020-CONS-WHITE-GOODS",
+   "campaign_year": 2020,
+   "recorded": {
+    "start": "2020-06-01",
+    "peak": "2021-02-18",
+    "end": "2021-12-31"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录写明美的/海尔/格力的区间盘中最高；★ 点名标的均未登记进本 campaign",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "HAIER",
+    "peak_date": "2021-02-18",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2020-FIN-BANK-CREDIT": {
+   "campaign_id": "C-2020-FIN-BANK-CREDIT",
+   "campaign_year": 2020,
+   "recorded": {
+    "start": "2020-10-30",
+    "peak": "2021-03-03",
+    "end": "2021-03-31"
+   },
+   "peak_referent": "SECTOR_MOVE",
+   "peak_referent_label": "板块级异动日",
+   "referent_basis": "记录为 A 股银行股全线大涨、多只个股涨幅居前",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 2,
+    "with_data": 2
+   },
+   "nearest": {
+    "security_id": "CMB",
+    "peak_date": "2021-02-18",
+    "delta_days": 13
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2021-03-03",
+     "type": "market",
+     "excerpt": "银行股全线大涨（本包唯一同期市场证据日）",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2021-03-03",
+     "type": "财经媒体报道",
+     "excerpt": "2021-03-03，A 股银行股全线大涨，宁波银行、南京银行等涨幅居前；此前一日银保监会主席郭树清就利率等议题表态。",
+     "source_field": "evidences.description"
+    }
+   ]
+  },
+  "C-2020-HIEQ-AUTOMATION": {
+   "campaign_id": "C-2020-HIEQ-AUTOMATION",
+   "campaign_year": 2020,
+   "recorded": {
+    "start": "2020-04-01",
+    "peak": "2021-07-01",
+    "end": "2022-12-31"
+   },
+   "peak_referent": "INDUSTRY_INDICATOR",
+   "peak_referent_label": "行业指标拐点",
+   "referent_basis": "记录为通用自动化行业景气见顶",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 5,
+    "with_data": 5
+   },
+   "nearest": {
+    "security_id": "ESTUN",
+    "peak_date": "2021-07-08",
+    "delta_days": 7
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2021-07-01",
+     "type": "industry",
+     "excerpt": "通用自动化行业景气于 2021 年 Q3 见顶（埃斯顿年报自述）；2021-07 起受上游通胀与出口订单下滑影响",
+     "source_field": "events.name"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "INDUSTRY_INDICATOR",
+     "label": "行业指标拐点",
+     "changed": false
+    },
+    "basis_fields": [
+     "events.name"
+    ],
+    "excerpts": [
+     {
+      "source_field": "events.name",
+      "excerpt": "通用自动化行业景气于 2021 年 Q3 见顶（埃斯顿年报自述）"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "ESTUN",
+     "peak_date": "2021-07-08",
+     "delta_days": 7
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 ESTUN 的价格高点 2021-07-08 与记录峰值相差 7 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是行业指标拐点，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2020-MIL-EQUIP-ORDER": {
+   "campaign_id": "C-2020-MIL-EQUIP-ORDER",
+   "campaign_year": 2020,
+   "recorded": {
+    "start": "2020-06-25",
+    "peak": "2021-12-01",
+    "end": "2022-12-31"
+   },
+   "peak_referent": "SECTOR_INDEX_HIGH",
+   "peak_referent_label": "板块 / 行业指数高点",
+   "referent_basis": "记录只提中证军工指数的该轮区间高点",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 6,
+    "with_data": 5
+   },
+   "nearest": {
+    "security_id": "CSIMIL",
+    "peak_date": "2021-11-30",
+    "delta_days": 1
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2021-12-01",
+     "type": "market",
+     "excerpt": "中证军工指数（399967.SZ）收于 14748 点，为 2021 年区间高点",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2021-12-01",
+     "type": "行业指数数据（经媒体整理）",
+     "excerpt": "中证军工指数在2021年12月1日达到14748点，为该轮区间高点；至2023年2月17日跌至11425点，跌幅21.53%。",
+     "source_field": "evidences.description"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "SECTOR_INDEX_HIGH",
+     "label": "板块 / 行业指数高点",
+     "changed": false
+    },
+    "basis_fields": [
+     "campaigns.research_notes",
+     "evidences.description"
+    ],
+    "excerpts": [
+     {
+      "source_field": "campaigns.research_notes",
+      "excerpt": "`peak` 取 **2021-12-01**（中证军工指数 14748 点，EXACT_DATE）"
+     },
+     {
+      "source_field": "evidences.description",
+      "excerpt": "中证军工指数在2021年12月1日达到14748点，为该轮区间高点"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "CSIMIL",
+     "peak_date": "2021-11-30",
+     "delta_days": 1
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 CSIMIL 的价格高点 2021-11-30 与记录峰值相差 1 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是板块 / 行业指数高点，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2020-NEV": {
+   "campaign_id": "C-2020-NEV",
+   "campaign_year": 2020,
+   "recorded": {
+    "start": "2020-06-01",
+    "peak": "2020-07-13",
+    "end": "2020-09-30"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录写明当日整车走强、个股涨停；已登记标的 JAC / XUSHENG 同周创区间高点",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "XUSHENG",
+    "peak_date": "2020-07-13",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2020-PANEL-CYCLE": {
+   "campaign_id": "C-2020-PANEL-CYCLE",
+   "campaign_year": 2020,
+   "recorded": {
+    "start": "2020-06-01",
+    "peak": "2021-07-31",
+    "end": "2021-08-31"
+   },
+   "peak_referent": "PRICE_HIGH",
+   "peak_referent_label": "商品或行业产品价格高点",
+   "referent_basis": "记录给的是 65 英寸 LCD 面板价格的高点与随后的下跌",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 2,
+    "with_data": 2
+   },
+   "nearest": {
+    "security_id": "BOE",
+    "peak_date": "2021-04-26",
+    "delta_days": 96
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2021-07-31",
+     "type": "行业数据",
+     "excerpt": "65 英寸 LCD 面板价格由 2020-01 的 162 美元/片最高涨至 2021-07 的 294 美元/片（涨幅超 80%），2021-08 起进入下跌通道，2022-09 跌至 106 美元/片（较高点下跌 64%）。",
+     "source_field": "evidences.description"
+    }
+   ]
+  },
+  "C-2020-POWER-NE": {
+   "campaign_id": "C-2020-POWER-NE",
+   "campaign_year": 2020,
+   "recorded": {
+    "start": "2020-09-22",
+    "peak": "2021-11-01",
+    "end": "2022-12-30"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录为逐只标的的行情复核（前复权），逐只给出区间高点日",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "GOLDWIND",
+    "peak_date": "2021-11-05",
+    "delta_days": 4
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2020-RE-DEBT-RISK": {
+   "campaign_id": "C-2020-RE-DEBT-RISK",
+   "campaign_year": 2020,
+   "recorded": {
+    "start": "2020-08-20",
+    "peak": "2021-12-03",
+    "end": "2022-07-31"
+   },
+   "peak_referent": "COMPANY_EVENT",
+   "peak_referent_label": "公司事件日",
+   "referent_basis": "记录为中国恒大未能偿付债券构成违约",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "POLY",
+    "peak_date": "2022-04-15",
+    "delta_days": 133
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2021-12-03",
+     "type": "company",
+     "excerpt": "中国恒大公告无法履行 2.6 亿美元担保义务（标志性债务违约）",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2021-12-03",
+     "type": "财经媒体报道（引述 Wind）",
+     "excerpt": "截至 2021-12-03，据 Wind 统计，地产开发商及多样化房地产活动在信用债券市场共发生 52 起违约事件，整体逾期债券余额合计约 630.28 亿元。",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2021-12-03",
+     "type": "学术文献",
+     "excerpt": "中国恒大集团于 2021-12-03 未能偿付 2.6 亿美元债券偿付义务，构成违约。",
+     "source_field": "evidences.description"
+    }
+   ]
+  },
+  "C-2020-RES-LITHIUM": {
+   "campaign_id": "C-2020-RES-LITHIUM",
+   "campaign_year": 2020,
+   "recorded": {
+    "start": "2020-10-27",
+    "peak": "2021-09-13",
+    "end": "2022-11-11"
+   },
+   "peak_referent": "SECTOR_INDEX_HIGH",
+   "peak_referent_label": "板块 / 行业指数高点",
+   "referent_basis": "记录给出能源金属指数的区间最高点",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 5,
+    "with_data": 5
+   },
+   "nearest": {
+    "security_id": "GANFENG",
+    "peak_date": "2021-09-01",
+    "delta_days": 12
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2021-09-13",
+     "type": "行情数据",
+     "excerpt": "2020-07-01 至 2021-12-31 区间：天齐锂业涨跌幅 451.88%，赣锋锂业涨跌幅 180.74%，能源金属指数(399366.SZ) 涨跌幅 62.50%，指数区间最高点 3448.36 点（2021-09-13）。",
+     "source_field": "evidences.description"
+    }
+   ]
+  },
+  "C-2020-RES-NONFERROUS": {
+   "campaign_id": "C-2020-RES-NONFERROUS",
+   "campaign_year": 2020,
+   "recorded": {
+    "start": "2020-03-23",
+    "peak": "2021-09-13",
+    "end": "2021-12-31"
+   },
+   "peak_referent": "SECTOR_INDEX_HIGH",
+   "peak_referent_label": "板块 / 行业指数高点",
+   "referent_basis": "记录给出中证有色金属指数的区间最高点",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 6,
+    "with_data": 6
+   },
+   "nearest": {
+    "security_id": "CHALCO",
+    "peak_date": "2021-09-13",
+    "delta_days": 0
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2021-09-13",
+     "type": "行情数据",
+     "excerpt": "中证有色金属指数(000819.SH) 2021-01-04 至 2021-12-31 区间涨跌幅 31.31%，区间最高点 8603.88 点（2021-09-13），最低点 4956.56 点（2021-03-25）。",
+     "source_field": "evidences.description"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "SECTOR_INDEX_HIGH",
+     "label": "板块 / 行业指数高点",
+     "changed": false
+    },
+    "basis_fields": [
+     "campaigns.research_notes",
+     "evidences.description"
+    ],
+    "excerpts": [
+     {
+      "source_field": "campaigns.research_notes",
+      "excerpt": "★ **peak = 2021-09-13**（中证有色金属指数 000819.SH 区间最高 8603.88 点，E007）"
+     },
+     {
+      "source_field": "evidences.description",
+      "excerpt": "区间最高点 8603.88 点（2021-09-13）"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "CHALCO",
+     "peak_date": "2021-09-13",
+     "delta_days": 0
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 CHALCO 的价格高点 2021-09-13 与记录峰值相差 0 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是板块 / 行业指数高点，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2020-RES-RAREEARTH": {
+   "campaign_id": "C-2020-RES-RAREEARTH",
+   "campaign_year": 2020,
+   "recorded": {
+    "start": "2020-05-01",
+    "peak": "2021-11-09",
+    "end": "2021-12-31"
+   },
+   "peak_referent": "PRICE_HIGH",
+   "peak_referent_label": "商品或行业产品价格高点",
+   "referent_basis": "记录给的是氧化镨钕挂牌价的高点",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "GUANGSHENG",
+    "peak_date": "2021-09-15",
+    "delta_days": 55
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2021-11-03",
+     "type": "媒体",
+     "excerpt": "2021-11-03 SMM 镨钕氧化物现货均价报 735000 元/吨，近一个月涨幅达 22.7%；包头稀土交易所北方稀土第 79 场专场竞价 20 吨金属镨钕全部以报警价 89 万元/吨成交。",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "event",
+     "date": "2021-11-09",
+     "type": "industry",
+     "excerpt": "北方稀土更新挂牌价，氧化镨钕升至 76.26 万元/吨",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2021-11-09",
+     "type": "媒体",
+     "excerpt": "2021-11-09 北方稀土更新挂牌价，氧化镨钕价格飙升至 76.26 万元/吨（上调 13.94 万元/吨），金属镨钕挂牌价 93 万元/吨；镨钕氧化物自 10 月 3 日以来一个月内价格飙涨近 25%，11-04 行业现货价报 75 万元/吨，处于 2011 年 11 月以来最高水平。",
+     "source_field": "evidences.description"
+    }
+   ]
+  },
+  "C-2020-SEMI-EQUIPMENT": {
+   "campaign_id": "C-2020-SEMI-EQUIPMENT",
+   "campaign_year": 2020,
+   "recorded": {
+    "start": "2020-07-16",
+    "peak": "2021-07-30",
+    "end": "2021-09-30"
+   },
+   "peak_referent": "SECTOR_INDEX_HIGH",
+   "peak_referent_label": "板块 / 行业指数高点",
+   "referent_basis": "记录只提申万半导体板块指数月内最高",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "SMIC",
+    "peak_date": "2020-07-16",
+    "delta_days": 379
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2021-07-30",
+     "type": "market",
+     "excerpt": "申万半导体板块指数月内最高 7642.58（2019–2021 全周期最高）",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2021-07-30",
+     "type": "行情数据",
+     "excerpt": "申万半导体板块指数 2021-07 月内最高 7642.58、月末收 7451.01；2021-08 月内最高 7522.05、月末收 6308.40；2022-10 月内最低 3605.80。",
+     "source_field": "evidences.description"
+    }
+   ]
+  },
+  "C-2021-CONS-HOG-REVERSAL": {
+   "campaign_id": "C-2021-CONS-HOG-REVERSAL",
+   "campaign_year": 2021,
+   "recorded": {
+    "start": "2021-08-17",
+    "peak": "2022-10-15",
+    "end": "2022-12-31"
+   },
+   "peak_referent": "PRICE_HIGH",
+   "peak_referent_label": "商品或行业产品价格高点",
+   "referent_basis": "记录给的是生猪价格创年内新高",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "JUXING",
+    "peak_date": "2022-07-12",
+    "delta_days": 95
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2022-10-15",
+     "type": "行业价格（转述）",
+     "excerpt": "2022 年 10 月中旬猪价创年内新高，媒体转述外三元生猪价格约 28 元/公斤区间。",
+     "source_field": "evidences.description"
+    }
+   ]
+  },
+  "C-2021-MEDIA-METAVERSE": {
+   "campaign_id": "C-2021-MEDIA-METAVERSE",
+   "campaign_year": null,
+   "recorded": {
+    "start": null,
+    "peak": null,
+    "end": null
+   },
+   "peak_referent": "UNSPECIFIED",
+   "peak_referent_label": "未界定",
+   "referent_basis": "未在本表中声明",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": null,
+    "with_data": null
+   },
+   "confirmation": "NO_DATA"
+  },
+  "C-2021-NEV": {
+   "campaign_id": "C-2021-NEV",
+   "campaign_year": 2021,
+   "recorded": {
+    "start": "2021-06-01",
+    "peak": "2021-08-06",
+    "end": "2021-09-30"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录写明比亚迪创历史新高；CATL 于同周创区间高点",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 5,
+    "with_data": 5
+   },
+   "nearest": {
+    "security_id": "CATL",
+    "peak_date": "2021-07-30",
+    "delta_days": 7
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2021-POWER-GREEN": {
+   "campaign_id": "C-2021-POWER-GREEN",
+   "campaign_year": 2021,
+   "recorded": {
+    "start": "2021-09-07",
+    "peak": "2021-09-28",
+    "end": null
+   },
+   "peak_referent": "POLICY_EVENT",
+   "peak_referent_label": "政策事件日",
+   "referent_basis": "未在本表中声明",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "SANXIAENERGY",
+    "peak_date": "2021-12-24",
+    "delta_days": 87
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2021-09-28",
+     "type": "官方发布",
+     "excerpt": "2021-09-28 绿色电力交易试点正式启动。\n\n【Temporal Firewall（DB 无对应列，追加于此以免丢失）】temporal_relation=contemporaneous · support_kind=historical_fact_support,point_in_time_support · independence_group=IG-POLICY-2021-GREENPOWER-LAUNCH · point_",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2021-09-28",
+     "type": "财经媒体报道（行情口径）",
+     "excerpt": "2021-09-28 绿色电力概念火爆，11 只概念股涨停；当日首次绿色电力交易共 17 个省份 259 家市场主体参与，达成交易电量 79.35 亿千瓦时。\n\n【Temporal Firewall（DB 无对应列，追加于此以免丢失）】temporal_relation=contemporaneous · support_kind=historical_fact_support · independence_group=IG-MEDIA",
+     "source_field": "evidences.description"
+    }
+   ]
+  },
+  "C-2021-RES-CHEM-DUALCTRL": {
+   "campaign_id": "C-2021-RES-CHEM-DUALCTRL",
+   "campaign_year": 2021,
+   "recorded": {
+    "start": "2021-08-12",
+    "peak": "2021-10-31",
+    "end": "2021-12-31"
+   },
+   "peak_referent": "PRICE_HIGH",
+   "peak_referent_label": "商品或行业产品价格高点",
+   "referent_basis": "记录给的是能耗双控下多种化工原料价格飙升",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 5,
+    "with_data": 5
+   },
+   "nearest": {
+    "security_id": "HUBEIYIHUA",
+    "peak_date": "2021-11-01",
+    "delta_days": 1
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2021-10-31",
+     "type": "industry",
+     "excerpt": "江苏/云南/陕西等多地化工企业停车减产，纯碱、黄磷等原料价格飙升",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2021-10-31",
+     "type": "行业文件",
+     "excerpt": "受能耗双控政策影响，江苏、云南、陕西等多地化工企业停车减产，纯碱、黄磷、环氧丙烷、环氧树脂等多个化工原料价格一度飙升，甚至出现有价无市的情况；陕西榆林要求本年度新建已投产「两高」项目在上月产量基础上限产 60%，确保 9 月份减产 50%。",
+     "source_field": "evidences.description"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "PRICE_HIGH",
+     "label": "商品或行业产品价格高点",
+     "changed": false
+    },
+    "basis_fields": [
+     "campaigns.research_notes",
+     "evidences.description"
+    ],
+    "excerpts": [
+     {
+      "source_field": "campaigns.research_notes",
+      "excerpt": "★ peak = 2021-10-31（多地化工企业停车减产、纯碱/黄磷等价格飙升，E036）"
+     },
+     {
+      "source_field": "evidences.description",
+      "excerpt": "纯碱、黄磷、环氧丙烷、环氧树脂等多个化工原料价格一度飙升"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "HUBEIYIHUA",
+     "peak_date": "2021-11-01",
+     "delta_days": 1
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 HUBEIYIHUA 的价格高点 2021-11-01 与记录峰值相差 1 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是商品或行业产品价格高点，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2021-RES-COAL": {
+   "campaign_id": "C-2021-RES-COAL",
+   "campaign_year": 2021,
+   "recorded": {
+    "start": "2021-08-01",
+    "peak": "2021-10-19",
+    "end": "2021-11-30"
+   },
+   "peak_referent": "POLICY_EVENT",
+   "peak_referent_label": "政策事件日",
+   "referent_basis": "未在本表中声明",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "YANKUANG",
+    "peak_date": "2021-09-17",
+    "delta_days": 32
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2021-10-19",
+     "type": "官方政策 / 监管发布",
+     "excerpt": "2021-10-19 国家发展改革委组织重点煤炭企业、中国煤炭工业协会、中国电力企业联合会召开今冬明春能源保供工作机制煤炭专题座谈会，研究依法对煤炭价格实施干预措施。\n\n【Temporal Firewall（DB 无对应列，追加于此以免丢失）】temporal_relation=contemporaneous · support_kind=historical_fact_support,point_in_time_support · i",
+     "source_field": "evidences.description"
+    }
+   ]
+  },
+  "C-2022-CONS-SERVICE-REBOUND": {
+   "campaign_id": "C-2022-CONS-SERVICE-REBOUND",
+   "campaign_year": 2022,
+   "recorded": {
+    "start": "2022-12-07",
+    "peak": "2023-01-31",
+    "end": "2023-06-30"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录写明中国中免月内最高价为该脉冲期间股价高点",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "CTGDF",
+    "peak_date": "2023-01-30",
+    "delta_days": 1
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2022-POLICY": {
+   "campaign_id": "C-2022-POLICY",
+   "campaign_year": 2022,
+   "recorded": {
+    "start": "2022-04-27",
+    "peak": "2022-06-10",
+    "end": "2022-08-31"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录写明比亚迪市值首破万亿及当日报价涨幅",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 5,
+    "with_data": 5
+   },
+   "nearest": {
+    "security_id": "BIDI",
+    "peak_date": "2022-06-13",
+    "delta_days": 3
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2022-POWER-GRID": {
+   "campaign_id": "C-2022-POWER-GRID",
+   "campaign_year": 2022,
+   "recorded": {
+    "start": "2022-01-10",
+    "peak": "2024-10-08",
+    "end": "2025-12-31"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录为逐只标的的行情复核（前复权），逐只给出区间高点日",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 5,
+    "with_data": 5
+   },
+   "nearest": {
+    "security_id": "PINGGAO",
+    "peak_date": "2024-10-08",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2022-RE-POLICY-THREE": {
+   "campaign_id": "C-2022-RE-POLICY-THREE",
+   "campaign_year": 2022,
+   "recorded": {
+    "start": "2022-11-08",
+    "peak": "2022-11-29",
+    "end": "2023-02-28"
+   },
+   "peak_referent": "POLICY_EVENT",
+   "peak_referent_label": "政策事件日",
+   "referent_basis": "记录为证监会宣布恢复涉房上市公司并购重组及配套融资，次日板块暴涨",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "GEMDALE",
+    "peak_date": "2022-11-30",
+    "delta_days": 1
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2022-11-25",
+     "type": "财经媒体报道（引述 Wind 行业指数）",
+     "excerpt": "2022-11-01 至 2022-11-25，A 股房地产行业指数累计上涨 20.9%，同期上证指数累计上涨 7.20%，房地产位居申万一级行业涨幅前列。",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2022-11-28",
+     "type": "监管机构发布（媒体转载）",
+     "excerpt": "2022-11-28，中国证监会宣布在股权融资方面调整优化 5 项措施，恢复涉房上市公司并购重组及配套融资，自即日起施行。",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "event",
+     "date": "2022-11-29",
+     "type": "policy",
+     "excerpt": "证监会「第三支箭」恢复涉房上市公司并购重组及配套融资；次日地产股近 40 只涨停",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2022-11-29",
+     "type": "财经媒体报道（行情事实）",
+     "excerpt": "2022-11-29（“第三支箭”次日），A 股房地产板块暴涨，万科A 等近 40 只个股涨停。",
+     "source_field": "evidences.description"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "POLICY_EVENT",
+     "label": "政策事件日",
+     "changed": false
+    },
+    "basis_fields": [
+     "campaigns.research_notes",
+     "evidences.description"
+    ],
+    "excerpts": [
+     {
+      "source_field": "campaigns.research_notes",
+      "excerpt": "★ peak = 2022-11-29（「第三支箭」次日近 40 股涨停，E008）"
+     },
+     {
+      "source_field": "evidences.description",
+      "excerpt": "2022-11-29（“第三支箭”次日），A 股房地产板块暴涨，万科A 等近 40 只个股涨停。"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "GEMDALE",
+     "peak_date": "2022-11-30",
+     "delta_days": 1
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 GEMDALE 的价格高点 2022-11-30 与记录峰值相差 1 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是政策事件日，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2022-SEMI-DOWNTURN": {
+   "campaign_id": "C-2022-SEMI-DOWNTURN",
+   "campaign_year": 2022,
+   "recorded": {
+    "start": "2022-01-04",
+    "peak": "2022-08-31",
+    "end": "2022-10-12"
+   },
+   "peak_referent": "SECTOR_INDEX_HIGH",
+   "peak_referent_label": "板块 / 行业指数高点",
+   "referent_basis": "记录只提申万半导体板块指数的年内反弹高点",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "HYGON",
+    "peak_date": "2022-08-12",
+    "delta_days": 19
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2022-08-31",
+     "type": "行情数据",
+     "excerpt": "申万半导体板块指数在 2022-08 出现年内唯一反弹高点 5380.53（月内最高）。",
+     "source_field": "evidences.description"
+    }
+   ]
+  },
+  "C-2023-AD": {
+   "campaign_id": "C-2023-AD",
+   "campaign_year": 2023,
+   "recorded": {
+    "start": "2023-06-12",
+    "peak": "2023-07-11",
+    "end": "2023-07-19"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录写明德赛西威于 7/11 创该段最高价",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "DESAYSV",
+    "peak_date": "2023-07-11",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2023-AI-COMPUTE-SEMI": {
+   "campaign_id": "C-2023-AI-COMPUTE-SEMI",
+   "campaign_year": 2023,
+   "recorded": {
+    "start": "2023-01-30",
+    "peak": "2023-04-10",
+    "end": "2023-08-25"
+   },
+   "peak_referent": "SECTOR_INDEX_HIGH",
+   "peak_referent_label": "板块 / 行业指数高点",
+   "referent_basis": "记录只提申万半导体板块指数的年内最高",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "GIGADEVICE",
+    "peak_date": "2023-04-06",
+    "delta_days": 4
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2023-04-10",
+     "type": "market",
+     "excerpt": "申万半导体板块指数 2023 年内最高 5154.69（AI 算力行情见顶）",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2023-04-10",
+     "type": "行情数据",
+     "excerpt": "申万半导体板块指数 2023-04-10 达 5154.69，为 2023 年内最高；2023-04 单月下跌 6.03%。",
+     "source_field": "evidences.description"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "SECTOR_INDEX_HIGH",
+     "label": "板块 / 行业指数高点",
+     "changed": false
+    },
+    "basis_fields": [
+     "campaigns.research_notes",
+     "evidences.description"
+    ],
+    "excerpts": [
+     {
+      "source_field": "campaigns.research_notes",
+      "excerpt": "★ peak = 2023-04-10（申万半导体 5154.69，E032 同期行情数据）"
+     },
+     {
+      "source_field": "evidences.description",
+      "excerpt": "申万半导体板块指数 2023-04-10 达 5154.69，为 2023 年内最高"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "GIGADEVICE",
+     "peak_date": "2023-04-06",
+     "delta_days": 4
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 GIGADEVICE 的价格高点 2023-04-06 与记录峰值相差 4 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是板块 / 行业指数高点，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2023-COMM-OPTICAL": {
+   "campaign_id": "C-2023-COMM-OPTICAL",
+   "campaign_year": 2023,
+   "recorded": {
+    "start": "2023-03-21",
+    "peak": "2025-12-25",
+    "end": "2025-12-31"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录为逐只标的的行情复核（前复权），给出中际旭创 / 新易盛高点",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "INNOLIGHT",
+    "peak_date": "2025-12-25",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2023-CONS-VALUE-RETAIL": {
+   "campaign_id": "C-2023-CONS-VALUE-RETAIL",
+   "campaign_year": 2023,
+   "recorded": {
+    "start": "2023-01-01",
+    "peak": "2025-08-29",
+    "end": null
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录写明万辰集团当日收盘为该区间最高；★ 点名的标的未登记进本 campaign",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 2,
+    "with_data": 2
+   },
+   "nearest": {
+    "security_id": "WANCHEN",
+    "peak_date": "2025-09-01",
+    "delta_days": 3
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2023-FIN-SOE-VALUATION": {
+   "campaign_id": "C-2023-FIN-SOE-VALUATION",
+   "campaign_year": 2023,
+   "recorded": {
+    "start": "2023-04-01",
+    "peak": "2023-05-11",
+    "end": "2023-06-30"
+   },
+   "peak_referent": "SECTOR_MOVE",
+   "peak_referent_label": "板块级异动日",
+   "referent_basis": "记录为券商中期策略描述保险领涨与中特估定价因素",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "CNCB",
+    "peak_date": "2023-05-09",
+    "delta_days": 2
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2023-05-11",
+     "type": "market",
+     "excerpt": "同期研报仍描述保险板块「明显…」（中特估窗口右沿）",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2023-05-11",
+     "type": "券商研究报告（同期）",
+     "excerpt": "2023-05-11 非银金融行业中期策略指出：2023 年 4 月以来保险明显领涨，一季报 NBV 及净利润同比超预期，数据验证寿险负债端改善，“中特估”成为重要定价因素。",
+     "source_field": "evidences.description"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "SECTOR_MOVE",
+     "label": "板块级异动日",
+     "changed": false
+    },
+    "basis_fields": [
+     "campaigns.research_notes",
+     "evidences.description"
+    ],
+    "excerpts": [
+     {
+      "source_field": "campaigns.research_notes",
+      "excerpt": "★ peak = 2023-05-11（同期研报仍描述保险「明显…」的最后一日，E051/E052 窗口右沿）"
+     },
+     {
+      "source_field": "evidences.description",
+      "excerpt": "2023 年 4 月以来保险明显领涨"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "CNCB",
+     "peak_date": "2023-05-09",
+     "delta_days": 2
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 CNCB 的价格高点 2023-05-09 与记录峰值相差 2 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是板块级异动日，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2023-HIEQ-HUMANOID": {
+   "campaign_id": "C-2023-HIEQ-HUMANOID",
+   "campaign_year": 2023,
+   "recorded": {
+    "start": "2023-05-01",
+    "peak": "2023-11-02",
+    "end": "2023-12-31"
+   },
+   "peak_referent": "POLICY_EVENT",
+   "peak_referent_label": "政策事件日",
+   "referent_basis": "记录为工业和信息化部印发人形机器人创新发展指导意见",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 5,
+    "with_data": 5
+   },
+   "nearest": {
+    "security_id": "KINCO",
+    "peak_date": "2023-06-29",
+    "delta_days": 126
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2023-11-02",
+     "type": "policy",
+     "excerpt": "工信部印发《人形机器人创新发展指导意见》",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2023-11-02",
+     "type": "官方政策文件（年度大盘点转引）",
+     "excerpt": "工业和信息化部于 2023 年 11 月 2 日印发《人形机器人创新发展指导意见》，提出到 2025 年人形机器人创新体系初步建立、「大脑、小脑、肢体」等一批关键技术取得突破、整机产品达到国际先进水平并实现批量生产；到 2027 年形成安全可靠的产业链供应链体系。",
+     "source_field": "evidences.description"
+    }
+   ]
+  },
+  "C-2023-HIEQ-ROBOT-PLUS": {
+   "campaign_id": "C-2023-HIEQ-ROBOT-PLUS",
+   "campaign_year": 2023,
+   "recorded": {
+    "start": "2023-01-19",
+    "peak": "2023-02-03",
+    "end": null
+   },
+   "peak_referent": "SECTOR_MOVE",
+   "peak_referent_label": "板块级异动日",
+   "referent_basis": "记录为券商双周报给出机械设备与机器人子行业的区间涨幅与估值",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "ESTUN",
+    "peak_date": "2023-06-21",
+    "delta_days": 138
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2023-02-03",
+     "type": "券商行业双周报（行情与估值数据）",
+     "excerpt": "2023 年 1 月 14 日至 2 月 3 日，机械设备行业上涨 6.47%、跑赢沪深 300 指数 4.82 个百分点，其中机器人三级子行业上涨 13.48% 居前；截至 2023 年 2 月 3 日机器人板块估值 75.45 倍。",
+     "source_field": "evidences.description"
+    }
+   ]
+  },
+  "C-2023-MEDIA-AI": {
+   "campaign_id": "C-2023-MEDIA-AI",
+   "campaign_year": 2023,
+   "recorded": {
+    "start": "2023-03-31",
+    "peak": null,
+    "end": "2023-07-31"
+   },
+   "peak_referent": "UNSPECIFIED",
+   "peak_referent_label": "未界定",
+   "referent_basis": "未在本表中声明",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "confirmation": "NO_PEAK_RECORDED"
+  },
+  "C-2023-PHARMA-FLU": {
+   "campaign_id": "C-2023-PHARMA-FLU",
+   "campaign_year": 2023,
+   "recorded": {
+    "start": "2023-02-20",
+    "peak": "2023-03-20",
+    "end": "2023-04-15"
+   },
+   "peak_referent": "INDUSTRY_INDICATOR",
+   "peak_referent_label": "行业指标拐点",
+   "referent_basis": "未在本表中声明",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "HUALANVAX",
+    "peak_date": "2023-02-27",
+    "delta_days": 21
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2023-03-20",
+     "type": "行业媒体报道（转官方表态）",
+     "excerpt": "2023-03-20 中国疾控中心病毒病所国家流感中心主任王大燕表示，此次流感 3 月中旬已进入高峰、整体处于高位。\n\n【Temporal Firewall（DB 无对应列，追加于此以免丢失）】temporal_relation=contemporaneous · support_kind=historical_fact_support · independence_group=IG-MEDIA-2023-FLU-PEAK · poin",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2023-03-24",
+     "type": "官方监测数据",
+     "excerpt": "2023 年第 12 周（截至 2023-03-24）南方省份流感病毒检测阳性率上升趋缓、北方省份下降；主要流行株为 A(H1N1)pdm09。\n\n【Temporal Firewall（DB 无对应列，追加于此以免丢失）】temporal_relation=contemporaneous · support_kind=historical_fact_support,point_in_time_support · independence",
+     "source_field": "evidences.description"
+    }
+   ]
+  },
+  "C-2023-PHARMA-GLP1": {
+   "campaign_id": "C-2023-PHARMA-GLP1",
+   "campaign_year": 2023,
+   "recorded": {
+    "start": "2023-09-08",
+    "peak": "2023-10-16",
+    "end": "2023-10-19"
+   },
+   "peak_referent": "SECTOR_INDEX_HIGH",
+   "peak_referent_label": "板块 / 行业指数高点",
+   "referent_basis": "记录只提 Wind 减肥药指数的区间涨幅与顶点",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "BORUI",
+    "peak_date": "2023-10-16",
+    "delta_days": 0
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2023-10-10",
+     "type": "company",
+     "excerpt": "司美格鲁肽三期临床提前终止（疗效达标）",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2023-10-13",
+     "type": "market_data",
+     "excerpt": "2023-09-01 至 10-13 与减肥药概念相关的 27 只股票市值合计增加 1261 亿元。",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2023-10-13",
+     "type": "market_data",
+     "excerpt": "2023-09-01 以来常山药业总市值由 41.7 亿元升至 155.5 亿元，涨幅 272.87%（★ 该公司自身未开展减肥药研发）。",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "event",
+     "date": "2023-10-16",
+     "type": "market",
+     "excerpt": "减肥药概念达顶点（Wind 指数 21 个交易日 +26.43%）",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2023-10-16",
+     "type": "market_data",
+     "excerpt": "Wind 减肥药指数 2023-09-08 至 10-16 共 21 个交易日上涨 26.43%，25 只成分股中 23 只上涨。",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "event",
+     "date": "2023-10-17",
+     "type": "policy",
+     "excerpt": "康惠制药、百花医药、博瑞医药董事长收警示函或致歉",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2023-10-17",
+     "type": "regulatory",
+     "excerpt": "2023-10-16~17 康惠制药、百花医药、博瑞医药董事长先后收到证监局警示函或致歉，涉『蹭减肥药热点』。",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2023-10-18",
+     "type": "market_data",
+     "excerpt": "2023-10-17/10-18 指数分别收跌 1.24%/1.75%；10-18 25 家成分股中 21 家收跌。",
+     "source_field": "evidences.description"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "SECTOR_INDEX_HIGH",
+     "label": "板块 / 行业指数高点",
+     "changed": false
+    },
+    "basis_fields": [
+     "events.name",
+     "evidences.description"
+    ],
+    "excerpts": [
+     {
+      "source_field": "events.name",
+      "excerpt": "减肥药概念达顶点（Wind 指数 21 个交易日 +26.43%）"
+     },
+     {
+      "source_field": "evidences.description",
+      "excerpt": "Wind 减肥药指数 2023-09-08 至 10-16 共 21 个交易日上涨 26.43%，25 只成分股中 23 只上涨。"
+     },
+     {
+      "source_field": "evidences.description",
+      "excerpt": "2023-09-01 以来常山药业总市值由 41.7 亿元升至 155.5 亿元，涨幅 272.87%"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "BORUI",
+     "peak_date": "2023-10-16",
+     "delta_days": 0
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 BORUI 的价格高点 2023-10-16 与记录峰值相差 0 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是板块 / 行业指数高点，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2023-POWEROP-THERMAL": {
+   "campaign_id": "C-2023-POWEROP-THERMAL",
+   "campaign_year": null,
+   "recorded": {
+    "start": null,
+    "peak": null,
+    "end": null
+   },
+   "peak_referent": "UNSPECIFIED",
+   "peak_referent_label": "未界定",
+   "referent_basis": "未在本表中声明",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": null,
+    "with_data": null
+   },
+   "confirmation": "NO_DATA"
+  },
+  "C-2023-RES-COAL-DIVIDEND": {
+   "campaign_id": "C-2023-RES-COAL-DIVIDEND",
+   "campaign_year": 2023,
+   "recorded": {
+    "start": "2023-08-21",
+    "peak": "2024-05-29",
+    "end": "2024-09-11"
+   },
+   "peak_referent": "SECTOR_INDEX_HIGH",
+   "peak_referent_label": "板块 / 行业指数高点",
+   "referent_basis": "未在本表中声明",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 2,
+    "with_data": 2
+   },
+   "nearest": {
+    "security_id": "SHAANXICOAL",
+    "peak_date": "2024-06-12",
+    "delta_days": 14
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2024-05-29",
+     "type": "指数日行情（官方指数机构一手口径）",
+     "excerpt": "中证申万煤炭指数（000820）在 2022-01-01 至 2024-12-31 区间内，最低收盘为 3178.22（2022-01-28），最高收盘为 5242.93（2024-05-29）。\n\n【Temporal Firewall（DB 无对应列，追加于此以免丢失）】temporal_relation=contemporaneous · support_kind=historical_fact_support · independ",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2024-05-29",
+     "type": "跨指数比较（由同一来源的日行情计算）",
+     "excerpt": "煤炭板块指数与红利指数的「顶」错位天数在三个段之间差异显著：2021 年同日（均为 2021-09-13，煤炭 4347.21 / 红利 5772.51）、2022 年相差 153 天（煤炭 2022-09-06 / 红利 2022-04-06）、2024 年相差 8 天（煤炭 2024-05-29 / 红利 2024-05-21）。\n\n【Temporal Firewall（DB 无对应列，追加于此以免丢失）】temporal_rela",
+     "source_field": "evidences.description"
+    }
+   ]
+  },
+  "C-2024-CONS-TRADE-IN": {
+   "campaign_id": "C-2024-CONS-TRADE-IN",
+   "campaign_year": 2024,
+   "recorded": {
+    "start": "2024-03-13",
+    "peak": "2024-10-08",
+    "end": "2025-12-31"
+   },
+   "peak_referent": "SECURITY_HIGH",
+   "peak_referent_label": "代表标的股价高点",
+   "referent_basis": "记录写明白电等标的当日同时出现区间最高价；ROBAM 已登记",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "GREE",
+    "peak_date": "2024-10-08",
+    "delta_days": 0
+   },
+   "confirmation": "CONFIRMED"
+  },
+  "C-2024-FIN-BANK-DIVIDEND": {
+   "campaign_id": "C-2024-FIN-BANK-DIVIDEND",
+   "campaign_year": 2024,
+   "recorded": {
+    "start": "2024-01-01",
+    "peak": null,
+    "end": null
+   },
+   "peak_referent": "UNSPECIFIED",
+   "peak_referent_label": "未界定",
+   "referent_basis": "记录未标注 peak",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "confirmation": "NO_PEAK_RECORDED"
+  },
+  "C-2024-FIN-BROKER-POLICY": {
+   "campaign_id": "C-2024-FIN-BROKER-POLICY",
+   "campaign_year": 2024,
+   "recorded": {
+    "start": "2024-09-24",
+    "peak": "2024-10-08",
+    "end": "2024-10-31"
+   },
+   "peak_referent": "SECTOR_MOVE",
+   "peak_referent_label": "板块级异动日",
+   "referent_basis": "记录为复市当日大幅高开后回落、成交额创历史新高",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "nearest": {
+    "security_id": "CITICS",
+    "peak_date": "2024-10-09",
+    "delta_days": 1
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2024-10-08",
+     "type": "market",
+     "excerpt": "A 股复市大幅高开后回落，同日成交额 3.5 万亿元创历史新高",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2024-10-08",
+     "type": "财经媒体复盘",
+     "excerpt": "2024-10-08 A 股国庆假期后复市，当日大幅高开但回落明显。",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2024-10-08",
+     "type": "券商研究报告",
+     "excerpt": "券商复盘指出：2024-10-08 A 股日度成交额达 3.5 万亿元、两融净新增破千亿元，多项市场指标创历史新高。",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2024-10-08",
+     "type": "行情数据",
+     "excerpt": "2024-09-13 至 2024-10-08，沪深300 由 3159.25 升至 4256.10（+34.7%）；中信证券 +62.1%（相对 +27.4pct）、东方财富 +136.8%（相对 +102.1pct）、万科A +64.2%（相对 +29.5pct）、保利发展 +48.2%（相对 +13.5pct）、中国平安 +51.4%（相对 +16.6pct），而工商银行仅 +11.3%（相对 -23.4pct）。",
+     "source_field": "evidences.description"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "SECTOR_MOVE",
+     "label": "板块级异动日",
+     "changed": false
+    },
+    "basis_fields": [
+     "events.name",
+     "evidences.description"
+    ],
+    "excerpts": [
+     {
+      "source_field": "events.name",
+      "excerpt": "A 股复市大幅高开后回落，同日成交额 3.5 万亿元创历史新高"
+     },
+     {
+      "source_field": "evidences.description",
+      "excerpt": "2024-09-13 至 2024-10-08，沪深300 由 3159.25 升至 4256.10（+34.7%）；中信证券 +62.1%"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "CITICS",
+     "peak_date": "2024-10-09",
+     "delta_days": 1
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 CITICS 的价格高点 2024-10-09 与记录峰值相差 1 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是板块级异动日，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2024-RES-GOLD-CB": {
+   "campaign_id": "C-2024-RES-GOLD-CB",
+   "campaign_year": 2024,
+   "recorded": {
+    "start": "2024-02-01",
+    "peak": null,
+    "end": null
+   },
+   "peak_referent": "UNSPECIFIED",
+   "peak_referent_label": "未界定",
+   "referent_basis": "记录未标注 peak",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "confirmation": "NO_PEAK_RECORDED"
+  },
+  "C-2024-ROBOTAXI": {
+   "campaign_id": "C-2024-ROBOTAXI",
+   "campaign_year": 2024,
+   "recorded": {
+    "start": "2024-07-08",
+    "peak": "2024-07-29",
+    "end": "2024-07-31"
+   },
+   "peak_referent": "SECTOR_MOVE",
+   "peak_referent_label": "板块级异动日",
+   "referent_basis": "记录为龙头梯队的连续涨幅与连板数，未归结到单一标的的高点",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "DADONGTRAFFIC",
+    "peak_date": "2024-07-31",
+    "delta_days": 2
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "evidence",
+     "date": "2024-07-29",
+     "type": "行情数据",
+     "excerpt": "7月下旬高峰：大众交通16日涨233%、锦江15天9板、金龙12天7板、7/23大众交通12日+142%。龙头梯队明确。",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2024-07-31",
+     "type": "行情数据",
+     "excerpt": "反例/退潮：7/31大众交通9连板终结(-2.65%)、大众公用天地板港股暴跌22.75%；7/24高位亏钱效应放大(锦江/金溢跌停)。约3周脉冲、快涨快退。",
+     "source_field": "evidences.description"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "SECTOR_MOVE",
+     "label": "板块级异动日",
+     "changed": false
+    },
+    "basis_fields": [
+     "evidences.description"
+    ],
+    "excerpts": [
+     {
+      "source_field": "evidences.description",
+      "excerpt": "7月下旬高峰：大众交通16日涨233%、锦江15天9板、金龙12天7板"
+     },
+     {
+      "source_field": "evidences.description",
+      "excerpt": "约3周脉冲、快涨快退"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "DADONGTRAFFIC",
+     "peak_date": "2024-07-31",
+     "delta_days": 2
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 DADONGTRAFFIC 的价格高点 2024-07-31 与记录峰值相差 2 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是板块级异动日，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2024-SEMI-MEMORY": {
+   "campaign_id": "C-2024-SEMI-MEMORY",
+   "campaign_year": 2024,
+   "recorded": {
+    "start": "2024-09-24",
+    "peak": "2025-10-31",
+    "end": null
+   },
+   "peak_referent": "SECTOR_INDEX_HIGH",
+   "peak_referent_label": "板块 / 行业指数高点",
+   "referent_basis": "记录只提申万半导体板块指数月内最高",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "GIGADEVICE",
+    "peak_date": "2025-10-28",
+    "delta_days": 3
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2025-10-31",
+     "type": "market",
+     "excerpt": "申万半导体板块指数 7964.33，超过 2021-07 的 7642.58 创指数新高",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2025-10-31",
+     "type": "行情数据",
+     "excerpt": "申万半导体板块指数 2025-10 月内最高 7964.33（月内区间 6656.35—7964.33），超过 2021-07 的 7642.58，为该指数新高；2025-12-31 收 6950.35。",
+     "source_field": "evidences.description"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "SECTOR_INDEX_HIGH",
+     "label": "板块 / 行业指数高点",
+     "changed": false
+    },
+    "basis_fields": [
+     "campaigns.research_notes",
+     "evidences.description"
+    ],
+    "excerpts": [
+     {
+      "source_field": "campaigns.research_notes",
+      "excerpt": "2025-10 申万半导体 7964.33，**超过 2021-07 的 7642.58 创指数新高（E037）**"
+     },
+     {
+      "source_field": "evidences.description",
+      "excerpt": "申万半导体板块指数 2025-10 月内最高 7964.33"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "GIGADEVICE",
+     "peak_date": "2025-10-28",
+     "delta_days": 3
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 GIGADEVICE 的价格高点 2025-10-28 与记录峰值相差 3 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是板块 / 行业指数高点，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2024-V2X": {
+   "campaign_id": "C-2024-V2X",
+   "campaign_year": 2024,
+   "recorded": {
+    "start": "2024-06-11",
+    "peak": "2024-06-18",
+    "end": "2024-06-25"
+   },
+   "peak_referent": "SECTOR_MOVE",
+   "peak_referent_label": "板块级异动日",
+   "referent_basis": "记录为车路云概念全线爆发、多股涨停，源文记为行情高峰",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 4,
+    "with_data": 4
+   },
+   "nearest": {
+    "security_id": "VANJI",
+    "peak_date": "2024-06-19",
+    "delta_days": 1
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2024-06-14",
+     "type": "policy",
+     "excerpt": "武汉车路云一体化示范项目备案170.84亿",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2024-06-18",
+     "type": "行情数据",
+     "excerpt": "6/18车路云全线爆发，华铭/金溢/索菱/长江通信等10余股涨停、多股2连板——行情高峰。",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2024-06-21",
+     "type": "行情数据",
+     "excerpt": "6/18 车路云概念全线爆发：华铭智能、中海达、鸿泉物联、索菱股份、金溢科技、长江通信等10余股涨停，华铭/金溢/索菱2连板——源文记为「行情高峰」。〔Phase 7.4B 更正：原描述含「车联网(车路协同)概念指数6/11-6/21涨超9%」「229家概念股近八成上涨」，经取回源文 S-2024-02 全文核验，源文**均未提及**（且源文发布于 2024-06-18，不可能记载 6/21 数据）→ 该**日期区间与统计断言 UNSU",
+     "source_field": "evidences.description"
+    },
+    {
+     "kind": "evidence",
+     "date": "2024-06-24",
+     "type": "行情数据",
+     "excerpt": "反例/退潮：6/24-25车路云分化退潮，索菱断板跌停、金溢逼近跌停、华铭跌近15%；公司多公告'未参与'仍连板。约2周脉冲炒作、快涨快退、缺持续主线。",
+     "source_field": "evidences.description"
+    }
+   ],
+   "delta_from_v0_3": {
+    "confirmation": {
+     "from": "CONFIRMED",
+     "to": "NOT_APPLICABLE"
+    },
+    "peak_referent": {
+     "value": "SECTOR_MOVE",
+     "label": "板块级异动日",
+     "changed": false
+    },
+    "basis_fields": [
+     "campaigns.description",
+     "evidences.description"
+    ],
+    "excerpts": [
+     {
+      "source_field": "campaigns.description",
+      "excerpt": "6/18高峰10余股涨停，核心股华铭/金溢/索菱/万集"
+     },
+     {
+      "source_field": "evidences.description",
+      "excerpt": "6/18车路云全线爆发，华铭/金溢/索菱/长江通信等10余股涨停、多股2连板——行情高峰。"
+     }
+    ],
+    "stock_coincidence": {
+     "security_id": "VANJI",
+     "peak_date": "2024-06-19",
+     "delta_days": 1
+    },
+    "why_v0_3_was_confirmed": "v0_2 / v0_3 先看「是否有已登记标的同周创价格高点」，命中即 CONFIRMED，参照物门禁只在未同周时生效 → 该对象仅因 VANJI 的价格高点 2024-06-19 与记录峰值相差 1 日（±7 日内）被记 CONFIRMED。",
+    "why_not_unconfirmed": "参照物是板块级异动日，不是股价 —— 按 AGENTS.md §5.1，K 线不是合适的检验工具，故为 NOT_APPLICABLE；UNCONFIRMED 仅用于参照物是股价或未界定、而股价不支持的情形。"
+   }
+  },
+  "C-2025-FIN-INSURANCE": {
+   "campaign_id": "C-2025-FIN-INSURANCE",
+   "campaign_year": 2025,
+   "recorded": {
+    "start": "2025-01-01",
+    "peak": null,
+    "end": null
+   },
+   "peak_referent": "UNSPECIFIED",
+   "peak_referent_label": "未界定",
+   "referent_basis": "记录未标注 peak",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 3,
+    "with_data": 3
+   },
+   "confirmation": "NO_PEAK_RECORDED"
+  },
+  "C-2025-ROBOTAXI": {
+   "campaign_id": "C-2025-ROBOTAXI",
+   "campaign_year": 2025,
+   "recorded": {
+    "start": "2025-06-22",
+    "peak": "2025-06-24",
+    "end": "2025-08-31"
+   },
+   "peak_referent": "SECTOR_MOVE",
+   "peak_referent_label": "板块级异动日",
+   "referent_basis": "记录为板块全线爆发的板块级启动",
+   "referent_review_status": "PROVISIONAL",
+   "coverage": {
+    "securities": 2,
+    "with_data": 2
+   },
+   "nearest": {
+    "security_id": "DESAYSV",
+    "peak_date": "2025-09-25",
+    "delta_days": 93
+   },
+   "confirmation": "NOT_APPLICABLE",
+   "evidence_anchors": [
+    {
+     "kind": "event",
+     "date": "2025-06-22",
+     "type": "company",
+     "excerpt": "特斯拉奥斯汀启动Robotaxi有偿试运营",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "event",
+     "date": "2025-06-24",
+     "type": "market",
+     "excerpt": "A股无人驾驶板块全线爆发涨停潮",
+     "source_field": "events.name"
+    },
+    {
+     "kind": "evidence",
+     "date": "2025-06-24",
+     "type": "行情数据",
+     "excerpt": "6/22特斯拉奥斯汀Robotaxi收费试点(点火)→6/24 A股无人驾驶板块全线爆发涨3%三友30%、万马/恒帅/星源卓镁20%、海马/浙江世宝涨停。板块级启动。",
+     "source_field": "evidences.description"
+    }
+   ]
+  }
+ }
+}

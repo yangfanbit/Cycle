@@ -14,6 +14,18 @@
       "status": "CURRENT",
       "must_match_src_import": true
     },
+    "kline_confirmation": {
+      "file": "research/research/reports/kline_confirmation_v0_5.json",
+      "version": "0.5",
+      "status": "CURRENT",
+      "must_match_src_import": true
+    },
+    "peak_referent": {
+      "file": "research/research/reports/peak_referent_v0_5.json",
+      "version": "0.5",
+      "status": "CURRENT",
+      "must_match_src_import": false
+    },
     "structural_analogy_rule_set": {
       "file": "research/research/methodology/structural_analogy_rule_set_v0_3.md",
       "version": "v0.3",
@@ -21,8 +33,8 @@
       "must_match_src_import": false
     },
     "structural_analogy_explanations": {
-      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
-      "version": "0.14",
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
+      "version": "0.15",
       "status": "CURRENT",
       "must_match_src_import": true
     },
