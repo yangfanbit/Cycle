@@ -17,15 +17,15 @@
       "consumer": "src/data/artifacts.ts"
     },
     {
-      "file": "research/current/candidate_digest_v0_18.json",
+      "file": "research/current/candidate_digest_v0_20.json",
       "consumer": "src/components/Candidates/__tests__/candidateSections.test.tsx"
     },
     {
-      "file": "research/current/candidate_digest_v0_18.json",
+      "file": "research/current/candidate_digest_v0_20.json",
       "consumer": "src/components/ForwardObservation/__tests__/discoveredPatternsLedger.test.tsx"
     },
     {
-      "file": "research/current/candidate_digest_v0_18.json",
+      "file": "research/current/candidate_digest_v0_20.json",
       "consumer": "src/data/artifacts.ts"
     },
     {
@@ -237,31 +237,31 @@
       "consumer": "src/data/timeline/__tests__/historicalCase.test.tsx"
     },
     {
-      "file": "research/research/reports/kline_confirmation_v0_2.json",
+      "file": "research/research/reports/kline_confirmation_v0_5.json",
       "consumer": "src/data/artifacts.ts"
     },
     {
-      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
       "consumer": "src/components/CurrentTimeLens/__tests__/LifecycleComparisonSection.test.tsx"
     },
     {
-      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
       "consumer": "src/data/artifacts.ts"
     },
     {
-      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
       "consumer": "src/data/timeline/__tests__/releaseGateScenarios.test.tsx"
     },
     {
-      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
       "consumer": "src/data/timeline/__tests__/researchWorkflow.test.tsx"
     },
     {
-      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
       "consumer": "src/data/timeline/__tests__/structuralAnalogy.test.ts"
     },
     {
-      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
       "consumer": "src/data/timeline/__tests__/structuralAnalogySection.test.tsx"
     },
     {

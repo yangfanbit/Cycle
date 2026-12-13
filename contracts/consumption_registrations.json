@@ -32,6 +32,51 @@
       "file": "research/current/candidate_digest_v0_20.json",
       "consumer": "src/components/ForwardObservation/__tests__/discoveredPatternsLedger.test.tsx",
       "reason": "测试对照：核对季节窗口预览 id 与候选账本的对应关系（§5.1 允许 __tests__ 直读并登记）。"
+    },
+    {
+      "file": "research/research/reports/kline_confirmation_v0_3.json",
+      "consumer": "src/data/artifacts.ts",
+      "reason": "单一访问层转发新现行版（v0_2 → v0_3）。v0_3 只修正 C-2017-COMM-5G-SPECTRUM 的参照物/K 线状态（板块指数 → NOT_APPLICABLE），其余 61 个对象与 v0_2 一致；POINTERS.json 的 kline_confirmation 同步指向 v0_3。"
+    },
+    {
+      "file": "research/research/reports/kline_confirmation_v0_4.json",
+      "consumer": "src/data/artifacts.ts",
+      "reason": "单一访问层转发新现行版（v0_3 → v0_4）。v0_4 把参照物门禁前置：15 个参照物为板块指数/政策事件/行业指标/商品价格/板块级异动、却被记 CONFIRMED 的对象改为 NOT_APPLICABLE，其余 47 个对象与 v0_3 一致；POINTERS.json 的 kline_confirmation 同步指向 v0_4。"
+    },
+    {
+      "file": "research/research/reports/kline_confirmation_v0_5.json",
+      "consumer": "src/data/artifacts.ts",
+      "reason": "单一访问层转发新现行版（v0_4 → v0_5）。v0_5 全量重建 68 个 Campaign（新增 6 个 2026-12-13 升级对象），门禁前置规则不变；旧 62 个对象中 2 个因 market_daily 覆盖增加由 NO_DATA 变为可判定，已在 artifact 的 data_coverage_changes 列明。POINTERS.json 的 kline_confirmation 同步指向 v0_5。"
+    },
+    {
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
+      "consumer": "src/data/artifacts.ts",
+      "reason": "单一访问层转发新现行版（v0_14 → v0_15）。规则未变（rule set v0.3）；历史宇宙 89 不变，组成由 62 campaigns + 27 RCs 变为 68 + 21（6 个 RC 升级为 Campaign、2 个军事 RC 退役），组合数仍 623。POINTERS.json 的 structural_analogy_explanations 同步指向 v0_15。"
+    },
+    {
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
+      "consumer": "src/components/CurrentTimeLens/__tests__/LifecycleComparisonSection.test.tsx",
+      "reason": "测试对照：直接读产物断言生命周期对照的 89 个历史对象（§5.1 允许 __tests__ 直读并登记）。"
+    },
+    {
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
+      "consumer": "src/data/timeline/__tests__/releaseGateScenarios.test.tsx",
+      "reason": "测试对照：直接读产物断言发布门禁场景与 SA 解释一致性（§5.1 允许 __tests__ 直读并登记）。"
+    },
+    {
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
+      "consumer": "src/data/timeline/__tests__/researchWorkflow.test.tsx",
+      "reason": "测试对照：直接读产物断言研究工作流与 SA 解释一致性（§5.1 允许 __tests__ 直读并登记）。"
+    },
+    {
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
+      "consumer": "src/data/timeline/__tests__/structuralAnalogy.test.ts",
+      "reason": "测试对照：直接读产物断言每候选 89 条解释、共 623 条组合（§5.1 允许 __tests__ 直读并登记）。"
+    },
+    {
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
+      "consumer": "src/data/timeline/__tests__/structuralAnalogySection.test.tsx",
+      "reason": "测试对照：直接读产物断言 SA 区块的 89 个历史对象与渲染（§5.1 允许 __tests__ 直读并登记）。"
     }
   ]
 }

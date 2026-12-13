@@ -113,15 +113,18 @@ ThreeC **可以**研究：历史频率 · 条件概率 · 阶段变化概率 · 
 |---|---|---|
 | timeline_export | 1.2 | CURRENT |
 | structural_analogy_rule_set | v0.3 | CURRENT |
-| structural_analogy_explanations | 0.14 | CURRENT |
+| structural_analogy_explanations | 0.15 | CURRENT |
 | market_snapshot | MS-2026-10-23-01（索引 `index.json`） | CURRENT |
 | current_candidates | 无版本字段 | CURRENT |
 | candidate_digest | 0.20 | CURRENT |
+| kline_confirmation | 0.5 | CURRENT |
+| peak_referent | 0.5 | CURRENT |
 
 指针指向的文件不存在、或产品实际 import 与指针不一致时，CI 失败。
 
-★ **例外（必须知道）**：`structural_analogy_rule_set` 是 `.md` 方法论文档，产品不 import，
-故该指针的 `must_match_src_import` 为 `false` —— 对它**只校验文件存在**，不校验 import 一致性。
+★ **例外（必须知道）**：`structural_analogy_rule_set` 是 `.md` 方法论文档、`peak_referent`
+是 Research-only 上游产物，产品都不 import，故这两个指针的 `must_match_src_import` 为
+`false` —— 对它们**只校验文件存在**，不校验 import 一致性。
 其余指针均为 `true`，按上面的规则判红。
 
 历史版本永不删除，只登记 sha256 并归档到 `research/archive/`。
@@ -152,10 +155,15 @@ Canonical Macro Theme Resolution = **CMTR v1**，唯一实现：
 
 ## 5. Product 语义边界
 
-当前产品的四个核心视角必须保持区分：
+当前产品的核心视角必须保持区分：
 
-- **Timeline**：历史机会主体，第一视觉。
-- **Calendar Lens**：这个时间附近历史上发生过什么。
+- **月份轴机会地图**：第一视觉。横轴 1–12 月；同一主题历史上在几月反复出现、
+  每个窗口覆盖哪几年、有几年样本（n）必须摊开显示；`n ≤ 2` 只能说「仅出现过」，
+  不得用热力色阶或任何强度暗示把薄样本包装成规律。点击窗口 → 那几年的历史对象 → Campaign 详情。
+- **Timeline（按年档案层）**：历史机会的档案层，保留、可访问、内容不删；
+  不在第一屏、不占第一视觉。打开方式为页面内的档案折叠块，不是默认展开的主视图。
+- **Calendar Lens**：「本月同期」已并入月份轴机会地图（本月在窗主题 + 主题名 + 日期位置），
+  不再单列一个大区块。
 - **Lifecycle Lens**：历史上处于类似生命周期位置的案例。
 - **Structural Analogy**：当前结构与历史结构有哪些可解释的对应与不对应。
 

@@ -15,6 +15,72 @@
       "file": "candidate_digest_v0_20.json",
       "added_at": "2026-12-12",
       "reason": "`related_securities` 原读历史 campaign 的 securities 表，导致 5 个当前对象在首屏显示「标的映射未建立」，与 current_candidates.mapping_review_status 及 theme_market reference_stocks 不一致。v0_20 改为投射既有 verified 参照池，逐条附 evidence_id + 原文 + mapping_type + confidence（全部 PROVISIONAL）；不改分组/结论规则，不覆盖 v0_19。"
+    },
+    {
+      "family": "research/research/reports::peak_referent",
+      "file": "peak_referent_v0_3.json",
+      "added_at": "2026-12-13",
+      "reason": "修正 C-2017-COMM-5G-SPECTRUM 的参照物 UNSPECIFIED → SECTOR_INDEX_HIGH：campaign research_notes 明确参照物为板块指数（非股价），end_date_basis 以 931079 复算峰值。其余 61 个对象与 v0_2 一致，不覆盖 v0_2。"
+    },
+    {
+      "family": "research/research/reports::kline_confirmation",
+      "file": "kline_confirmation_v0_3.json",
+      "added_at": "2026-12-13",
+      "reason": "同步该对象的 K 线证实状态 CONFIRMED → NOT_APPLICABLE：参照物是板块指数时 K 线不是合适的检验工具（AGENTS.md §5.1）。其余 61 个对象与 v0_2 一致，不覆盖 v0_2。"
+    },
+    {
+      "family": "research/research/reports::peak_referent",
+      "file": "peak_referent_v0_4.json",
+      "added_at": "2026-12-13",
+      "reason": "逐条复核 15 个「参照物非股价」对象并写复核账本（依据字段 + 逐字原文）；参照物取值全部成立、无一改值。另修正 C-2018-MEDIA-GAMELICENSE 的依据说明（原为派生器默认文案）。其余 61 个对象与 v0_3 一致，不覆盖 v0_3。"
+    },
+    {
+      "family": "research/research/reports::kline_confirmation",
+      "file": "kline_confirmation_v0_4.json",
+      "added_at": "2026-12-13",
+      "reason": "同类问题系统修正：15 个参照物为板块指数/政策事件/行业指标/商品价格/板块级异动、却被记 CONFIRMED 的对象改为 NOT_APPLICABLE（v0_2 的参照物门禁只在未同周时生效，v0_4 前置）。其余 47 个对象与 v0_3 一致，不覆盖 v0_3。"
+    },
+    {
+      "family": "research/research/reports::early_observation",
+      "file": "early_observation_v0_3.json",
+      "added_at": "2026-12-13",
+      "reason": "2026-12-13 六个 RC 升级为 Campaign，提前观察覆盖 62 → 68；检查点与 ex-ante 口径不变，无数据对象如实 NO_DATA。"
+    },
+    {
+      "family": "research/research/reports::kline_alignment",
+      "file": "kline_alignment_v0_3.json",
+      "added_at": "2026-12-13",
+      "reason": "同一轮升级，K 线对齐覆盖 62 → 68；价格口径（原始价 high）与阈值不变。"
+    },
+    {
+      "family": "research/research/reports::kline_confirmation",
+      "file": "kline_confirmation_v0_5.json",
+      "added_at": "2026-12-13",
+      "reason": "同一轮升级，K 线证实状态覆盖 62 → 68；门禁前置规则与 v0_4 一致；2 个旧对象因 market_daily 覆盖增加由 NO_DATA 变为可判定，已在 data_coverage_changes 列明。"
+    },
+    {
+      "family": "research/research/reports::peak_referent",
+      "file": "peak_referent_v0_5.json",
+      "added_at": "2026-12-13",
+      "reason": "为 6 个新 Campaign 补 peak 参照物（4 个 SECTOR_INDEX_HIGH / 2 个 SECURITY_HIGH），旧 62 个 referent 不变。"
+    },
+    {
+      "family": "research/research/reports::structural_analogy_candidate_events",
+      "file": "structural_analogy_candidate_events_v0_5.json",
+      "added_at": "2026-12-13",
+      "reason": "2026-12-03 快照上按同一派生口径重算候选事件；描述冻结继承 v0_4。"
+    },
+    {
+      "family": "research/research/reports::structural_analogy_explanations",
+      "file": "structural_analogy_explanations_v0_15.json",
+      "added_at": "2026-12-13",
+      "reason": "规则未变；历史宇宙 89 不变、组成由 62+27 变为 68+21（6 个 RC 升级、2 个军事 RC 退役），组合数 623。"
+    },
+    {
+      "family": "research/research/reports::structural_analogy_research",
+      "file": "structural_analogy_research_v0_15.json",
+      "added_at": "2026-12-13",
+      "reason": "与 explanations v0_15 同批生成的研究侧明细；规则未变。"
     }
   ],
   "families": {
@@ -205,7 +271,8 @@
     ],
     "research/research/reports::early_observation": [
       "early_observation_v0_1.json",
-      "early_observation_v0_2.json"
+      "early_observation_v0_2.json",
+      "early_observation_v0_3.json"
     ],
     "research/research/reports::flu_events_backfill_report": [
       "flu_events_backfill_report_v0_1.json"
@@ -256,11 +323,15 @@
     ],
     "research/research/reports::kline_alignment": [
       "kline_alignment_v0_1.json",
-      "kline_alignment_v0_2.json"
+      "kline_alignment_v0_2.json",
+      "kline_alignment_v0_3.json"
     ],
     "research/research/reports::kline_confirmation": [
       "kline_confirmation_v0_1.json",
-      "kline_confirmation_v0_2.json"
+      "kline_confirmation_v0_2.json",
+      "kline_confirmation_v0_3.json",
+      "kline_confirmation_v0_4.json",
+      "kline_confirmation_v0_5.json"
     ],
     "research/research/reports::kuochan_semantics_decision": [
       "kuochan_semantics_decision_v0_3.json"
@@ -286,7 +357,10 @@
     ],
     "research/research/reports::peak_referent": [
       "peak_referent_v0_1.json",
-      "peak_referent_v0_2.json"
+      "peak_referent_v0_2.json",
+      "peak_referent_v0_3.json",
+      "peak_referent_v0_4.json",
+      "peak_referent_v0_5.json"
     ],
     "research/research/reports::peak_referent_overrides": [
       "peak_referent_overrides_v0_1.json"
@@ -317,7 +391,8 @@
       "structural_analogy_candidate_events_v0_1.json",
       "structural_analogy_candidate_events_v0_2.json",
       "structural_analogy_candidate_events_v0_3.json",
-      "structural_analogy_candidate_events_v0_4.json"
+      "structural_analogy_candidate_events_v0_4.json",
+      "structural_analogy_candidate_events_v0_5.json"
     ],
     "research/research/reports::structural_analogy_candidate_market_map": [
       "structural_analogy_candidate_market_map_v0_1.json",
@@ -330,6 +405,7 @@
       "structural_analogy_explanations_v0_12.json",
       "structural_analogy_explanations_v0_13.json",
       "structural_analogy_explanations_v0_14.json",
+      "structural_analogy_explanations_v0_15.json",
       "structural_analogy_explanations_v0_2.json",
       "structural_analogy_explanations_v0_3.json",
       "structural_analogy_explanations_v0_4.json",
@@ -351,6 +427,7 @@
       "structural_analogy_research_v0_12.json",
       "structural_analogy_research_v0_13.json",
       "structural_analogy_research_v0_14.json",
+      "structural_analogy_research_v0_15.json",
       "structural_analogy_research_v0_2.json",
       "structural_analogy_research_v0_3.json",
       "structural_analogy_research_v0_4.json",

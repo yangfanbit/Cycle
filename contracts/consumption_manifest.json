@@ -62,7 +62,7 @@
         "value": "1.2"
       },
       "declared_allowlisted": true,
-      "sha256": "005dd7f7180383a4cc35cb572d249b5d3b3602ecd863f4693e3602cd6f75d2d1",
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
       "consumers": [
         "src/data/artifacts.ts"
       ],
@@ -679,32 +679,32 @@
     {
       "key": "kline_confirmation",
       "alias": "@observation",
-      "file": "research/research/reports/kline_confirmation_v0_2.json",
+      "file": "research/research/reports/kline_confirmation_v0_5.json",
       "family": "kline_confirmation",
       "version": {
         "field": "artifact_version",
-        "value": "0.2"
+        "value": "0.5"
       },
       "declared_allowlisted": true,
-      "sha256": "4bd2cc3a7e374d056fe5b0a89cfc9e278a5d64dd2b8f0ea9d650fd35bf8effe0",
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
       "consumers": [
         "src/data/artifacts.ts"
       ],
       "imports": [
-        "@observation/kline_confirmation_v0_2.json"
+        "@observation/kline_confirmation_v0_5.json"
       ]
     },
     {
       "key": "structural_analogy_explanations",
       "alias": "@observation",
-      "file": "research/research/reports/structural_analogy_explanations_v0_14.json",
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
       "family": "structural_analogy_explanations",
       "version": {
         "field": "artifact_version",
-        "value": "0.14"
+        "value": "0.15"
       },
       "declared_allowlisted": true,
-      "sha256": "71125f4e854d599ed77901526e02ec97e094681b9066c9db90d8eb619e5dd667",
+      "sha256": "999787be71cad28625a68d8b94c7145e25dc157f2fddbb1d47739ecb0c4427ff",
       "consumers": [
         "src/components/CurrentTimeLens/__tests__/LifecycleComparisonSection.test.tsx",
         "src/data/artifacts.ts",
@@ -714,7 +714,7 @@
         "src/data/timeline/__tests__/structuralAnalogySection.test.tsx"
       ],
       "imports": [
-        "@observation/structural_analogy_explanations_v0_14.json"
+        "@observation/structural_analogy_explanations_v0_15.json"
       ]
     },
     {
