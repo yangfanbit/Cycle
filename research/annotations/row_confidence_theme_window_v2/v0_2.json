@@ -1,0 +1,55 @@
+{
+  "actor": "product-integration:row-confidence-theme-window",
+  "annotation_version": "v0_2",
+  "artifact_id": "row_confidence_theme_window_v2",
+  "builder": {
+    "script": "research/scripts/build_theme_window_row_confidence_v0_2.py"
+  },
+  "claims": [
+    {
+      "evidence_refs": [
+        "research/derived/theme_window_row_confidence/row_confidence_theme_window_v2_v0_2.json"
+      ],
+      "id": "row-confidence-theme-window-cmtr2-v0_2",
+      "layer": "HISTORICAL_DESCRIPTION"
+    }
+  ],
+  "confidence": {
+    "COMPLETE": 0,
+    "PARTIAL": 61,
+    "UNKNOWN": 0,
+    "layer": "HISTORICAL_DESCRIPTION",
+    "rows": 61
+  },
+  "data_vintage": "HS-LEGACY-2026-12-03",
+  "embedded_version": null,
+  "family": "row_confidence_theme_window_v2",
+  "inputs_declared": [
+    {
+      "artifact_id": "pattern_discovery",
+      "label": "v0_15",
+      "role": "window_rows_source",
+      "sha256": "b2560b8a1172a880608360896753d91336ec3ec5725599e509ef196a9b822c88"
+    },
+    {
+      "artifact_id": "pattern_discovery_summary",
+      "label": "v0_1",
+      "role": "vintage_binding_parent",
+      "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841"
+    },
+    {
+      "artifact_id": "board_theme_classification",
+      "label": "v0_1",
+      "role": "cmtr_v2_exact_board_map",
+      "sha256": "ccb302fd22a851ea73c8057d62887edd84c24a2fe4c02fb36335dff3fe7dc360"
+    }
+  ],
+  "kind": "DERIVED_ROW_CONFIDENCE",
+  "label": "v0_2",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "notes": "月份轴主题窗口行级可信度（CMTR v2）：在 CMTR v1 精确同名解析之上，仅应用 board_theme_classification@v0_1 中 decision=EXACT 的板块映射（15 条），按 (theme_id, month) 聚合、按年份去重；NEEDS_REVIEW / EXCLUDE 一律不映射并保留原因码；不做名称模糊匹配。vintage 继承 pattern_discovery_summary 的 FROZEN_VINTAGE_LOST_INDIRECT（源 V1 冻结、不可复现）。只读派生，不改源产物字节。",
+  "owner": "research-owner",
+  "reproducibility": "IRREPRODUCIBLE_FROZEN",
+  "verification": "PROVISIONAL",
+  "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+}

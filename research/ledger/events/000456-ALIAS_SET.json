@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "row_confidence_theme_window_v2",
+  "decided_at": "2026-12-25",
+  "decided_by": "governance:publish",
+  "gate_run": "publish_preflight",
+  "label": "v0_2",
+  "prev_event_sha256": "2184cf43ba495bc698f85a57b767373f65b86f7066fd49fc5cb39b2a0b6bd3fe",
+  "previous": null,
+  "reason": "CMTR v2 主题窗口聚合行级可信度",
+  "seq": 456,
+  "ts": "2026-12-25T18:05:20Z",
+  "type": "ALIAS_SET"
+}
