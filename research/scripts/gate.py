@@ -11,9 +11,16 @@
 | severity | 含义 | 是否让 CI 红 |
 |---|---|---|
 | `PASS` | 检查通过 | 否 |
+| `VINTAGE_FROZEN` | 绑定旧库 vintage 已丢失：仅结构/不变量，**未重算**（WARN，非 PASS） | 否 |
+| `VINTAGE_MISMATCH` | 产物绑定与当前库指纹不一致（跨 vintage 不可比） | 是 |
+| `VINTAGE_UNBOUND` | 新产物缺 vintage 绑定/内嵌，且不在历史基线 | 是 |
 | `ENV_MISSING` | 缺解释器 / 数据库 / 依赖，不是内容错误 | 否（WARN） |
 | `UPSTREAM_STALE` | 上游产物推进后下游未重算 | 是 |
 | `CONTENT_ERROR` | 产物内容确实不符合契约 | 是 |
+
+★ 分类顺序：**先看显式退出码（20/21/22）与专用标记行**（`VINTAGE_FROZEN:` 等），
+再走原正则；这样输出里出现 `history_scan.db` 不会被 `ENV_PATTERNS` 误吞成
+`ENV_MISSING`。
 
 用法：
 
@@ -83,11 +90,33 @@ UPSTREAM_PATTERNS = [
 PASS, ENV_MISSING, UPSTREAM_STALE, CONTENT_ERROR = (
     "PASS", "ENV_MISSING", "UPSTREAM_STALE", "CONTENT_ERROR",
 )
+VINTAGE_FROZEN, VINTAGE_MISMATCH, VINTAGE_UNBOUND = (
+    "VINTAGE_FROZEN", "VINTAGE_MISMATCH", "VINTAGE_UNBOUND",
+)
+
+# 显式退出码（由 vintage_support.py 约定）
+EXIT_SEVERITY = {
+    20: VINTAGE_FROZEN,
+    21: VINTAGE_MISMATCH,
+    22: VINTAGE_UNBOUND,
+}
+# 显式标记行（输出中以行首出现，优先级高于正则）
+MARKER_PATTERNS = (
+    (re.compile(r"(?m)^\s*VINTAGE_FROZEN\s*[:：]"), VINTAGE_FROZEN),
+    (re.compile(r"(?m)^\s*VINTAGE_MISMATCH\s*[:：]"), VINTAGE_MISMATCH),
+    (re.compile(r"(?m)^\s*VINTAGE_UNBOUND\s*[:：]"), VINTAGE_UNBOUND),
+)
 
 
 def _classify(rc: int, output: str) -> str:
     if rc == 0:
         return PASS
+    # ★ 显式退出码优先（不被 ENV_PATTERNS 中的 history_scan.db 吞掉）
+    if rc in EXIT_SEVERITY:
+        return EXIT_SEVERITY[rc]
+    for pat, sev in MARKER_PATTERNS:
+        if pat.search(output):
+            return sev
     # 126/127（Unix：不可执行 / 命令不存在）、9009（Windows：命令不存在）
     if rc in (126, 127, 9009):
         return ENV_MISSING
@@ -121,11 +150,18 @@ def _summarize(path: str) -> int:
     print("%-*s  %-14s %-5s %s" % (width, "check", "severity", "exit", "command"))
     for r in rows:
         print("%-*s  %-14s %-5s %s" % (width, r["id"], r["severity"], r["exit_code"], r["command"]))
-    bad = [r for r in rows if r["severity"] in (UPSTREAM_STALE, CONTENT_ERROR)]
+    bad = [r for r in rows if r["severity"] in (
+        UPSTREAM_STALE, CONTENT_ERROR, VINTAGE_MISMATCH, VINTAGE_UNBOUND)]
     env = [r for r in rows if r["severity"] == ENV_MISSING]
-    print("\n汇总：%d 项 · error=%d · env_missing=%d" % (len(rows), len(bad), len(env)))
+    frozen = [r for r in rows if r["severity"] == VINTAGE_FROZEN]
+    passed = [r for r in rows if r["severity"] == PASS]
+    print("\n汇总：%d 项 · pass=%d · error=%d · vintage_frozen=%d（WARN，非 PASS）· env_missing=%d"
+          % (len(rows), len(passed), len(bad), len(frozen), len(env)))
     if bad:
         print("需修复（error）：%s" % ", ".join(r["id"] for r in bad))
+    if frozen:
+        print("旧库 vintage 已丢失（VINTAGE_FROZEN，未重算，不计为 PASS）：%s"
+              % ", ".join(r["id"] for r in frozen))
     if env:
         print("环境缺失（WARN，不阻断）：%s" % ", ".join(r["id"] for r in env))
     return 0
@@ -169,7 +205,12 @@ def main(argv: list[str]) -> int:
 
     output = out + "\n" + err
     severity = forced or _classify(rc, output)
-    status = "PASS" if severity == PASS else "FAIL"
+    if severity == PASS:
+        status = "PASS"
+    elif severity == VINTAGE_FROZEN:
+        status = "WARN"
+    else:
+        status = "FAIL"
     detail = "" if severity == PASS else _tail(output)
 
     record = {
@@ -193,6 +234,13 @@ def main(argv: list[str]) -> int:
         print("PASS %-32s %s" % (args.id, cmd[0]))
         return 0
 
+    if severity == VINTAGE_FROZEN:
+        print("VINTAGE_FROZEN %-24s WARN（未重算，不计为 PASS）exit=%d"
+              % (args.id, rc))
+        for line in detail.splitlines():
+            print("  | " + line)
+        return 0
+
     print("FAIL %-32s severity=%s exit=%d" % (args.id, severity, rc))
     print("  cmd: %s" % " ".join(cmd))
     for line in detail.splitlines():
@@ -206,6 +254,10 @@ def main(argv: list[str]) -> int:
         reason = "环境缺失（--strict-env：也判红）"
     elif severity == UPSTREAM_STALE:
         reason = "上游未同步"
+    elif severity == VINTAGE_MISMATCH:
+        reason = "跨 vintage 不一致（VINTAGE_MISMATCH）"
+    elif severity == VINTAGE_UNBOUND:
+        reason = "新产物缺 vintage 绑定（VINTAGE_UNBOUND）"
     else:
         reason = "内容错误"
     print("  → %s，必须修复后才能部署" % reason)

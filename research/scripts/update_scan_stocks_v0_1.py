@@ -88,11 +88,20 @@ def main(argv):
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--pacing", type=float, default=PACING)
+    ap.add_argument("--force-after-snapshot", action="store_true",
+                    help="写前 pre-flight 拒绝时显式放行（须已有可核 vintage 快照登记）")
     a = ap.parse_args(argv)
 
     if not os.path.exists(DB):
         print("FAIL: 数据库不存在 %s" % DB)
         return 1
+    if a.write:
+        try:
+            import vintage_support as vintage
+            vintage.guard_db_write(DB, force_after_snapshot=a.force_after_snapshot)
+        except Exception as exc:  # noqa: BLE001
+            print(str(exc))
+            return 2
     con = sqlite3.connect(DB, timeout=60)
     # ★ 扫描库可重建 → 用 NORMAL 同步即可；**不设 WAL**（会在仓库内留下 -shm/-wal 污染 git）
     con.execute("PRAGMA synchronous=NORMAL")

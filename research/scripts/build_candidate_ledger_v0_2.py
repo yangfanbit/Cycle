@@ -569,6 +569,37 @@ def check_settlement(log, ledger, market_as_of):
     return fails, warns, notes
 
 
+def _check_settlement_static(ledger, market_as_of):
+    """VINTAGE_FROZEN 分支：不重算结算，只跑静态 S2/S3/S4（跨 vintage 不可比）。"""
+    fails, warns, notes = [], [], []
+    cands = ledger.get("candidates") or []
+    for c in cands:
+        iid = c.get("instance_id")
+        # S4：结果类型与形成日/窗口起点的关系必须自洽（用产物自身字段，不重算行情）
+        anchor = c.get("anchor")
+        formed_at = c.get("formed_at")
+        want = ("FORWARD_PENDING" if (anchor is None or (formed_at and formed_at < anchor))
+                else "IN_WINDOW_PARTIAL")
+        if c.get("outcome_type") != want:
+            fails.append("S4: %s 的 outcome_type=%s，但形成日 %s 与锚点 %s 的关系应为 %s"
+                         % (iid, c.get("outcome_type"), formed_at, anchor, want))
+        # S3：任何结算日都不得晚于 market_as_of
+        for h in HORIZONS:
+            sd = (c.get("outcome", {}).get(str(h)) or {}).get("settle_date")
+            if sd and market_as_of and sd > market_as_of:
+                fails.append("S3: %s 的 %d 日结算日 %s 晚于 market_as_of %s"
+                             % (iid, h, sd, market_as_of))
+    snap = os.path.join(SNAP_DIR, "CL-%s-v0_2.json" % market_as_of)
+    if not os.path.exists(snap):
+        fails.append("S2: 缺该结算日的快照 %s" % os.path.relpath(snap, REPO))
+    elif io.open(snap, encoding="utf-8").read() != _dump(ledger):
+        fails.append("S2: 结算快照与当前账本不一致 %s（同一 market_as_of 结果应可复现）"
+                     % os.path.relpath(snap, REPO))
+    notes.append("静态 S2/S3/S4 · 结算日 %s · 候选 %d（S1 重算跳过：跨 vintage 不可比）"
+                 % (market_as_of, len(cands)))
+    return fails, warns, notes
+
+
 def _trading_days_after(d):
     """★ 不能用 SQL 字符串比较：CSI300 用 dashed 日期，紧凑日期与它比较方向是反的。"""
     con = sqlite3.connect("file:%s?mode=ro" % DB, uri=True)
@@ -719,6 +750,42 @@ def main(argv):
     # ★★ 形成稳定性**不需要**行情库 → CI 也要跑；只有结算一致性才依赖 history_scan.db。
     do_f = a.check or a.check_formations
     do_s = a.check or a.check_settlement
+    # ★ Stage A vintage 分支（先于“无库 SKIP”判断：无库时冻结态也须显式 VINTAGE_FROZEN）
+    if do_f or do_s:
+        import vintage_support as vintage
+        verdict = vintage.evaluate_artifact(os.path.join(CURRENT, OUT_NAME))
+        if verdict["status"] == vintage.STATUS_FROZEN:
+            log = load_log()
+            fails, warns, notes = [], [], []
+            if do_f:
+                f, w, n = check_formations(log)
+                fails += f; warns += w; notes += ["形成：" + x for x in n]
+            if do_s:
+                lp = os.path.join(CURRENT, OUT_NAME)
+                if not os.path.exists(lp):
+                    fails.append("S0: 账本不存在 %s，请先 --write" % OUT_NAME)
+                elif not log:
+                    fails.append("S0: 形成日志不存在，无法核对结算")
+                else:
+                    ledger = _read(lp)
+                    pinned = a.market_as_of or ledger.get("market_as_of")
+                    f, w, n = _check_settlement_static(ledger, pinned)
+                    fails += f; warns += w; notes += ["结算：" + x for x in n]
+            for w in warns:
+                print("WARN: %s" % w)
+            if fails:
+                for f in fails:
+                    print("FAIL: %s" % f)
+                print("—— %d 项失败（%s）" % (len(fails), " · ".join(notes)))
+                return 1
+            print("结构/静态校验通过（%s）；跨 vintage 重算跳过 —— **未重算**结算数字"
+                  % " · ".join(notes))
+            vintage.emit_frozen(verdict)
+            return vintage.EXIT_VINTAGE_FROZEN
+        if verdict["status"] in (vintage.STATUS_MISMATCH, vintage.STATUS_UNBOUND,
+                                 vintage.STATUS_BINDING_SHA_MISMATCH):
+            vintage.emit_blocking(verdict)
+            return vintage.exit_code_for(verdict)
     if do_s and not os.path.exists(DB):
         print("SKIP 结算一致性：history_scan.db 不存在（CI 不携带 1.3GB 库）"
               " —— 形成稳定性仍会校验，**未**重算任何结算数字")

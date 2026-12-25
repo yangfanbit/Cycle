@@ -81,6 +81,12 @@
       "file": "structural_analogy_research_v0_15.json",
       "added_at": "2026-12-13",
       "reason": "与 explanations v0_15 同批生成的研究侧明细；规则未变。"
+    },
+    {
+      "family": "research/current::new_theme_radar",
+      "file": "new_theme_radar_v0_12.json",
+      "added_at": "2026-12-24",
+      "reason": "Stage A 收尾第 1 条：new_theme_radar 按 V2（HS-2026-12-11）出新版本，不再冻结在 V1；以 v0_11 事件档案为底稿在 V2 上重算时点/行情/状态机，V2 缺失的 CPT_* 概念篮子观察逐条标 NOT_AVAILABLE_IN_VINTAGE（不用代理或今日成分补造）；旧版本字节保留、不就地改写。构建脚本 research/scripts/build_new_theme_radar_v0_12.py。"
     }
   ],
   "families": {
@@ -184,6 +190,7 @@
       "new_theme_radar_v0_1.json",
       "new_theme_radar_v0_10.json",
       "new_theme_radar_v0_11.json",
+      "new_theme_radar_v0_12.json",
       "new_theme_radar_v0_2.json",
       "new_theme_radar_v0_3.json",
       "new_theme_radar_v0_4.json",

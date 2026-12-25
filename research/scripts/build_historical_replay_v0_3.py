@@ -242,6 +242,13 @@ def check():
     if not os.path.exists(OUT):
         print("FAIL 产物不存在：%s" % OUT)
         return 1
+    import vintage_support as vintage
+    verdict = vintage.evaluate_artifact(OUT)
+    frozen = verdict["status"] == vintage.STATUS_FROZEN
+    if verdict["status"] in (vintage.STATUS_MISMATCH, vintage.STATUS_UNBOUND,
+                             vintage.STATUS_BINDING_SHA_MISMATCH):
+        vintage.emit_blocking(verdict)
+        return vintage.exit_code_for(verdict)
     doc = _load(OUT)
 
     # 1 · 两份设计指纹锁定
@@ -276,9 +283,11 @@ def check():
         elif _sha16(p) != want:
             errs.append("上游指纹漂移：%s" % name)
 
-    # 4 · 有库时逐字节重算
+    # 4 · 有库时逐字节重算（vintage 冻结 → 跳过跨 vintage 重算，只跑结构与不变量）
     db_ok = os.path.exists(DB) and os.path.getsize(DB) > 0
-    if db_ok:
+    if frozen:
+        skips.append("行情逐字节复算（VINTAGE_FROZEN：绑定旧库已丢失，未重算）")
+    elif db_ok:
         rebuilt = build()
         if json.dumps(rebuilt, ensure_ascii=False, sort_keys=True) != \
            json.dumps(doc, ensure_ascii=False, sort_keys=True):
@@ -410,6 +419,13 @@ def check():
               "常量继承 / PIT+embargo / 三态与分母守恒 / bootstrap / F3_EXT / "
               "③层口径 / 事后检索声明 / 禁用措辞" % len(errs))
         return 1
+    if frozen:
+        print("结构/不变量已校验（设计指纹 / v0.1+v0.2 基线 / 常量继承 / PIT+embargo / "
+              "三态与分母守恒 / bootstrap / ③层口径 / 事后检索 / 禁用措辞）；"
+              "**未**重算行情（簇 %d · 可比 %d）"
+              % (len(cl), hs.get("comparable_observations", 0)))
+        vintage.emit_frozen(verdict)
+        return vintage.EXIT_VINTAGE_FROZEN
     print("--check PASS · 范围：双设计指纹锁定 / v0.1+v0.2 基线 6 份 / 上游 %d 项 / "
           "常量继承 %d 项 / PIT+embargo / 三态与分母守恒 / bootstrap B=%d / "
           "F3_EXT / ③层口径 / 事后检索 / 禁用措辞 · 簇 %d · 可比 %d · SKIP %d 项"

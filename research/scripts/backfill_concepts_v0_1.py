@@ -209,7 +209,16 @@ def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--boards", action="store_true")
     ap.add_argument("--concepts", action="store_true")
+    ap.add_argument("--force-after-snapshot", action="store_true",
+                    help="写前 pre-flight 拒绝时显式放行（须已有可核 backfill vintage 快照）")
     a = ap.parse_args(argv)
+    if a.boards or a.concepts:
+        try:
+            import vintage_support as vintage
+            vintage.guard_db_write(DB, force_after_snapshot=a.force_after_snapshot)
+        except Exception as exc:  # noqa: BLE001
+            print(str(exc))
+            return 2
     c = sqlite3.connect(DB)
     if a.boards:
         backfill_boards(c)

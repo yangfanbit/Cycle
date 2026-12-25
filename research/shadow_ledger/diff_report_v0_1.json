@@ -1,0 +1,4273 @@
+{
+  "generated_by": "research/scripts/build_shadow_ledger_v0_1.py",
+  "mode": "SHADOW（只比对，不切换/不删除旧表）",
+  "registry_file_coverage": {
+    "POINTERS": {
+      "covered": 8,
+      "files": 8
+    },
+    "archive_MANIFEST": {
+      "covered": 18,
+      "files": 18
+    },
+    "artifact_family_baseline": {
+      "covered": 223,
+      "families": 78,
+      "files": 223
+    },
+    "consumption_manifest": {
+      "covered": 37,
+      "files": 37
+    },
+    "uncovered": [],
+    "union_covered": 251,
+    "union_files": 251
+  },
+  "report_version": "v0_1",
+  "seed_summary": {
+    "coverage_by_layer": {
+      "exports": 1,
+      "research/archive": 18,
+      "research/current": 199,
+      "research/research/methodology": 15,
+      "research/research/reports": 153
+    },
+    "distinct_families": 181,
+    "entry_count": 386
+  },
+  "vs_archive_manifest": {
+    "difference_count": 162,
+    "differences": [
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "20261023",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-24T15:59:14",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/candidate_digest_v0_1.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "candidate_digest_v0_20.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本 v0_18（AGENTS.md §4 指针）+ **6 个仍被声明为上游的旧版**。归档 v0_1–v0_8 / v0_16 的依据：src/、research/scripts（含 test_）、contracts、exports 无带引号引用，docs/ 无可复现命令，**且不被任何在库产物的 provenance 声明为上游**。★ 保留 v0_9–v0_13、v0_17 的原因（首次归档时漏判，已被 check_derived_chain 拦下并还原）：它们分别是 candidate_formation_log_v0_1 / candidate_ledger_snapshots/* / candidate_ledger_v0_1 / frontier_board_v0_1 里声明的上游文件，移动会让「声明的上游文件找不到」变红 —— 属 §4.1「有引用的版本保留」。★ docs/PROJECT_STATE.md 有数处**历史叙述**提到 v0_1–v0_9/v0_13 文件名（无路径、无命令），本批按「叙述 ≠ 引用」处理。不删字节、不就地修改；可按本 MANIFEST 的 sha256 恢复。",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-03",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_16.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-03T23:49:35",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_16.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/candidate_digest_v0_16.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_16.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "candidate_digest_v0_20.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_16.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_16.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_16.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_16.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本 v0_18（AGENTS.md §4 指针）+ **6 个仍被声明为上游的旧版**。归档 v0_1–v0_8 / v0_16 的依据：src/、research/scripts（含 test_）、contracts、exports 无带引号引用，docs/ 无可复现命令，**且不被任何在库产物的 provenance 声明为上游**。★ 保留 v0_9–v0_13、v0_17 的原因（首次归档时漏判，已被 check_derived_chain 拦下并还原）：它们分别是 candidate_formation_log_v0_1 / candidate_ledger_snapshots/* / candidate_ledger_v0_1 / frontier_board_v0_1 里声明的上游文件，移动会让「声明的上游文件找不到」变红 —— 属 §4.1「有引用的版本保留」。★ docs/PROJECT_STATE.md 有数处**历史叙述**提到 v0_1–v0_9/v0_13 文件名（无路径、无命令），本批按「叙述 ≠ 引用」处理。不删字节、不就地修改；可按本 MANIFEST 的 sha256 恢复。",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_16.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_16.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-24T16:22:14",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/candidate_digest_v0_2.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "candidate_digest_v0_20.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本 v0_18（AGENTS.md §4 指针）+ **6 个仍被声明为上游的旧版**。归档 v0_1–v0_8 / v0_16 的依据：src/、research/scripts（含 test_）、contracts、exports 无带引号引用，docs/ 无可复现命令，**且不被任何在库产物的 provenance 声明为上游**。★ 保留 v0_9–v0_13、v0_17 的原因（首次归档时漏判，已被 check_derived_chain 拦下并还原）：它们分别是 candidate_formation_log_v0_1 / candidate_ledger_snapshots/* / candidate_ledger_v0_1 / frontier_board_v0_1 里声明的上游文件，移动会让「声明的上游文件找不到」变红 —— 属 §4.1「有引用的版本保留」。★ docs/PROJECT_STATE.md 有数处**历史叙述**提到 v0_1–v0_9/v0_13 文件名（无路径、无命令），本批按「叙述 ≠ 引用」处理。不删字节、不就地修改；可按本 MANIFEST 的 sha256 恢复。",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-24T16:44:18",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/candidate_digest_v0_3.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "candidate_digest_v0_20.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本 v0_18（AGENTS.md §4 指针）+ **6 个仍被声明为上游的旧版**。归档 v0_1–v0_8 / v0_16 的依据：src/、research/scripts（含 test_）、contracts、exports 无带引号引用，docs/ 无可复现命令，**且不被任何在库产物的 provenance 声明为上游**。★ 保留 v0_9–v0_13、v0_17 的原因（首次归档时漏判，已被 check_derived_chain 拦下并还原）：它们分别是 candidate_formation_log_v0_1 / candidate_ledger_snapshots/* / candidate_ledger_v0_1 / frontier_board_v0_1 里声明的上游文件，移动会让「声明的上游文件找不到」变红 —— 属 §4.1「有引用的版本保留」。★ docs/PROJECT_STATE.md 有数处**历史叙述**提到 v0_1–v0_9/v0_13 文件名（无路径、无命令），本批按「叙述 ≠ 引用」处理。不删字节、不就地修改；可按本 MANIFEST 的 sha256 恢复。",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-24T17:05:53",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/candidate_digest_v0_4.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "candidate_digest_v0_20.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本 v0_18（AGENTS.md §4 指针）+ **6 个仍被声明为上游的旧版**。归档 v0_1–v0_8 / v0_16 的依据：src/、research/scripts（含 test_）、contracts、exports 无带引号引用，docs/ 无可复现命令，**且不被任何在库产物的 provenance 声明为上游**。★ 保留 v0_9–v0_13、v0_17 的原因（首次归档时漏判，已被 check_derived_chain 拦下并还原）：它们分别是 candidate_formation_log_v0_1 / candidate_ledger_snapshots/* / candidate_ledger_v0_1 / frontier_board_v0_1 里声明的上游文件，移动会让「声明的上游文件找不到」变红 —— 属 §4.1「有引用的版本保留」。★ docs/PROJECT_STATE.md 有数处**历史叙述**提到 v0_1–v0_9/v0_13 文件名（无路径、无命令），本批按「叙述 ≠ 引用」处理。不删字节、不就地修改；可按本 MANIFEST 的 sha256 恢复。",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-24T19:51:06",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/candidate_digest_v0_5.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "candidate_digest_v0_20.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本 v0_18（AGENTS.md §4 指针）+ **6 个仍被声明为上游的旧版**。归档 v0_1–v0_8 / v0_16 的依据：src/、research/scripts（含 test_）、contracts、exports 无带引号引用，docs/ 无可复现命令，**且不被任何在库产物的 provenance 声明为上游**。★ 保留 v0_9–v0_13、v0_17 的原因（首次归档时漏判，已被 check_derived_chain 拦下并还原）：它们分别是 candidate_formation_log_v0_1 / candidate_ledger_snapshots/* / candidate_ledger_v0_1 / frontier_board_v0_1 里声明的上游文件，移动会让「声明的上游文件找不到」变红 —— 属 §4.1「有引用的版本保留」。★ docs/PROJECT_STATE.md 有数处**历史叙述**提到 v0_1–v0_9/v0_13 文件名（无路径、无命令），本批按「叙述 ≠ 引用」处理。不删字节、不就地修改；可按本 MANIFEST 的 sha256 恢复。",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-24T20:52:14",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/candidate_digest_v0_6.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "candidate_digest_v0_20.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本 v0_18（AGENTS.md §4 指针）+ **6 个仍被声明为上游的旧版**。归档 v0_1–v0_8 / v0_16 的依据：src/、research/scripts（含 test_）、contracts、exports 无带引号引用，docs/ 无可复现命令，**且不被任何在库产物的 provenance 声明为上游**。★ 保留 v0_9–v0_13、v0_17 的原因（首次归档时漏判，已被 check_derived_chain 拦下并还原）：它们分别是 candidate_formation_log_v0_1 / candidate_ledger_snapshots/* / candidate_ledger_v0_1 / frontier_board_v0_1 里声明的上游文件，移动会让「声明的上游文件找不到」变红 —— 属 §4.1「有引用的版本保留」。★ docs/PROJECT_STATE.md 有数处**历史叙述**提到 v0_1–v0_9/v0_13 文件名（无路径、无命令），本批按「叙述 ≠ 引用」处理。不删字节、不就地修改；可按本 MANIFEST 的 sha256 恢复。",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-24T23:37:41",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/candidate_digest_v0_7.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "candidate_digest_v0_20.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本 v0_18（AGENTS.md §4 指针）+ **6 个仍被声明为上游的旧版**。归档 v0_1–v0_8 / v0_16 的依据：src/、research/scripts（含 test_）、contracts、exports 无带引号引用，docs/ 无可复现命令，**且不被任何在库产物的 provenance 声明为上游**。★ 保留 v0_9–v0_13、v0_17 的原因（首次归档时漏判，已被 check_derived_chain 拦下并还原）：它们分别是 candidate_formation_log_v0_1 / candidate_ledger_snapshots/* / candidate_ledger_v0_1 / frontier_board_v0_1 里声明的上游文件，移动会让「声明的上游文件找不到」变红 —— 属 §4.1「有引用的版本保留」。★ docs/PROJECT_STATE.md 有数处**历史叙述**提到 v0_1–v0_9/v0_13 文件名（无路径、无命令），本批按「叙述 ≠ 引用」处理。不删字节、不就地修改；可按本 MANIFEST 的 sha256 恢复。",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-25T00:20:03",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/candidate_digest_v0_8.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "candidate_digest_v0_20.json",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/candidate_digest/candidate_digest_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本 v0_18（AGENTS.md §4 指针）+ **6 个仍被声明为上游的旧版**。归档 v0_1–v0_8 / v0_16 的依据：src/、research/scripts（含 test_）、contracts、exports 无带引号引用，docs/ 无可复现命令，**且不被任何在库产物的 provenance 声明为上游**。★ 保留 v0_9–v0_13、v0_17 的原因（首次归档时漏判，已被 check_derived_chain 拦下并还原）：它们分别是 candidate_formation_log_v0_1 / candidate_ledger_snapshots/* / candidate_ledger_v0_1 / frontier_board_v0_1 里声明的上游文件，移动会让「声明的上游文件找不到」变红 —— 属 §4.1「有引用的版本保留」。★ docs/PROJECT_STATE.md 有数处**历史叙述**提到 v0_1–v0_9/v0_13 文件名（无路径、无命令），本批按「叙述 ≠ 引用」处理。不删字节、不就地修改；可按本 MANIFEST 的 sha256 恢复。",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/candidate_digest/candidate_digest_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/pattern_discovery_v0_1.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "pattern_discovery_v0_15.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "research/scripts/test_discover_seasonal_patterns_v0_5.py"
+        ],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本；v0_1–v0_9 未被 src/ 或非测试脚本引用。不删字节、不就地修改；需要时可从 research/archive/ 按 sha256 校验后恢复。v0_10/v0_11 仍留在 research/current，因为 docs/ 里有可复现命令引用。",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_1.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/pattern_discovery_v0_2.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "pattern_discovery_v0_15.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本；v0_1–v0_9 未被 src/ 或非测试脚本引用。不删字节、不就地修改；需要时可从 research/archive/ 按 sha256 校验后恢复。v0_10/v0_11 仍留在 research/current，因为 docs/ 里有可复现命令引用。",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_2.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/pattern_discovery_v0_3.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "pattern_discovery_v0_15.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本；v0_1–v0_9 未被 src/ 或非测试脚本引用。不删字节、不就地修改；需要时可从 research/archive/ 按 sha256 校验后恢复。v0_10/v0_11 仍留在 research/current，因为 docs/ 里有可复现命令引用。",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_3.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-23",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/pattern_discovery_v0_4.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "pattern_discovery_v0_15.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本；v0_1–v0_9 未被 src/ 或非测试脚本引用。不删字节、不就地修改；需要时可从 research/archive/ 按 sha256 校验后恢复。v0_10/v0_11 仍留在 research/current，因为 docs/ 里有可复现命令引用。",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_4.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "20261023",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-24T13:55:31",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/pattern_discovery_v0_5.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "pattern_discovery_v0_15.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本；v0_1–v0_9 未被 src/ 或非测试脚本引用。不删字节、不就地修改；需要时可从 research/archive/ 按 sha256 校验后恢复。v0_10/v0_11 仍留在 research/current，因为 docs/ 里有可复现命令引用。",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_5.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "20261023",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-24T14:28:57",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/pattern_discovery_v0_6.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "pattern_discovery_v0_15.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本；v0_1–v0_9 未被 src/ 或非测试脚本引用。不删字节、不就地修改；需要时可从 research/archive/ 按 sha256 校验后恢复。v0_10/v0_11 仍留在 research/current，因为 docs/ 里有可复现命令引用。",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_6.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "20261023",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-24T15:09:04",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/pattern_discovery_v0_7.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "pattern_discovery_v0_15.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本；v0_1–v0_9 未被 src/ 或非测试脚本引用。不删字节、不就地修改；需要时可从 research/archive/ 按 sha256 校验后恢复。v0_10/v0_11 仍留在 research/current，因为 docs/ 里有可复现命令引用。",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_7.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "20261023",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-24T23:37:36",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/pattern_discovery_v0_8.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "pattern_discovery_v0_15.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本；v0_1–v0_9 未被 src/ 或非测试脚本引用。不删字节、不就地修改；需要时可从 research/archive/ 按 sha256 校验后恢复。v0_10/v0_11 仍留在 research/current，因为 docs/ 里有可复现命令引用。",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_8.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "as_of",
+        "kind": "missing_in_shadow",
+        "legacy": "20261023",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_9.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "generated_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-10-25T00:19:14",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_9.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "original_path",
+        "kind": "missing_in_shadow",
+        "legacy": "research/current/pattern_discovery_v0_9.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_9.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "superseded_by",
+        "kind": "missing_in_shadow",
+        "legacy": "pattern_discovery_v0_15.json",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_9.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_src",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_9.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_nontest_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_9.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "referenced_by_test_scripts",
+        "kind": "missing_in_shadow",
+        "legacy": [],
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_9.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "工作树只保留现行版本；v0_1–v0_9 未被 src/ 或非测试脚本引用。不删字节、不就地修改；需要时可从 research/archive/ 按 sha256 校验后恢复。v0_10/v0_11 仍留在 research/current，因为 docs/ 里有可复现命令引用。",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_9.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "ARCHIVED",
+        "record": "research/archive/pattern_discovery/pattern_discovery_v0_9.json",
+        "registry": "archive_manifest",
+        "shadow": null
+      }
+    ],
+    "legacy_record_count": 18,
+    "shadow_matched_records": 18
+  },
+  "vs_artifact_family_baseline": {
+    "baseline_additions": 14,
+    "difference_count": 134,
+    "differences": [
+      {
+        "field": "added_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-12",
+        "record": "research/current::candidate_digest (candidate_digest_v0_19.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "首屏结论卡需要每张卡一句话 `verdict`；v0_18 无此字段，按「已发布不得就地改写」新增 v0_19（不覆盖 v0_18）。verdict 只复述本卡已登记事实，见产物 verdict_rule。",
+        "record": "research/current::candidate_digest (candidate_digest_v0_19.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "added_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-12",
+        "record": "research/current::candidate_digest (candidate_digest_v0_20.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "`related_securities` 原读历史 campaign 的 securities 表，导致 5 个当前对象在首屏显示「标的映射未建立」，与 current_candidates.mapping_review_status 及 theme_market reference_stocks 不一致。v0_20 改为投射既有 verified 参照池，逐条附 evidence_id + 原文 + mapping_type + confidence（全部 PROVISIONAL）；不改分组/结论规则，不覆盖 v0_19。",
+        "record": "research/current::candidate_digest (candidate_digest_v0_20.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "added_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-13",
+        "record": "research/research/reports::peak_referent (peak_referent_v0_3.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "修正 C-2017-COMM-5G-SPECTRUM 的参照物 UNSPECIFIED → SECTOR_INDEX_HIGH：campaign research_notes 明确参照物为板块指数（非股价），end_date_basis 以 931079 复算峰值。其余 61 个对象与 v0_2 一致，不覆盖 v0_2。",
+        "record": "research/research/reports::peak_referent (peak_referent_v0_3.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "added_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-13",
+        "record": "research/research/reports::kline_confirmation (kline_confirmation_v0_3.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "同步该对象的 K 线证实状态 CONFIRMED → NOT_APPLICABLE：参照物是板块指数时 K 线不是合适的检验工具（AGENTS.md §5.1）。其余 61 个对象与 v0_2 一致，不覆盖 v0_2。",
+        "record": "research/research/reports::kline_confirmation (kline_confirmation_v0_3.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "added_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-13",
+        "record": "research/research/reports::peak_referent (peak_referent_v0_4.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "逐条复核 15 个「参照物非股价」对象并写复核账本（依据字段 + 逐字原文）；参照物取值全部成立、无一改值。另修正 C-2018-MEDIA-GAMELICENSE 的依据说明（原为派生器默认文案）。其余 61 个对象与 v0_3 一致，不覆盖 v0_3。",
+        "record": "research/research/reports::peak_referent (peak_referent_v0_4.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "added_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-13",
+        "record": "research/research/reports::kline_confirmation (kline_confirmation_v0_4.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "同类问题系统修正：15 个参照物为板块指数/政策事件/行业指标/商品价格/板块级异动、却被记 CONFIRMED 的对象改为 NOT_APPLICABLE（v0_2 的参照物门禁只在未同周时生效，v0_4 前置）。其余 47 个对象与 v0_3 一致，不覆盖 v0_3。",
+        "record": "research/research/reports::kline_confirmation (kline_confirmation_v0_4.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "added_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-13",
+        "record": "research/research/reports::early_observation (early_observation_v0_3.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-13 六个 RC 升级为 Campaign，提前观察覆盖 62 → 68；检查点与 ex-ante 口径不变，无数据对象如实 NO_DATA。",
+        "record": "research/research/reports::early_observation (early_observation_v0_3.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "added_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-13",
+        "record": "research/research/reports::kline_alignment (kline_alignment_v0_3.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "同一轮升级，K 线对齐覆盖 62 → 68；价格口径（原始价 high）与阈值不变。",
+        "record": "research/research/reports::kline_alignment (kline_alignment_v0_3.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "added_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-13",
+        "record": "research/research/reports::kline_confirmation (kline_confirmation_v0_5.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "同一轮升级，K 线证实状态覆盖 62 → 68；门禁前置规则与 v0_4 一致；2 个旧对象因 market_daily 覆盖增加由 NO_DATA 变为可判定，已在 data_coverage_changes 列明。",
+        "record": "research/research/reports::kline_confirmation (kline_confirmation_v0_5.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "added_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-13",
+        "record": "research/research/reports::peak_referent (peak_referent_v0_5.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "为 6 个新 Campaign 补 peak 参照物（4 个 SECTOR_INDEX_HIGH / 2 个 SECURITY_HIGH），旧 62 个 referent 不变。",
+        "record": "research/research/reports::peak_referent (peak_referent_v0_5.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "added_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-13",
+        "record": "research/research/reports::structural_analogy_candidate_events (structural_analogy_candidate_events_v0_5.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-03 快照上按同一派生口径重算候选事件；描述冻结继承 v0_4。",
+        "record": "research/research/reports::structural_analogy_candidate_events (structural_analogy_candidate_events_v0_5.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "added_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-13",
+        "record": "research/research/reports::structural_analogy_explanations (structural_analogy_explanations_v0_15.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "规则未变；历史宇宙 89 不变、组成由 62+27 变为 68+21（6 个 RC 升级、2 个军事 RC 退役），组合数 623。",
+        "record": "research/research/reports::structural_analogy_explanations (structural_analogy_explanations_v0_15.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "added_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-13",
+        "record": "research/research/reports::structural_analogy_research (structural_analogy_research_v0_15.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "与 explanations v0_15 同批生成的研究侧明细；规则未变。",
+        "record": "research/research/reports::structural_analogy_research (structural_analogy_research_v0_15.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "added_at",
+        "kind": "missing_in_shadow",
+        "legacy": "2026-12-24",
+        "record": "research/current::new_theme_radar (new_theme_radar_v0_12.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "reason",
+        "kind": "missing_in_shadow",
+        "legacy": "Stage A 收尾第 1 条：new_theme_radar 按 V2（HS-2026-12-11）出新版本，不再冻结在 V1；以 v0_11 事件档案为底稿在 V2 上重算时点/行情/状态机，V2 缺失的 CPT_* 概念篮子观察逐条标 NOT_AVAILABLE_IN_VINTAGE（不用代理或今日成分补造）；旧版本字节保留、不就地改写。构建脚本 research/scripts/build_new_theme_radar_v0_12.py。",
+        "record": "research/current::new_theme_radar (new_theme_radar_v0_12.json)",
+        "registry": "artifact_family_baseline",
+        "shadow": null
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "exports::timeline_export",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "timeline_export_v1.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/archive/candidate_digest::candidate_digest",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "candidate_digest_v0_1.json",
+          "candidate_digest_v0_16.json",
+          "candidate_digest_v0_2.json",
+          "candidate_digest_v0_3.json",
+          "candidate_digest_v0_4.json",
+          "candidate_digest_v0_5.json",
+          "candidate_digest_v0_6.json",
+          "candidate_digest_v0_7.json",
+          "candidate_digest_v0_8.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/archive/pattern_discovery::pattern_discovery",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "pattern_discovery_v0_1.json",
+          "pattern_discovery_v0_2.json",
+          "pattern_discovery_v0_3.json",
+          "pattern_discovery_v0_4.json",
+          "pattern_discovery_v0_5.json",
+          "pattern_discovery_v0_6.json",
+          "pattern_discovery_v0_7.json",
+          "pattern_discovery_v0_8.json",
+          "pattern_discovery_v0_9.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::CF-2026-10-23-01",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "CF-2026-10-23-01.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::CF-2026-11-05-01",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "CF-2026-11-05-01.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::CL-2026-10-23-v0_1",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "CL-2026-10-23-v0_1.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::CL-2026-10-23-v0_2",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "CL-2026-10-23-v0_2.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::CL-2026-10-29-v0_2",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "CL-2026-10-29-v0_2.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::CL-2026-10-30-v0_2",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "CL-2026-10-30-v0_2.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::CL-2026-11-05-v0_2",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "CL-2026-11-05-v0_2.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::CL-2026-11-06-v0_2",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "CL-2026-11-06-v0_2.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::CL-2026-12-03-v0_2",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "CL-2026-12-03-v0_2.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::FO-2026-10-23",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "FO-2026-10-23.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::FO-2026-10-23-v0_2",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "FO-2026-10-23-v0_2.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::FO-2026-10-23-v0_3",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "FO-2026-10-23-v0_3.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::FO-2026-10-29-v0_3",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "FO-2026-10-29-v0_3.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::FO-2026-10-30-v0_3",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "FO-2026-10-30-v0_3.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::FO-2026-11-05-v0_3",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "FO-2026-11-05-v0_3.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::FO-2026-12-03-v0_3",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "FO-2026-12-03-v0_3.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-09-15-01",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-09-15-01.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-10-06-01",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-10-06-01.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-10-06-02",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-10-06-02.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-10-06-03",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-10-06-03.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-10-06-04",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-10-06-04.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-10-06-05",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-10-06-05.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-10-06-06",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-10-06-06.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-10-06-07",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-10-06-07.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-10-06-08",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-10-06-08.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-10-06-09",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-10-06-09.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-10-06-10",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-10-06-10.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-10-11-01",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-10-11-01.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-10-12-01",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-10-12-01.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-10-13-01",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-10-13-01.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::MS-2026-10-23-01",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MS-2026-10-23-01.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::README",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "README.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::archive_index",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "archive_index.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::current_candidates",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "current_candidates.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::current_candidates_2026-09-15",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "current_candidates_2026-09-15.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::current_candidates_2026-10-08",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "current_candidates_2026-10-08.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::current_candidates_2026-10-23",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "current_candidates_2026-10-23.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::current_candidates_2026-12-03",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "current_candidates_2026-12-03.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::current_candidates_2026-12-03_5ad372013355",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "current_candidates_2026-12-03_5ad372013355.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::example_candidates",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "example_candidates.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::example_market_regime_draft",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "example_market_regime_draft.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::example_market_snapshot",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "example_market_snapshot.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::historical_event_maps_index",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "historical_event_maps_index.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::index",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "index.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::manifest",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "manifest.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::market_regime.schema",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "market_regime.schema.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::market_snapshot.schema",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "market_snapshot.schema.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::narrative_annotations",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "narrative_annotations.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::new_theme_radar_v0_10_evidence",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "new_theme_radar_v0_10_evidence.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::new_theme_radar_v0_10_view",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "new_theme_radar_v0_10_view.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::new_theme_radar_v0_11_evidence",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "new_theme_radar_v0_11_evidence.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::new_theme_radar_v0_11_view",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "new_theme_radar_v0_11_view.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::new_theme_radar_v0_12_evidence",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "new_theme_radar_v0_12_evidence.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::new_theme_radar_v0_12_view",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "new_theme_radar_v0_12_view.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::new_theme_radar_v0_6_evidence",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "new_theme_radar_v0_6_evidence.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::new_theme_radar_v0_6_view",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "new_theme_radar_v0_6_view.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::new_theme_radar_v0_7_evidence",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "new_theme_radar_v0_7_evidence.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::new_theme_radar_v0_7_view",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "new_theme_radar_v0_7_view.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::new_theme_radar_v0_8_evidence",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "new_theme_radar_v0_8_evidence.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::new_theme_radar_v0_8_view",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "new_theme_radar_v0_8_view.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::new_theme_radar_v0_9_evidence",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "new_theme_radar_v0_9_evidence.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::new_theme_radar_v0_9_view",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "new_theme_radar_v0_9_view.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::phase_declaration_log_v0_1_view",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "phase_declaration_log_v0_1_view.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/current::schema",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "schema.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/methodology::campaign_date_quality",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "campaign_date_quality.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/methodology::historical_campaign_validation",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "historical_campaign_validation_v1.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/methodology::macro_theme_primary_related",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "macro_theme_primary_related_v0_1.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/methodology::market_data_validation",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "market_data_validation.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/methodology::point_in_time",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "point_in_time.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/methodology::product_purpose_checkpoint",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "product_purpose_checkpoint.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/methodology::research_model",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "research_model_v1_0.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/methodology::rule_candidates",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "rule_candidates_v1.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/methodology::structural_analogy_rule_set",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "structural_analogy_rule_set_v0_2.md",
+          "structural_analogy_rule_set_v0_3.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/methodology::theme_campaign_separation",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "theme_campaign_separation_v1.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/methodology::theme_lifecycle",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "theme_lifecycle_v0_1.md",
+          "theme_lifecycle_v0_2.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/methodology::theme_lifecycle_schema",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "theme_lifecycle_schema_v0_1.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/methodology::timeline_export_contract",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "timeline_export_contract_v1.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::FLU_BACKFILL_LIST",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "FLU_BACKFILL_LIST_v0_1.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::FLU_WINDOW_BACKFILL_LIST",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "FLU_WINDOW_BACKFILL_LIST_v0_1.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::Historical_Coverage_Audit",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "Historical_Coverage_Audit_v0_1.md",
+          "Historical_Coverage_Audit_v0_2.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::MULTITHEME_EVENT_MAP",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "MULTITHEME_EVENT_MAP_v0_1.md",
+          "MULTITHEME_EVENT_MAP_v0_2.md",
+          "MULTITHEME_EVENT_MAP_v0_3.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::Medical_Health_Campaign_Boundary_Decision",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "Medical_Health_Campaign_Boundary_Decision_v0_1.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::Medical_Health_Data_Entry_v0_1_Audit",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "Medical_Health_Data_Entry_v0_1_Audit.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::README",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "README.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::SEASONAL_BATCH_SCAN",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "SEASONAL_BATCH_SCAN_v0_1.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::Seasonal_Observation_Pattern_Discovery",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "Seasonal_Observation_Pattern_Discovery_v0_1.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::Structural_Analogy_Feasibility",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "Structural_Analogy_Feasibility_v0_1.md",
+          "Structural_Analogy_Feasibility_v0_2.md",
+          "Structural_Analogy_Feasibility_v0_3.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::Structural_Analogy_Research",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "Structural_Analogy_Research_v0_1.md",
+          "Structural_Analogy_Research_v0_2.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::Structural_Analogy_Robustness",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "Structural_Analogy_Robustness_v0_1.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::Structural_Analogy_Rule_Calibration",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "Structural_Analogy_Rule_Calibration_v0_2.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::Time_Observation_Discovery",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "Time_Observation_Discovery_v0_2.md",
+          "Time_Observation_Discovery_v0_3.md",
+          "Time_Observation_Discovery_v0_4.md",
+          "Time_Observation_Discovery_v0_5.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::Time_Observation_Pattern_Integration",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "Time_Observation_Pattern_Integration_v0_1.md"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::baseline_analysis",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "baseline_analysis.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::candidate_ledger_refresh_2026-10-23",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "candidate_ledger_refresh_2026-10-23.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::candidate_ledger_refresh_2026-10-29",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "candidate_ledger_refresh_2026-10-29.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::candidate_ledger_refresh_2026-10-30",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "candidate_ledger_refresh_2026-10-30.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::candidate_ledger_refresh_2026-11-05",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "candidate_ledger_refresh_2026-11-05.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::data_fitness",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "data_fitness.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::family_analysis",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "family_analysis.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::market_fetch_v0_3_report",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "market_fetch_v0_3_report.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::monthly_refresh_2026-10-08",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "monthly_refresh_2026-10-08.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::pattern_validation",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "pattern_validation.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/research/reports::statistics_results",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "statistics_results.json"
+        ]
+      }
+    ],
+    "legacy_record_count": 78,
+    "shadow_family_count": 184,
+    "shadow_matched_records": 78
+  },
+  "vs_consumption_manifest": {
+    "difference_count": 153,
+    "differences": [
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@exports",
+        "record": "timeline_export",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "timeline_export",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "timeline_export",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@exports/timeline_export_v1.json"
+        ],
+        "record": "timeline_export",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "auto_intelligence_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "auto_intelligence_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "auto_intelligence_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/auto_intelligence_historical_events_v0_1.json"
+        ],
+        "record": "auto_intelligence_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "benchmark_parallel",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "benchmark_parallel",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "benchmark_parallel",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/benchmark_parallel_v0_1.json"
+        ],
+        "record": "benchmark_parallel",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "candidate_digest",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "candidate_digest",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/components/Candidates/__tests__/candidateSections.test.tsx",
+          "src/components/ForwardObservation/__tests__/discoveredPatternsLedger.test.tsx",
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "candidate_digest",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/candidate_digest_v0_20.json"
+        ],
+        "record": "candidate_digest",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "consumer_season_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "consumer_season_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "consumer_season_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/consumer_season_historical_events_v0_3.json"
+        ],
+        "record": "consumer_season_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "version",
+        "kind": "missing_in_legacy",
+        "legacy": null,
+        "record": "current_candidates",
+        "registry": "consumption_manifest",
+        "shadow": {
+          "field": "current_candidates_version",
+          "value": "1.2"
+        }
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "current_candidates",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "current_candidates",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/components/CurrentTimeLens/__tests__/LifecycleComparisonSection.test.tsx",
+          "src/components/DirectionLookup/__tests__/draftInteraction.test.tsx",
+          "src/components/DirectionLookup/__tests__/externalLeadSeed.interaction.test.tsx",
+          "src/components/__tests__/taxonomyScope.test.tsx",
+          "src/data/artifacts.generated.ts",
+          "src/data/timeline/__tests__/currentResearch.test.tsx",
+          "src/data/timeline/__tests__/currentResearchRefresh.test.tsx",
+          "src/data/timeline/__tests__/currentWatchboard.test.tsx",
+          "src/data/timeline/__tests__/directionLookup.test.tsx",
+          "src/data/timeline/__tests__/researchRequestDraft.test.tsx"
+        ],
+        "record": "current_candidates",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/current_candidates.json"
+        ],
+        "record": "current_candidates",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "event_calendar",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "event_calendar",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts",
+          "src/workbench/__tests__/workbench.test.tsx"
+        ],
+        "record": "event_calendar",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/event_calendar_v0_1.json"
+        ],
+        "record": "event_calendar",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "external_claim_verification",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "external_claim_verification",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "external_claim_verification",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/external_claim_verification_v0_1.json"
+        ],
+        "record": "external_claim_verification",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "external_seasonal_calendar",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "external_seasonal_calendar",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "external_seasonal_calendar",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/external_seasonal_calendar_v0_2.json"
+        ],
+        "record": "external_seasonal_calendar",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "version",
+        "kind": "missing_in_legacy",
+        "legacy": null,
+        "record": "fixtures.example_candidates",
+        "registry": "consumption_manifest",
+        "shadow": {
+          "field": "current_candidates_version",
+          "value": "1.0"
+        }
+      },
+      {
+        "field": "key",
+        "kind": "representation_difference",
+        "legacy": "fixtures.example_candidates",
+        "record": "fixtures.example_candidates",
+        "registry": "consumption_manifest",
+        "shadow": "example_candidates (label=unversioned)"
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "fixtures.example_candidates",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "fixtures.example_candidates",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts",
+          "src/data/timeline/__tests__/currentResearch.test.tsx"
+        ],
+        "record": "fixtures.example_candidates",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/fixtures/example_candidates.json"
+        ],
+        "record": "fixtures.example_candidates",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "key",
+        "kind": "representation_difference",
+        "legacy": "flu_historical_events@0.4",
+        "record": "flu_historical_events@0.4",
+        "registry": "consumption_manifest",
+        "shadow": "flu_historical_events (label=v0_4)"
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "flu_historical_events@0.4",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "flu_historical_events@0.4",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "flu_historical_events@0.4",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/flu_historical_events_v0_4.json"
+        ],
+        "record": "flu_historical_events@0.4",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "key",
+        "kind": "representation_difference",
+        "legacy": "flu_historical_events@0.7",
+        "record": "flu_historical_events@0.7",
+        "registry": "consumption_manifest",
+        "shadow": "flu_historical_events (label=v0_7)"
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "flu_historical_events@0.7",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "flu_historical_events@0.7",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "flu_historical_events@0.7",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/flu_historical_events_v0_7.json"
+        ],
+        "record": "flu_historical_events@0.7",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "forward_observation",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "forward_observation",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "forward_observation",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/forward_observation_v0_6.json"
+        ],
+        "record": "forward_observation",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "frontier_board",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "frontier_board",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts",
+          "src/workbench/__tests__/workbench.test.tsx"
+        ],
+        "record": "frontier_board",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/frontier_board_v0_2.json"
+        ],
+        "record": "frontier_board",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "historical_event_maps_index",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "historical_event_maps_index",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "historical_event_maps_index",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/historical_event_maps_index.json"
+        ],
+        "record": "historical_event_maps_index",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "historical_market_roles",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "historical_market_roles",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "historical_market_roles",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/historical_market_roles_v0_13.json"
+        ],
+        "record": "historical_market_roles",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@market",
+        "record": "index",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "index",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "index",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@market/index.json"
+        ],
+        "record": "index",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "media_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "media_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "media_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/media_historical_events_v0_1.json"
+        ],
+        "record": "media_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "narrative_annotations",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "narrative_annotations",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts",
+          "src/data/timeline/__tests__/currentResearch.test.tsx"
+        ],
+        "record": "narrative_annotations",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/narrative_annotations.json"
+        ],
+        "record": "narrative_annotations",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "new_theme_radar_v0_9_evidence",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "new_theme_radar_v0_9_evidence",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "new_theme_radar_v0_9_evidence",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/new_theme_radar_v0_9_evidence.json"
+        ],
+        "record": "new_theme_radar_v0_9_evidence",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "new_theme_radar_v0_9_view",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "new_theme_radar_v0_9_view",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/components/NewThemeRadar/__tests__/newThemeRadar.test.tsx",
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "new_theme_radar_v0_9_view",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/new_theme_radar_v0_9_view.json"
+        ],
+        "record": "new_theme_radar_v0_9_view",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "participant_evidence",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "participant_evidence",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "participant_evidence",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/participant_evidence_v0_4.json"
+        ],
+        "record": "participant_evidence",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "pattern_discovery_summary",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "pattern_discovery_summary",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/components/ForwardObservation/__tests__/candidateTracking.test.tsx",
+          "src/components/ForwardObservation/__tests__/discoveredPatternsLedger.test.tsx",
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "pattern_discovery_summary",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/pattern_discovery_summary_v0_1.json"
+        ],
+        "record": "pattern_discovery_summary",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "phase_declaration_log_v0_1_view",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "phase_declaration_log_v0_1_view",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts",
+          "src/workbench/__tests__/workbench.test.tsx"
+        ],
+        "record": "phase_declaration_log_v0_1_view",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/phase_declaration_log_v0_1_view.json"
+        ],
+        "record": "phase_declaration_log_v0_1_view",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "power_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "power_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "power_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/power_historical_events_v0_5.json"
+        ],
+        "record": "power_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "resource_metal_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "resource_metal_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "resource_metal_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/resource_metal_historical_events_v0_3.json"
+        ],
+        "record": "resource_metal_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "robotics_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "robotics_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "robotics_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/robotics_historical_events_v0_1.json"
+        ],
+        "record": "robotics_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "semiconductor_ai_compute_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "semiconductor_ai_compute_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "semiconductor_ai_compute_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/semiconductor_ai_compute_historical_events_v0_6.json"
+        ],
+        "record": "semiconductor_ai_compute_historical_events",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "theme_discovery",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "theme_discovery",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts",
+          "src/workbench/__tests__/workbench.test.tsx"
+        ],
+        "record": "theme_discovery",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/theme_discovery_v0_1.json"
+        ],
+        "record": "theme_discovery",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "weekly_research",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "weekly_research",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts",
+          "src/workbench/__tests__/workbench.test.tsx"
+        ],
+        "record": "weekly_research",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/weekly_research_v0_1.json"
+        ],
+        "record": "weekly_research",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "workbench_eval_basis",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "workbench_eval_basis",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts",
+          "src/workbench/__tests__/workbench.test.tsx"
+        ],
+        "record": "workbench_eval_basis",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/workbench_eval_basis_v0_1.json"
+        ],
+        "record": "workbench_eval_basis",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@current",
+        "record": "workbench_index",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "workbench_index",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts",
+          "src/workbench/__tests__/workbench.test.tsx"
+        ],
+        "record": "workbench_index",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@current/workbench_index_v0_1.json"
+        ],
+        "record": "workbench_index",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@observation",
+        "record": "early_observation",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "early_observation",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "early_observation",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@observation/early_observation_v0_2.json"
+        ],
+        "record": "early_observation",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@observation",
+        "record": "historical_driver_canonicalization",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "historical_driver_canonicalization",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts",
+          "src/data/timeline/__tests__/historicalCase.test.tsx"
+        ],
+        "record": "historical_driver_canonicalization",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@observation/historical_driver_canonicalization_v0_1.json"
+        ],
+        "record": "historical_driver_canonicalization",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@observation",
+        "record": "kline_confirmation",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "kline_confirmation",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "kline_confirmation",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@observation/kline_confirmation_v0_5.json"
+        ],
+        "record": "kline_confirmation",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@observation",
+        "record": "structural_analogy_explanations",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "structural_analogy_explanations",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/components/CurrentTimeLens/__tests__/LifecycleComparisonSection.test.tsx",
+          "src/data/artifacts.generated.ts",
+          "src/data/timeline/__tests__/releaseGateScenarios.test.tsx",
+          "src/data/timeline/__tests__/researchWorkflow.test.tsx",
+          "src/data/timeline/__tests__/structuralAnalogy.test.ts",
+          "src/data/timeline/__tests__/structuralAnalogySection.test.tsx"
+        ],
+        "record": "structural_analogy_explanations",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@observation/structural_analogy_explanations_v0_15.json"
+        ],
+        "record": "structural_analogy_explanations",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@observation",
+        "record": "time_observation_patterns",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "time_observation_patterns",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts",
+          "src/data/timeline/__tests__/timeObservationPatterns.test.tsx"
+        ],
+        "record": "time_observation_patterns",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@observation/time_observation_patterns_v0_2.json"
+        ],
+        "record": "time_observation_patterns",
+        "registry": "consumption_manifest",
+        "shadow": null
+      }
+    ],
+    "legacy_record_count": 37,
+    "manifest_summary": {
+      "artifact_files": 37,
+      "consumer_files": 21,
+      "import_lines": 37,
+      "outside_declared_allowlist": [
+        "research/current/auto_intelligence_historical_events_v0_1.json",
+        "research/current/benchmark_parallel_v0_1.json",
+        "research/current/candidate_digest_v0_20.json",
+        "research/current/consumer_season_historical_events_v0_3.json",
+        "research/current/event_calendar_v0_1.json",
+        "research/current/external_claim_verification_v0_1.json",
+        "research/current/external_seasonal_calendar_v0_2.json",
+        "research/current/fixtures/example_candidates.json",
+        "research/current/flu_historical_events_v0_4.json",
+        "research/current/flu_historical_events_v0_7.json",
+        "research/current/forward_observation_v0_6.json",
+        "research/current/frontier_board_v0_2.json",
+        "research/current/historical_event_maps_index.json",
+        "research/current/historical_market_roles_v0_13.json",
+        "research/current/media_historical_events_v0_1.json",
+        "research/current/narrative_annotations.json",
+        "research/current/new_theme_radar_v0_9_evidence.json",
+        "research/current/new_theme_radar_v0_9_view.json",
+        "research/current/participant_evidence_v0_4.json",
+        "research/current/pattern_discovery_summary_v0_1.json",
+        "research/current/phase_declaration_log_v0_1_view.json",
+        "research/current/power_historical_events_v0_5.json",
+        "research/current/resource_metal_historical_events_v0_3.json",
+        "research/current/robotics_historical_events_v0_1.json",
+        "research/current/semiconductor_ai_compute_historical_events_v0_6.json",
+        "research/current/theme_discovery_v0_1.json",
+        "research/current/weekly_research_v0_1.json",
+        "research/current/workbench_eval_basis_v0_1.json",
+        "research/current/workbench_index_v0_1.json"
+      ]
+    },
+    "shadow_matched_records": 37
+  },
+  "vs_pointers": {
+    "difference_count": 19,
+    "differences": [
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "CURRENT",
+        "record": "candidate_digest",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "must_match_src_import",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "candidate_digest",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "version",
+        "kind": "missing_in_legacy",
+        "legacy": null,
+        "record": "current_candidates",
+        "registry": "POINTERS",
+        "shadow": "1.2"
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "CURRENT",
+        "record": "current_candidates",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "must_match_src_import",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "current_candidates",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "CURRENT",
+        "record": "kline_confirmation",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "must_match_src_import",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "kline_confirmation",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "version",
+        "kind": "missing_in_legacy",
+        "legacy": null,
+        "record": "market_snapshot",
+        "registry": "POINTERS",
+        "shadow": "0.1"
+      },
+      {
+        "field": "artifact_id",
+        "kind": "representation_difference",
+        "legacy": "market_snapshot",
+        "record": "market_snapshot",
+        "registry": "POINTERS",
+        "shadow": "index"
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "CURRENT",
+        "record": "market_snapshot",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "must_match_src_import",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "market_snapshot",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "CURRENT",
+        "record": "peak_referent",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "must_match_src_import",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "peak_referent",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "CURRENT",
+        "record": "structural_analogy_explanations",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "must_match_src_import",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "structural_analogy_explanations",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "CURRENT",
+        "record": "structural_analogy_rule_set",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "must_match_src_import",
+        "kind": "missing_in_shadow",
+        "legacy": false,
+        "record": "structural_analogy_rule_set",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "CURRENT",
+        "record": "timeline_export",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "must_match_src_import",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "timeline_export",
+        "registry": "POINTERS",
+        "shadow": null
+      }
+    ],
+    "legacy_record_count": 8,
+    "shadow_matched_records": 8
+  }
+}

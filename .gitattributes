@@ -23,6 +23,14 @@ contracts/**           -text
 # 「unexpected character」/ 键解析异常。显式锁定 LF。
 .github/workflows/**   text eol=lf
 
+# ── Stage A 新增研究目录：LF 锁定（覆盖上面 research/** 的 -text 默认） ──
+research/shadow_ledger/**  text eol=lf
+research/ledger/**         text eol=lf
+research/registry/**       text eol=lf
+research/artifacts/**      text eol=lf
+research/annotations/**    text eol=lf
+research/derived/**        text eol=lf
+
 # ── 真实使用规则：sha256 逐字节锁定，禁止 EOL 转换 ──
 # 该文件的 sha256_16 固化在校验器常量里；若被 autocrlf 改写为 CRLF，
 # 任何 Windows checkout 都会让 --check 变红（v0_1 已发生过）。

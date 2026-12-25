@@ -316,9 +316,18 @@ def main(argv):
     ap.add_argument("--datalen", type=int, default=3000,
                     help="个股单次抓取根数上限（新浪 datalen，实测可到 6000，回溯至 2001-11-28）")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--force-after-snapshot", action="store_true",
+                    help="写前 pre-flight 拒绝时显式放行（须已有可核 vintage 快照登记）")
     a = ap.parse_args(argv)
     if a.report:
         return report()
+    if a.indices or a.boards or a.stocks:
+        try:
+            import vintage_support as vintage
+            vintage.guard_db_write(DB, force_after_snapshot=a.force_after_snapshot)
+        except Exception as exc:  # noqa: BLE001
+            print(str(exc))
+            return 2
     c = conn()
     if a.indices:
         backfill_indices(c)

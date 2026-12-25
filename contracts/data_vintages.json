@@ -1,0 +1,129 @@
+{
+  "availability_enum": [
+    "AVAILABLE",
+    "LOST_IRREPRODUCIBLE",
+    "LOCAL_ONLY",
+    "AT_RISK"
+  ],
+  "generated_by": "research/scripts/build_vintage_sidecar_v0_1.py",
+  "note": "Stage A sidecar：不改任何已发布产物字节；V1 为历史丢失 vintage，V2 为当前工作库。",
+  "schema_version": "v0_1",
+  "source_design": "docs/DESIGN_DATA_VINTAGE_AND_REPRODUCIBILITY_v0_1.md",
+  "vintages": {
+    "HS-2026-12-11": {
+      "as_of": "20261211",
+      "availability": "AVAILABLE",
+      "backup_location": null,
+      "concept_basket_policy": "ABSENT",
+      "date_ranges_by_kind_ok": {
+        "index": {
+          "first_date": "2014-08-08",
+          "last_date": "2026-12-11"
+        },
+        "industry_board": {
+          "first_date": "20100104",
+          "last_date": "20261211"
+        },
+        "stock": {
+          "first_date": "1995-11-01",
+          "last_date": "2026-12-11"
+        }
+      },
+      "db_path": "research/database/history_scan.db",
+      "db_sha256": "bb284af8e5dd60f8df40fe78d758bed6d4957603a1e4c3126916d2b64029c04b",
+      "file_size_bytes": 1712701440,
+      "label": "V2 · 新库口径（2026-12-11 重建）",
+      "limitations": [
+        "概念篮子 CPT_* 在本轮重建后为 0 条；概念相关历史统计不可在 V2 复现",
+        "行业板块登记数、个股深度与截止日相对 V1 已变化，V1/V2 结论不可直接拼接或相减"
+      ],
+      "manifest": {
+        "date_ranges_by_kind_ok": {
+          "index": {
+            "first_date": "2014-08-08",
+            "last_date": "2026-12-11"
+          },
+          "industry_board": {
+            "first_date": "20100104",
+            "last_date": "20261211"
+          },
+          "stock": {
+            "first_date": "1995-11-01",
+            "last_date": "2026-12-11"
+          }
+        },
+        "file_size_bytes": 1712701440,
+        "rows_by_kind_ok": {
+          "index": 12000,
+          "industry_board": 589908,
+          "stock": 16351204
+        },
+        "scan_daily": {
+          "first_date": "1995-11-01",
+          "last_date": "20261211",
+          "rows": 16953112
+        },
+        "schema": "threec-history-scan-manifest-v1",
+        "series_by_kind_all": {
+          "index": 4,
+          "industry_board": 230,
+          "stock": 5582
+        },
+        "series_by_kind_ok_rows_gt0": {
+          "index": 4,
+          "industry_board": 218,
+          "stock": 5582
+        },
+        "tables": [
+          "scan_daily",
+          "scan_meta",
+          "scan_series"
+        ]
+      },
+      "manifest_sha256": "d73ce54bd6ca5e4be0b9c8ffd62c481ee8232774f13fcd0b9076c7306972c423",
+      "recorded_at": "2026-12-24",
+      "reproducibility": "FULL_WITHIN_VINTAGE",
+      "rows_by_kind_ok": {
+        "index": 12000,
+        "industry_board": 589908,
+        "stock": 16351204
+      },
+      "scan_daily_rows": 16953112,
+      "scope": "INDUSTRY_BOARD_ONLY",
+      "series_counts": {
+        "concept_basket": 0,
+        "index": 4,
+        "industry_board": 218,
+        "stock": 5582
+      },
+      "verified_at": null,
+      "vintage_id": "HS-2026-12-11"
+    },
+    "HS-LEGACY-2026-12-03": {
+      "as_of": "2026-12-03",
+      "availability": "LOST_IRREPRODUCIBLE",
+      "backup_location": null,
+      "concept_basket_policy": "PRESENT_MEMBERS_LOST",
+      "concept_members_status": "LOST_IRREPRODUCIBLE",
+      "db_path": "research/database/history_scan.db",
+      "db_sha256": null,
+      "file_size_bytes": null,
+      "label": "V1 · 旧库口径（2026-10）",
+      "limitations": [
+        "旧库已被覆盖，无不可变副本；整库 sha / manifest 不可恢复（保持 null，不编造）",
+        "概念成员快照 scan_meta.members:CPT_* 随旧库丢失，永久不可恢复",
+        "不得用今日成分重建 CPT_* 序列；不得用新库重算冒充旧结论",
+        "冻结 ≠ 认证：旧口径的成分回溯限制仍在，仅停止漂移并保住可追溯性"
+      ],
+      "manifest_sha256": null,
+      "recorded_at": "2026-12-24",
+      "series_counts": {
+        "concept_basket": 173,
+        "industry_board_plus_concept_basket": 399,
+        "note": "来自 docs/DESIGN_DATA_VINTAGE_AND_REPRODUCIBILITY_v0_1.md §1.1；旧库无不可变副本，无法重算更细的 kind 计数"
+      },
+      "verified_at": null,
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    }
+  }
+}

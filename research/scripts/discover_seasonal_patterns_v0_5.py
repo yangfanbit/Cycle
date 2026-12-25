@@ -168,6 +168,24 @@ def main(argv):
     ap.add_argument("--version", type=int, default=None)
     a = ap.parse_args(argv)
 
+    # ★ Stage A：先做 vintage 判定（显式退出码 20/21/22，先于任何正则/环境分类）
+    if a.check:
+        import vintage_support as vintage
+        files = sorted([f for f in os.listdir(CURRENT) if OUT_RE.match(f)],
+                       key=lambda f: int(OUT_RE.match(f).group(1)))
+        if files:
+            verdict = vintage.evaluate_artifact(os.path.join(CURRENT, files[-1]))
+            if verdict["status"] == vintage.STATUS_FROZEN:
+                rc = check(None, None, None, None, frozen=True)
+                if rc != 0:
+                    return rc
+                vintage.emit_frozen(verdict)
+                return vintage.EXIT_VINTAGE_FROZEN
+            if verdict["status"] in (vintage.STATUS_MISMATCH, vintage.STATUS_UNBOUND,
+                                     vintage.STATUS_BINDING_SHA_MISMATCH):
+                vintage.emit_blocking(verdict)
+                return vintage.exit_code_for(verdict)
+
     # ★ CI 不携带 history_scan.db（1.3GB、不入库）→ --check 只能做结构校验，
     #   源数据核对显式 SKIP（不静默假装核对过）。
     if a.check and not os.path.exists(DB):
@@ -604,11 +622,13 @@ def _recompute_reconcile(sa, n_patterns, n_pit_only):
     return rel, detail
 
 
-def check(conn, as_of, bounds_hist, bench_ret):
+def check(conn, as_of, bounds_hist, bench_ret, frozen=False):
     """--check：结构不变量 + **源数据一致性**（重算当前窗口并与产物逐字段比对）。
 
     ★ conn 为 None 表示源库不可用（CI 场景）→ 只做结构校验，并**显式打印 SKIP**，
       不得把「没核对」说成「核对通过」。
+    ★ frozen=True：产物绑定旧库 vintage（LOST_IRREPRODUCIBLE）→ 只跑结构/不变量，
+      不重算源数据；输出显式 VINTAGE_FROZEN（非 PASS）。
     """
     files = sorted([f for f in os.listdir(CURRENT) if OUT_RE.match(f)],
                    key=lambda f: int(OUT_RE.match(f).group(1)))
@@ -820,6 +840,11 @@ def check(conn, as_of, bounds_hist, bench_ret):
 
     if errs:
         print("FAIL: %s" % errs[:6]); return 1
+    if frozen:
+        print("结构/不变量已校验（protocol/criteria/计数对账/扫描口径自洽）；"
+              "旧库 vintage 已丢失 → **未重算**源数据（%s · 窗口 %d）"
+              % (os.path.basename(path), len(doc.get("current_windows") or [])))
+        return 0
     if src_checked:
         print("PASS: 结构不变量 + **窗口指标核对**（%s · as_of %s · 样本内达标 %d · 仅时点资格 %d · "
               "窗口 %d 已重算关键指标）—— 这是窗口指标核对，**不是**完整产物逐字节复现"

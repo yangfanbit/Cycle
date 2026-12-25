@@ -1,0 +1,535 @@
+{
+  "binding_status_enum": [
+    "FROZEN_VINTAGE_LOST",
+    "VINTAGE_FROZEN",
+    "VINTAGE_MISMATCH",
+    "VINTAGE_UNBOUND"
+  ],
+  "bindings": [
+    {
+      "artifact": "research/archive/pattern_discovery/pattern_discovery_v0_1.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "2122fd03cd7562a37262b89b5dea3410e9222e344180b782e1a3c1b1e2fdf59f",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/archive/pattern_discovery/pattern_discovery_v0_2.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "3a3dc033c3fdd05eedc741a83f742dea63cdf023bcfff4edafe7fa5b74018c5e",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/archive/pattern_discovery/pattern_discovery_v0_3.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "fa47df46880933c1982c9735e47f8b3ae61462835fc32dadf9e16db80dfdc17b",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/archive/pattern_discovery/pattern_discovery_v0_4.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "42f848fdb5f4add155b8a43689fdb57b7961273d15b8da978fde08ece1084532",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/archive/pattern_discovery/pattern_discovery_v0_5.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "0bc451d4bf1a82fb1b731dd7c45562778a2b8d4f4349e4e98586272e8a23337a",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/archive/pattern_discovery/pattern_discovery_v0_6.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "57967d56223d4a3ca6e0a0769c9dd9371acce8578cccc531bbc3d135a66af58f",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/archive/pattern_discovery/pattern_discovery_v0_7.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "b136e3f611ba76e7a982d5ce50a33741cdbf0cb91cfc5984812b0f5c90343d36",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/archive/pattern_discovery/pattern_discovery_v0_8.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "0aa78b18bfd5c570dcb97acab1485489e99555bdb2396fa69a1b91632589eb31",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/archive/pattern_discovery/pattern_discovery_v0_9.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "9c705c436ddeb6a237f1ebb4b43268e4f5e1311dc43a4abc56179cad4257f896",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/candidate_formation_log_v0_1.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "2e8ca9ad5367548c8a0d15ebbd489e1c8ca084fe4719ec23209bd6ff6fbcbc0c",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/candidate_ledger_snapshots/CF-2026-10-23-01.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "a0be03e35fa9b0798621205a22b7d58ab02da4d73227f3c46b95f62f43f827ca",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/candidate_ledger_snapshots/CF-2026-11-05-01.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "ccc1b81b79d12dd5c9cf75b18d5b17ba9ec685a36217292fb7fbeaa40f9efea9",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/candidate_ledger_snapshots/CL-2026-10-23-v0_1.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "dc7a85916c7dcb02f13c113f859fa995b75766063d3869dd9c3721981d4a0da4",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/candidate_ledger_snapshots/CL-2026-10-23-v0_2.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "4ab7fa2a1f79c0ae1208dc3477cf8a066e7eef7c708132ae76e5d20bc9afd087",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/candidate_ledger_snapshots/CL-2026-10-29-v0_2.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "5494c624e2e9a32214b614ed64af98f17342f7f9da548c36c2fcff87dc9e46ee",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/candidate_ledger_snapshots/CL-2026-10-30-v0_2.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "8f45cf4df8bd8e686605dfc842ce923b32b500d00b892eebda315c83e51d2dd4",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/candidate_ledger_snapshots/CL-2026-11-05-v0_2.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "10205ff857c9c61ff6a70425b71d00d310f555cd4d61fef6cf39029f948a1379",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/candidate_ledger_snapshots/CL-2026-11-06-v0_2.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "804074a8939ac9adc33d794e7ce15beb3cb158bfe6cf406ad2030b3f0fd38a17",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/candidate_ledger_snapshots/CL-2026-12-03-v0_2.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "a58bb65824517470e8cfd64c7e452bd258f6fb6783001ab664aaea2a6d6520ef",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/candidate_ledger_v0_1.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "dc7a85916c7dcb02f13c113f859fa995b75766063d3869dd9c3721981d4a0da4",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/candidate_ledger_v0_2.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "a58bb65824517470e8cfd64c7e452bd258f6fb6783001ab664aaea2a6d6520ef",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/historical_replay_v0_1.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "historical_replay",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "6297e9be8c8a32268583341376740eef9dfe8c7ce844a0a027053498e3a02be1",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/historical_replay_v0_2.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "historical_replay",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "f951ba23dbb531eda1c942730eacae7c53cbf0f5b3f80e8873b9ea67f5071f9c",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/historical_replay_v0_3.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "historical_replay",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "fb78ff7794b8759445f4fa75229ab6c265d4ccefb29b4f97904024009600613b",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_1.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "0c870804c687da195a3eb7f4c8fe9924b2cba382c1e89754dc07606251e91158",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_10.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "4dc436a9df56c2a61b20b1572ea2c5d79b999b53fefaaf8ff1f73cc5e1b0ae4d",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_10_evidence.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "a760478fcc9a8749e3bbaadf3055bfb55044eff63c072803e7922ac9c41954e1",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_10_view.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "682b879e7d6cec9ea8b004eb3339536ce2976b3e7447b31b54e9271a341da8d8",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_11.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "c3732112094b5a8b4c7b076f138f1dac4794a8c1edd837f5c4b76bba9dff62d6",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_11_evidence.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "2f60f25c5f58301b579c7d2c815220ef3590da163d444d3e4337321a399cc336",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_11_view.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "15597ef0b3a87942a3085d80fd9f1f5e429ee360af1f6e68a58e20c2c8921390",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_2.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "6f19ce10f56d1e4f0641e129d61b3f301b895264242fc370bc5fadaae895b969",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_3.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "59e1c295ea8aa4a1b839a4dd13298fd69313eee7daf25ad814145ac359aa6815",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_4.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "bd21a0aebef0319269300cbbf051d6f86b106598169141dc2334783b41714ce8",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_5.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "cd188652c95a3378a23e267cd0720ee6d226109db4228991a01942f9e4e36a44",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_6.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "723583bdd6dabbffe05412d9e555ec280e0e14978d9c0005c5ccc1f5c6db7987",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_6_evidence.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "86727e65eadc5b49e4bb956b3aa1f2cd9ae1c614c20f2be0d45f88408e90eef3",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_6_view.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "9b233d269131bac68c98facb6533fa119c34042db1235eb987da6df2adee5f67",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_7.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "57a0c30cc380358d013de746de0ab1795d18ea95cb8b1904c0bf7ecb7122df22",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_7_evidence.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "86727e65eadc5b49e4bb956b3aa1f2cd9ae1c614c20f2be0d45f88408e90eef3",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_7_view.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "3cd9f3b8e0686e9a13878edc6146c432fff76310cfb193ffffb0c389f207b9bd",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_8.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "98556be27be24c38eda5ea132ac5c885d31c9007f1611cf4b2716d7368a5bedc",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_8_evidence.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "37e099c65a6ad86c0623e235e92ed8bb9c841c4744c678d647a5fca3976b4ab4",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_8_view.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "88162dded50bc428d74f6d54c478ddb90bc7eba5404e4062f0de8416dc8bfecc",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_9.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "e9a8dcf871cecd930f3507da410c37f5f8ebb15a142111890b4749171433bf81",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_9_evidence.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "0c9d62aa423d155727a46ae6f21b12b863060cc22e76593526a40659b9af93d5",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/new_theme_radar_v0_9_view.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "new_theme_radar",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "8b31455879e2ac8c7d5ab733fc10f895258ca0019cf396f503be3928e3591b9d",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/pattern_discovery_v0_10.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "6d896f4ac9feb2993f54c9b858ac09edd76d9fce13f5f9d4e70f5c00c838b6bb",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/pattern_discovery_v0_11.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "d448b258711956a0e7c439302bd6a4ec324194a4c3542ae33f5a436955dcbd89",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/pattern_discovery_v0_12.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "a4d6fc9a776f8dc7e721c3e780526bec01cc7dc955677f8062b6d8b58774ae30",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/pattern_discovery_v0_13.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "3cd83ea540e7409f195d1751afb1c199b1a2c6de64a1c10a531701285dcd766e",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/pattern_discovery_v0_14.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "880041d58b30a90d13287001ff247a25b1273c993d9d5facfbfa32aeecc363f9",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/pattern_discovery_v0_15.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "pattern_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "b2560b8a1172a880608360896753d91336ec3ec5725599e509ef196a9b822c88",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/current/theme_discovery_v0_1.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "theme_discovery",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "ed9c1d10f981b9e07931e9a0f7d95fda7dea096c2e31f9c604cbe39ff7ebd093",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/research/reports/candidate_ledger_refresh_2026-10-23.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "b39527f8300fef125b934fc6ef0d9ea40949a40d50dd9f1e1e568ad3b9181a17",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/research/reports/candidate_ledger_refresh_2026-10-29.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "a1061119f9f1ce5376d40d630b6201113067812ffcc20e7961b0e2c8b53cb96a",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/research/reports/candidate_ledger_refresh_2026-10-30.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "b109d7cdfa06114cb127732c6568b8f8793c1747560efe3e0261687970b31199",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    },
+    {
+      "artifact": "research/research/reports/candidate_ledger_refresh_2026-11-05.json",
+      "binding_status": "FROZEN_VINTAGE_LOST",
+      "family": "candidate_ledger",
+      "reason": "旧库 HS-LEGACY-2026-12-03 已丢失（概念成员快照不可恢复）；冻结绑定 V1，只跑结构/不变量，不用今日成分或新库重算冒充旧结论",
+      "registered_at": "2026-12-24",
+      "sha256": "a2cbca60fb6802d782aa607e05f6a1585ac18c9c701c57e053996883154ef65c",
+      "vintage_id": "HS-LEGACY-2026-12-03"
+    }
+  ],
+  "generated_by": "research/scripts/build_vintage_sidecar_v0_1.py",
+  "note": "sidecar 绑定表：路径 + sha256 + vintage_id + binding_status；不修改任何既有产物字段或字节。",
+  "schema_version": "v0_1"
+}
