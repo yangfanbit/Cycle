@@ -23,13 +23,15 @@
  * - **只读**：不写文件、不联网、不调 LLM、不改冻结产物。
  */
 import type { MarketSnapshot } from './types';
+import { marketSnapshotLoaders } from '../artifacts';
 import { CANONICAL, snapshotIndex, type SnapshotIndexEntry } from './snapshotAdapter';
 import { STRUCTURAL_STATUS_LABEL, type StructuralStatus } from '../timeline/structuralAnalogy';
 
 const SNAPSHOT_BASE = '/research/current/market_snapshots/snapshots/';
-const LOADERS = import.meta.glob<{ default: MarketSnapshot }>(
-  '/research/current/market_snapshots/snapshots/*.json',
-);
+const LOADERS = marketSnapshotLoaders as unknown as Record<
+  string,
+  () => Promise<{ default: MarketSnapshot }>
+>;
 
 /** 一个当前研究对象对某历史对象的 SA 记录（原样取自快照，不改写） */
 export interface SaReferenceRow {

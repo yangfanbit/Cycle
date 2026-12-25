@@ -1,0 +1,291 @@
+{
+  "access_layer": "src/data/artifacts.generated.ts",
+  "access_layer_glob_files": 15,
+  "access_layer_globs": [
+    "/research/current/market_snapshots/snapshots/*.json"
+  ],
+  "access_layer_imports": 37,
+  "compat_layer": "src/data/artifacts.ts",
+  "generated_by": "research/governance/check_consumption_boundary.py",
+  "note": "测试直连不写手工白名单：由扫描自动列出；指向文件必须存在。fetch 属运行时联网风险，生产代码一律禁止；生产代码 import __tests__ helper 单独判红。",
+  "rule": "AST 扫描：非测试文件只允许 src/data/artifacts.generated.ts 直连；动态 import/require/glob/fetch/测试 helper 中转均判红；src/**/__tests__/ 按路径规则豁免并自动列出",
+  "scanned_files": 207,
+  "scanner": "typescript-compiler-api",
+  "schema_version": "v0_1",
+  "test_direct_imports": [
+    {
+      "exists": true,
+      "file": "src/components/Candidates/__tests__/candidateSections.test.tsx",
+      "kind": "import",
+      "line": 22,
+      "specifier": "@current/candidate_digest_v0_20.json",
+      "target": "research/current/candidate_digest_v0_20.json"
+    },
+    {
+      "exists": true,
+      "file": "src/components/CurrentTimeLens/__tests__/LifecycleComparisonSection.test.tsx",
+      "kind": "import",
+      "line": 5,
+      "specifier": "@current/current_candidates.json",
+      "target": "research/current/current_candidates.json"
+    },
+    {
+      "exists": true,
+      "file": "src/components/CurrentTimeLens/__tests__/LifecycleComparisonSection.test.tsx",
+      "kind": "import",
+      "line": 4,
+      "specifier": "@observation/structural_analogy_explanations_v0_15.json",
+      "target": "research/research/reports/structural_analogy_explanations_v0_15.json"
+    },
+    {
+      "exists": true,
+      "file": "src/components/DirectionLookup/__tests__/draftInteraction.test.tsx",
+      "kind": "import",
+      "line": 30,
+      "specifier": "@current/current_candidates.json",
+      "target": "research/current/current_candidates.json"
+    },
+    {
+      "exists": true,
+      "file": "src/components/DirectionLookup/__tests__/externalLeadSeed.interaction.test.tsx",
+      "kind": "import",
+      "line": 24,
+      "specifier": "@current/current_candidates.json",
+      "target": "research/current/current_candidates.json"
+    },
+    {
+      "exists": true,
+      "file": "src/components/ForwardObservation/__tests__/candidateTracking.test.tsx",
+      "kind": "import",
+      "line": 16,
+      "specifier": "@current/pattern_discovery_summary_v0_1.json",
+      "target": "research/current/pattern_discovery_summary_v0_1.json"
+    },
+    {
+      "exists": true,
+      "file": "src/components/ForwardObservation/__tests__/discoveredPatternsLedger.test.tsx",
+      "kind": "import",
+      "line": 15,
+      "specifier": "@current/candidate_digest_v0_20.json",
+      "target": "research/current/candidate_digest_v0_20.json"
+    },
+    {
+      "exists": true,
+      "file": "src/components/ForwardObservation/__tests__/discoveredPatternsLedger.test.tsx",
+      "kind": "import",
+      "line": 14,
+      "specifier": "@current/pattern_discovery_summary_v0_1.json",
+      "target": "research/current/pattern_discovery_summary_v0_1.json"
+    },
+    {
+      "exists": true,
+      "file": "src/components/NewThemeRadar/__tests__/newThemeRadar.test.tsx",
+      "kind": "import",
+      "line": 19,
+      "specifier": "@current/new_theme_radar_v0_9_view.json",
+      "target": "research/current/new_theme_radar_v0_9_view.json"
+    },
+    {
+      "exists": true,
+      "file": "src/components/__tests__/taxonomyScope.test.tsx",
+      "kind": "import",
+      "line": 10,
+      "specifier": "@current/current_candidates.json",
+      "target": "research/current/current_candidates.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/marketSnapshot/__tests__/snapshotVersionGate.test.ts",
+      "kind": "vi_mock",
+      "line": 25,
+      "specifier": "@market/index.json",
+      "target": "research/current/market_snapshots/index.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/marketSnapshot/__tests__/snapshotVersionGate.test.ts",
+      "kind": "vi_mock",
+      "line": 42,
+      "specifier": "@market/snapshots/MS-2026-10-13-01.json",
+      "target": "research/current/market_snapshots/snapshots/MS-2026-10-13-01.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/autoIntelligenceEvents.test.ts",
+      "kind": "import",
+      "line": 15,
+      "specifier": "../../../../exports/timeline_export_v1.json",
+      "target": "exports/timeline_export_v1.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/currentResearch.test.tsx",
+      "kind": "import",
+      "line": 8,
+      "specifier": "@current/current_candidates.json",
+      "target": "research/current/current_candidates.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/currentResearch.test.tsx",
+      "kind": "import",
+      "line": 6,
+      "specifier": "@current/fixtures/example_candidates.json",
+      "target": "research/current/fixtures/example_candidates.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/currentResearch.test.tsx",
+      "kind": "import",
+      "line": 7,
+      "specifier": "@current/narrative_annotations.json",
+      "target": "research/current/narrative_annotations.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/currentResearchRefresh.test.tsx",
+      "kind": "import",
+      "line": 4,
+      "specifier": "@current/current_candidates.json",
+      "target": "research/current/current_candidates.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/currentWatchboard.test.tsx",
+      "kind": "import",
+      "line": 3,
+      "specifier": "@current/current_candidates.json",
+      "target": "research/current/current_candidates.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/directionLookup.test.tsx",
+      "kind": "import",
+      "line": 6,
+      "specifier": "@current/current_candidates.json",
+      "target": "research/current/current_candidates.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/historicalCase.test.tsx",
+      "kind": "import",
+      "line": 4,
+      "specifier": "@observation/historical_driver_canonicalization_v0_1.json",
+      "target": "research/research/reports/historical_driver_canonicalization_v0_1.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/releaseGateScenarios.test.tsx",
+      "kind": "import",
+      "line": 32,
+      "specifier": "@observation/structural_analogy_explanations_v0_15.json",
+      "target": "research/research/reports/structural_analogy_explanations_v0_15.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/researchRequestDraft.test.tsx",
+      "kind": "import",
+      "line": 6,
+      "specifier": "@current/current_candidates.json",
+      "target": "research/current/current_candidates.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/researchWorkflow.test.tsx",
+      "kind": "import",
+      "line": 40,
+      "specifier": "@observation/structural_analogy_explanations_v0_15.json",
+      "target": "research/research/reports/structural_analogy_explanations_v0_15.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/semiconductorEvents.test.ts",
+      "kind": "import",
+      "line": 20,
+      "specifier": "../../../../exports/timeline_export_v1.json",
+      "target": "exports/timeline_export_v1.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/structuralAnalogy.test.ts",
+      "kind": "import",
+      "line": 3,
+      "specifier": "@observation/structural_analogy_explanations_v0_15.json",
+      "target": "research/research/reports/structural_analogy_explanations_v0_15.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/structuralAnalogySection.test.tsx",
+      "kind": "import",
+      "line": 4,
+      "specifier": "@observation/structural_analogy_explanations_v0_15.json",
+      "target": "research/research/reports/structural_analogy_explanations_v0_15.json"
+    },
+    {
+      "exists": true,
+      "file": "src/data/timeline/__tests__/timeObservationPatterns.test.tsx",
+      "kind": "import",
+      "line": 4,
+      "specifier": "@observation/time_observation_patterns_v0_2.json",
+      "target": "research/research/reports/time_observation_patterns_v0_2.json"
+    },
+    {
+      "exists": true,
+      "file": "src/workbench/__tests__/workbench.test.tsx",
+      "kind": "import",
+      "line": 21,
+      "specifier": "@current/event_calendar_v0_1.json",
+      "target": "research/current/event_calendar_v0_1.json"
+    },
+    {
+      "exists": true,
+      "file": "src/workbench/__tests__/workbench.test.tsx",
+      "kind": "import",
+      "line": 20,
+      "specifier": "@current/frontier_board_v0_2.json",
+      "target": "research/current/frontier_board_v0_2.json"
+    },
+    {
+      "exists": true,
+      "file": "src/workbench/__tests__/workbench.test.tsx",
+      "kind": "import",
+      "line": 23,
+      "specifier": "@current/phase_declaration_log_v0_1_view.json",
+      "target": "research/current/phase_declaration_log_v0_1_view.json"
+    },
+    {
+      "exists": true,
+      "file": "src/workbench/__tests__/workbench.test.tsx",
+      "kind": "import",
+      "line": 24,
+      "specifier": "@current/theme_discovery_v0_1.json",
+      "target": "research/current/theme_discovery_v0_1.json"
+    },
+    {
+      "exists": true,
+      "file": "src/workbench/__tests__/workbench.test.tsx",
+      "kind": "import",
+      "line": 22,
+      "specifier": "@current/weekly_research_v0_1.json",
+      "target": "research/current/weekly_research_v0_1.json"
+    },
+    {
+      "exists": true,
+      "file": "src/workbench/__tests__/workbench.test.tsx",
+      "kind": "import",
+      "line": 19,
+      "specifier": "@current/workbench_eval_basis_v0_1.json",
+      "target": "research/current/workbench_eval_basis_v0_1.json"
+    },
+    {
+      "exists": true,
+      "file": "src/workbench/__tests__/workbench.test.tsx",
+      "kind": "import",
+      "line": 18,
+      "specifier": "@current/workbench_index_v0_1.json",
+      "target": "research/current/workbench_index_v0_1.json"
+    }
+  ],
+  "typescript_version": "5.9.3",
+  "violations": []
+}

@@ -1,4 +1,4 @@
-import { marketSnapshotIndex as indexJson } from '../artifacts';
+import { marketSnapshotIndex as indexJson, marketSnapshotLoaders } from '../artifacts';
 import { diffSnapshots } from './snapshotDiff';
 import type { MarketSnapshot, SnapshotDiff } from './types';
 import {
@@ -44,9 +44,10 @@ interface SnapshotIndexDoc {
   snapshots: SnapshotIndexEntry[];
 }
 
-const LOADERS = import.meta.glob<{ default: MarketSnapshot }>(
-  '/research/current/market_snapshots/snapshots/*.json',
-);
+const LOADERS = marketSnapshotLoaders as unknown as Record<
+  string,
+  () => Promise<{ default: MarketSnapshot }>
+>;
 
 const SNAPSHOT_BASE = '/research/current/market_snapshots/snapshots/';
 

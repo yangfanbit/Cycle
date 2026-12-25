@@ -1,0 +1,714 @@
+# -*- coding: utf-8 -*-
+"""Stage C 等价夹具 + 治理回归测试。
+
+覆盖：
+1. 等价夹具（字段级，不是数量级）：
+   - 37 个消费 key：账本投影 vs contracts/consumption_manifest.json（含 2 个已登记的
+     version 表示差异：manifest null vs payload 内嵌 current_candidates_version）；
+   - 8 个 POINTERS：账本投影 vs research/current/POINTERS.json 逐字段；
+   - 78 个 family / 223 个文件：账本 family 投影 vs contracts/artifact_family_baseline.json；
+   - 18 条 archive 记录：账本 vs research/archive/MANIFEST.json 逐字段；
+   - CHAIN 14 节点覆盖报告（未覆盖如实标 UNKNOWN / FROZEN_SKIP）。
+2. 沙盒发布链路：traced_run 捕获实读 → publish（claims_ref / observed）→
+   ALIAS_SET 切换 → 回滚 → ARTIFACT_RETRACTED → 重生成。
+3. G1：inputs_declared ⊆ inputs_observed；G4：legacy 过期判红。
+4. G0：新 payload 禁止旧治理字段 / CRLF 拒绝。
+5. 直连禁止：非测试文件直连判红；`src/**/__tests__/` 按路径规则豁免并自动列出。
+6. B1/B4：`(artifact_id, alias)` 双版本并存、事件 ≤8KB、LF/无 BOM、state checkpoint。
+
+运行：
+  python research/governance/test_stage_c_governance.py
+"""
+from __future__ import annotations
+
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+GOV_DIR = os.path.dirname(os.path.abspath(__file__))
+if GOV_DIR not in sys.path:
+    sys.path.insert(0, GOV_DIR)
+import ledger as L  # noqa: E402
+import build_registry as BR  # noqa: E402
+import publish as PUB  # noqa: E402
+import check_consumption_boundary as CB  # noqa: E402
+import chain_coverage as CC  # noqa: E402
+
+REPO = L.DEFAULT_ROOT
+
+
+def _load(rel):
+    return L.load_json(os.path.join(REPO, rel))
+
+
+def _proj():
+    return L.replay(L.load_events(REPO))
+
+
+class EquivalenceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.proj = _proj()
+        cls.cmap = _load(L.CONSUMPTION_MAP_REL)
+        cls.manifest = _load("contracts/consumption_manifest.json")
+        cls.pointers = _load("research/current/POINTERS.json")
+        cls.pointers_compat = _load(L.POINTERS_COMPAT_REL)
+        cls.generated_ts = _read_text(os.path.join(REPO, L.GENERATED_TS_REL))
+
+    def test_01_consumption_map_field_level_equivalence(self):
+        rows = {r["key"]: r for r in self.cmap["rows"]}
+        self.assertEqual(len(rows), 37)
+        manifest_arts = {a["key"]: a for a in self.manifest["artifacts"]}
+        self.assertEqual(len(manifest_arts), 37)
+        self.assertEqual(set(rows), set(manifest_arts))
+        rep_diffs = []
+        disk_files = set()
+        for key, man in manifest_arts.items():
+            row = rows[key]
+            res = L.resolve_alias(self.proj, row["artifact_id"], row["alias"])
+            self.assertIsNotNone(res, "消费映射无法解析：%s" % key)
+            # 逐字段
+            self.assertEqual(res["path"], man["file"], "file 不一致：%s" % key)
+            self.assertEqual(res["sha256"], man["sha256"], "sha256 不一致：%s" % key)
+            self.assertEqual(res["version"].get("family"), man["family"],
+                             "family 不一致：%s" % key)
+            self.assertEqual(row["source_file"], man["file"])
+            self.assertEqual(row["sha256"], man["sha256"])
+            # 回磁盘重算 sha（双向：账本投影 ↔ 磁盘文件）
+            fp = os.path.join(REPO, row["source_file"])
+            self.assertTrue(os.path.isfile(fp), "消费 key 文件不存在：%s" % key)
+            disk_sha = L.sha256_file(fp)
+            self.assertEqual(disk_sha, res["sha256"],
+                             "磁盘 sha 与账本投影不一致：%s" % key)
+            self.assertEqual(disk_sha, row["sha256"],
+                             "磁盘 sha 与迁移映射不一致：%s" % key)
+            self.assertEqual(disk_sha, man["sha256"],
+                             "磁盘 sha 与消费清单不一致：%s" % key)
+            disk_files.add(row["source_file"])
+            # 导出名与 manifest imports 对齐
+            spec = BR.ts_specifier(res["path"])
+            self.assertIn("'%s'" % spec, self.generated_ts)
+            self.assertIn(man["imports"][0], self.generated_ts)
+            # version：字段级比较，允许 Stage A 已登记的 2 个表示差异
+            emb = res["version"].get("embedded_version")
+            if man["version"] != emb:
+                rep_diffs.append((key, man["version"], emb))
+            # consumers：只允许访问层 + 测试文件
+            for c in man.get("consumers") or []:
+                allowed = c in (L.GENERATED_TS_REL, "src/data/artifacts.ts") or \
+                    "/__tests__/" in c or c.endswith(".test.ts") or c.endswith(".test.tsx")
+                self.assertTrue(allowed, "非法 consumer：%s → %s" % (key, c))
+            self.assertTrue(any(c in (L.GENERATED_TS_REL, "src/data/artifacts.ts")
+                                for c in man.get("consumers") or []),
+                            "消费清单缺访问层 consumer：%s" % key)
+        self.assertEqual(
+            sorted(rep_diffs),
+            [("current_candidates", None, {"field": "current_candidates_version", "value": "1.2"}),
+             ("fixtures.example_candidates", None,
+              {"field": "current_candidates_version", "value": "1.0"})],
+            "version 表示差异超出 Stage A 已登记范围")
+        # 反向：消费清单/映射里登记的每个产物文件都在磁盘集合中（37 个）
+        self.assertEqual(len(disk_files), 37)
+        self.assertEqual(disk_files, {a["file"] for a in manifest_arts.values()})
+        self.assertEqual(disk_files, {r["source_file"] for r in self.cmap["rows"]})
+
+    def test_02_pointers_field_level_equivalence(self):
+        old = self.pointers["pointers"]
+        new = self.pointers_compat["pointers"]
+        self.assertEqual(set(old), set(new))
+        for key in sorted(old):
+            self.assertEqual(old[key], new[key], "指针字段不一致：%s" % key)
+        self.assertEqual(self.pointers_compat["_meta"]["governance_flag"],
+                         "DRAFT_CONSUMED")
+        self.assertEqual(self.pointers_compat["_meta"]["resolved_snapshot_status"], "DRAFT")
+
+    def test_03_family_baseline_field_level_equivalence(self):
+        baseline = _load("contracts/artifact_family_baseline.json")["families"]
+        ver_re = re.compile(r"_v(\d+)_(\d+)$")
+        ver1_re = re.compile(r"_v(\d+)$")
+
+        def is_versioned(name):
+            stem = name[:-5] if name.endswith(".json") else name
+            return bool(ver_re.search(stem) or ver1_re.search(stem))
+
+        projected = {}
+        projected_oldrule = {}
+        version_by_path = {}
+        path_by_entry = {}
+        for aid, art in self.proj["artifacts"].items():
+            for label, v in art["versions"].items():
+                p = v["path"]
+                version_by_path[p] = v
+                if p.startswith("research/current/market_snapshots/") or \
+                        p.startswith("research/current/fixtures/") or \
+                        p.startswith("research/current/candidates_archive/"):
+                    continue
+                if p.startswith("research/current/"):
+                    scope = "research/current"
+                elif p.startswith("research/research/reports/"):
+                    scope = "research/research/reports"
+                else:
+                    continue
+                fam = v.get("family") or aid
+                name = os.path.basename(p)
+                key = "%s::%s" % (scope, fam)
+                projected.setdefault(key, []).append(name)
+                path_by_entry[(key, name)] = p
+                # 旧基线（check_family_version_count.py）口径：仅 .json 且文件名以版本号结尾
+                if p.endswith(".json") and is_versioned(name):
+                    oldfam = ver1_re.sub("", ver_re.sub("", name[:-5]))
+                    projected_oldrule.setdefault(
+                        "%s::%s" % (scope, oldfam), []).append(name)
+
+        self.assertEqual(len(baseline), 78)
+        self.assertEqual(sum(len(v) for v in baseline.values()), 223)
+        self.assertEqual(len(projected_oldrule), 78)
+        self.assertEqual(sum(len(v) for v in projected_oldrule.values()), 223)
+        # 双向断言：基线集合 == 旧规则账本投影（不再只验「旧表 ⊆ 账本」）
+        self.assertEqual(
+            {k: sorted(v) for k, v in baseline.items()},
+            {k: sorted(v) for k, v in projected_oldrule.items()},
+            "family 基线集合与旧规则账本投影不一致（双向）")
+
+        # 账本同口径全量投影比旧基线多出的 63 族 / 72 文件：逐条分类核验去向。
+        # 结论：全部属于「账本覆盖更宽」而非「旧基线漏登记」——
+        #   · 25 个非 .json 文件（reports 的 .md 研究记录 + README）
+        #   · 47 个 .json 但不以 _vN(_M) 结尾（CF-/CL-/FO- 日期戳、new_theme_radar
+        #     _view/_evidence、current_candidates / manifest / schema 等无版本名文件）
+        # 这 72 个文件在旧口径（.json + 末尾版本号）下本就不属于 family 版本计数范围。
+        extra_fams = sorted(set(projected) - set(baseline))
+        extra_files = []
+        for key in sorted(projected):
+            base_files = set(baseline.get(key, []))
+            for name in projected[key]:
+                if name not in base_files:
+                    extra_files.append((key, name))
+        self.assertEqual(len(extra_fams), 63)
+        self.assertEqual(len(extra_files), 72)
+        self.assertEqual(sum(len(projected[k]) for k in extra_fams), 72)
+        non_json = [x for x in extra_files if not x[1].endswith(".json")]
+        suffix_json = [x for x in extra_files
+                       if x[1].endswith(".json") and not is_versioned(x[1])]
+        self.assertEqual(len(non_json), 25)
+        self.assertEqual(len(suffix_json), 47)
+        self.assertEqual(len(non_json) + len(suffix_json), 72)
+        for key, name in extra_files:
+            rel = path_by_entry[(key, name)]
+            self.assertIn(rel, version_by_path, "基线外文件不在账本：%s" % rel)
+            fp = os.path.join(REPO, rel)
+            self.assertTrue(os.path.isfile(fp), "基线外文件不在磁盘：%s" % rel)
+            self.assertEqual(L.sha256_file(fp), version_by_path[rel]["sha256"],
+                             "基线外文件磁盘 sha 与账本不一致：%s" % rel)
+
+    def test_08_ledger_versions_disk_sha_bidirectional(self):
+        versions = []
+        for aid, art in self.proj["artifacts"].items():
+            for label, v in art["versions"].items():
+                versions.append((aid, label, v))
+        seed_versions = [x for x in versions if x[2].get("status") == "LEGACY_IMPORTED"]
+        self.assertEqual(len(seed_versions), 386)
+        paths = [v["path"] for _aid, _label, v in versions]
+        self.assertEqual(len(paths), len(set(paths)), "账本版本路径不唯一")
+        # 正向：每个账本版本 → 磁盘文件存在且 sha/bytes 一致（含演练新增版本）
+        for aid, label, v in versions:
+            fp = os.path.join(REPO, v["path"])
+            self.assertTrue(os.path.isfile(fp),
+                            "账本版本文件不存在：%s@%s → %s" % (aid, label, v["path"]))
+            self.assertEqual(L.sha256_file(fp), v["sha256"],
+                             "账本版本磁盘 sha 不一致：%s@%s" % (aid, label))
+            if v.get("bytes") is not None:
+                self.assertEqual(os.path.getsize(fp), v["bytes"],
+                                 "账本版本磁盘 bytes 不一致：%s@%s" % (aid, label))
+        # 反向：旧产物目录下全部 .json/.md 产物文件 == 386 个 seed 账本版本路径
+        roots = ("research/current", "research/research/reports",
+                 "research/research/methodology", "research/archive", "exports")
+        skip = {"research/archive/MANIFEST.json", "research/current/POINTERS.json"}
+        disk_artifacts = set()
+        for root_rel in roots:
+            base = os.path.join(REPO, root_rel)
+            for dirpath, dirnames, filenames in os.walk(base):
+                dirnames[:] = [d for d in dirnames if d != "__pycache__"]
+                for fn in filenames:
+                    if not fn.endswith((".json", ".md")):
+                        continue
+                    rel = os.path.relpath(os.path.join(dirpath, fn), REPO).replace(os.sep, "/")
+                    if rel in skip:
+                        continue
+                    disk_artifacts.add(rel)
+        seed_by_path = {v["path"]: v for _aid, _label, v in seed_versions}
+        self.assertEqual(disk_artifacts, set(seed_by_path),
+                         "磁盘产物集合与 386 个账本 seed 版本路径不一致（双向）")
+        for rel in sorted(disk_artifacts):
+            self.assertEqual(L.sha256_file(os.path.join(REPO, rel)),
+                             seed_by_path[rel]["sha256"],
+                             "反向磁盘 sha 与账本不一致：%s" % rel)
+
+    def test_04_archive_manifest_field_level_equivalence(self):
+        manifest = _load("research/archive/MANIFEST.json")["entries"]
+        by_path = {v["path"]: v for a in self.proj["artifacts"].values()
+                   for v in a["versions"].values()}
+        self.assertEqual(len(manifest), 18)
+        for e in manifest:
+            v = by_path.get(e["archived_path"])
+            self.assertIsNotNone(v, "归档条目不在账本：%s" % e["archived_path"])
+            self.assertEqual(v["sha256"], e["sha256"])
+            self.assertEqual(v["bytes"], e["size_bytes"])
+            self.assertEqual(v["family"], e["family"])
+            self.assertEqual(v["label"], e["filename_version"])
+            self.assertEqual((v.get("embedded_version") or {}).get("value"),
+                             e["artifact_version"])
+
+    def test_05_chain_coverage_report_14_nodes(self):
+        report = _load(L.CHAIN_COVERAGE_REL)
+        self.assertEqual(report["chain_node_count"], 14)
+        self.assertEqual(len(report["nodes"]), 14)
+        self.assertEqual(sum(report["status_counts"].values()), 14)
+        for n in report["nodes"]:
+            self.assertIn(n["status"], ("COVERED", "PARTIAL", "UNKNOWN",
+                                        "NO_DECL", "INTERNAL_SKIP", "FROZEN_SKIP"))
+        # 未覆盖节点如实保留，不删 CHAIN
+        self.assertIn("candidate_ledger_v0_2.json", report["unknown_or_uncovered"])
+        self.assertTrue(os.path.isfile(os.path.join(
+            REPO, "research/scripts/check_derived_chain_v0_1.py")))
+
+    def test_06_dual_version_adjudications(self):
+        # flu：v0_7 current / v0_4 legacy（带 owner/reason/expires_on）
+        art = self.proj["artifacts"]["flu_historical_events"]
+        self.assertEqual(art["aliases"]["current"]["label"], "v0_7")
+        leg = art["aliases"]["legacy:flu"]
+        self.assertEqual(leg["label"], "v0_4")
+        self.assertEqual(leg["owner"], "product")
+        self.assertEqual(leg["expires_on"], "2027-03-31")
+        self.assertTrue(leg["reason"])
+        # new_theme_radar：current=v0_9；v0_11 / v0_12 存在但未别名
+        for aid in ("new_theme_radar_view", "new_theme_radar_evidence"):
+            a = self.proj["artifacts"][aid]
+            self.assertEqual(a["aliases"]["current"]["label"], "v0_9")
+            self.assertIn("v0_11", a["versions"])
+            self.assertIn("v0_12", a["versions"])
+            self.assertEqual(set(a["aliases"]), {"current"})
+        v12 = self.proj["artifacts"]["new_theme_radar_view"]["versions"]["v0_12"]
+        self.assertEqual(v12.get("vintage_id"), "HS-2026-12-11")
+        self.assertEqual(v12.get("vintage_state"), "EMBEDDED")
+        self.assertEqual((v12.get("embedded_version") or {}).get("value"), "0.12")
+
+    def test_07_generated_ts_covers_all_manifest_imports(self):
+        meta = json.loads(self.generated_ts.split("ARTIFACT_META = ", 1)[1]
+                          .rsplit(" as const;", 1)[0])
+        self.assertEqual(len(meta), 37)
+        for a in self.manifest["artifacts"]:
+            self.assertIn(a["key"], meta)
+            self.assertIn(a["imports"][0], self.generated_ts)
+        # legacy 双版本标记
+        self.assertTrue(meta["flu_historical_events@0.4"]["legacy"])
+        self.assertFalse(meta["flu_historical_events@0.7"]["legacy"])
+        self.assertEqual(meta["index"]["governance_flag"], "DRAFT_CONSUMED")
+
+
+class SandboxTests(unittest.TestCase):
+    def _make_sandbox(self):
+        os.makedirs(os.path.join(REPO, ".tmp"), exist_ok=True)
+        base = tempfile.mkdtemp(prefix="stage_c_", dir=os.path.join(REPO, ".tmp"))
+        shutil.copytree(os.path.join(REPO, "research/ledger/events"),
+                        os.path.join(base, "research/ledger/events"))
+        os.makedirs(os.path.join(base, "research/migrations"), exist_ok=True)
+        cmap = _load(L.CONSUMPTION_MAP_REL)
+        cmap["rows"].append({
+            "key": "stage_c_probe", "artifact_id": "stage_c_probe",
+            "alias": "current", "label": "v0_1", "owner": "test",
+            "legacy": False, "source_file": "research/artifacts/stage_c_probe/",
+            "family": "stage_c_probe", "sha256": None, "embedded_version": None,
+            "export_name": "stageCProbe", "lazy_export_name": None,
+            "extra_export_names": [], "reason": "sandbox test",
+        })
+        L.write_text_lf(os.path.join(base, L.CONSUMPTION_MAP_REL),
+                        L.canonical_json(cmap))
+        idx_src = os.path.join(REPO, "research/current/market_snapshots/index.json")
+        idx_dst = os.path.join(base, "research/current/market_snapshots/index.json")
+        os.makedirs(os.path.dirname(idx_dst), exist_ok=True)
+        shutil.copy2(idx_src, idx_dst)
+        exp_src = os.path.join(REPO, "exports/timeline_export_v1.json")
+        exp_dst = os.path.join(base, "exports/timeline_export_v1.json")
+        os.makedirs(os.path.dirname(exp_dst), exist_ok=True)
+        shutil.copy2(exp_src, exp_dst)
+        return base
+
+    def _write_json(self, path, obj):
+        L.write_text_lf(path, L.canonical_json(obj))
+
+    def test_publish_traced_rollback_retract(self):
+        sb = self._make_sandbox()
+        try:
+            base_seq = len(L.load_events(sb))
+            # v0_1
+            p1 = os.path.join(sb, "payload_v1.json")
+            self._write_json(p1, {"probe": "v1"})
+            a1 = os.path.join(sb, "annotation_v1.json")
+            self._write_json(a1, {
+                "annotation_version": "v0_1", "artifact_id": "stage_c_probe",
+                "label": "v0_1", "owner": "test",
+                "inputs_declared": [], "reproducibility": "FULL",
+                "verification": "PROVISIONAL", "actor": "test:stage_c",
+            })
+            r1 = PUB.publish(sb, "stage_c_probe", "v0_1", p1, a1,
+                             alias="current", ts="2026-12-25T00:00:01Z",
+                             decided_at="2026-12-25")
+            self.assertTrue(os.path.isfile(os.path.join(sb, r1["path"])))
+            self.assertTrue(os.path.isfile(os.path.join(
+                sb, "research/ledger/events/%06d-ARTIFACT_PUBLISHED.json" % (base_seq + 1))))
+            self.assertTrue(os.path.isfile(os.path.join(
+                sb, "research/ledger/events/%06d-ALIAS_SET.json" % (base_seq + 2))))
+            ts1 = _read_text(os.path.join(sb, L.GENERATED_TS_REL))
+            self.assertIn("stageCProbe", ts1)
+            self.assertIn(r1["sha256"][:8], ts1)
+
+            # traced_run 捕获实读 timeline_export
+            builder_rel = "research/scripts/probe_builder.py"
+            builder_abs = os.path.join(sb, builder_rel)
+            os.makedirs(os.path.dirname(builder_abs), exist_ok=True)
+            L.write_text_lf(builder_abs, (
+                "import json, os\n"
+                "root = os.environ['THREEC_GOVERNANCE_ROOT']\n"
+                "p = os.path.join(root, 'exports', 'timeline_export_v1.json')\n"
+                "with open(p, encoding='utf-8') as f:\n"
+                "    json.load(f)\n"
+                "print('builder-ok')\n"))
+            proc = subprocess.run(
+                [sys.executable, "-m", "research.governance.traced_run",
+                 "--root", sb, "--out", ".tmp/observed.json", "--run-id", "test",
+                 builder_rel],
+                cwd=REPO, capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            obs = _load_abs(os.path.join(sb, ".tmp/observed.json"))
+            self.assertEqual(obs["exit_code"], 0)
+            paths = [o["path"] for o in obs["observed_inputs"]]
+            self.assertIn("exports/timeline_export_v1.json", paths)
+
+            # v0_2（声明 timeline_export + observed + claims_ref）
+            te_sha = L.sha256_file(os.path.join(sb, "exports/timeline_export_v1.json"))
+            p2 = os.path.join(sb, "payload_v2.json")
+            self._write_json(p2, {"probe": "v2"})
+            a2 = os.path.join(sb, "annotation_v2.json")
+            self._write_json(a2, {
+                "annotation_version": "v0_1", "artifact_id": "stage_c_probe",
+                "label": "v0_2", "owner": "test",
+                "inputs_declared": [{"artifact_id": "timeline_export", "label": "v1",
+                                     "sha256": te_sha, "role": "canonical"}],
+                "inputs_observed_ref": ".tmp/observed.json",
+                "reproducibility": "FULL", "verification": "PROVISIONAL",
+                "builder": {"script": builder_rel},
+                "claims": [{"id": "c-1", "text": "sandbox claim"}],
+                "actor": "test:stage_c",
+            })
+            r2 = PUB.publish(sb, "stage_c_probe", "v0_2", p2, a2,
+                             alias="current", ts="2026-12-25T00:00:02Z",
+                             decided_at="2026-12-25")
+            self.assertEqual(r2["observed_status"], "COLLECTED")
+            ev2 = L.load_json(os.path.join(
+                sb, "research/ledger/events/%06d-ARTIFACT_PUBLISHED.json" % (base_seq + 3)))
+            self.assertNotIn("claims", ev2)
+            self.assertTrue(ev2["claims_ref"])
+            self.assertTrue(os.path.isfile(os.path.join(sb, ev2["claims_ref"])))
+            ts2 = _read_text(os.path.join(sb, L.GENERATED_TS_REL))
+            self.assertIn(r2["sha256"][:8], ts2)
+
+            # 回滚：current v0_2 → v0_1
+            from set_alias import append_alias
+            evs = L.load_events(sb)
+            proj = L.replay(evs)
+            rec = append_alias(sb, proj, "stage_c_probe", "current", "v0_1",
+                               "v0_2", "test:rollback", "2026-12-25",
+                               "rollback drill", "rollback_drill",
+                               ts="2026-12-25T00:00:03Z")
+            outputs, info = BR.build_all(sb, full=False)
+            for rel, text in outputs.items():
+                L.write_text_lf(os.path.join(sb, rel), text)
+            ts3 = _read_text(os.path.join(sb, L.GENERATED_TS_REL))
+            self.assertIn(r1["sha256"][:8], ts3)
+            self.assertNotIn(r2["sha256"][:8], ts3)
+            cur = L.load_json(os.path.join(sb, L.CURRENT_REL))
+            self.assertEqual(cur["artifacts"]["stage_c_probe"]["current"]["label"], "v0_1")
+            self.assertEqual(cur["artifacts"]["stage_c_probe"]["versions"]["v0_2"]["status"],
+                             "PUBLISHED")
+
+            # 撤回 v0_2（当前别名已不在它上面）
+            import retract as RET
+            rc = RET.main(["--artifact", "stage_c_probe", "--label", "v0_2",
+                           "--reason", "sandbox retract", "--decided-by", "test:stage_c",
+                           "--root", sb, "--ts", "2026-12-25T00:00:04Z"])
+            self.assertEqual(rc, 0)
+            cur = L.load_json(os.path.join(sb, L.CURRENT_REL))
+            self.assertEqual(cur["artifacts"]["stage_c_probe"]["versions"]["v0_2"]["status"],
+                             "RETRACTED")
+            # 撤回后 current 仍解析 v0_1
+            proj2 = L.replay(L.load_events(sb))
+            res = L.resolve_alias(proj2, "stage_c_probe", "current")
+            self.assertEqual(res["label"], "v0_1")
+        finally:
+            shutil.rmtree(sb, ignore_errors=True)
+
+    def test_publish_rejects_crlf_and_old_governance_fields(self):
+        sb = self._make_sandbox()
+        try:
+            p = os.path.join(sb, "bad_crlf.json")
+            with open(p, "wb") as fh:
+                fh.write(b'{"x": 1}\r\n')
+            a = os.path.join(sb, "ann.json")
+            self._write_json(a, {
+                "annotation_version": "v0_1", "artifact_id": "stage_c_probe",
+                "label": "v0_1", "owner": "test", "inputs_declared": [],
+                "reproducibility": "FULL", "verification": "UNKNOWN"})
+            with self.assertRaises(L.LedgerError) as ctx:
+                PUB.publish(sb, "stage_c_probe", "v0_1", p, a)
+            self.assertIn("CRLF", str(ctx.exception))
+            p2 = os.path.join(sb, "old_gov.json")
+            self._write_json(p2, {"status": "CURRENT", "x": 1})
+            with self.assertRaises(L.LedgerError) as ctx2:
+                PUB.publish(sb, "stage_c_probe", "v0_1", p2, a)
+            self.assertIn("G0", str(ctx2.exception))
+        finally:
+            shutil.rmtree(sb, ignore_errors=True)
+
+
+class MinimalGateTests(unittest.TestCase):
+    def _minimal_root(self, events_spec):
+        os.makedirs(os.path.join(REPO, ".tmp"), exist_ok=True)
+        root = tempfile.mkdtemp(prefix="stage_c_min_", dir=os.path.join(REPO, ".tmp"))
+        payload_rel = "research/artifacts/probe/a.json"
+        payload_abs = os.path.join(root, payload_rel)
+        os.makedirs(os.path.dirname(payload_abs), exist_ok=True)
+        with open(payload_abs, "wb") as fh:
+            fh.write(b'{"x": 1}\n')
+        sha = L.sha256_file(payload_abs)
+        prev = L.GENESIS_SHA
+        seq = 0
+        for spec in events_spec(sha):
+            seq += 1
+            ev = L.make_event(seq, prev, spec["type"], "2026-12-25T00:00:00Z",
+                              **spec["fields"])
+            rec = L.append_event(root, ev)
+            prev = rec["sha256"]
+        evs = L.load_events(root)
+        proj = L.replay(evs)
+        state = {
+            "schema_version": "v0_1", "generated_by": "test",
+            "through_seq": evs[-1]["seq"], "head_event_sha256": evs[-1]["sha256"],
+            "event_count": len(evs), "projection_sha256": L.projection_digest(proj),
+            "artifacts": proj["artifacts"], "vintages": proj["vintages"],
+        }
+        L.write_text_lf(os.path.join(root, L.STATE_REL), L.canonical_json(state))
+        return root, sha
+
+    def _published_fields(self, sha, declared, obs_ref=None):
+        return {
+            "actor": "test", "artifact_id": "probe", "label": "v0_1",
+            "version_id": "sha256:" + sha, "sha256": sha, "bytes": 9,
+            "path": "research/artifacts/probe/a.json",
+            "builder": {"script": None, "sha256": None}, "params_hash": "0" * 64,
+            "inputs_declared": declared,
+            "inputs_observed_ref": obs_ref,
+            "observed_status": "COLLECTED" if obs_ref else "NOT_COLLECTED",
+            "reproducibility": "FULL", "verification": "PROVISIONAL",
+            "data_vintage": None, "confidence_summary": None, "claims_ref": None,
+        }
+
+    def test_g1_declared_must_be_subset_of_observed(self):
+        declared = [{"artifact_id": "up", "label": "v1", "sha256": "a" * 64}]
+        root, sha = self._minimal_root(lambda s: [{
+            "type": "ARTIFACT_PUBLISHED",
+            "fields": self._published_fields(s, declared, ".tmp/obs.json"),
+        }])
+        try:
+            L.write_text_lf(os.path.join(root, ".tmp/obs.json"),
+                            L.canonical_json({"observed_inputs": []}))
+            fails, _warns, _stats = L.validate_ledger(root)
+            self.assertTrue(any("声明了但实际未读取" in f for f in fails), fails)
+            # 实读包含声明 sha → 通过
+            L.write_text_lf(os.path.join(root, ".tmp/obs.json"),
+                            L.canonical_json({"observed_inputs": [
+                                {"path": "x", "sha256": "a" * 64}]}))
+            fails2, _warns2, _stats2 = L.validate_ledger(root)
+            self.assertFalse(any("声明了但实际未读取" in f for f in fails2), fails2)
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+    def test_g4_legacy_expiry_red(self):
+        root, sha = self._minimal_root(lambda s: [
+            {"type": "ARTIFACT_PUBLISHED",
+             "fields": self._published_fields(s, [])},
+            {"type": "ALIAS_SET",
+             "fields": {"alias": "legacy:old", "artifact_id": "probe",
+                        "label": "v0_1", "previous": None,
+                        "decided_by": "test", "decided_at": "2026-12-25",
+                        "reason": "expired test", "gate_run": "test",
+                        "owner": "test", "expires_on": "2020-01-01"}},
+        ])
+        try:
+            fails, _warns, _stats = L.validate_ledger(root)
+            self.assertTrue(any("legacy 别名已过期" in f for f in fails), fails)
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+
+class BoundaryTests(unittest.TestCase):
+    def test_direct_import_forbidden_except_access_layer_and_tests(self):
+        os.makedirs(os.path.join(REPO, ".tmp"), exist_ok=True)
+        root = tempfile.mkdtemp(prefix="stage_c_bound_", dir=os.path.join(REPO, ".tmp"))
+        try:
+            os.makedirs(os.path.join(root, "research/current"), exist_ok=True)
+            with open(os.path.join(root, "research/current/x.json"), "w",
+                      encoding="utf-8") as fh:
+                fh.write("{}\n")
+            def put(rel, text):
+                p = os.path.join(root, rel)
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                with open(p, "w", encoding="utf-8", newline="\n") as fh:
+                    fh.write(text)
+            put("src/components/Bad.tsx",
+                "import x from '@current/x.json';\nexport default x;\n")
+            put("src/components/__tests__/Good.test.tsx",
+                "import x from '@current/x.json';\ntest('x', () => expect(x).toBeTruthy());\n")
+            put("src/data/artifacts.generated.ts",
+                "export { default as x } from '@current/x.json';\n")
+            put("src/data/artifacts.ts",
+                "export * from './artifacts.generated';\n")
+            rep = CB.scan(root)
+            self.assertTrue(any("src/components/Bad.tsx" in v for v in rep["violations"]),
+                            rep["violations"])
+            self.assertFalse(any("__tests__/Good.test.tsx" in v for v in rep["violations"]))
+            self.assertTrue(any(t["file"] == "src/components/__tests__/Good.test.tsx"
+                                for t in rep["test_direct_imports"]))
+            self.assertFalse(any("artifacts.generated.ts" in v for v in rep["violations"]))
+            # 兼容层若直连也判红
+            put("src/data/artifacts.ts",
+                "export { default as x } from '@current/x.json';\n")
+            rep2 = CB.scan(root)
+            self.assertTrue(any("兼容层不得直连" in v for v in rep2["violations"]),
+                            rep2["violations"])
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+    def _make_boundary_root(self, files):
+        os.makedirs(os.path.join(REPO, ".tmp"), exist_ok=True)
+        root = tempfile.mkdtemp(prefix="stage_c_bound_", dir=os.path.join(REPO, ".tmp"))
+        self.addCleanup(shutil.rmtree, root, True)
+
+        def put(rel, text):
+            p = os.path.join(root, rel)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+
+        put("research/current/x.json", "{}\n")
+        put("src/data/artifacts.generated.ts",
+            "export { default as x } from '@current/x.json';\n"
+            "export const all = import.meta.glob('@current/*.json');\n")
+        put("src/data/artifacts.ts", "export * from './artifacts.generated';\n")
+        for rel, text in files.items():
+            put(rel, text)
+        return root
+
+    def test_ast_blocks_dynamic_import_and_require_bypasses(self):
+        root = self._make_boundary_root({
+            "src/components/DynVar.ts":
+                "const p = '@current/x.json';\n"
+                "export async function f() { return import(p); }\n",
+            "src/components/DynConcat.ts":
+                "export const f = () => import('@current/' + 'x.json');\n",
+            "src/components/DynTemplate.ts":
+                "export const f = () => import(`@current/x.json`);\n",
+            "src/components/DynTemplateExpr.ts":
+                "const n = 'x';\n"
+                "export const f = () => import(`@current/${n}.json`);\n",
+            "src/components/ReqVar.ts":
+                "const p = '@current/x.json';\n"
+                "export const r = require(p);\n",
+            "src/components/ReqLit.ts":
+                "export const r = require('@current/x.json');\n",
+        })
+        rep = CB.scan(root)
+        for rel in ("src/components/DynVar.ts", "src/components/DynConcat.ts",
+                    "src/components/DynTemplate.ts",
+                    "src/components/DynTemplateExpr.ts",
+                    "src/components/ReqVar.ts", "src/components/ReqLit.ts"):
+            self.assertTrue(any(rel in v for v in rep["violations"]),
+                            "未拦住 %s：%s" % (rel, rep["violations"]))
+        self.assertFalse(any("artifacts.generated.ts" in v for v in rep["violations"]))
+
+    def test_ast_blocks_import_meta_glob_bypass(self):
+        root = self._make_boundary_root({
+            "src/components/GlobAlias.ts":
+                "export const all = import.meta.glob('@current/*.json');\n",
+            "src/components/GlobAbs.ts":
+                "export const all = import.meta.glob('/research/current/*.json');\n",
+            "src/components/GlobDyn.ts":
+                "const p = '/research/current/*.json';\n"
+                "export const all = import.meta.glob(p);\n",
+        })
+        rep = CB.scan(root)
+        for rel in ("src/components/GlobAlias.ts", "src/components/GlobAbs.ts",
+                    "src/components/GlobDyn.ts"):
+            self.assertTrue(any(rel in v for v in rep["violations"]),
+                            "未拦住 %s：%s" % (rel, rep["violations"]))
+        # 访问层持有 glob 是唯一允许入口
+        self.assertFalse(any("artifacts.generated.ts" in v for v in rep["violations"]),
+                         rep["violations"])
+        self.assertEqual(rep["access_layer_globs"], ["@current/*.json"])
+
+    def test_ast_blocks_fetch_and_new_url_bypasses(self):
+        root = self._make_boundary_root({
+            "src/components/FetchLit.ts":
+                "export const f = () => fetch('/research/current/x.json');\n",
+            "src/components/FetchVar.ts":
+                "const u = '/research/current/x.json';\n"
+                "export const f = () => fetch(u);\n",
+            "src/components/NewUrlLit.ts":
+                "export const u = new URL('@current/x.json', import.meta.url);\n",
+            "src/components/NewUrlVar.ts":
+                "const p = '@current/x.json';\n"
+                "export const u = new URL(p, import.meta.url);\n",
+        })
+        rep = CB.scan(root)
+        for rel in ("src/components/FetchLit.ts", "src/components/FetchVar.ts",
+                    "src/components/NewUrlLit.ts", "src/components/NewUrlVar.ts"):
+            self.assertTrue(any(rel in v for v in rep["violations"]),
+                            "未拦住 %s：%s" % (rel, rep["violations"]))
+        self.assertTrue(any("fetch" in v and "不联网" in v for v in rep["violations"]),
+                        rep["violations"])
+
+    def test_production_cannot_import_test_helper(self):
+        root = self._make_boundary_root({
+            "src/components/__tests__/helper.ts":
+                "import x from '@current/x.json';\nexport default x;\n",
+            "src/components/Consumer.ts":
+                "import helper from './__tests__/helper';\nexport default helper;\n",
+            "src/components/__tests__/Good.test.tsx":
+                "import x from '@current/x.json';\ntest('x', () => expect(x).toBeTruthy());\n",
+        })
+        rep = CB.scan(root)
+        self.assertTrue(any("src/components/Consumer.ts" in v and "测试路径 helper" in v
+                            for v in rep["violations"]), rep["violations"])
+        self.assertFalse(any("__tests__/helper.ts" in v for v in rep["violations"]),
+                         rep["violations"])
+        self.assertTrue(any(t["file"] == "src/components/__tests__/helper.ts"
+                            for t in rep["test_direct_imports"]))
+
+
+def _load_abs(path):
+    with io.open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _read_text(path):
+    with io.open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
