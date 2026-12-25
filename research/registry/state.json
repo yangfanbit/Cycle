@@ -8823,14 +8823,14 @@
         "current": {
           "alias": "current",
           "decided_at": "2026-12-25",
-          "decided_by": "migration:stage_c",
+          "decided_by": "user:radar_v0_12_upgrade",
           "expires_on": null,
-          "gate_run": "stage_c_seed_equivalence",
-          "label": "v0_9",
+          "gate_run": "radar_v0_12_switch",
+          "label": "v0_12",
           "owner": null,
-          "previous": null,
-          "reason": "产品实际按需加载 v0_9 evidence（src/data/artifacts.ts:68-69 loadNewThemeRadarEvidence）；v0_11 / v0_12 evidence 未被产品 import。",
-          "seq": 410
+          "previous": "v0_9",
+          "reason": "v0_9 evidence 绑定 HS-LEGACY-2026-12-03（FROZEN_VINTAGE_LOST）；v0_12 evidence 绑定 HS-2026-12-11（EMBEDDED）并内嵌 data_vintage；与 view 同步切 current。",
+          "seq": 436
         }
       },
       "artifact_id": "new_theme_radar_evidence",
@@ -9020,14 +9020,14 @@
         "current": {
           "alias": "current",
           "decided_at": "2026-12-25",
-          "decided_by": "migration:stage_c",
+          "decided_by": "user:radar_v0_12_upgrade",
           "expires_on": null,
-          "gate_run": "stage_c_seed_equivalence",
-          "label": "v0_9",
+          "gate_run": "radar_v0_12_switch",
+          "label": "v0_12",
           "owner": null,
-          "previous": null,
-          "reason": "产品实际消费 v0_9 view（src/data/artifacts.ts:34 newThemeRadarView）；v0_11 / v0_12 均未被产品 import。current 指向产品实际消费版本，不擅自升级。",
-          "seq": 411
+          "previous": "v0_9",
+          "reason": "v0_9 绑定 HS-LEGACY-2026-12-03（FROZEN_VINTAGE_LOST）；v0_12 在 HS-2026-12-11（EMBEDDED）上可复现重算，缺失概念篮子观察标 NOT_AVAILABLE_IN_VINTAGE；产品同步适配后切换 current。",
+          "seq": 435
         }
       },
       "artifact_id": "new_theme_radar_view",
@@ -11083,6 +11083,447 @@
           "version_id": "sha256:7666c80fd2b958e29764b4d74d7691f1e08236f9a711ec990dd19edffd1e127b",
           "vintage_id": null,
           "vintage_state": "UNBOUND"
+        }
+      }
+    },
+    "row_confidence_candidate_digest": {
+      "aliases": {
+        "current": {
+          "alias": "current",
+          "decided_at": "2026-12-25",
+          "decided_by": "governance:publish",
+          "expires_on": null,
+          "gate_run": "publish_preflight",
+          "label": "v0_2",
+          "owner": null,
+          "previous": "v0_1",
+          "reason": "publish 同步设置别名 current",
+          "seq": 450
+        }
+      },
+      "artifact_id": "row_confidence_candidate_digest",
+      "family": "row_confidence_candidate_digest",
+      "frozen": [],
+      "retracted": [],
+      "versions": {
+        "v0_1": {
+          "builder": {
+            "script": "research/scripts/extract_row_confidence_v0_1.py",
+            "sha256": "f73c4905ec1dfdf2fd3d4bf13435308fca5eb834d44a6d2d996e3687acd36f25"
+          },
+          "bytes": 20613,
+          "claims_ref": "research/claims/row_confidence_candidate_digest/8a283256f46fcd867bfab45aaf931eb3e964b9a6c3bff11c27c57a9ed2c3b034.json",
+          "confidence_summary": {
+            "COMPLETE": 6,
+            "PARTIAL": 0,
+            "UNKNOWN": 1,
+            "layer": "HISTORICAL_DESCRIPTION",
+            "rows": 7
+          },
+          "data_vintage": "HS-LEGACY-2026-12-03",
+          "embedded_governance_fields": {},
+          "embedded_version": null,
+          "family": "row_confidence_candidate_digest",
+          "inferred_inputs": [],
+          "inputs_declared": [
+            {
+              "artifact_id": "candidate_digest",
+              "label": "v0_20",
+              "role": "source",
+              "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae"
+            }
+          ],
+          "inputs_observed_ref": null,
+          "kind": "DERIVED_ROW_CONFIDENCE",
+          "label": "v0_1",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "observed_status": "NOT_COLLECTED",
+          "params_hash": "3bf0123a30d40629b92433218587848e3b2bc8ad569b15199cf5fb90c9c0e5c1",
+          "path": "research/artifacts/row_confidence_candidate_digest/8a283256f46fcd867bfab45aaf931eb3e964b9a6c3bff11c27c57a9ed2c3b034.json",
+          "reproducibility": "IRREPRODUCIBLE_FROZEN",
+          "sha256": "8a283256f46fcd867bfab45aaf931eb3e964b9a6c3bff11c27c57a9ed2c3b034",
+          "source_event_seq": 447,
+          "status": "PUBLISHED",
+          "unverified_observed": [],
+          "verification": "PROVISIONAL",
+          "version_id": "sha256:8a283256f46fcd867bfab45aaf931eb3e964b9a6c3bff11c27c57a9ed2c3b034",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+        },
+        "v0_2": {
+          "builder": {
+            "script": "research/scripts/extract_row_confidence_v0_1.py",
+            "sha256": "0be6ea6a854c457e3ed1e5fc383d3279dd8d682c6105d85cd0fffec633f849e9"
+          },
+          "bytes": 19726,
+          "claims_ref": "research/claims/row_confidence_candidate_digest/09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5.json",
+          "confidence_summary": {
+            "COMPLETE": 6,
+            "PARTIAL": 1,
+            "UNKNOWN": 0,
+            "layer": "HISTORICAL_DESCRIPTION",
+            "rows": 7
+          },
+          "data_vintage": "HS-LEGACY-2026-12-03",
+          "embedded_governance_fields": {},
+          "embedded_version": null,
+          "family": "row_confidence_candidate_digest",
+          "inferred_inputs": [],
+          "inputs_declared": [
+            {
+              "artifact_id": "candidate_digest",
+              "label": "v0_20",
+              "role": "source",
+              "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae"
+            }
+          ],
+          "inputs_observed_ref": null,
+          "kind": "DERIVED_ROW_CONFIDENCE",
+          "label": "v0_2",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "observed_status": "NOT_COLLECTED",
+          "params_hash": "4d42686467c190ae143b55d09308efbde963ed78400694fd15619c9528cd2232",
+          "path": "research/artifacts/row_confidence_candidate_digest/09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5.json",
+          "reproducibility": "IRREPRODUCIBLE_FROZEN",
+          "sha256": "09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5",
+          "source_event_seq": 449,
+          "status": "PUBLISHED",
+          "unverified_observed": [],
+          "verification": "PROVISIONAL",
+          "version_id": "sha256:09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+        }
+      }
+    },
+    "row_confidence_early_observation": {
+      "aliases": {
+        "current": {
+          "alias": "current",
+          "decided_at": "2026-12-25",
+          "decided_by": "product-integration:row-confidence",
+          "expires_on": null,
+          "gate_run": "publish_preflight",
+          "label": "v0_1",
+          "owner": null,
+          "previous": null,
+          "reason": "行级可信度派生：产品按需懒加载；登记到账本以便消费边界可审计",
+          "seq": 446
+        }
+      },
+      "artifact_id": "row_confidence_early_observation",
+      "family": "row_confidence_early_observation",
+      "frozen": [],
+      "retracted": [],
+      "versions": {
+        "v0_1": {
+          "builder": {
+            "script": "research/scripts/extract_row_confidence_v0_1.py",
+            "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+          },
+          "bytes": 134629,
+          "claims_ref": "research/claims/row_confidence_early_observation/d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912.json",
+          "confidence_summary": {
+            "COMPLETE": 0,
+            "PARTIAL": 62,
+            "UNKNOWN": 0,
+            "coverage_gap": "6 campaigns absent from early_observation payload",
+            "layer": "HISTORICAL_DESCRIPTION",
+            "rows": 62
+          },
+          "data_vintage": "NO_MARKET_DATA",
+          "embedded_governance_fields": {},
+          "embedded_version": null,
+          "family": "row_confidence_early_observation",
+          "inferred_inputs": [],
+          "inputs_declared": [
+            {
+              "artifact_id": "early_observation",
+              "label": "v0_2",
+              "role": "source",
+              "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671"
+            }
+          ],
+          "inputs_observed_ref": null,
+          "kind": "DERIVED_ROW_CONFIDENCE",
+          "label": "v0_1",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "observed_status": "NOT_COLLECTED",
+          "params_hash": "48a479a71a7dfbcdcad6141478f132b421a8892b410b1471e7768fcd4f0de0da",
+          "path": "research/artifacts/row_confidence_early_observation/d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912.json",
+          "reproducibility": "STRUCTURE_ONLY",
+          "sha256": "d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912",
+          "source_event_seq": 445,
+          "status": "PUBLISHED",
+          "unverified_observed": [],
+          "verification": "PROVISIONAL",
+          "version_id": "sha256:d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912",
+          "vintage_id": "NO_MARKET_DATA",
+          "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+        }
+      }
+    },
+    "row_confidence_kline_confirmation": {
+      "aliases": {
+        "current": {
+          "alias": "current",
+          "decided_at": "2026-12-25",
+          "decided_by": "product-integration:row-confidence",
+          "expires_on": null,
+          "gate_run": "publish_preflight",
+          "label": "v0_1",
+          "owner": null,
+          "previous": null,
+          "reason": "行级可信度派生：产品按需懒加载；登记到账本以便消费边界可审计",
+          "seq": 440
+        }
+      },
+      "artifact_id": "row_confidence_kline_confirmation",
+      "family": "row_confidence_kline_confirmation",
+      "frozen": [],
+      "retracted": [],
+      "versions": {
+        "v0_1": {
+          "builder": {
+            "script": "research/scripts/extract_row_confidence_v0_1.py",
+            "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+          },
+          "bytes": 125500,
+          "claims_ref": "research/claims/row_confidence_kline_confirmation/bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c.json",
+          "confidence_summary": {
+            "COMPLETE": 55,
+            "PARTIAL": 5,
+            "UNKNOWN": 8,
+            "layer": "HISTORICAL_DESCRIPTION",
+            "rows": 68
+          },
+          "data_vintage": "MARKET_DATA_SNAPSHOT",
+          "embedded_governance_fields": {},
+          "embedded_version": null,
+          "family": "row_confidence_kline_confirmation",
+          "inferred_inputs": [],
+          "inputs_declared": [
+            {
+              "artifact_id": "kline_confirmation",
+              "label": "v0_5",
+              "role": "source",
+              "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e"
+            }
+          ],
+          "inputs_observed_ref": null,
+          "kind": "DERIVED_ROW_CONFIDENCE",
+          "label": "v0_1",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "observed_status": "NOT_COLLECTED",
+          "params_hash": "cea751c76ebaf39131f2e1706f1c60c789ca151ec32dfea12b96fbb1ce64f407",
+          "path": "research/artifacts/row_confidence_kline_confirmation/bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c.json",
+          "reproducibility": "FULL",
+          "sha256": "bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c",
+          "source_event_seq": 439,
+          "status": "PUBLISHED",
+          "unverified_observed": [],
+          "verification": "PROVISIONAL",
+          "version_id": "sha256:bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c",
+          "vintage_id": "MARKET_DATA_SNAPSHOT",
+          "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+        }
+      }
+    },
+    "row_confidence_pattern_discovery_summary": {
+      "aliases": {
+        "current": {
+          "alias": "current",
+          "decided_at": "2026-12-25",
+          "decided_by": "product-integration:row-confidence",
+          "expires_on": null,
+          "gate_run": "publish_preflight",
+          "label": "v0_1",
+          "owner": null,
+          "previous": null,
+          "reason": "行级可信度派生：产品按需懒加载；登记到账本以便消费边界可审计",
+          "seq": 444
+        }
+      },
+      "artifact_id": "row_confidence_pattern_discovery_summary",
+      "family": "row_confidence_pattern_discovery_summary",
+      "frozen": [],
+      "retracted": [],
+      "versions": {
+        "v0_1": {
+          "builder": {
+            "script": "research/scripts/extract_row_confidence_v0_1.py",
+            "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+          },
+          "bytes": 24829,
+          "claims_ref": "research/claims/row_confidence_pattern_discovery_summary/f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46.json",
+          "confidence_summary": {
+            "COMPLETE": 0,
+            "PARTIAL": 6,
+            "UNKNOWN": 0,
+            "layer": "HISTORICAL_DESCRIPTION",
+            "rows": 6
+          },
+          "data_vintage": "HS-LEGACY-2026-12-03",
+          "embedded_governance_fields": {},
+          "embedded_version": null,
+          "family": "row_confidence_pattern_discovery_summary",
+          "inferred_inputs": [],
+          "inputs_declared": [
+            {
+              "artifact_id": "pattern_discovery_summary",
+              "label": "v0_1",
+              "role": "source",
+              "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841"
+            }
+          ],
+          "inputs_observed_ref": null,
+          "kind": "DERIVED_ROW_CONFIDENCE",
+          "label": "v0_1",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "observed_status": "NOT_COLLECTED",
+          "params_hash": "15d2d47258a20b9e5a8b6bb25123d97000226318d7ce5ffd7b1dad74f54f84e7",
+          "path": "research/artifacts/row_confidence_pattern_discovery_summary/f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46.json",
+          "reproducibility": "IRREPRODUCIBLE_FROZEN",
+          "sha256": "f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46",
+          "source_event_seq": 443,
+          "status": "PUBLISHED",
+          "unverified_observed": [],
+          "verification": "PROVISIONAL",
+          "version_id": "sha256:f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+        }
+      }
+    },
+    "row_confidence_structural_analogy_explanations": {
+      "aliases": {
+        "current": {
+          "alias": "current",
+          "decided_at": "2026-12-25",
+          "decided_by": "product-integration:row-confidence",
+          "expires_on": null,
+          "gate_run": "publish_preflight",
+          "label": "v0_1",
+          "owner": null,
+          "previous": null,
+          "reason": "行级可信度派生：产品按需懒加载；登记到账本以便消费边界可审计",
+          "seq": 442
+        }
+      },
+      "artifact_id": "row_confidence_structural_analogy_explanations",
+      "family": "row_confidence_structural_analogy_explanations",
+      "frozen": [],
+      "retracted": [],
+      "versions": {
+        "v0_1": {
+          "builder": {
+            "script": "research/scripts/extract_row_confidence_v0_1.py",
+            "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+          },
+          "bytes": 1635428,
+          "claims_ref": "research/claims/row_confidence_structural_analogy_explanations/e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd.json",
+          "confidence_summary": {
+            "COMPLETE": 0,
+            "PARTIAL": 385,
+            "UNKNOWN": 238,
+            "layer": "HISTORICAL_DESCRIPTION",
+            "rows": 623
+          },
+          "data_vintage": "NO_MARKET_DATA",
+          "embedded_governance_fields": {},
+          "embedded_version": null,
+          "family": "row_confidence_structural_analogy_explanations",
+          "inferred_inputs": [],
+          "inputs_declared": [
+            {
+              "artifact_id": "structural_analogy_explanations",
+              "label": "v0_15",
+              "role": "source",
+              "sha256": "999787be71cad28625a68d8b94c7145e25dc157f2fddbb1d47739ecb0c4427ff"
+            }
+          ],
+          "inputs_observed_ref": null,
+          "kind": "DERIVED_ROW_CONFIDENCE",
+          "label": "v0_1",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "observed_status": "NOT_COLLECTED",
+          "params_hash": "d6d3e3cd833fb053f71b6c39416eaa4f31f629e81b39aa172a5ee759acdc9c56",
+          "path": "research/artifacts/row_confidence_structural_analogy_explanations/e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd.json",
+          "reproducibility": "STRUCTURE_ONLY",
+          "sha256": "e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd",
+          "source_event_seq": 441,
+          "status": "PUBLISHED",
+          "unverified_observed": [],
+          "verification": "PROVISIONAL",
+          "version_id": "sha256:e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd",
+          "vintage_id": "NO_MARKET_DATA",
+          "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+        }
+      }
+    },
+    "row_confidence_timeline_export": {
+      "aliases": {
+        "current": {
+          "alias": "current",
+          "decided_at": "2026-12-25",
+          "decided_by": "product-integration:row-confidence",
+          "expires_on": null,
+          "gate_run": "publish_preflight",
+          "label": "v0_1",
+          "owner": null,
+          "previous": null,
+          "reason": "行级可信度派生：产品按需懒加载；登记到账本以便消费边界可审计",
+          "seq": 438
+        }
+      },
+      "artifact_id": "row_confidence_timeline_export",
+      "family": "row_confidence_timeline_export",
+      "frozen": [],
+      "retracted": [],
+      "versions": {
+        "v0_1": {
+          "builder": {
+            "script": "research/scripts/extract_row_confidence_v0_1.py",
+            "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+          },
+          "bytes": 157649,
+          "claims_ref": "research/claims/row_confidence_timeline_export/5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e.json",
+          "confidence_summary": {
+            "COMPLETE": 56,
+            "PARTIAL": 19,
+            "UNKNOWN": 14,
+            "layer": "HISTORICAL_DESCRIPTION",
+            "rows": 89
+          },
+          "data_vintage": "NO_MARKET_DATA",
+          "embedded_governance_fields": {},
+          "embedded_version": null,
+          "family": "row_confidence_timeline_export",
+          "inferred_inputs": [],
+          "inputs_declared": [
+            {
+              "artifact_id": "timeline_export",
+              "label": "v1",
+              "role": "source",
+              "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748"
+            }
+          ],
+          "inputs_observed_ref": null,
+          "kind": "DERIVED_ROW_CONFIDENCE",
+          "label": "v0_1",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "observed_status": "NOT_COLLECTED",
+          "params_hash": "133520f37effa78d07f602fd60b292d07dd9d613f3145bdcc637fd15c4d5561f",
+          "path": "research/artifacts/row_confidence_timeline_export/5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e.json",
+          "reproducibility": "STRUCTURE_ONLY",
+          "sha256": "5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e",
+          "source_event_seq": 437,
+          "status": "PUBLISHED",
+          "unverified_observed": [],
+          "verification": "PROVISIONAL",
+          "version_id": "sha256:5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e",
+          "vintage_id": "NO_MARKET_DATA",
+          "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
         }
       }
     },
@@ -14042,12 +14483,12 @@
       }
     }
   },
-  "event_count": 434,
+  "event_count": 450,
   "generated_by": "research/governance/build_registry.py",
-  "head_event_sha256": "beda18fe2d7071fd2a66f9011f89505626f74b871daf600a44d14676c862ce06",
-  "projection_sha256": "1e2c00431bc04f4d23343175ba1f131bd02dffe95288fcb4b83748e75d201a55",
+  "head_event_sha256": "5ca84deb64f9648747e737e62a86246f9f26bf9de4fa74762edb482e05a3bbf2",
+  "projection_sha256": "efa044fa9705b998f10bb2921da8484ab1a44ae9f3a34742a3a4e1953764473b",
   "schema_version": "v0_1",
-  "through_seq": 434,
+  "through_seq": 450,
   "vintages": {
     "HS-2026-12-11": {
       "availability": "AVAILABLE",

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""build_consumption_map.py —— 生成 37 个被消费 key 的一次性迁移裁决输入。
+"""build_consumption_map.py —— 生成被消费 key 的一次性迁移裁决输入（37 个基线 + 行级可信度派生 5 个）。
 
 产出：`research/migrations/consumption_map_v0_1.json`
 - 每行：product key → {artifact_id, alias, label, owner, export_name, lazy_export_name, ...}
@@ -61,6 +61,8 @@ EXPORTS = {
     "narrative_annotations": {"export": "narrativeAnnotations"},
     "new_theme_radar_v0_9_evidence": {"lazy": "loadNewThemeRadarEvidence"},
     "new_theme_radar_v0_9_view": {"export": "newThemeRadarView"},
+    "new_theme_radar_v0_12_evidence": {"lazy": "loadNewThemeRadarEvidence"},
+    "new_theme_radar_v0_12_view": {"export": "newThemeRadarView"},
     "participant_evidence": {"export": "participantEvidence"},
     "pattern_discovery_summary": {"export": "patternDiscoverySummary"},
     "phase_declaration_log_v0_1_view": {"lazy": "loadPhaseDeclarationLog"},
@@ -80,7 +82,25 @@ EXPORTS = {
         "lazy": "loadStructuralAnalogyExplanations",
     },
     "time_observation_patterns": {"export": "timeObservationPatterns"},
+    # Stage B 行级可信度派生（2026-12-25 登记）：仅懒加载，不进首屏 bundle。
+    "row_confidence_timeline_export": {"lazy": "loadRowConfidenceTimelineExport"},
+    "row_confidence_kline_confirmation": {"lazy": "loadRowConfidenceKlineConfirmation"},
+    "row_confidence_structural_analogy_explanations": {"lazy": "loadRowConfidenceStructuralAnalogy"},
+    "row_confidence_pattern_discovery_summary": {"lazy": "loadRowConfidencePatternDiscovery"},
+    "row_confidence_early_observation": {"lazy": "loadRowConfidenceEarlyObservation"},
+    "row_confidence_candidate_digest": {"lazy": "loadRowConfidenceCandidateDigest"},
 }
+
+# 2026-12-25 新增：由 publish.py 写入 research/artifacts/ 的派生产物（不在影子账本中）。
+# 它们只能从账本别名解析，不接受影子账本回退。
+DERIVED_CONFIDENCE_KEYS = frozenset({
+    "row_confidence_timeline_export",
+    "row_confidence_kline_confirmation",
+    "row_confidence_structural_analogy_explanations",
+    "row_confidence_pattern_discovery_summary",
+    "row_confidence_early_observation",
+    "row_confidence_candidate_digest",
+})
 
 # 显式别名覆盖（默认 current）
 ALIAS_OVERRIDES = {
@@ -124,6 +144,23 @@ ALIAS_OVERRIDES = {
             "v0_11 / v0_12 evidence 未被产品 import。"
         ),
     },
+    # ★ 2026-12-25 用户裁决切版 v0_12（见 docs/REVIEW_2026-12-25_RADAR_V0_12_ALIAS_SWITCH_VERIFIED.md）
+    "new_theme_radar_v0_12_view": {
+        "artifact_id": "new_theme_radar_view",
+        "alias": "current",
+        "legacy": False,
+        "reason": (
+            "2026-12-25 用户裁决 current 切到 v0_12（新别名）；产品经访问层 newThemeRadarView 消费。"
+        ),
+    },
+    "new_theme_radar_v0_12_evidence": {
+        "artifact_id": "new_theme_radar_evidence",
+        "alias": "current",
+        "legacy": False,
+        "reason": (
+            "2026-12-25 用户裁决 current 切到 v0_12（新别名）；产品按需懒加载 loadNewThemeRadarEvidence。"
+        ),
+    },
     "index": {
         "artifact_id": "market_snapshot_index",
         "alias": "current",
@@ -150,20 +187,44 @@ def build_doc() -> dict:
     manifest = L.load_json(os.path.join(ROOT, MANIFEST_REL))
     shadow = L.load_json(os.path.join(ROOT, SHADOW_REL))
     by_path = {e["path"]: e for e in shadow.get("entries") or []}
+    proj = L.replay(L.load_events(ROOT))
     rows = []
     for art in sorted(manifest.get("artifacts") or [], key=lambda x: x["key"]):
         key = art["key"]
         rel = art["file"]
-        entry = by_path.get(rel)
-        if not entry:
-            raise SystemExit("FAIL: 消费产物不在影子账本中：%s" % rel)
-        aid, label = L.artifact_identity(rel)
         ov = ALIAS_OVERRIDES.get(key, {})
-        aid = ov.get("artifact_id") or KEY_ARTIFACT_ID_OVERRIDES.get(key) or aid
+        if key in DERIVED_CONFIDENCE_KEYS:
+            res = L.resolve_alias(proj, key, "current")
+            if not res:
+                raise SystemExit("FAIL: 派生产物无法解析账本别名：%s@current" % key)
+            if res["sha256"] != art["sha256"] or res["path"] != rel:
+                raise SystemExit("FAIL: 派生产物账本与消费清单不一致：%s" % key)
+            aid, label = key, res["label"]
+            entry = {
+                "sha256": res["sha256"],
+                "embedded_version": res["version"].get("embedded_version"),
+            }
+            fam = art.get("family")
+        else:
+            entry = by_path.get(rel)
+            if not entry:
+                raise SystemExit("FAIL: 消费产物不在影子账本中：%s" % rel)
+            aid, label = L.artifact_identity(rel)
+            aid = ov.get("artifact_id") or KEY_ARTIFACT_ID_OVERRIDES.get(key) or aid
+            fam = art.get("family")
         alias = ov.get("alias") or "current"
         ex = EXPORTS.get(key)
         if not ex:
             raise SystemExit("FAIL: 缺导出名映射：%s" % key)
+        if key in DERIVED_CONFIDENCE_KEYS:
+            reason = (
+                "Stage B 行级可信度派生（research/derived/confidence 正式登记）："
+                "产品通过访问层按需动态 import，不拖慢首屏；只读、不改源产物字节。"
+            )
+        else:
+            reason = ov.get("reason") or (
+                "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+            )
         row = {
             "key": key,
             "artifact_id": aid,
@@ -172,21 +233,52 @@ def build_doc() -> dict:
             "owner": OWNER,
             "legacy": bool(ov.get("legacy", False)),
             "source_file": rel,
-            "family": art.get("family"),
+            "family": fam,
             "sha256": entry["sha256"],
             "embedded_version": entry.get("embedded_version"),
             "export_name": ex.get("export"),
             "lazy_export_name": ex.get("lazy"),
             "extra_export_names": ex.get("extra") or [],
-            "reason": ov.get("reason") or (
-                "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
-            ),
+            "reason": reason,
         }
         if ov.get("expires_on"):
             row["expires_on"] = ov["expires_on"]
         if ov.get("owner"):
             row["owner"] = ov["owner"]
         rows.append(row)
+
+    # ★ 2026-12-25：派生行级可信度产物的 key 不依赖消费清单的扫描顺序：
+    # 直接由账本 current 别名解析生成（即使 manifest 尚未 --write 也能先产出访问层）。
+    existing_keys = {r["key"] for r in rows}
+    for key in sorted(DERIVED_CONFIDENCE_KEYS):
+        if key in existing_keys:
+            continue
+        res = L.resolve_alias(proj, key, "current")
+        if not res:
+            raise SystemExit("FAIL: 派生产物无法解析账本别名：%s@current" % key)
+        ex = EXPORTS.get(key)
+        if not ex or not ex.get("lazy"):
+            raise SystemExit("FAIL: 派生产物缺 lazy 导出名映射：%s" % key)
+        rows.append({
+            "key": key,
+            "artifact_id": key,
+            "alias": "current",
+            "label": res["label"],
+            "owner": OWNER,
+            "legacy": False,
+            "source_file": res["path"],
+            "family": key,
+            "sha256": res["sha256"],
+            "embedded_version": res["version"].get("embedded_version"),
+            "export_name": None,
+            "lazy_export_name": ex["lazy"],
+            "extra_export_names": [],
+            "reason": (
+                "Stage B 行级可信度派生（research/derived/confidence 正式登记）："
+                "产品通过访问层按需动态 import，不拖慢首屏；只读、不改源产物字节。"
+            ),
+        })
+    rows.sort(key=lambda r: r["key"])
 
     def _ver(rel):
         e = by_path.get(rel)
@@ -274,10 +366,11 @@ def build_doc() -> dict:
         "generated_by": "research/governance/build_consumption_map.py",
         "adopted_at": ADOPTED_AT,
         "note": (
-            "Stage C 一次性迁移裁决输入：37 个被消费 key → (artifact_id, alias, label)。"
+            "Stage C 一次性迁移裁决输入：%d 个被消费 key（37 个基线 + 6 个行级可信度派生）"
+            " → (artifact_id, alias, label)。"
             "旧表（consumption_manifest.json / POINTERS.json / consumption_legacy_allowlist.json）"
             "不删除、不降级；本文件只驱动账本别名与生成访问层。"
-        ),
+        ) % len(rows),
         "row_count": len(rows),
         "rows": rows,
         "dual_version_adjudications": adjudications,
@@ -295,7 +388,8 @@ def main(argv=None) -> int:
     out = os.path.join(ROOT, OUT_REL)
     if args.write:
         L.write_text_lf(out, text)
-        print("已写 %s：%d 行（37 个消费 key）" % (OUT_REL, doc["row_count"]))
+        print("已写 %s：%d 行（37 个基线 + %d 个行级可信度派生消费 key）"
+              % (OUT_REL, doc["row_count"], len(DERIVED_CONFIDENCE_KEYS)))
         return 0
     if not os.path.isfile(out):
         print("FAIL: 缺少 %s" % OUT_REL)

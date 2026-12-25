@@ -15,8 +15,8 @@
     "includes_tests": true
   },
   "summary": {
-    "artifact_files": 37,
-    "import_lines": 37,
+    "artifact_files": 43,
+    "import_lines": 43,
     "consumer_files": 21,
     "outside_declared_allowlist": [
       "research/current/auto_intelligence_historical_events_v0_1.json",
@@ -35,8 +35,8 @@
       "research/current/historical_market_roles_v0_13.json",
       "research/current/media_historical_events_v0_1.json",
       "research/current/narrative_annotations.json",
-      "research/current/new_theme_radar_v0_9_evidence.json",
-      "research/current/new_theme_radar_v0_9_view.json",
+      "research/current/new_theme_radar_v0_12_evidence.json",
+      "research/current/new_theme_radar_v0_12_view.json",
       "research/current/participant_evidence_v0_4.json",
       "research/current/pattern_discovery_summary_v0_1.json",
       "research/current/phase_declaration_log_v0_1_view.json",
@@ -69,6 +69,96 @@
       ],
       "imports": [
         "@exports/timeline_export_v1.json"
+      ]
+    },
+    {
+      "key": "row_confidence_candidate_digest",
+      "alias": "@artifacts",
+      "file": "research/artifacts/row_confidence_candidate_digest/09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5.json",
+      "family": "row_confidence_candidate_digest",
+      "version": null,
+      "declared_allowlisted": true,
+      "sha256": "09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5",
+      "consumers": [
+        "src/data/artifacts.generated.ts"
+      ],
+      "imports": [
+        "@artifacts/row_confidence_candidate_digest/09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5.json"
+      ]
+    },
+    {
+      "key": "row_confidence_early_observation",
+      "alias": "@artifacts",
+      "file": "research/artifacts/row_confidence_early_observation/d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912.json",
+      "family": "row_confidence_early_observation",
+      "version": null,
+      "declared_allowlisted": true,
+      "sha256": "d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912",
+      "consumers": [
+        "src/data/artifacts.generated.ts"
+      ],
+      "imports": [
+        "@artifacts/row_confidence_early_observation/d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912.json"
+      ]
+    },
+    {
+      "key": "row_confidence_kline_confirmation",
+      "alias": "@artifacts",
+      "file": "research/artifacts/row_confidence_kline_confirmation/bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c.json",
+      "family": "row_confidence_kline_confirmation",
+      "version": null,
+      "declared_allowlisted": true,
+      "sha256": "bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c",
+      "consumers": [
+        "src/data/artifacts.generated.ts"
+      ],
+      "imports": [
+        "@artifacts/row_confidence_kline_confirmation/bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c.json"
+      ]
+    },
+    {
+      "key": "row_confidence_pattern_discovery_summary",
+      "alias": "@artifacts",
+      "file": "research/artifacts/row_confidence_pattern_discovery_summary/f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46.json",
+      "family": "row_confidence_pattern_discovery_summary",
+      "version": null,
+      "declared_allowlisted": true,
+      "sha256": "f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46",
+      "consumers": [
+        "src/data/artifacts.generated.ts"
+      ],
+      "imports": [
+        "@artifacts/row_confidence_pattern_discovery_summary/f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46.json"
+      ]
+    },
+    {
+      "key": "row_confidence_structural_analogy_explanations",
+      "alias": "@artifacts",
+      "file": "research/artifacts/row_confidence_structural_analogy_explanations/e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd.json",
+      "family": "row_confidence_structural_analogy_explanations",
+      "version": null,
+      "declared_allowlisted": true,
+      "sha256": "e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd",
+      "consumers": [
+        "src/data/artifacts.generated.ts"
+      ],
+      "imports": [
+        "@artifacts/row_confidence_structural_analogy_explanations/e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd.json"
+      ]
+    },
+    {
+      "key": "row_confidence_timeline_export",
+      "alias": "@artifacts",
+      "file": "research/artifacts/row_confidence_timeline_export/5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e.json",
+      "family": "row_confidence_timeline_export",
+      "version": null,
+      "declared_allowlisted": true,
+      "sha256": "5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e",
+      "consumers": [
+        "src/data/artifacts.generated.ts"
+      ],
+      "imports": [
+        "@artifacts/row_confidence_timeline_export/5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e.json"
       ]
     },
     {
@@ -402,37 +492,37 @@
       ]
     },
     {
-      "key": "new_theme_radar_v0_9_evidence",
+      "key": "new_theme_radar_v0_12_evidence",
       "alias": "@current",
-      "file": "research/current/new_theme_radar_v0_9_evidence.json",
-      "family": "new_theme_radar_v0_9_evidence",
+      "file": "research/current/new_theme_radar_v0_12_evidence.json",
+      "family": "new_theme_radar_v0_12_evidence",
       "version": null,
       "declared_allowlisted": false,
-      "sha256": "0c9d62aa423d155727a46ae6f21b12b863060cc22e76593526a40659b9af93d5",
+      "sha256": "909b969281ac04f11b1f82a02e9c67484d979139e16948f8fa1fff2574982127",
       "consumers": [
         "src/data/artifacts.generated.ts"
       ],
       "imports": [
-        "@current/new_theme_radar_v0_9_evidence.json"
+        "@current/new_theme_radar_v0_12_evidence.json"
       ]
     },
     {
-      "key": "new_theme_radar_v0_9_view",
+      "key": "new_theme_radar_v0_12_view",
       "alias": "@current",
-      "file": "research/current/new_theme_radar_v0_9_view.json",
-      "family": "new_theme_radar_v0_9_view",
+      "file": "research/current/new_theme_radar_v0_12_view.json",
+      "family": "new_theme_radar_v0_12_view",
       "version": {
         "field": "artifact_version",
-        "value": "0.7"
+        "value": "0.12"
       },
       "declared_allowlisted": false,
-      "sha256": "8b31455879e2ac8c7d5ab733fc10f895258ca0019cf396f503be3928e3591b9d",
+      "sha256": "fab685cb0f7557ab754b1cf17cbee273cbcb296fb0f04f2ab6bed2e29a46929e",
       "consumers": [
         "src/components/NewThemeRadar/__tests__/newThemeRadar.test.tsx",
         "src/data/artifacts.generated.ts"
       ],
       "imports": [
-        "@current/new_theme_radar_v0_9_view.json"
+        "@current/new_theme_radar_v0_12_view.json"
       ]
     },
     {

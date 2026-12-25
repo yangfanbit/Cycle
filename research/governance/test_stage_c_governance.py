@@ -64,9 +64,9 @@ class EquivalenceTests(unittest.TestCase):
 
     def test_01_consumption_map_field_level_equivalence(self):
         rows = {r["key"]: r for r in self.cmap["rows"]}
-        self.assertEqual(len(rows), 37)
+        self.assertEqual(len(rows), 43)
         manifest_arts = {a["key"]: a for a in self.manifest["artifacts"]}
-        self.assertEqual(len(manifest_arts), 37)
+        self.assertEqual(len(manifest_arts), 43)
         self.assertEqual(set(rows), set(manifest_arts))
         rep_diffs = []
         disk_files = set()
@@ -114,8 +114,8 @@ class EquivalenceTests(unittest.TestCase):
              ("fixtures.example_candidates", None,
               {"field": "current_candidates_version", "value": "1.0"})],
             "version 表示差异超出 Stage A 已登记范围")
-        # 反向：消费清单/映射里登记的每个产物文件都在磁盘集合中（37 个）
-        self.assertEqual(len(disk_files), 37)
+        # 反向：消费清单/映射里登记的每个产物文件都在磁盘集合中（43 个）
+        self.assertEqual(len(disk_files), 43)
         self.assertEqual(disk_files, {a["file"] for a in manifest_arts.values()})
         self.assertEqual(disk_files, {r["source_file"] for r in self.cmap["rows"]})
 
@@ -303,7 +303,7 @@ class EquivalenceTests(unittest.TestCase):
     def test_07_generated_ts_covers_all_manifest_imports(self):
         meta = json.loads(self.generated_ts.split("ARTIFACT_META = ", 1)[1]
                           .rsplit(" as const;", 1)[0])
-        self.assertEqual(len(meta), 37)
+        self.assertEqual(len(meta), 43)
         for a in self.manifest["artifacts"]:
             self.assertIn(a["key"], meta)
             self.assertIn(a["imports"][0], self.generated_ts)

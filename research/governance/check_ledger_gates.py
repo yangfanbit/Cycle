@@ -10,7 +10,7 @@
    执行 G1「声明 ⊆ 实读」；未提供时标 `NOT_COLLECTED`（迁移期不阻塞，但计数）；
 5. 新发布产物（G0）不得内嵌旧治理字段；claims 只走 claims_ref；
 6. `registry/state.json` checkpoint 与全量重放投影一致；
-7. 37 个消费映射行均能解析到账本别名。
+7. 43 个消费映射行（37 个基线 + 6 个行级可信度派生）均能解析到账本别名。
 
 用法：
   python research/governance/check_ledger_gates.py --check
@@ -35,8 +35,8 @@ def check_consumption_map(root_dir=None) -> tuple[list[str], dict]:
         return ["缺少 %s" % L.CONSUMPTION_MAP_REL], {"rows": 0}
     cmap = L.load_json(path)
     rows = cmap.get("rows") or []
-    if len(rows) != 37:
-        fails.append("consumption_map 行数=%d ≠ 37" % len(rows))
+    if len(rows) != 43:
+        fails.append("consumption_map 行数=%d ≠ 43（37 基线 + 6 行级可信度派生）" % len(rows))
     events = L.load_events(root_dir)
     proj = L.replay(events)
     resolved = 0

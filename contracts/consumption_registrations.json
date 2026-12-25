@@ -262,6 +262,56 @@
       "file": "research/research/reports/time_observation_patterns_v0_2.json",
       "consumer": "src/data/artifacts.generated.ts",
       "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/new_theme_radar_v0_12_view.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "v0_12 切版（ALIAS_SET seq 435）：访问层 newThemeRadarView 从 v0_9 指向 v0_12（HS-2026-12-11）；v0_9 字节保留不动。"
+    },
+    {
+      "file": "research/current/new_theme_radar_v0_12_view.json",
+      "consumer": "src/components/NewThemeRadar/__tests__/newThemeRadar.test.tsx",
+      "reason": "测试对照：直接读 v0_12 展示包断言数据版本/不可得观察与既有语义（§5.1 允许 __tests__ 直读并登记）。"
+    },
+    {
+      "file": "research/current/new_theme_radar_v0_12_evidence.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "v0_12 切版（ALIAS_SET seq 436）：访问层 loadNewThemeRadarEvidence 从 v0_9 指向 v0_12（HS-2026-12-11）；v0_9 evidence 字节保留不动。"
+    },
+    {
+      "file": "research/artifacts/row_confidence_timeline_export/5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage B 行级可信度派生 row_confidence_timeline_export 经账本发布并由访问层懒加载（loadRowConfidence*）；组件不得直连，产品只读。"
+    },
+    {
+      "file": "research/artifacts/row_confidence_kline_confirmation/bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage B 行级可信度派生 row_confidence_kline_confirmation 经账本发布并由访问层懒加载（loadRowConfidence*）；组件不得直连，产品只读。"
+    },
+    {
+      "file": "research/artifacts/row_confidence_structural_analogy_explanations/e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage B 行级可信度派生 row_confidence_structural_analogy_explanations 经账本发布并由访问层懒加载（loadRowConfidence*）；组件不得直连，产品只读。"
+    },
+    {
+      "file": "research/artifacts/row_confidence_pattern_discovery_summary/f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage B 行级可信度派生 row_confidence_pattern_discovery_summary 经账本发布并由访问层懒加载（loadRowConfidence*）；组件不得直连，产品只读。"
+    },
+    {
+      "file": "research/artifacts/row_confidence_early_observation/d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage B 行级可信度派生 row_confidence_early_observation 经账本发布并由访问层懒加载（loadRowConfidence*）；组件不得直连，产品只读。"
+    },
+    {
+      "file": "research/artifacts/row_confidence_candidate_digest/8a283256f46fcd867bfab45aaf931eb3e964b9a6c3bff11c27c57a9ed2c3b034.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "行级可信度扩展到 candidate_digest（7 个当前对象，非抽样无分母）：v0_1 历史版本，保留登记；当前别名已指向 v0_2。"
+    },
+    {
+      "file": "research/artifacts/row_confidence_candidate_digest/09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "行级可信度扩展到 candidate_digest（7 个当前对象，非抽样无分母）：v0_2 经账本发布并由访问层按需懒加载（loadRowConfidenceCandidateDigest）；组件不得直连，产品只读。"
     }
   ]
 }
