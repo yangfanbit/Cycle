@@ -1,0 +1,648 @@
+{
+  "artifact_id": "pattern_discovery_summary",
+  "contract": {
+    "path": "contracts/row_confidence_contract_v0_1.json",
+    "sha256": "01cea3c95250c51d67a9394317554dda4220c54a48b92ebb8a8f233df98b1cdc"
+  },
+  "coverage": {
+    "by_confidence_status": {
+      "COMPLETE": 0,
+      "PARTIAL": 6,
+      "UNKNOWN": 0
+    },
+    "notes": [
+      "★ comparableYears 不是分母：本产物行级分母是 n_years（全样本历史年份数，等于 years 列表长度）；comparableYears 仅在 non_denominator_counts 中出现，role=NOT_DENOMINATOR。",
+      "hit_rate 的 payload 未给区间（uncertainty=null）且未枚举被排除年份（exclusions=null）；两者均已写入 unknown_fields，不用点估计冒充精度。",
+      "本 payload 只含 top_windows（6 条）；counts.current_windows=16，其余 10 个窗口不在本 payload 中（缺口见 rows_missing_expected）。",
+      "realized_windows 长度=0。"
+    ],
+    "rows_extracted": 6,
+    "rows_in_payload": 6,
+    "rows_missing_expected": [
+      {
+        "expected_total": 16,
+        "ids": null,
+        "missing_count": 10,
+        "present": 6,
+        "reason": "SUMMARY_PAYLOAD_ONLY_SHIPS_TOP_6_WINDOWS",
+        "scope": "current_windows_not_in_summary_payload"
+      }
+    ],
+    "unknown_rows": []
+  },
+  "data_vintage": {
+    "binding_rule": "Stage B 派生文件继承源产物在 artifact_vintage_mapping_v0_1.json 中的 vintage 绑定；不新增/改写数据 vintage",
+    "decision_basis": "payload 可检出已绑 V1 冻结产物引用（sha/filename）",
+    "indirect_sources": [
+      "research/current/candidate_formation_log_v0_1.json",
+      "research/current/candidate_ledger_v0_2.json",
+      "research/current/pattern_discovery_v0_15.json"
+    ],
+    "product_key": "pattern_discovery_summary",
+    "reads_history_scan_db": "indirect",
+    "reproducibility": "IRREPRODUCIBLE_FROZEN",
+    "sidecar_bound": false,
+    "source_artifact": "research/current/pattern_discovery_summary_v0_1.json",
+    "source_sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+    "ui_status": "旧口径冻结（间接派生）· 未重算",
+    "vintage_availability": "LOST_IRREPRODUCIBLE",
+    "vintage_id": "HS-LEGACY-2026-12-03",
+    "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+  },
+  "extractor": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py",
+    "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+  },
+  "layer": "HISTORICAL_DESCRIPTION",
+  "reconciliation": {
+    "aggregate_mismatch_count": 0,
+    "field_mismatch_count": 0,
+    "fields_checked": 210,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "reconciliation_file": "research/derived/confidence/pattern_discovery_summary/14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841.reconciliation.json",
+    "result": "PASS"
+  },
+  "row_count": 6,
+  "rows": [
+    {
+      "artifact_id": "pattern_discovery_summary",
+      "comparable_n": 8,
+      "conclusion": {
+        "best_year": {
+          "excess_pct": 10.07,
+          "year": "2022"
+        },
+        "current_status": "IN_WINDOW",
+        "hit_rate": 0.75,
+        "median_excess_pct": 4.15,
+        "n_years": 8,
+        "oos_hit_rate": 0.333,
+        "oos_median_excess_pct": -2.38,
+        "oos_note": "检验年数 < 5，不作结论",
+        "oos_status": "INSUFFICIENT_OOS",
+        "oos_tests": 3,
+        "outcome_anchor": "2026-12-01",
+        "outcome_type": "FORWARD_PENDING",
+        "pit_eligible_years": 3,
+        "pit_first_year": 2023,
+        "tier": "STRICT",
+        "worst_year": {
+          "excess_pct": -4.26,
+          "year": "2025"
+        },
+        "years": [
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "全样本历史年份：n = n_years = years 列表长度（8）；criteria.completed_months_only=true（仅完整已结束月份）；序列两端都要有收盘（criteria.month_boundary：基准（沪深300）当月首/末交易日；序列两端都要有收盘）；月度持有收益 = 末收/首收−1，超额 = 序列 − 基准同区间（criteria.rule：月度持有收益 = 末收/首收−1；超额 = 序列 − 基准同区间）；oos_hit_rate 的分母是 oos_tests（另一个指标，< min_oos_tests=5 时标 INSUFFICIENT_OOS 不作结论）；pit_eligible_years 不是分母。",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": null,
+      "label": "0.1",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 8,
+      "non_denominator_counts": [
+        {
+          "field": "pit_eligible_years",
+          "note": "时点资格年份数（统计资格，不等于当时可得的研究机会）；不是 hit_rate 分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        },
+        {
+          "field": "oos_tests",
+          "note": "oos_hit_rate 的分母是 oos_tests（不是 hit_rate 分母）；少于 criteria.min_oos_tests 时标 INSUFFICIENT_OOS，不作结论",
+          "role": "DENOMINATOR_OF_OTHER_METRIC",
+          "value": 3
+        },
+        {
+          "field": "ThemeAnnualRow.comparableYears",
+          "note": "Product 侧 themeAnnualWindow 的『覆盖的可比年份数』（含历史窗口的年份数，不在本 Research payload 中）；不得当作分母",
+          "role": "NOT_DENOMINATOR",
+          "value": null
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "source_ref": "top_windows[0]",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "exclusions",
+          "reason": "PAYLOAD_LISTS_INCLUDED_YEARS_ONLY_EXCLUDED_YEARS_NOT_ENUMERATED"
+        },
+        {
+          "field": "uncertainty",
+          "reason": "INTERVAL_NOT_PROVIDED_IN_PAYLOAD"
+        },
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "HS-LEGACY-2026-12-03",
+      "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+    },
+    {
+      "artifact_id": "pattern_discovery_summary",
+      "comparable_n": 8,
+      "conclusion": {
+        "best_year": {
+          "excess_pct": 13.91,
+          "year": "2025"
+        },
+        "current_status": "IN_WINDOW",
+        "hit_rate": 0.625,
+        "median_excess_pct": 1.96,
+        "n_years": 8,
+        "oos_hit_rate": 0.0,
+        "oos_median_excess_pct": -3.86,
+        "oos_note": "检验年数 < 5，不作结论",
+        "oos_status": "INSUFFICIENT_OOS",
+        "oos_tests": 1,
+        "outcome_anchor": "2026-12-01",
+        "outcome_type": "FORWARD_PENDING",
+        "pit_eligible_years": 1,
+        "pit_first_year": 2024,
+        "tier": "STRICT",
+        "worst_year": {
+          "excess_pct": -5.5,
+          "year": "2022"
+        },
+        "years": [
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "全样本历史年份：n = n_years = years 列表长度（8）；criteria.completed_months_only=true（仅完整已结束月份）；序列两端都要有收盘（criteria.month_boundary：基准（沪深300）当月首/末交易日；序列两端都要有收盘）；月度持有收益 = 末收/首收−1，超额 = 序列 − 基准同区间（criteria.rule：月度持有收益 = 末收/首收−1；超额 = 序列 − 基准同区间）；oos_hit_rate 的分母是 oos_tests（另一个指标，< min_oos_tests=5 时标 INSUFFICIENT_OOS 不作结论）；pit_eligible_years 不是分母。",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": null,
+      "label": "0.1",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 8,
+      "non_denominator_counts": [
+        {
+          "field": "pit_eligible_years",
+          "note": "时点资格年份数（统计资格，不等于当时可得的研究机会）；不是 hit_rate 分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 1
+        },
+        {
+          "field": "oos_tests",
+          "note": "oos_hit_rate 的分母是 oos_tests（不是 hit_rate 分母）；少于 criteria.min_oos_tests 时标 INSUFFICIENT_OOS，不作结论",
+          "role": "DENOMINATOR_OF_OTHER_METRIC",
+          "value": 1
+        },
+        {
+          "field": "ThemeAnnualRow.comparableYears",
+          "note": "Product 侧 themeAnnualWindow 的『覆盖的可比年份数』（含历史窗口的年份数，不在本 Research payload 中）；不得当作分母",
+          "role": "NOT_DENOMINATOR",
+          "value": null
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "source_ref": "top_windows[1]",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "exclusions",
+          "reason": "PAYLOAD_LISTS_INCLUDED_YEARS_ONLY_EXCLUDED_YEARS_NOT_ENUMERATED"
+        },
+        {
+          "field": "uncertainty",
+          "reason": "INTERVAL_NOT_PROVIDED_IN_PAYLOAD"
+        },
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "HS-LEGACY-2026-12-03",
+      "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+    },
+    {
+      "artifact_id": "pattern_discovery_summary",
+      "comparable_n": 12,
+      "conclusion": {
+        "best_year": {
+          "excess_pct": 12.82,
+          "year": "2024"
+        },
+        "current_status": "IN_WINDOW",
+        "hit_rate": 0.75,
+        "median_excess_pct": 1.92,
+        "n_years": 12,
+        "oos_hit_rate": 0.6,
+        "oos_median_excess_pct": 2.24,
+        "oos_note": null,
+        "oos_status": "REPORTED",
+        "oos_tests": 5,
+        "outcome_anchor": "2026-12-01",
+        "outcome_type": "FORWARD_PENDING",
+        "pit_eligible_years": 5,
+        "pit_first_year": 2020,
+        "tier": "STRICT",
+        "worst_year": {
+          "excess_pct": -12.91,
+          "year": "2014"
+        },
+        "years": [
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "全样本历史年份：n = n_years = years 列表长度（12）；criteria.completed_months_only=true（仅完整已结束月份）；序列两端都要有收盘（criteria.month_boundary：基准（沪深300）当月首/末交易日；序列两端都要有收盘）；月度持有收益 = 末收/首收−1，超额 = 序列 − 基准同区间（criteria.rule：月度持有收益 = 末收/首收−1；超额 = 序列 − 基准同区间）；oos_hit_rate 的分母是 oos_tests（另一个指标，< min_oos_tests=5 时标 INSUFFICIENT_OOS 不作结论）；pit_eligible_years 不是分母。",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": null,
+      "label": "0.1",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 12,
+      "non_denominator_counts": [
+        {
+          "field": "pit_eligible_years",
+          "note": "时点资格年份数（统计资格，不等于当时可得的研究机会）；不是 hit_rate 分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 5
+        },
+        {
+          "field": "oos_tests",
+          "note": "oos_hit_rate 的分母是 oos_tests（不是 hit_rate 分母）；少于 criteria.min_oos_tests 时标 INSUFFICIENT_OOS，不作结论",
+          "role": "DENOMINATOR_OF_OTHER_METRIC",
+          "value": 5
+        },
+        {
+          "field": "ThemeAnnualRow.comparableYears",
+          "note": "Product 侧 themeAnnualWindow 的『覆盖的可比年份数』（含历史窗口的年份数，不在本 Research payload 中）；不得当作分母",
+          "role": "NOT_DENOMINATOR",
+          "value": null
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "source_ref": "top_windows[2]",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "exclusions",
+          "reason": "PAYLOAD_LISTS_INCLUDED_YEARS_ONLY_EXCLUDED_YEARS_NOT_ENUMERATED"
+        },
+        {
+          "field": "uncertainty",
+          "reason": "INTERVAL_NOT_PROVIDED_IN_PAYLOAD"
+        },
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "HS-LEGACY-2026-12-03",
+      "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+    },
+    {
+      "artifact_id": "pattern_discovery_summary",
+      "comparable_n": 8,
+      "conclusion": {
+        "best_year": {
+          "excess_pct": 27.13,
+          "year": "2020"
+        },
+        "current_status": "IN_WINDOW",
+        "hit_rate": 0.625,
+        "median_excess_pct": 1.83,
+        "n_years": 8,
+        "oos_hit_rate": 0.0,
+        "oos_median_excess_pct": -3.74,
+        "oos_note": "检验年数 < 5，不作结论",
+        "oos_status": "INSUFFICIENT_OOS",
+        "oos_tests": 3,
+        "outcome_anchor": "2026-12-01",
+        "outcome_type": "FORWARD_PENDING",
+        "pit_eligible_years": 3,
+        "pit_first_year": 2023,
+        "tier": "STRICT",
+        "worst_year": {
+          "excess_pct": -9.13,
+          "year": "2024"
+        },
+        "years": [
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "全样本历史年份：n = n_years = years 列表长度（8）；criteria.completed_months_only=true（仅完整已结束月份）；序列两端都要有收盘（criteria.month_boundary：基准（沪深300）当月首/末交易日；序列两端都要有收盘）；月度持有收益 = 末收/首收−1，超额 = 序列 − 基准同区间（criteria.rule：月度持有收益 = 末收/首收−1；超额 = 序列 − 基准同区间）；oos_hit_rate 的分母是 oos_tests（另一个指标，< min_oos_tests=5 时标 INSUFFICIENT_OOS 不作结论）；pit_eligible_years 不是分母。",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": null,
+      "label": "0.1",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 8,
+      "non_denominator_counts": [
+        {
+          "field": "pit_eligible_years",
+          "note": "时点资格年份数（统计资格，不等于当时可得的研究机会）；不是 hit_rate 分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        },
+        {
+          "field": "oos_tests",
+          "note": "oos_hit_rate 的分母是 oos_tests（不是 hit_rate 分母）；少于 criteria.min_oos_tests 时标 INSUFFICIENT_OOS，不作结论",
+          "role": "DENOMINATOR_OF_OTHER_METRIC",
+          "value": 3
+        },
+        {
+          "field": "ThemeAnnualRow.comparableYears",
+          "note": "Product 侧 themeAnnualWindow 的『覆盖的可比年份数』（含历史窗口的年份数，不在本 Research payload 中）；不得当作分母",
+          "role": "NOT_DENOMINATOR",
+          "value": null
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "source_ref": "top_windows[3]",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "exclusions",
+          "reason": "PAYLOAD_LISTS_INCLUDED_YEARS_ONLY_EXCLUDED_YEARS_NOT_ENUMERATED"
+        },
+        {
+          "field": "uncertainty",
+          "reason": "INTERVAL_NOT_PROVIDED_IN_PAYLOAD"
+        },
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "HS-LEGACY-2026-12-03",
+      "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+    },
+    {
+      "artifact_id": "pattern_discovery_summary",
+      "comparable_n": 8,
+      "conclusion": {
+        "best_year": {
+          "excess_pct": 11.07,
+          "year": "2025"
+        },
+        "current_status": "IN_WINDOW",
+        "hit_rate": 0.625,
+        "median_excess_pct": 1.81,
+        "n_years": 8,
+        "oos_hit_rate": 0.5,
+        "oos_median_excess_pct": 4.6,
+        "oos_note": "检验年数 < 5，不作结论",
+        "oos_status": "INSUFFICIENT_OOS",
+        "oos_tests": 2,
+        "outcome_anchor": "2026-12-01",
+        "outcome_type": "FORWARD_PENDING",
+        "pit_eligible_years": 2,
+        "pit_first_year": 2023,
+        "tier": "STRICT",
+        "worst_year": {
+          "excess_pct": -4.78,
+          "year": "2022"
+        },
+        "years": [
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "全样本历史年份：n = n_years = years 列表长度（8）；criteria.completed_months_only=true（仅完整已结束月份）；序列两端都要有收盘（criteria.month_boundary：基准（沪深300）当月首/末交易日；序列两端都要有收盘）；月度持有收益 = 末收/首收−1，超额 = 序列 − 基准同区间（criteria.rule：月度持有收益 = 末收/首收−1；超额 = 序列 − 基准同区间）；oos_hit_rate 的分母是 oos_tests（另一个指标，< min_oos_tests=5 时标 INSUFFICIENT_OOS 不作结论）；pit_eligible_years 不是分母。",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": null,
+      "label": "0.1",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 8,
+      "non_denominator_counts": [
+        {
+          "field": "pit_eligible_years",
+          "note": "时点资格年份数（统计资格，不等于当时可得的研究机会）；不是 hit_rate 分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 2
+        },
+        {
+          "field": "oos_tests",
+          "note": "oos_hit_rate 的分母是 oos_tests（不是 hit_rate 分母）；少于 criteria.min_oos_tests 时标 INSUFFICIENT_OOS，不作结论",
+          "role": "DENOMINATOR_OF_OTHER_METRIC",
+          "value": 2
+        },
+        {
+          "field": "ThemeAnnualRow.comparableYears",
+          "note": "Product 侧 themeAnnualWindow 的『覆盖的可比年份数』（含历史窗口的年份数，不在本 Research payload 中）；不得当作分母",
+          "role": "NOT_DENOMINATOR",
+          "value": null
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "source_ref": "top_windows[4]",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "exclusions",
+          "reason": "PAYLOAD_LISTS_INCLUDED_YEARS_ONLY_EXCLUDED_YEARS_NOT_ENUMERATED"
+        },
+        {
+          "field": "uncertainty",
+          "reason": "INTERVAL_NOT_PROVIDED_IN_PAYLOAD"
+        },
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "HS-LEGACY-2026-12-03",
+      "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+    },
+    {
+      "artifact_id": "pattern_discovery_summary",
+      "comparable_n": 12,
+      "conclusion": {
+        "best_year": {
+          "excess_pct": 28.48,
+          "year": "2020"
+        },
+        "current_status": "IN_WINDOW",
+        "hit_rate": 0.583,
+        "median_excess_pct": 1.65,
+        "n_years": 12,
+        "oos_hit_rate": 0.429,
+        "oos_median_excess_pct": -0.9,
+        "oos_note": null,
+        "oos_status": "REPORTED",
+        "oos_tests": 7,
+        "outcome_anchor": "2026-12-01",
+        "outcome_type": "FORWARD_PENDING",
+        "pit_eligible_years": 7,
+        "pit_first_year": 2019,
+        "tier": "EXPLORATORY",
+        "worst_year": {
+          "excess_pct": -23.28,
+          "year": "2014"
+        },
+        "years": [
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "全样本历史年份：n = n_years = years 列表长度（12）；criteria.completed_months_only=true（仅完整已结束月份）；序列两端都要有收盘（criteria.month_boundary：基准（沪深300）当月首/末交易日；序列两端都要有收盘）；月度持有收益 = 末收/首收−1，超额 = 序列 − 基准同区间（criteria.rule：月度持有收益 = 末收/首收−1；超额 = 序列 − 基准同区间）；oos_hit_rate 的分母是 oos_tests（另一个指标，< min_oos_tests=5 时标 INSUFFICIENT_OOS 不作结论）；pit_eligible_years 不是分母。",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": null,
+      "label": "0.1",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 12,
+      "non_denominator_counts": [
+        {
+          "field": "pit_eligible_years",
+          "note": "时点资格年份数（统计资格，不等于当时可得的研究机会）；不是 hit_rate 分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 7
+        },
+        {
+          "field": "oos_tests",
+          "note": "oos_hit_rate 的分母是 oos_tests（不是 hit_rate 分母）；少于 criteria.min_oos_tests 时标 INSUFFICIENT_OOS，不作结论",
+          "role": "DENOMINATOR_OF_OTHER_METRIC",
+          "value": 7
+        },
+        {
+          "field": "ThemeAnnualRow.comparableYears",
+          "note": "Product 侧 themeAnnualWindow 的『覆盖的可比年份数』（含历史窗口的年份数，不在本 Research payload 中）；不得当作分母",
+          "role": "NOT_DENOMINATOR",
+          "value": null
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "source_ref": "top_windows[5]",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "exclusions",
+          "reason": "PAYLOAD_LISTS_INCLUDED_YEARS_ONLY_EXCLUDED_YEARS_NOT_ENUMERATED"
+        },
+        {
+          "field": "uncertainty",
+          "reason": "INTERVAL_NOT_PROVIDED_IN_PAYLOAD"
+        },
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "HS-LEGACY-2026-12-03",
+      "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+    }
+  ],
+  "schema": "threec-row-confidence-derived-v0_1",
+  "source_artifact": {
+    "bytes": 211836,
+    "label": "0.1",
+    "path": "research/current/pattern_discovery_summary_v0_1.json",
+    "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841"
+  }
+}

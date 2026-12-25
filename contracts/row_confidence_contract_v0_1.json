@@ -1,0 +1,214 @@
+{
+  "contract_version": "v0_1",
+  "schema": "threec-row-confidence-contract-v0_1",
+  "design_ref": "docs/DESIGN_RESEARCH_DELIVERY_REBUILD_v0_2.md §3.7 / Stage B",
+  "scope": "Stage B 行级可信度契约（5 个代表产物提取器样板）；只读派生，不改已发布产物字节，不写正式账本",
+  "row_required_fields": [
+    "row_key",
+    "artifact_id",
+    "label",
+    "sha256",
+    "layer",
+    "verification",
+    "n",
+    "comparable_n",
+    "denominator_definition",
+    "denominator_status",
+    "exclusions",
+    "uncertainty",
+    "non_denominator_counts",
+    "vintage_id",
+    "vintage_state",
+    "reproducibility",
+    "confidence_status",
+    "missing_reason",
+    "unknown_fields",
+    "payload_gaps",
+    "conclusion",
+    "source_ref"
+  ],
+  "enums": {
+    "layer": [
+      "HISTORICAL_DESCRIPTION",
+      "EMPIRICAL_BASELINE_UNVALIDATED",
+      "VALIDATED_MODEL",
+      "NOT_APPLICABLE"
+    ],
+    "verification": [
+      "VERIFIED",
+      "PROVISIONAL",
+      "CONFLICT",
+      "INSUFFICIENT",
+      "UNKNOWN",
+      "NOT_APPLICABLE"
+    ],
+    "denominator_status": [
+      "EXPLICIT_IN_PAYLOAD",
+      "DERIVED_FROM_PAYLOAD_FIELDS",
+      "NOT_APPLICABLE",
+      "UNKNOWN"
+    ],
+    "confidence_status": [
+      "COMPLETE",
+      "PARTIAL",
+      "UNKNOWN"
+    ],
+    "reproducibility": [
+      "REPRODUCIBLE_NOW",
+      "IRREPRODUCIBLE_FROZEN",
+      "NOT_MARKET_DATA_DEPENDENT",
+      "UNKNOWN"
+    ],
+    "non_denominator_role": [
+      "NOT_DENOMINATOR",
+      "DENOMINATOR_OF_OTHER_METRIC"
+    ]
+  },
+  "layer_rules": {
+    "VALIDATED_MODEL": "ThreeC 目前没有已验证预测模型；本契约的提取器不得产出 VALIDATED_MODEL（出现即 FAIL）。",
+    "EMPIRICAL_BASELINE_UNVALIDATED": "仅用于把历史结果折算成比例+区间的经验基准概率；本 Stage B 的 5 个产物均为历史描述/结构对应，不使用该层。",
+    "HISTORICAL_DESCRIPTION": "描述过去发生了什么（含 K 线证实状态、结构维度判定、检查点观测、全样本历史频率）。",
+    "NOT_APPLICABLE": "该行不构成统计描述（本 Stage B 未用于任何行；分母不适用用 denominator_status 表达，不混用 layer）。"
+  },
+  "denominator_semantics": {
+    "rule": "每个行级数字必须能回答『分母是什么』；无分母时必须显式 NOT_APPLICABLE，不得省略或用产物级 n 顶替。",
+    "fields": {
+      "n": "该行结论所依据的观察数（行级口径）；提取自 payload 字段或按本契约 row_kinds 的 n_rule 计算。禁止用产物级 n 顶替。",
+      "comparable_n": "计入分母的完整可比较观察数；无分母时为 null（同时 denominator_status=NOT_APPLICABLE 或 UNKNOWN）。",
+      "denominator_definition": "分母定义（payload 原文/字段或本契约明确规则）；无分母或未知时为 null 并写入 unknown_fields。",
+      "denominator_status": "EXPLICIT_IN_PAYLOAD（payload 直接给出分母定义/字段）/ DERIVED_FROM_PAYLOAD_FIELDS（由 payload 字段按明确规则派生）/ NOT_APPLICABLE（单对象或工具不适用）/ UNKNOWN（无法确定）。",
+      "exclusions": "被排除在分母之外的条目 [{id, reason}]；payload 只给计数不给条目时必须为 null 并写入 unknown_fields，不得用 [] 冒充『无排除』；确实无排除时为 []。",
+      "uncertainty": "不确定性（如 95% Wilson 区间）；payload 未提供时为 null，若该行是比例/频率口径则必须写入 unknown_fields，不得用点估计冒充精度。",
+      "non_denominator_counts": "显式列出容易被误读为分母但**不是分母**的计数：[{field, value, role, note}]；role=NOT_DENOMINATOR 或 DENOMINATOR_OF_OTHER_METRIC。"
+    },
+    "comparable_years_rule": {
+      "field": "ThemeAnnualRow.comparableYears",
+      "is_denominator": false,
+      "why": "Product 侧 themeAnnualWindow 把 comparableYears 定义为『覆盖的可比年份数』（只数含历史窗口的年份），不是任何比例的分母；Research 行级契约必须把它放进 non_denominator_counts（role=NOT_DENOMINATOR），不得写入 comparable_n 或 denominator。",
+      "where_enforced": [
+        "contracts/row_confidence_contract_v0_1.json（本字段）",
+        "pattern_window 行的 non_denominator_counts（value=null，注明不在 Research payload 中）",
+        "timeline_export 派生文件 coverage.notes（显式声明 comparableYears 不是分母）",
+        "research/derived/confidence_preview.html 顶部提示"
+      ]
+    }
+  },
+  "row_kinds": {
+    "timeline_campaign": {
+      "source": "exports/timeline_export_v1.json#campaigns[]",
+      "n_rule": "1（单对象行：描述 1 个历史对象本身，不是频率统计）",
+      "comparable_n_rule": "null（分母不适用）",
+      "denominator_status": "NOT_APPLICABLE",
+      "verification_source": "campaign.research_status"
+    },
+    "timeline_research_candidate": {
+      "source": "exports/timeline_export_v1.json#research_candidates[]",
+      "n_rule": "1（单对象行）",
+      "comparable_n_rule": "null（分母不适用）",
+      "denominator_status": "NOT_APPLICABLE",
+      "verification_source": "research_candidate.research_status"
+    },
+    "kline_campaign": {
+      "source": "research/research/reports/kline_confirmation_v0_5.json#by_campaign.<campaign_id>",
+      "n_rule": "coverage.securities（已登记标的数）",
+      "comparable_n_rule": "coverage.with_data（有行情数据、参与 ±7 日高点比对的标的数）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS（NOT_APPLICABLE 行除外）",
+      "verification_source": "referent_review_status",
+      "state_semantics": {
+        "NOT_APPLICABLE": "NOT_APPLICABLE ≠ 未通过（参照物不是股价 → K 线不是合适检验工具）",
+        "UNCONFIRMED": "UNCONFIRMED ≠ 日期错误（参照物是股价/未界定但未同周创高）",
+        "NO_PEAK_RECORDED": "记录未标注峰值（合法空状态；K 线检验未执行）",
+        "NO_DATA": "无行情数据"
+      }
+    },
+    "sa_explanation": {
+      "source": "research/research/reports/structural_analogy_explanations_v0_15.json#candidates[].explanations[]",
+      "n_rule": "4（dimensions 声明的 4 个结构维度：lifecycle / mechanism_driver / evidence_sequence / event_structure）",
+      "comparable_n_rule": "4 - len(unknown_dimensions)；unknown_dimensions 由 dimensions[*].status ∈ {UNKNOWN, NOT_AVAILABLE, COMPARISON_POINT_UNKNOWN} 独立核对",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "verification_source": "NOT_DECLARED_IN_PAYLOAD（payload 无逐行 verification 字段 → UNKNOWN）"
+    },
+    "pattern_window": {
+      "source": "research/current/pattern_discovery_summary_v0_1.json#top_windows[]",
+      "n_rule": "n_years（全样本历史年份数，须等于 years 列表长度）",
+      "comparable_n_rule": "n_years（仅当 len(years) == n_years；否则 null 并记录 mismatch）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "denominator_basis": "criteria.completed_months_only=true；criteria.month_boundary；criteria.rule；hit_rate 的分母是全样本历史年份 n_years。oos_hit_rate 的分母是 oos_tests（另一个指标），pit_eligible_years 不是分母。",
+      "verification_source": "NOT_DECLARED_IN_PAYLOAD（payload 无逐行 verification 字段 → UNKNOWN）"
+    },
+    "early_observation_campaign": {
+      "source": "research/research/reports/early_observation_v0_2.json#by_campaign.<campaign_id>",
+      "n_rule": "market_layer.checkpoints 实际存在的检查点数（预期 = len(rules.checkpoints_t_minus) = 6）",
+      "comparable_n_rule": "检查点存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）全部非空的检查点数",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "layer_scope": "仅 L1 市场层（基准 SH000300，无选择偏差）；L2 标的层（事后选定，有选择偏差）不得与当前并列，也不是本行分母",
+      "verification_source": "NOT_DECLARED_IN_PAYLOAD（payload 无逐行 verification 字段 → UNKNOWN）"
+    }
+  },
+  "missing_reason_codes": {
+    "NO_MARKET_DATA": "kline_confirmation：无行情数据（coverage 与 recorded 均为 null）",
+    "PEAK_DATE_NOT_RECORDED": "kline_confirmation：记录未标注 peak，K 线检验未执行（合法空状态）",
+    "RESEARCH_STATUS_INSUFFICIENT": "timeline_export：research_status=INSUFFICIENT，结论本身为证据不足",
+    "RESEARCH_STATUS_MISSING": "timeline_export：research_status 缺失或不在已知枚举内",
+    "STRUCTURAL_STATUS_INSUFFICIENT_EVIDENCE": "structural_analogy_explanations：structural_status=INSUFFICIENT_EVIDENCE（缺证据维度逐条列在 payload_gaps）",
+    "ALL_DIMENSIONS_UNKNOWN": "structural_analogy_explanations：4 个结构维度全部为 UNKNOWN/NOT_AVAILABLE，无可比较维度",
+    "NO_DATA": "early_observation：status=NO_DATA 且无可用检查点"
+  },
+  "confidence_status_rules": {
+    "UNKNOWN": "missing_reason 非空（核心数据缺失或结论本身为 INSUFFICIENT）；missing_reason 必填，且 unknown_fields / payload_gaps 逐条写明缺什么。",
+    "PARTIAL": "missing_reason 为空，但 unknown_fields 或 payload_gaps 非空，或 verification ∈ {CONFLICT, INSUFFICIENT, UNKNOWN}。",
+    "COMPLETE": "missing_reason 为空且 unknown_fields / payload_gaps 均为空，且 verification ∉ {CONFLICT, INSUFFICIENT, UNKNOWN}。"
+  },
+  "display_mapping": {
+    "vintage_state": {
+      "LOST_IRREPRODUCIBLE": "旧口径冻结 · 不可逐字节复算",
+      "AVAILABLE": "数据 vintage：<id>",
+      "FROZEN_VINTAGE_LOST": "旧口径冻结 · 不可逐字节复算",
+      "FROZEN_VINTAGE_LOST_INDIRECT": "旧口径冻结（间接派生）· 未重算",
+      "NO_MARKET_DATA_DEPENDENCY": "无行情数据 vintage 依赖（基于可见字段保守判定）",
+      "REPRODUCIBLE_MARKET_DATA_SNAPSHOT": "行情来自独立 market_data.db 便携快照（非 history_scan）· 可逐字节复算",
+      "UNKNOWN": "未登记 vintage"
+    },
+    "reproducibility_from_vintage_state": {
+      "REPRODUCIBLE_MARKET_DATA_SNAPSHOT": "REPRODUCIBLE_NOW",
+      "FROZEN_VINTAGE_LOST": "IRREPRODUCIBLE_FROZEN",
+      "FROZEN_VINTAGE_LOST_INDIRECT": "IRREPRODUCIBLE_FROZEN",
+      "FROZEN_VINTAGE_LOST_EVIDENCED": "IRREPRODUCIBLE_FROZEN",
+      "NO_MARKET_DATA_DEPENDENCY": "NOT_MARKET_DATA_DEPENDENT"
+    },
+    "forbidden_product_fallback": "没有行级数据 → 显示 UNKNOWN + missing_reason；禁止回退显示产物级 n 或手写 trust_label 冒充行级可信度。"
+  },
+  "extractors": {
+    "timeline_export": {
+      "artifact_file": "exports/timeline_export_v1.json",
+      "row_kinds": [
+        "timeline_campaign",
+        "timeline_research_candidate"
+      ]
+    },
+    "kline_confirmation": {
+      "artifact_file": "research/research/reports/kline_confirmation_v0_5.json",
+      "row_kinds": [
+        "kline_campaign"
+      ]
+    },
+    "structural_analogy_explanations": {
+      "artifact_file": "research/research/reports/structural_analogy_explanations_v0_15.json",
+      "row_kinds": [
+        "sa_explanation"
+      ]
+    },
+    "pattern_discovery_summary": {
+      "artifact_file": "research/current/pattern_discovery_summary_v0_1.json",
+      "row_kinds": [
+        "pattern_window"
+      ]
+    },
+    "early_observation": {
+      "artifact_file": "research/research/reports/early_observation_v0_2.json",
+      "row_kinds": [
+        "early_observation_campaign"
+      ]
+    }
+  }
+}

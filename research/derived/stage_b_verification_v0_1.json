@@ -1,0 +1,475 @@
+{
+  "commands": [
+    {
+      "exit_code": 0,
+      "name": "extract_row_confidence_v0_1.py --write"
+    },
+    {
+      "exit_code": 0,
+      "name": "extract_row_confidence_v0_1.py --check"
+    },
+    {
+      "exit_code": 0,
+      "name": "test_row_confidence_v0_1.py"
+    },
+    {
+      "exit_code": 0,
+      "name": "test_vintage_governance.py"
+    },
+    {
+      "exit_code": 0,
+      "name": "check_vintage_bindings.py --check"
+    },
+    {
+      "exit_code": 0,
+      "name": "build_vintage_sidecar_v0_1.py --check"
+    },
+    {
+      "exit_code": 0,
+      "name": "build_vintage_mapping_v0_1.py --check"
+    },
+    {
+      "exit_code": 0,
+      "name": "build_shadow_ledger_v0_1.py --check"
+    },
+    {
+      "exit_code": 0,
+      "name": "audit_consumption_refs.py --check"
+    },
+    {
+      "exit_code": 0,
+      "name": "check_family_version_count.py --check"
+    },
+    {
+      "exit_code": 0,
+      "name": "git diff HEAD -- src research/research/reports research/current exports",
+      "note": "空输出：已发布产物与 src/ 均未改动"
+    }
+  ],
+  "contract": {
+    "path": "contracts/row_confidence_contract_v0_1.json",
+    "sha256": "01cea3c95250c51d67a9394317554dda4220c54a48b92ebb8a8f233df98b1cdc"
+  },
+  "cross_artifact_coverage": {
+    "gaps": [
+      {
+        "artifact_id": "kline_confirmation",
+        "expected": 68,
+        "missing_count": 0,
+        "missing_ids": [],
+        "present": 68,
+        "reason": "ALL_CAMPAIGNS_COVERED",
+        "reference_scope": "timeline_export.campaigns"
+      },
+      {
+        "artifact_id": "early_observation",
+        "expected": 68,
+        "missing_count": 6,
+        "missing_ids": [
+          "C-2017-PHARMA-REVIEW",
+          "C-2017-RES-ALUMINUM",
+          "C-2024-HIEQ-HUMANOID-MASS",
+          "C-2025-MIL-PARADE-80",
+          "C-2025-PHARMA-BDOUT",
+          "C-2025-RES-COPPER"
+        ],
+        "present": 62,
+        "reason": "CAMPAIGNS_ABSENT_FROM_PAYLOAD",
+        "reference_scope": "timeline_export.campaigns"
+      },
+      {
+        "artifact_id": "structural_analogy_explanations",
+        "expected": 89,
+        "extra_count": 0,
+        "extra_ids": [],
+        "missing_count": 0,
+        "missing_ids": [],
+        "present": 89,
+        "reason": "ALL_OBJECTS_COVERED",
+        "reference_scope": "timeline_export.campaigns+research_candidates"
+      }
+    ],
+    "reference": "timeline_export campaigns(68) + research_candidates(21)"
+  },
+  "design_ref": "docs/DESIGN_RESEARCH_DELIVERY_REBUILD_v0_2.md#stage-b",
+  "generated_by": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py",
+    "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+  },
+  "preview": {
+    "browser_check": "PASS",
+    "checked": [
+      "5 个产物标签页与汇总（rows=848, COMPLETE=111, PARTIAL=477, UNKNOWN=260, 对账不一致=0）",
+      "表格渲染与 UNKNOWN 筛选（SA 238/623）",
+      "comparableYears 不是分母提示条可见"
+    ],
+    "path": "research/derived/confidence_preview.html"
+  },
+  "reconciliation": {
+    "fields_checked_total": 21136,
+    "mismatches_total": 0,
+    "note": "逐字段对账（非抽样）：每个提取行的每个字段都独立从 payload 路径重取并比对；另含聚合对账（payload summary/coverage/counts 与行计数）。",
+    "per_artifact": {
+      "early_observation": {
+        "aggregate_mismatch_count": 0,
+        "field_mismatch_count": 0,
+        "fields_checked": 1377,
+        "reconciliation_file": "research/derived/confidence/early_observation/a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671.reconciliation.json",
+        "result": "PASS"
+      },
+      "kline_confirmation": {
+        "aggregate_mismatch_count": 0,
+        "field_mismatch_count": 0,
+        "fields_checked": 1728,
+        "reconciliation_file": "research/derived/confidence/kline_confirmation/b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e.reconciliation.json",
+        "result": "PASS"
+      },
+      "pattern_discovery_summary": {
+        "aggregate_mismatch_count": 0,
+        "field_mismatch_count": 0,
+        "fields_checked": 210,
+        "reconciliation_file": "research/derived/confidence/pattern_discovery_summary/14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841.reconciliation.json",
+        "result": "PASS"
+      },
+      "structural_analogy_explanations": {
+        "aggregate_mismatch_count": 0,
+        "field_mismatch_count": 0,
+        "fields_checked": 15497,
+        "reconciliation_file": "research/derived/confidence/structural_analogy_explanations/999787be71cad28625a68d8b94c7145e25dc157f2fddbb1d47739ecb0c4427ff.reconciliation.json",
+        "result": "PASS"
+      },
+      "timeline_export": {
+        "aggregate_mismatch_count": 0,
+        "field_mismatch_count": 0,
+        "fields_checked": 2324,
+        "reconciliation_file": "research/derived/confidence/timeline_export/ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748.reconciliation.json",
+        "result": "PASS"
+      }
+    },
+    "result": "PASS"
+  },
+  "schema": "threec-stage-b-verification-v0_1",
+  "stage": "B",
+  "summary": {
+    "artifact_count": 5,
+    "by_confidence_status": {
+      "COMPLETE": 111,
+      "PARTIAL": 477,
+      "UNKNOWN": 260
+    },
+    "reconciliation_mismatches_total": 0,
+    "reconciliation_result": "PASS",
+    "rows_total": 848,
+    "unknown_rows_total": 260
+  },
+  "timings_g4": {
+    "baseline": {
+      "npm run build": {
+        "exit_code": 0,
+        "seconds": 37.31
+      },
+      "npm test": {
+        "exit_code": 1,
+        "seconds": 93.53
+      },
+      "npx tsc -b": {
+        "exit_code": 0,
+        "seconds": 31.73
+      }
+    },
+    "note": "Stage B 未改动 src/、vite.config.ts、package.json；构建耗时无退化。npm test 基线即 exit 1：1 个既有测试 buildProvenanceConsistency 因 Windows 无 python3 命令失败（1577 passed / 1 failed，17 个既有 jsdom/ESM unhandled errors）；post 与基线完全一致。",
+    "post_change": {
+      "npm run build": {
+        "exit_code": 0,
+        "seconds": 37.59
+      },
+      "npm test": {
+        "exit_code": 1,
+        "seconds": 89.89
+      },
+      "npx tsc -b": {
+        "exit_code": 0,
+        "seconds": 29.81
+      }
+    }
+  },
+  "unknown_rows": {
+    "by_artifact": {
+      "early_observation": {
+        "count": 0,
+        "rows": []
+      },
+      "kline_confirmation": {
+        "count": 8,
+        "rows": [
+          {
+            "campaign_id": "C-2017-RES-ALUMINUM",
+            "missing": [
+              "n",
+              "comparable_n",
+              "denominator_definition",
+              "exclusions",
+              "recorded.start",
+              "recorded.peak",
+              "recorded.end",
+              "coverage.securities",
+              "coverage.with_data",
+              "campaign_year"
+            ],
+            "missing_reason": "NO_MARKET_DATA"
+          },
+          {
+            "campaign_id": "C-2019-MIL-GROUP-RESTRUCTURE",
+            "missing": [
+              "recorded.peak"
+            ],
+            "missing_reason": "PEAK_DATE_NOT_RECORDED"
+          },
+          {
+            "campaign_id": "C-2023-MEDIA-AI",
+            "missing": [
+              "recorded.peak"
+            ],
+            "missing_reason": "PEAK_DATE_NOT_RECORDED"
+          },
+          {
+            "campaign_id": "C-2024-FIN-BANK-DIVIDEND",
+            "missing": [
+              "recorded.peak"
+            ],
+            "missing_reason": "PEAK_DATE_NOT_RECORDED"
+          },
+          {
+            "campaign_id": "C-2024-RES-GOLD-CB",
+            "missing": [
+              "recorded.peak"
+            ],
+            "missing_reason": "PEAK_DATE_NOT_RECORDED"
+          },
+          {
+            "campaign_id": "C-2025-FIN-INSURANCE",
+            "missing": [
+              "recorded.peak"
+            ],
+            "missing_reason": "PEAK_DATE_NOT_RECORDED"
+          },
+          {
+            "campaign_id": "C-2025-MIL-PARADE-80",
+            "missing": [
+              "n",
+              "comparable_n",
+              "denominator_definition",
+              "exclusions",
+              "recorded.start",
+              "recorded.peak",
+              "recorded.end",
+              "coverage.securities",
+              "coverage.with_data",
+              "campaign_year"
+            ],
+            "missing_reason": "NO_MARKET_DATA"
+          },
+          {
+            "campaign_id": "C-2025-PHARMA-BDOUT",
+            "missing": [
+              "n",
+              "comparable_n",
+              "denominator_definition",
+              "exclusions",
+              "recorded.start",
+              "recorded.peak",
+              "recorded.end",
+              "coverage.securities",
+              "coverage.with_data",
+              "campaign_year"
+            ],
+            "missing_reason": "NO_MARKET_DATA"
+          }
+        ]
+      },
+      "pattern_discovery_summary": {
+        "count": 0,
+        "rows": []
+      },
+      "structural_analogy_explanations": {
+        "by_candidate": {
+          "CC-2026-AUTO-SMARTDRIVE": 34,
+          "CC-2026-BCI-MEDTECH": 34,
+          "CC-2026-COMPUTE-POWER": 34,
+          "CC-2026-CONSUMER-INFRA": 34,
+          "CC-2026-EMBODIED-AI": 34,
+          "CC-2026-OFFSHORE-WIND": 34,
+          "CC-2026-OPTICAL-LINK": 34
+        },
+        "by_missing_dimension_set": {
+          "evidence_sequence+event_structure": 91,
+          "lifecycle+evidence_sequence+event_structure": 21,
+          "lifecycle+mechanism_driver+evidence_sequence+event_structure": 7,
+          "mechanism_driver": 36,
+          "mechanism_driver+evidence_sequence": 13,
+          "mechanism_driver+evidence_sequence+event_structure": 70
+        },
+        "by_unknown_dimension_count": {
+          "1": 36,
+          "2": 104,
+          "3": 91,
+          "4": 7
+        },
+        "count": 238,
+        "dimension_gap_status": {
+          "COMPARISON_POINT_UNKNOWN": 28,
+          "NOT_AVAILABLE": 517
+        },
+        "note": "逐行明细（row_key + missing_reason + 缺失维度/状态）见 research/derived/current.json → artifacts.structural_analogy_explanations.coverage.unknown_rows 与 research/derived/confidence/structural_analogy_explanations/<sha>.json"
+      },
+      "timeline_export": {
+        "count": 14,
+        "rows": [
+          {
+            "campaign_id": "RC-2020-CONS-SMALL-APPLIANCE",
+            "missing": [
+              "research_status"
+            ],
+            "missing_reason": "RESEARCH_STATUS_INSUFFICIENT"
+          },
+          {
+            "campaign_id": "RC-2024-CONS-PET-FOOD",
+            "missing": [
+              "research_status",
+              "end_date"
+            ],
+            "missing_reason": "RESEARCH_STATUS_INSUFFICIENT"
+          },
+          {
+            "campaign_id": "RC-2020-RES-GOLD-RATES",
+            "missing": [
+              "research_status"
+            ],
+            "missing_reason": "RESEARCH_STATUS_INSUFFICIENT"
+          },
+          {
+            "campaign_id": "RC-2022-RES-FERTILIZER",
+            "missing": [
+              "research_status"
+            ],
+            "missing_reason": "RESEARCH_STATUS_INSUFFICIENT"
+          },
+          {
+            "campaign_id": "RC-2016-RES-CHEM-ENV",
+            "missing": [
+              "research_status",
+              "peak_date",
+              "end_date"
+            ],
+            "missing_reason": "RESEARCH_STATUS_INSUFFICIENT"
+          },
+          {
+            "campaign_id": "RC-2022-SEMI-CHIPSHORTAGE",
+            "missing": [
+              "research_status",
+              "start_date",
+              "peak_date"
+            ],
+            "missing_reason": "RESEARCH_STATUS_INSUFFICIENT"
+          },
+          {
+            "campaign_id": "RC-2024-SEMI-FUND3",
+            "missing": [
+              "research_status",
+              "end_date"
+            ],
+            "missing_reason": "RESEARCH_STATUS_INSUFFICIENT"
+          },
+          {
+            "campaign_id": "RC-2015-SEMI-LEVERAGE",
+            "missing": [
+              "research_status"
+            ],
+            "missing_reason": "RESEARCH_STATUS_INSUFFICIENT"
+          },
+          {
+            "campaign_id": "RC-2017-GPU-MINING",
+            "missing": [
+              "research_status"
+            ],
+            "missing_reason": "RESEARCH_STATUS_INSUFFICIENT"
+          },
+          {
+            "campaign_id": "RC-2024-HIEQ-EQUIP-UPDATE",
+            "missing": [
+              "research_status",
+              "end_date"
+            ],
+            "missing_reason": "RESEARCH_STATUS_INSUFFICIENT"
+          },
+          {
+            "campaign_id": "RC-2024-RE-POLICY-517",
+            "missing": [
+              "research_status"
+            ],
+            "missing_reason": "RESEARCH_STATUS_INSUFFICIENT"
+          },
+          {
+            "campaign_id": "RC-2019-RE-EASING",
+            "missing": [
+              "research_status",
+              "peak_date",
+              "lifecycle[stage=MAIN_RISE]"
+            ],
+            "missing_reason": "RESEARCH_STATUS_INSUFFICIENT"
+          },
+          {
+            "campaign_id": "RC-2016-RE-SHANTY",
+            "missing": [
+              "research_status",
+              "peak_date",
+              "end_date",
+              "lifecycle[stage=MAIN_RISE]"
+            ],
+            "missing_reason": "RESEARCH_STATUS_INSUFFICIENT"
+          },
+          {
+            "campaign_id": "RC-2015-FIN-LEVERAGE",
+            "missing": [
+              "research_status",
+              "start_date",
+              "peak_date",
+              "end_date",
+              "lifecycle[stage=MAIN_RISE]"
+            ],
+            "missing_reason": "RESEARCH_STATUS_INSUFFICIENT"
+          }
+        ]
+      }
+    },
+    "missing_rows_not_in_payload": [
+      {
+        "artifact_id": "early_observation",
+        "expected_total": 68,
+        "ids": [
+          "C-2017-PHARMA-REVIEW",
+          "C-2017-RES-ALUMINUM",
+          "C-2024-HIEQ-HUMANOID-MASS",
+          "C-2025-MIL-PARADE-80",
+          "C-2025-PHARMA-BDOUT",
+          "C-2025-RES-COPPER"
+        ],
+        "missing_count": 6,
+        "present": 62,
+        "reason": "CAMPAIGNS_ABSENT_FROM_PAYLOAD",
+        "scope": "campaigns_in_timeline_export_not_in_early_observation"
+      },
+      {
+        "artifact_id": "pattern_discovery_summary",
+        "expected_total": 16,
+        "ids": null,
+        "missing_count": 10,
+        "present": 6,
+        "reason": "SUMMARY_PAYLOAD_ONLY_SHIPS_TOP_6_WINDOWS",
+        "scope": "current_windows_not_in_summary_payload"
+      }
+    ],
+    "note": "UNKNOWN 行 = missing_reason 非空；缺什么逐条写在 unknown_fields / payload_gaps；另外 6 个 early_observation campaign 与 10 个 pattern 窗口不在 payload 中，列在 missing_rows_not_in_payload。",
+    "total": 260
+  }
+}

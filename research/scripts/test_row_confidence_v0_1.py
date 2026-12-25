@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""test_row_confidence_v0_1.py —— Stage B 行级可信度契约与提取器测试。"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import unittest
+
+SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SCRIPTS_DIR)
+
+import extract_row_confidence_v0_1 as mod  # noqa: E402
+
+
+class RowConfidenceStageBTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.contract = mod.load_json(mod.CONTRACT_PATH)
+        cls.mapping = mod.load_json(mod.MAPPING_PATH)
+        cls.built = mod.build_all()
+        cls.current = cls.built["current"]
+
+    def test_01_reconciliation_zero_mismatch(self):
+        self.assertEqual(self.built["mismatches_total"], 0)
+        self.assertEqual(self.current["summary"]["reconciliation_result"], "PASS")
+        for aid, a in self.current["artifacts"].items():
+            self.assertEqual(a["reconciliation"]["result"], "PASS", aid)
+            self.assertGreater(a["reconciliation"]["fields_checked"], 0, aid)
+
+    def test_02_source_artifacts_unchanged_vs_mapping(self):
+        rows = {r["product_key"]: r for r in self.mapping["rows"]}
+        for aid, rel in mod.ARTIFACT_ORDER:
+            full = os.path.join(mod.ROOT, rel)
+            self.assertEqual(mod.sha256_file(full), rows[aid]["sha256"], aid)
+
+    def test_03_contract_fields_and_enums_on_every_row(self):
+        enums = self.contract["enums"]
+        total = 0
+        for aid, a in self.current["artifacts"].items():
+            for row in a["rows"]:
+                total += 1
+                for f in self.contract["row_required_fields"]:
+                    self.assertIn(f, row, aid)
+                self.assertIn(row["layer"], enums["layer"])
+                self.assertNotEqual(row["layer"], "VALIDATED_MODEL")
+                self.assertIn(row["verification"], enums["verification"])
+                self.assertIn(row["denominator_status"], enums["denominator_status"])
+                self.assertIn(row["confidence_status"], enums["confidence_status"])
+                self.assertIn(row["reproducibility"], enums["reproducibility"])
+                for nd in row["non_denominator_counts"]:
+                    self.assertIn(nd["role"], enums["non_denominator_role"])
+                if row["confidence_status"] == "UNKNOWN":
+                    self.assertTrue(row["missing_reason"])
+                    self.assertIn(row["missing_reason"],
+                                  self.contract["missing_reason_codes"])
+                    self.assertTrue(row["unknown_fields"] or row["payload_gaps"],
+                                    "UNKNOWN 行必须逐条写明缺什么")
+                else:
+                    self.assertIsNone(row["missing_reason"])
+                self.assertEqual(mod.validate_row_contract(row, self.contract), [])
+        self.assertEqual(total, self.current["summary"]["rows_total"])
+
+    def test_04_no_product_level_n_used_as_row_n(self):
+        # 每个 artifact 的 row n 不得等于产物级总量
+        for aid, a in self.current["artifacts"].items():
+            payload_total = a["coverage"]["rows_in_payload"]
+            for row in a["rows"]:
+                if row["n"] is not None:
+                    self.assertNotEqual(row["n"], payload_total,
+                                        "%s 行 n 疑似用了产物级 n" % aid)
+
+    def test_05_pattern_comparable_years_is_not_denominator(self):
+        rows = self.current["artifacts"]["pattern_discovery_summary"]["rows"]
+        self.assertEqual(len(rows), 6)
+        for row in rows:
+            self.assertEqual(row["n"], row["comparable_n"])
+            self.assertEqual(row["comparable_n"], row["conclusion"]["n_years"])
+            nd = {x["field"]: x for x in row["non_denominator_counts"]}
+            self.assertIn("ThemeAnnualRow.comparableYears", nd)
+            self.assertEqual(nd["ThemeAnnualRow.comparableYears"]["role"],
+                             "NOT_DENOMINATOR")
+            self.assertIsNone(nd["ThemeAnnualRow.comparableYears"]["value"])
+            self.assertIn("pit_eligible_years", nd)
+            self.assertEqual(nd["pit_eligible_years"]["role"], "NOT_DENOMINATOR")
+            self.assertIn("不得当作分母",
+                          nd["ThemeAnnualRow.comparableYears"]["note"])
+            fields = {u["field"] for u in row["unknown_fields"]}
+            self.assertIn("exclusions", fields)
+            self.assertIn("uncertainty", fields)
+        gap = self.current["artifacts"]["pattern_discovery_summary"]["coverage"][
+            "rows_missing_expected"]
+        self.assertEqual(gap[0]["missing_count"], 10)
+
+    def test_06_kline_state_semantics_and_unknown(self):
+        a = self.current["artifacts"]["kline_confirmation"]
+        rows = a["rows"]
+        self.assertEqual(len(rows), 68)
+        self.assertEqual(a["coverage"]["by_confidence_status"]["UNKNOWN"], 8)
+        for row in rows:
+            st = row["conclusion"]["confirmation"]
+            if st == "NOT_APPLICABLE":
+                self.assertEqual(row["denominator_status"], "NOT_APPLICABLE")
+                self.assertIsNone(row["n"])
+                self.assertIsNone(row["comparable_n"])
+                cov = row["conclusion"]["coverage"]
+                if cov["with_data"] < cov["securities"]:
+                    self.assertEqual(row["confidence_status"], "PARTIAL")
+                    self.assertTrue(row["payload_gaps"])
+                else:
+                    self.assertEqual(row["confidence_status"], "COMPLETE")
+            elif st == "NO_DATA":
+                self.assertEqual(row["confidence_status"], "UNKNOWN")
+                self.assertEqual(row["missing_reason"], "NO_MARKET_DATA")
+            elif st == "NO_PEAK_RECORDED":
+                self.assertEqual(row["confidence_status"], "UNKNOWN")
+                self.assertEqual(row["missing_reason"], "PEAK_DATE_NOT_RECORDED")
+            else:
+                self.assertEqual(row["confidence_status"], "COMPLETE")
+                self.assertEqual(row["comparable_n"],
+                                 row["conclusion"]["coverage"]["with_data"])
+
+    def test_07_sa_insufficient_evidence_rows_unknown_with_dimension_gaps(self):
+        rows = self.current["artifacts"]["structural_analogy_explanations"]["rows"]
+        self.assertEqual(len(rows), 623)
+        insufficient = [r for r in rows
+                        if r["conclusion"]["structural_status"] == "INSUFFICIENT_EVIDENCE"]
+        self.assertEqual(len(insufficient), 238)
+        for row in insufficient:
+            self.assertEqual(row["confidence_status"], "UNKNOWN")
+            self.assertEqual(row["missing_reason"],
+                             "STRUCTURAL_STATUS_INSUFFICIENT_EVIDENCE")
+            self.assertTrue(row["payload_gaps"])
+            self.assertTrue(row["conclusion"]["unknown_dimensions"])
+        for row in rows:
+            self.assertEqual(row["n"], 4)
+            self.assertEqual(row["comparable_n"],
+                             4 - len(row["conclusion"]["unknown_dimensions"]))
+            self.assertEqual([e["id"] for e in row["exclusions"]],
+                             row["conclusion"]["unknown_dimensions"])
+            self.assertEqual(row["verification"], "UNKNOWN")
+
+    def test_08_timeline_single_object_and_insufficient(self):
+        rows = self.current["artifacts"]["timeline_export"]["rows"]
+        self.assertEqual(len(rows), 89)
+        self.assertEqual(sum(1 for r in rows
+                             if r["row_key"]["kind"] == "timeline_campaign"), 68)
+        self.assertEqual(sum(1 for r in rows
+                             if r["row_key"]["kind"] == "timeline_research_candidate"),
+                         21)
+        for row in rows:
+            self.assertEqual(row["n"], 1)
+            self.assertIsNone(row["comparable_n"])
+            self.assertEqual(row["denominator_status"], "NOT_APPLICABLE")
+            self.assertEqual(row["verification"],
+                             row["conclusion"]["research_status"])
+        insufficient = [r for r in rows
+                        if r["verification"] == "INSUFFICIENT"]
+        self.assertEqual(len(insufficient), 14)
+        for row in insufficient:
+            self.assertEqual(row["confidence_status"], "UNKNOWN")
+            self.assertEqual(row["missing_reason"], "RESEARCH_STATUS_INSUFFICIENT")
+
+    def test_09_early_observation_l1_denominator_and_l2_gaps(self):
+        a = self.current["artifacts"]["early_observation"]
+        rows = a["rows"]
+        self.assertEqual(len(rows), 62)
+        self.assertEqual(a["coverage"]["by_confidence_status"]["UNKNOWN"], 0)
+        for row in rows:
+            self.assertEqual(row["n"], 6)
+            self.assertEqual(row["comparable_n"], 6)
+            self.assertIn("L1 市场层", row["denominator_definition"])
+            self.assertIn("不含 L2", row["denominator_definition"])
+        partial_rows = [r for r in rows
+                        if r["conclusion"]["observation_status"] == "PARTIAL"]
+        self.assertEqual(len(partial_rows), 8)
+        self.assertEqual(sum(len(r["payload_gaps"]) for r in rows), 13)
+        missing = a["coverage"]["rows_missing_expected"][0]
+        self.assertEqual(missing["missing_count"], 6)
+        self.assertEqual(sorted(missing["ids"]), [
+            "C-2017-PHARMA-REVIEW", "C-2017-RES-ALUMINUM",
+            "C-2024-HIEQ-HUMANOID-MASS", "C-2025-MIL-PARADE-80",
+            "C-2025-PHARMA-BDOUT", "C-2025-RES-COPPER",
+        ])
+
+    def test_10_deterministic_and_check_mode(self):
+        built2 = mod.build_all()
+        f1 = mod.expected_files(self.built)
+        f2 = mod.expected_files(built2)
+        self.assertEqual(sorted(f1.keys()), sorted(f2.keys()))
+        for k in f1:
+            self.assertEqual(f1[k], f2[k], k)
+        self.assertEqual(mod.cmd_check(), 0)
+
+    def test_11_no_published_artifact_or_src_modified_by_extractor(self):
+        # 派生文件必须在 research/derived/ 下；不得写入 reports/current/exports
+        for rel in mod.expected_files(self.built):
+            self.assertTrue(rel.startswith("research/derived/"), rel)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -1,0 +1,3418 @@
+{
+  "artifact_id": "kline_confirmation",
+  "contract": {
+    "path": "contracts/row_confidence_contract_v0_1.json",
+    "sha256": "01cea3c95250c51d67a9394317554dda4220c54a48b92ebb8a8f233df98b1cdc"
+  },
+  "coverage": {
+    "by_confidence_status": {
+      "COMPLETE": 55,
+      "PARTIAL": 5,
+      "UNKNOWN": 8
+    },
+    "notes": [
+      "NOT_APPLICABLE ≠ 未通过；UNCONFIRMED ≠ 日期错误（契约 state_semantics 钉死）。",
+      "NOT_APPLICABLE 行不计入分母：n/comparable_n=null，coverage 计数保留在 conclusion.coverage。",
+      "NO_DATA 与 NO_PEAK_RECORDED 行为 UNKNOWN，缺什么逐条列在 unknown_fields / payload_gaps。"
+    ],
+    "rows_extracted": 68,
+    "rows_in_payload": 68,
+    "rows_missing_expected": [],
+    "unknown_rows": [
+      {
+        "artifact_id": "kline_confirmation",
+        "missing": [
+          {
+            "field": "n",
+            "reason": "NO_MARKET_DATA",
+            "where": "unknown_fields"
+          },
+          {
+            "field": "comparable_n",
+            "reason": "NO_MARKET_DATA",
+            "where": "unknown_fields"
+          },
+          {
+            "field": "denominator_definition",
+            "reason": "NO_MARKET_DATA",
+            "where": "unknown_fields"
+          },
+          {
+            "field": "exclusions",
+            "reason": "NO_MARKET_DATA",
+            "where": "unknown_fields"
+          },
+          {
+            "field": "recorded.start",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "recorded.peak",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "recorded.end",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "coverage.securities",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "coverage.with_data",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "campaign_year",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "NO_MARKET_DATA",
+        "row_key": {
+          "campaign_id": "C-2017-RES-ALUMINUM",
+          "kind": "kline_campaign"
+        }
+      },
+      {
+        "artifact_id": "kline_confirmation",
+        "missing": [
+          {
+            "field": "recorded.peak",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "PEAK_DATE_NOT_RECORDED",
+        "row_key": {
+          "campaign_id": "C-2019-MIL-GROUP-RESTRUCTURE",
+          "kind": "kline_campaign"
+        }
+      },
+      {
+        "artifact_id": "kline_confirmation",
+        "missing": [
+          {
+            "field": "recorded.peak",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "PEAK_DATE_NOT_RECORDED",
+        "row_key": {
+          "campaign_id": "C-2023-MEDIA-AI",
+          "kind": "kline_campaign"
+        }
+      },
+      {
+        "artifact_id": "kline_confirmation",
+        "missing": [
+          {
+            "field": "recorded.peak",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "PEAK_DATE_NOT_RECORDED",
+        "row_key": {
+          "campaign_id": "C-2024-FIN-BANK-DIVIDEND",
+          "kind": "kline_campaign"
+        }
+      },
+      {
+        "artifact_id": "kline_confirmation",
+        "missing": [
+          {
+            "field": "recorded.peak",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "PEAK_DATE_NOT_RECORDED",
+        "row_key": {
+          "campaign_id": "C-2024-RES-GOLD-CB",
+          "kind": "kline_campaign"
+        }
+      },
+      {
+        "artifact_id": "kline_confirmation",
+        "missing": [
+          {
+            "field": "recorded.peak",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "PEAK_DATE_NOT_RECORDED",
+        "row_key": {
+          "campaign_id": "C-2025-FIN-INSURANCE",
+          "kind": "kline_campaign"
+        }
+      },
+      {
+        "artifact_id": "kline_confirmation",
+        "missing": [
+          {
+            "field": "n",
+            "reason": "NO_MARKET_DATA",
+            "where": "unknown_fields"
+          },
+          {
+            "field": "comparable_n",
+            "reason": "NO_MARKET_DATA",
+            "where": "unknown_fields"
+          },
+          {
+            "field": "denominator_definition",
+            "reason": "NO_MARKET_DATA",
+            "where": "unknown_fields"
+          },
+          {
+            "field": "exclusions",
+            "reason": "NO_MARKET_DATA",
+            "where": "unknown_fields"
+          },
+          {
+            "field": "recorded.start",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "recorded.peak",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "recorded.end",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "coverage.securities",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "coverage.with_data",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "campaign_year",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "NO_MARKET_DATA",
+        "row_key": {
+          "campaign_id": "C-2025-MIL-PARADE-80",
+          "kind": "kline_campaign"
+        }
+      },
+      {
+        "artifact_id": "kline_confirmation",
+        "missing": [
+          {
+            "field": "n",
+            "reason": "NO_MARKET_DATA",
+            "where": "unknown_fields"
+          },
+          {
+            "field": "comparable_n",
+            "reason": "NO_MARKET_DATA",
+            "where": "unknown_fields"
+          },
+          {
+            "field": "denominator_definition",
+            "reason": "NO_MARKET_DATA",
+            "where": "unknown_fields"
+          },
+          {
+            "field": "exclusions",
+            "reason": "NO_MARKET_DATA",
+            "where": "unknown_fields"
+          },
+          {
+            "field": "recorded.start",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "recorded.peak",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "recorded.end",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "coverage.securities",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "coverage.with_data",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "campaign_year",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "NO_MARKET_DATA",
+        "row_key": {
+          "campaign_id": "C-2025-PHARMA-BDOUT",
+          "kind": "kline_campaign"
+        }
+      }
+    ]
+  },
+  "data_vintage": {
+    "binding_rule": "Stage B 派生文件继承源产物在 artifact_vintage_mapping_v0_1.json 中的 vintage 绑定；不新增/改写数据 vintage",
+    "decision_basis": "证据判定不依赖 history_scan vintage：builder 读 cycle_research.db + market_data.db(market_daily，经 kline_alignment_v0_3.json) + peak_referent_v0_5.json；payload 中 2 处 history_scan 仅位于 evidence 原文摘录（'复核 history_scan.db 只读行情'），不是数据读取；当前可逐字节复算（--check exit 0）",
+    "indirect_sources": [],
+    "product_key": "kline_confirmation",
+    "reads_history_scan_db": "no",
+    "reproducibility": "REPRODUCIBLE_NOW",
+    "sidecar_bound": false,
+    "source_artifact": "research/research/reports/kline_confirmation_v0_5.json",
+    "source_sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+    "ui_status": "行情来自独立 market_data.db 便携快照（非 history_scan）· 可逐字节复算",
+    "vintage_availability": null,
+    "vintage_id": "MARKET_DATA_SNAPSHOT",
+    "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+  },
+  "extractor": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py",
+    "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+  },
+  "layer": "HISTORICAL_DESCRIPTION",
+  "reconciliation": {
+    "aggregate_mismatch_count": 0,
+    "field_mismatch_count": 0,
+    "fields_checked": 1728,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "reconciliation_file": "research/derived/confidence/kline_confirmation/b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e.reconciliation.json",
+    "result": "PASS"
+  },
+  "row_count": 68,
+  "rows": [
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 3,
+      "conclusion": {
+        "campaign_year": 2016,
+        "confirmation": "UNCONFIRMED",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 15,
+        "nearest_peak_date": "2018-01-16",
+        "nearest_security_id": "LUZHOULAOJIAO",
+        "peak_referent": "UNSPECIFIED",
+        "peak_referent_label": "未界定",
+        "recorded_end": "2018-12-31",
+        "recorded_peak": "2018-01-31",
+        "recorded_start": "2016-06-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 3,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2016-CONS-BAIJIU-UPGRADE",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2016-CONS-BAIJIU-UPGRADE",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 4,
+      "conclusion": {
+        "campaign_year": 2016,
+        "confirmation": "UNCONFIRMED",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 17,
+        "nearest_peak_date": "2021-01-08",
+        "nearest_security_id": "HENGLI",
+        "peak_referent": "UNSPECIFIED",
+        "peak_referent_label": "未界定",
+        "recorded_end": "2021-12-31",
+        "recorded_peak": "2021-01-25",
+        "recorded_start": "2016-08-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 4,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2016-HIEQ-CONSTR",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2016-HIEQ-CONSTR",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 1,
+      "conclusion": {
+        "campaign_year": 2016,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 1,
+          "with_data": 1
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2017-06-30",
+        "nearest_security_id": "BOE",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2017-06-30",
+        "recorded_peak": "2017-06-30",
+        "recorded_start": "2016-02-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2016-PANEL-CYCLE",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2016-PANEL-CYCLE",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2017,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 2,
+          "with_data": 1
+        },
+        "nearest_delta_days": 1,
+        "nearest_peak_date": "2017-11-22",
+        "nearest_security_id": "ZTE",
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": "2018-02-09",
+        "recorded_peak": "2017-11-21",
+        "recorded_start": "2017-08-31",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_INDEX_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "coverage.excluded_ids",
+          "reason": "NOT_ENUMERATED_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2017-COMM-5G-SPECTRUM",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2017-COMM-5G-SPECTRUM",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 1,
+      "conclusion": {
+        "campaign_year": 2017,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 1,
+          "with_data": 1
+        },
+        "nearest_delta_days": 1,
+        "nearest_peak_date": "2018-05-29",
+        "nearest_security_id": "HENGRUI",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2018-07-23",
+        "recorded_peak": "2018-05-28",
+        "recorded_start": "2017-10-08",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2017-PHARMA-REVIEW",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": null,
+        "confirmation": "NO_DATA",
+        "coverage": {
+          "securities": null,
+          "with_data": null
+        },
+        "nearest_delta_days": null,
+        "nearest_peak_date": null,
+        "nearest_security_id": null,
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": null,
+        "recorded_peak": null,
+        "recorded_start": null,
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": null,
+      "denominator_status": "UNKNOWN",
+      "exclusions": null,
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "NO_MARKET_DATA",
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "recorded.start",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "recorded.peak",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "recorded.end",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "coverage.securities",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "coverage.with_data",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "campaign_year",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2017-RES-ALUMINUM",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "n",
+          "reason": "NO_MARKET_DATA"
+        },
+        {
+          "field": "comparable_n",
+          "reason": "NO_MARKET_DATA"
+        },
+        {
+          "field": "denominator_definition",
+          "reason": "NO_MARKET_DATA"
+        },
+        {
+          "field": "exclusions",
+          "reason": "NO_MARKET_DATA"
+        }
+      ],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 3,
+      "conclusion": {
+        "campaign_year": 2018,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2020-03-09",
+        "nearest_security_id": "MUYUAN",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2021-12-31",
+        "recorded_peak": "2020-03-09",
+        "recorded_start": "2018-08-03",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 3,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2018-CONS-HOG-AFRICAN",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2018-CONS-HOG-AFRICAN",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2018,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 108,
+        "nearest_peak_date": "2020-01-16",
+        "nearest_security_id": "INOVANCE",
+        "peak_referent": "INDUSTRY_INDICATOR",
+        "peak_referent_label": "行业指标拐点",
+        "recorded_end": "2019-12-31",
+        "recorded_peak": "2019-09-30",
+        "recorded_start": "2018-09-30",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=INDUSTRY_INDICATOR）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2018-HIEQ-ROBOT-DOWN",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2018-HIEQ-ROBOT-DOWN",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2018,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2019-03-12",
+        "nearest_security_id": "PERFECTWORLD",
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": "2019-08-09",
+        "recorded_peak": "2019-03-12",
+        "recorded_start": "2018-12-21",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_INDEX_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2018-MEDIA-GAMELICENSE",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2018-MEDIA-GAMELICENSE",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 3,
+      "conclusion": {
+        "campaign_year": 2019,
+        "confirmation": "UNCONFIRMED",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 84,
+        "nearest_peak_date": "2019-07-02",
+        "nearest_security_id": "ROUTE",
+        "peak_referent": "UNSPECIFIED",
+        "peak_referent_label": "未界定",
+        "recorded_end": "2019-09-30",
+        "recorded_peak": "2019-09-24",
+        "recorded_start": "2019-08-15",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 3,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2019-AD",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2019-AD",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 5,
+      "conclusion": {
+        "campaign_year": 2019,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 5,
+          "with_data": 5
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2020-02-25",
+        "nearest_security_id": "INNOLIGHT",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2022-10-11",
+        "recorded_peak": "2020-02-25",
+        "recorded_start": "2019-06-06",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 5,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2019-COMM-5G",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2019-COMM-5G",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 3,
+      "conclusion": {
+        "campaign_year": 2019,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2021-07-05",
+        "nearest_security_id": "BLOOMAGE",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2022-12-31",
+        "recorded_peak": "2021-07-05",
+        "recorded_start": "2019-11-06",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 3,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2019-CONS-AESTHETICS",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2019-CONS-AESTHETICS",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 6,
+      "conclusion": {
+        "campaign_year": 2019,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 6,
+          "with_data": 6
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2021-02-18",
+        "nearest_security_id": "LUZHOULAOJIAO",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2021-12-31",
+        "recorded_peak": "2021-02-18",
+        "recorded_start": "2019-03-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2019-CONS-BAIJIU-CORE",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2019-CONS-BAIJIU-CORE",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 3,
+      "conclusion": {
+        "campaign_year": 2019,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2020-10-13",
+        "nearest_security_id": "LUXSHARE",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2021-03-31",
+        "recorded_peak": "2020-10-13",
+        "recorded_start": "2019-01-04",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 3,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2019-CONSUMER-TWS",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2019-CONSUMER-TWS",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 3,
+      "conclusion": {
+        "campaign_year": 2019,
+        "confirmation": "NO_PEAK_RECORDED",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": null,
+        "nearest_peak_date": null,
+        "nearest_security_id": null,
+        "peak_referent": "UNSPECIFIED",
+        "peak_referent_label": "未界定",
+        "recorded_end": "2019-11-26",
+        "recorded_peak": null,
+        "recorded_start": "2019-07-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "PEAK_DATE_NOT_RECORDED",
+      "n": 3,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "recorded.peak",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2019-MIL-GROUP-RESTRUCTURE",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2019-MIL-GROUP-RESTRUCTURE",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 3,
+      "conclusion": {
+        "campaign_year": 2019,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2021-07-01",
+        "nearest_security_id": "TIGERMED",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2022-10-31",
+        "recorded_peak": "2021-07-01",
+        "recorded_start": "2019-01-02",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 3,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2019-PHARMA-INNOV",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2019-PHARMA-INNOV",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2019,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 2,
+          "with_data": 2
+        },
+        "nearest_delta_days": 5,
+        "nearest_peak_date": "2019-04-09",
+        "nearest_security_id": "RUNTE",
+        "peak_referent": "POLICY_EVENT",
+        "peak_referent_label": "政策事件日",
+        "recorded_end": "2019-07-30",
+        "recorded_peak": "2019-04-04",
+        "recorded_start": "2019-03-21",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=POLICY_EVENT）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2019-RES-DYE-SHOCK",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2019-RES-DYE-SHOCK",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2019,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 8,
+          "with_data": 8
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2020-07-14",
+        "nearest_security_id": "JCET",
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": "2020-09-30",
+        "recorded_peak": "2020-07-14",
+        "recorded_start": "2019-05-16",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_INDEX_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2019-SEMI-LOCALIZATION",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2019-SEMI-LOCALIZATION",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 2,
+      "conclusion": {
+        "campaign_year": 2020,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 2,
+          "with_data": 2
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2021-10-29",
+        "nearest_security_id": "PROYA",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2022-12-31",
+        "recorded_peak": "2021-10-29",
+        "recorded_start": "2020-06-29",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 2,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2020-CONS-BEAUTY-CN",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2020-CONS-BEAUTY-CN",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 1,
+      "conclusion": {
+        "campaign_year": 2020,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 1,
+          "with_data": 1
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2021-02-18",
+        "nearest_security_id": "CTGDF",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2022-12-31",
+        "recorded_peak": "2021-02-18",
+        "recorded_start": "2020-06-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2020-CONS-DUTYFREE",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2020-CONS-DUTYFREE",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 4,
+      "conclusion": {
+        "campaign_year": 2020,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2021-02-18",
+        "nearest_security_id": "HAIER",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2021-12-31",
+        "recorded_peak": "2021-02-18",
+        "recorded_start": "2020-06-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 4,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2020-CONS-WHITE-GOODS",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2020-CONS-WHITE-GOODS",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2020,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 2,
+          "with_data": 2
+        },
+        "nearest_delta_days": 13,
+        "nearest_peak_date": "2021-02-18",
+        "nearest_security_id": "CMB",
+        "peak_referent": "SECTOR_MOVE",
+        "peak_referent_label": "板块级异动日",
+        "recorded_end": "2021-03-31",
+        "recorded_peak": "2021-03-03",
+        "recorded_start": "2020-10-30",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_MOVE）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2020-FIN-BANK-CREDIT",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2020-FIN-BANK-CREDIT",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2020,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 5,
+          "with_data": 5
+        },
+        "nearest_delta_days": 7,
+        "nearest_peak_date": "2021-07-08",
+        "nearest_security_id": "ESTUN",
+        "peak_referent": "INDUSTRY_INDICATOR",
+        "peak_referent_label": "行业指标拐点",
+        "recorded_end": "2022-12-31",
+        "recorded_peak": "2021-07-01",
+        "recorded_start": "2020-04-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=INDUSTRY_INDICATOR）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2020-HIEQ-AUTOMATION",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2020-HIEQ-AUTOMATION",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2020,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 6,
+          "with_data": 5
+        },
+        "nearest_delta_days": 1,
+        "nearest_peak_date": "2021-11-30",
+        "nearest_security_id": "CSIMIL",
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": "2022-12-31",
+        "recorded_peak": "2021-12-01",
+        "recorded_start": "2020-06-25",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_INDEX_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "coverage.excluded_ids",
+          "reason": "NOT_ENUMERATED_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2020-MIL-EQUIP-ORDER",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2020-MIL-EQUIP-ORDER",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 4,
+      "conclusion": {
+        "campaign_year": 2020,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2020-07-13",
+        "nearest_security_id": "XUSHENG",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2020-09-30",
+        "recorded_peak": "2020-07-13",
+        "recorded_start": "2020-06-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 4,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2020-NEV",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2020-NEV",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2020,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 2,
+          "with_data": 2
+        },
+        "nearest_delta_days": 96,
+        "nearest_peak_date": "2021-04-26",
+        "nearest_security_id": "BOE",
+        "peak_referent": "PRICE_HIGH",
+        "peak_referent_label": "商品或行业产品价格高点",
+        "recorded_end": "2021-08-31",
+        "recorded_peak": "2021-07-31",
+        "recorded_start": "2020-06-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=PRICE_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2020-PANEL-CYCLE",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2020-PANEL-CYCLE",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 3,
+      "conclusion": {
+        "campaign_year": 2020,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 4,
+        "nearest_peak_date": "2021-11-05",
+        "nearest_security_id": "GOLDWIND",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2022-12-30",
+        "recorded_peak": "2021-11-01",
+        "recorded_start": "2020-09-22",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 3,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2020-POWER-NE",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2020-POWER-NE",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2020,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 133,
+        "nearest_peak_date": "2022-04-15",
+        "nearest_security_id": "POLY",
+        "peak_referent": "COMPANY_EVENT",
+        "peak_referent_label": "公司事件日",
+        "recorded_end": "2022-07-31",
+        "recorded_peak": "2021-12-03",
+        "recorded_start": "2020-08-20",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=COMPANY_EVENT）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2020-RE-DEBT-RISK",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2020-RE-DEBT-RISK",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2020,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 5,
+          "with_data": 5
+        },
+        "nearest_delta_days": 12,
+        "nearest_peak_date": "2021-09-01",
+        "nearest_security_id": "GANFENG",
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": "2022-11-11",
+        "recorded_peak": "2021-09-13",
+        "recorded_start": "2020-10-27",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_INDEX_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2020-RES-LITHIUM",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2020-RES-LITHIUM",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2020,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 6,
+          "with_data": 6
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2021-09-13",
+        "nearest_security_id": "CHALCO",
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": "2021-12-31",
+        "recorded_peak": "2021-09-13",
+        "recorded_start": "2020-03-23",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_INDEX_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2020-RES-NONFERROUS",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2020-RES-NONFERROUS",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2020,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 55,
+        "nearest_peak_date": "2021-09-15",
+        "nearest_security_id": "GUANGSHENG",
+        "peak_referent": "PRICE_HIGH",
+        "peak_referent_label": "商品或行业产品价格高点",
+        "recorded_end": "2021-12-31",
+        "recorded_peak": "2021-11-09",
+        "recorded_start": "2020-05-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=PRICE_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2020-RES-RAREEARTH",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2020-RES-RAREEARTH",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2020,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 4,
+          "with_data": 3
+        },
+        "nearest_delta_days": 379,
+        "nearest_peak_date": "2020-07-16",
+        "nearest_security_id": "SMIC",
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": "2021-09-30",
+        "recorded_peak": "2021-07-30",
+        "recorded_start": "2020-07-16",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_INDEX_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "coverage.excluded_ids",
+          "reason": "NOT_ENUMERATED_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2020-SEMI-EQUIPMENT",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2020-SEMI-EQUIPMENT",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2021,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 95,
+        "nearest_peak_date": "2022-07-12",
+        "nearest_security_id": "JUXING",
+        "peak_referent": "PRICE_HIGH",
+        "peak_referent_label": "商品或行业产品价格高点",
+        "recorded_end": "2022-12-31",
+        "recorded_peak": "2022-10-15",
+        "recorded_start": "2021-08-17",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=PRICE_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2021-CONS-HOG-REVERSAL",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2021-CONS-HOG-REVERSAL",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 1,
+      "conclusion": {
+        "campaign_year": 2021,
+        "confirmation": "UNCONFIRMED",
+        "coverage": {
+          "securities": 1,
+          "with_data": 1
+        },
+        "nearest_delta_days": 55,
+        "nearest_peak_date": "2021-11-11",
+        "nearest_security_id": "ZHONGQINGBAO",
+        "peak_referent": "UNSPECIFIED",
+        "peak_referent_label": "未界定",
+        "recorded_end": "2022-01-28",
+        "recorded_peak": "2022-01-05",
+        "recorded_start": "2021-09-06",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2021-MEDIA-METAVERSE",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2021-MEDIA-METAVERSE",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 5,
+      "conclusion": {
+        "campaign_year": 2021,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 5,
+          "with_data": 5
+        },
+        "nearest_delta_days": 7,
+        "nearest_peak_date": "2021-07-30",
+        "nearest_security_id": "CATL",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2021-09-30",
+        "recorded_peak": "2021-08-06",
+        "recorded_start": "2021-06-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 5,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2021-NEV",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2021-NEV",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2021,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 87,
+        "nearest_peak_date": "2021-12-24",
+        "nearest_security_id": "SANXIAENERGY",
+        "peak_referent": "POLICY_EVENT",
+        "peak_referent_label": "政策事件日",
+        "recorded_end": null,
+        "recorded_peak": "2021-09-28",
+        "recorded_start": "2021-09-07",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=POLICY_EVENT）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2021-POWER-GREEN",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2021-POWER-GREEN",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2021,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 5,
+          "with_data": 5
+        },
+        "nearest_delta_days": 1,
+        "nearest_peak_date": "2021-11-01",
+        "nearest_security_id": "HUBEIYIHUA",
+        "peak_referent": "PRICE_HIGH",
+        "peak_referent_label": "商品或行业产品价格高点",
+        "recorded_end": "2021-12-31",
+        "recorded_peak": "2021-10-31",
+        "recorded_start": "2021-08-12",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=PRICE_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2021-RES-CHEM-DUALCTRL",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2021-RES-CHEM-DUALCTRL",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2021,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 32,
+        "nearest_peak_date": "2021-09-17",
+        "nearest_security_id": "YANKUANG",
+        "peak_referent": "POLICY_EVENT",
+        "peak_referent_label": "政策事件日",
+        "recorded_end": "2021-11-30",
+        "recorded_peak": "2021-10-19",
+        "recorded_start": "2021-08-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=POLICY_EVENT）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2021-RES-COAL",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2021-RES-COAL",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 4,
+      "conclusion": {
+        "campaign_year": 2022,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 1,
+        "nearest_peak_date": "2023-01-30",
+        "nearest_security_id": "CTGDF",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2023-06-30",
+        "recorded_peak": "2023-01-31",
+        "recorded_start": "2022-12-07",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 4,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2022-CONS-SERVICE-REBOUND",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2022-CONS-SERVICE-REBOUND",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 5,
+      "conclusion": {
+        "campaign_year": 2022,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 5,
+          "with_data": 5
+        },
+        "nearest_delta_days": 3,
+        "nearest_peak_date": "2022-06-13",
+        "nearest_security_id": "BIDI",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2022-08-31",
+        "recorded_peak": "2022-06-10",
+        "recorded_start": "2022-04-27",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 5,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2022-POLICY",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2022-POLICY",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 5,
+      "conclusion": {
+        "campaign_year": 2022,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 5,
+          "with_data": 5
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2024-10-08",
+        "nearest_security_id": "PINGGAO",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2025-12-31",
+        "recorded_peak": "2024-10-08",
+        "recorded_start": "2022-01-10",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 5,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2022-POWER-GRID",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2022-POWER-GRID",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2022,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 1,
+        "nearest_peak_date": "2022-11-30",
+        "nearest_security_id": "GEMDALE",
+        "peak_referent": "POLICY_EVENT",
+        "peak_referent_label": "政策事件日",
+        "recorded_end": "2023-02-28",
+        "recorded_peak": "2022-11-29",
+        "recorded_start": "2022-11-08",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=POLICY_EVENT）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2022-RE-POLICY-THREE",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2022-RE-POLICY-THREE",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2022,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 19,
+        "nearest_peak_date": "2022-08-12",
+        "nearest_security_id": "HYGON",
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": "2022-10-12",
+        "recorded_peak": "2022-08-31",
+        "recorded_start": "2022-01-04",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_INDEX_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2022-SEMI-DOWNTURN",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2022-SEMI-DOWNTURN",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 4,
+      "conclusion": {
+        "campaign_year": 2023,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2023-07-11",
+        "nearest_security_id": "DESAYSV",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2023-07-19",
+        "recorded_peak": "2023-07-11",
+        "recorded_start": "2023-06-12",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 4,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2023-AD",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2023-AD",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2023,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 4,
+        "nearest_peak_date": "2023-04-06",
+        "nearest_security_id": "GIGADEVICE",
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": "2023-08-25",
+        "recorded_peak": "2023-04-10",
+        "recorded_start": "2023-01-30",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_INDEX_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2023-AI-COMPUTE-SEMI",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2023-AI-COMPUTE-SEMI",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 4,
+      "conclusion": {
+        "campaign_year": 2023,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2025-12-25",
+        "nearest_security_id": "INNOLIGHT",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2025-12-31",
+        "recorded_peak": "2025-12-25",
+        "recorded_start": "2023-03-21",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 4,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2023-COMM-OPTICAL",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2023-COMM-OPTICAL",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 2,
+      "conclusion": {
+        "campaign_year": 2023,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 2,
+          "with_data": 2
+        },
+        "nearest_delta_days": 3,
+        "nearest_peak_date": "2025-09-01",
+        "nearest_security_id": "WANCHEN",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": null,
+        "recorded_peak": "2025-08-29",
+        "recorded_start": "2023-01-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 2,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2023-CONS-VALUE-RETAIL",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2023-CONS-VALUE-RETAIL",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2023,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 2,
+        "nearest_peak_date": "2023-05-09",
+        "nearest_security_id": "CNCB",
+        "peak_referent": "SECTOR_MOVE",
+        "peak_referent_label": "板块级异动日",
+        "recorded_end": "2023-06-30",
+        "recorded_peak": "2023-05-11",
+        "recorded_start": "2023-04-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_MOVE）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2023-FIN-SOE-VALUATION",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2023-FIN-SOE-VALUATION",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2023,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 5,
+          "with_data": 5
+        },
+        "nearest_delta_days": 126,
+        "nearest_peak_date": "2023-06-29",
+        "nearest_security_id": "KINCO",
+        "peak_referent": "POLICY_EVENT",
+        "peak_referent_label": "政策事件日",
+        "recorded_end": "2023-12-31",
+        "recorded_peak": "2023-11-02",
+        "recorded_start": "2023-05-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=POLICY_EVENT）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2023-HIEQ-HUMANOID",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2023-HIEQ-HUMANOID",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2023,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 138,
+        "nearest_peak_date": "2023-06-21",
+        "nearest_security_id": "ESTUN",
+        "peak_referent": "SECTOR_MOVE",
+        "peak_referent_label": "板块级异动日",
+        "recorded_end": null,
+        "recorded_peak": "2023-02-03",
+        "recorded_start": "2023-01-19",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_MOVE）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2023-HIEQ-ROBOT-PLUS",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2023-HIEQ-ROBOT-PLUS",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 3,
+      "conclusion": {
+        "campaign_year": 2023,
+        "confirmation": "NO_PEAK_RECORDED",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": null,
+        "nearest_peak_date": null,
+        "nearest_security_id": null,
+        "peak_referent": "UNSPECIFIED",
+        "peak_referent_label": "未界定",
+        "recorded_end": "2023-07-31",
+        "recorded_peak": null,
+        "recorded_start": "2023-03-31",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "PEAK_DATE_NOT_RECORDED",
+      "n": 3,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "recorded.peak",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2023-MEDIA-AI",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2023-MEDIA-AI",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2023,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 21,
+        "nearest_peak_date": "2023-02-27",
+        "nearest_security_id": "HUALANVAX",
+        "peak_referent": "INDUSTRY_INDICATOR",
+        "peak_referent_label": "行业指标拐点",
+        "recorded_end": "2023-04-15",
+        "recorded_peak": "2023-03-20",
+        "recorded_start": "2023-02-20",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=INDUSTRY_INDICATOR）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2023-PHARMA-FLU",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2023-PHARMA-FLU",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2023,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2023-10-16",
+        "nearest_security_id": "BORUI",
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": "2023-10-19",
+        "recorded_peak": "2023-10-16",
+        "recorded_start": "2023-09-08",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_INDEX_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2023-PHARMA-GLP1",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2023-PHARMA-GLP1",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 3,
+      "conclusion": {
+        "campaign_year": 2023,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 2,
+        "nearest_peak_date": "2023-05-31",
+        "nearest_security_id": "HUADIAN",
+        "peak_referent": "UNSPECIFIED",
+        "peak_referent_label": "未界定",
+        "recorded_end": "2023-10-23",
+        "recorded_peak": "2023-05-29",
+        "recorded_start": "2023-01-03",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 3,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2023-POWEROP-THERMAL",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2023-POWEROP-THERMAL",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2023,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 2,
+          "with_data": 2
+        },
+        "nearest_delta_days": 14,
+        "nearest_peak_date": "2024-06-12",
+        "nearest_security_id": "SHAANXICOAL",
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": "2024-09-11",
+        "recorded_peak": "2024-05-29",
+        "recorded_start": "2023-08-21",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_INDEX_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2023-RES-COAL-DIVIDEND",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2023-RES-COAL-DIVIDEND",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 4,
+      "conclusion": {
+        "campaign_year": 2024,
+        "confirmation": "CONFIRMED",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 0,
+        "nearest_peak_date": "2024-10-08",
+        "nearest_security_id": "GREE",
+        "peak_referent": "SECURITY_HIGH",
+        "peak_referent_label": "代表标的股价高点",
+        "recorded_end": "2025-12-31",
+        "recorded_peak": "2024-10-08",
+        "recorded_start": "2024-03-13",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 4,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2024-CONS-TRADE-IN",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2024-CONS-TRADE-IN",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 4,
+      "conclusion": {
+        "campaign_year": 2024,
+        "confirmation": "NO_PEAK_RECORDED",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": null,
+        "nearest_peak_date": null,
+        "nearest_security_id": null,
+        "peak_referent": "UNSPECIFIED",
+        "peak_referent_label": "未界定",
+        "recorded_end": null,
+        "recorded_peak": null,
+        "recorded_start": "2024-01-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "PEAK_DATE_NOT_RECORDED",
+      "n": 4,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "recorded.peak",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2024-FIN-BANK-DIVIDEND",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2024-FIN-BANK-DIVIDEND",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2024,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": 1,
+        "nearest_peak_date": "2024-10-09",
+        "nearest_security_id": "CITICS",
+        "peak_referent": "SECTOR_MOVE",
+        "peak_referent_label": "板块级异动日",
+        "recorded_end": "2024-10-31",
+        "recorded_peak": "2024-10-08",
+        "recorded_start": "2024-09-24",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_MOVE）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2024-FIN-BROKER-POLICY",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2024-FIN-BROKER-POLICY",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2024,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 4,
+          "with_data": 2
+        },
+        "nearest_delta_days": 15,
+        "nearest_peak_date": "2026-07-03",
+        "nearest_security_id": "LEADERDRIVE",
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": "2026-11-26",
+        "recorded_peak": "2026-06-18",
+        "recorded_start": "2024-09-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_INDEX_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "coverage.excluded_ids",
+          "reason": "NOT_ENUMERATED_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2024-HIEQ-HUMANOID-MASS",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 4,
+      "conclusion": {
+        "campaign_year": 2024,
+        "confirmation": "NO_PEAK_RECORDED",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": null,
+        "nearest_peak_date": null,
+        "nearest_security_id": null,
+        "peak_referent": "UNSPECIFIED",
+        "peak_referent_label": "未界定",
+        "recorded_end": null,
+        "recorded_peak": null,
+        "recorded_start": "2024-02-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "PEAK_DATE_NOT_RECORDED",
+      "n": 4,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "recorded.peak",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2024-RES-GOLD-CB",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2024-RES-GOLD-CB",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2024,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 2,
+        "nearest_peak_date": "2024-07-31",
+        "nearest_security_id": "DADONGTRAFFIC",
+        "peak_referent": "SECTOR_MOVE",
+        "peak_referent_label": "板块级异动日",
+        "recorded_end": "2024-07-31",
+        "recorded_peak": "2024-07-29",
+        "recorded_start": "2024-07-08",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_MOVE）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2024-ROBOTAXI",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2024-ROBOTAXI",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2024,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 3,
+        "nearest_peak_date": "2025-10-28",
+        "nearest_security_id": "GIGADEVICE",
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": null,
+        "recorded_peak": "2025-10-31",
+        "recorded_start": "2024-09-24",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_INDEX_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2024-SEMI-MEMORY",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2024-SEMI-MEMORY",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2024,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 4,
+          "with_data": 4
+        },
+        "nearest_delta_days": 1,
+        "nearest_peak_date": "2024-06-19",
+        "nearest_security_id": "VANJI",
+        "peak_referent": "SECTOR_MOVE",
+        "peak_referent_label": "板块级异动日",
+        "recorded_end": "2024-06-25",
+        "recorded_peak": "2024-06-18",
+        "recorded_start": "2024-06-11",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_MOVE）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2024-V2X",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2024-V2X",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": 3,
+      "conclusion": {
+        "campaign_year": 2025,
+        "confirmation": "NO_PEAK_RECORDED",
+        "coverage": {
+          "securities": 3,
+          "with_data": 3
+        },
+        "nearest_delta_days": null,
+        "nearest_peak_date": null,
+        "nearest_security_id": null,
+        "peak_referent": "UNSPECIFIED",
+        "peak_referent_label": "未界定",
+        "recorded_end": null,
+        "recorded_peak": null,
+        "recorded_start": "2025-01-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "已登记标的中有行情数据者（coverage.with_data）参与记录 peak 日 ±7 日（rules.tolerance_days）价格高点比对；无行情标的不参与（依据 payload rules 与 coverage 字段）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "PEAK_DATE_NOT_RECORDED",
+      "n": 3,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "recorded.peak",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2025-FIN-INSURANCE",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2025-FIN-INSURANCE",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": null,
+        "confirmation": "NO_DATA",
+        "coverage": {
+          "securities": null,
+          "with_data": null
+        },
+        "nearest_delta_days": null,
+        "nearest_peak_date": null,
+        "nearest_security_id": null,
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": null,
+        "recorded_peak": null,
+        "recorded_start": null,
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": null,
+      "denominator_status": "UNKNOWN",
+      "exclusions": null,
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "NO_MARKET_DATA",
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "recorded.start",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "recorded.peak",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "recorded.end",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "coverage.securities",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "coverage.with_data",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "campaign_year",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2025-MIL-PARADE-80",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "n",
+          "reason": "NO_MARKET_DATA"
+        },
+        {
+          "field": "comparable_n",
+          "reason": "NO_MARKET_DATA"
+        },
+        {
+          "field": "denominator_definition",
+          "reason": "NO_MARKET_DATA"
+        },
+        {
+          "field": "exclusions",
+          "reason": "NO_MARKET_DATA"
+        }
+      ],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": null,
+        "confirmation": "NO_DATA",
+        "coverage": {
+          "securities": null,
+          "with_data": null
+        },
+        "nearest_delta_days": null,
+        "nearest_peak_date": null,
+        "nearest_security_id": null,
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": null,
+        "recorded_peak": null,
+        "recorded_start": null,
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": null,
+      "denominator_status": "UNKNOWN",
+      "exclusions": null,
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "NO_MARKET_DATA",
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "recorded.start",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "recorded.peak",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "recorded.end",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "coverage.securities",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "coverage.with_data",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "campaign_year",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2025-PHARMA-BDOUT",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "n",
+          "reason": "NO_MARKET_DATA"
+        },
+        {
+          "field": "comparable_n",
+          "reason": "NO_MARKET_DATA"
+        },
+        {
+          "field": "denominator_definition",
+          "reason": "NO_MARKET_DATA"
+        },
+        {
+          "field": "exclusions",
+          "reason": "NO_MARKET_DATA"
+        }
+      ],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2025,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 3,
+          "with_data": 1
+        },
+        "nearest_delta_days": 29,
+        "nearest_peak_date": "2025-12-31",
+        "nearest_security_id": "ZIJIN",
+        "peak_referent": "SECTOR_INDEX_HIGH",
+        "peak_referent_label": "板块 / 行业指数高点",
+        "recorded_end": "2026-11-25",
+        "recorded_peak": "2026-01-29",
+        "recorded_start": "2025-06-01",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_INDEX_HIGH）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "coverage.excluded_ids",
+          "reason": "NOT_ENUMERATED_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2025-RES-COPPER",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_id": "kline_confirmation",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_year": 2025,
+        "confirmation": "NOT_APPLICABLE",
+        "coverage": {
+          "securities": 2,
+          "with_data": 2
+        },
+        "nearest_delta_days": 93,
+        "nearest_peak_date": "2025-09-25",
+        "nearest_security_id": "DESAYSV",
+        "peak_referent": "SECTOR_MOVE",
+        "peak_referent_label": "板块级异动日",
+        "recorded_end": "2025-08-31",
+        "recorded_peak": "2025-06-24",
+        "recorded_start": "2025-06-22",
+        "referent_review_status": "PROVISIONAL"
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "参照物不是股价（peak_referent=SECTOR_MOVE）→ K 线不是合适检验工具（NOT_APPLICABLE ≠ 未通过）；不计入分母；coverage 计数见 conclusion.coverage",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "0.5",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": null,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "REPRODUCIBLE_NOW",
+      "row_key": {
+        "campaign_id": "C-2025-ROBOTAXI",
+        "kind": "kline_campaign"
+      },
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_ref": "by_campaign.C-2025-ROBOTAXI",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    }
+  ],
+  "schema": "threec-row-confidence-derived-v0_1",
+  "source_artifact": {
+    "bytes": 73498,
+    "label": "0.5",
+    "path": "research/research/reports/kline_confirmation_v0_5.json",
+    "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e"
+  }
+}

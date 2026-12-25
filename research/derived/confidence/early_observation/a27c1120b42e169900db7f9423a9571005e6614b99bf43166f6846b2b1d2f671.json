@@ -1,0 +1,3818 @@
+{
+  "artifact_id": "early_observation",
+  "contract": {
+    "path": "contracts/row_confidence_contract_v0_1.json",
+    "sha256": "01cea3c95250c51d67a9394317554dda4220c54a48b92ebb8a8f233df98b1cdc"
+  },
+  "coverage": {
+    "by_confidence_status": {
+      "COMPLETE": 0,
+      "PARTIAL": 62,
+      "UNKNOWN": 0
+    },
+    "notes": [
+      "仅 L1 市场层（基准 SH000300，无选择偏差）作为行级分母；L2 标的层（事后选定，有选择偏差）只列计数，不得与当前并列，也不是分母。",
+      "8 个 PARTIAL 行的 L2 标的 NO_DATA 逐条列在 payload_gaps（13 个标的）。",
+      "payload 未声明逐行 verification 字段 → verification=UNKNOWN（unknown_fields 已列明）。",
+      "本预览不渲染 current_market（避免与历史行并列）。"
+    ],
+    "rows_extracted": 62,
+    "rows_in_payload": 62,
+    "rows_missing_expected": [
+      {
+        "expected_total": 68,
+        "ids": [
+          "C-2017-PHARMA-REVIEW",
+          "C-2017-RES-ALUMINUM",
+          "C-2024-HIEQ-HUMANOID-MASS",
+          "C-2025-MIL-PARADE-80",
+          "C-2025-PHARMA-BDOUT",
+          "C-2025-RES-COPPER"
+        ],
+        "missing_count": 6,
+        "present": 62,
+        "reason": "CAMPAIGNS_ABSENT_FROM_PAYLOAD",
+        "scope": "campaigns_in_timeline_export_not_in_early_observation"
+      }
+    ],
+    "unknown_rows": []
+  },
+  "data_vintage": {
+    "binding_rule": "Stage B 派生文件继承源产物在 artifact_vintage_mapping_v0_1.json 中的 vintage 绑定；不新增/改写数据 vintage",
+    "decision_basis": "payload 无 history_scan 引用、无可检出的 V1 冻结产物引用",
+    "indirect_sources": [],
+    "product_key": "early_observation",
+    "reads_history_scan_db": "no",
+    "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+    "sidecar_bound": false,
+    "source_artifact": "research/research/reports/early_observation_v0_2.json",
+    "source_sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+    "ui_status": "无行情数据 vintage 依赖（基于可见字段保守判定）",
+    "vintage_availability": null,
+    "vintage_id": "NO_MARKET_DATA",
+    "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+  },
+  "extractor": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py",
+    "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+  },
+  "layer": "HISTORICAL_DESCRIPTION",
+  "reconciliation": {
+    "aggregate_mismatch_count": 0,
+    "field_mismatch_count": 0,
+    "fields_checked": 1377,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "reconciliation_file": "research/derived/confidence/early_observation/a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671.reconciliation.json",
+    "result": "PASS"
+  },
+  "row_count": 62,
+  "rows": [
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2016-05-31",
+        "campaign_year": 2016,
+        "checkpoint_count": 6,
+        "end": "2018-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2018-01-31",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2016-06-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2016-CONS-BAIJIU-UPGRADE",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2016-CONS-BAIJIU-UPGRADE",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2016-07-29",
+        "campaign_year": 2016,
+        "checkpoint_count": 6,
+        "end": "2021-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-01-25",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2016-08-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2016-HIEQ-CONSTR",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2016-HIEQ-CONSTR",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2016-01-29",
+        "campaign_year": 2016,
+        "checkpoint_count": 6,
+        "end": "2017-06-30",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2017-06-30",
+        "security_layer_no_data": [],
+        "security_layer_ok": 1,
+        "security_layer_total": 1,
+        "start": "2016-02-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 1
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2016-PANEL-CYCLE",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2016-PANEL-CYCLE",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2017-08-30",
+        "campaign_year": 2017,
+        "checkpoint_count": 6,
+        "end": "2018-02-09",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "PARTIAL",
+        "peak": "2017-11-21",
+        "security_layer_no_data": [
+          "WUHANFANGU"
+        ],
+        "security_layer_ok": 1,
+        "security_layer_total": 2,
+        "start": "2017-08-31",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 2
+        }
+      ],
+      "payload_gaps": [
+        {
+          "field": "security_layer.per_security[WUHANFANGU].status",
+          "reason": "NO_DATA"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2017-COMM-5G-SPECTRUM",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2017-COMM-5G-SPECTRUM",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2018-08-02",
+        "campaign_year": 2018,
+        "checkpoint_count": 6,
+        "end": "2021-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2020-03-09",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2018-08-03",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2018-CONS-HOG-AFRICAN",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2018-CONS-HOG-AFRICAN",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2018-09-28",
+        "campaign_year": 2018,
+        "checkpoint_count": 6,
+        "end": "2019-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2019-09-30",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2018-09-30",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2018-HIEQ-ROBOT-DOWN",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2018-HIEQ-ROBOT-DOWN",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2018-12-20",
+        "campaign_year": 2018,
+        "checkpoint_count": 6,
+        "end": "2019-08-09",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2019-03-12",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2018-12-21",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2018-MEDIA-GAMELICENSE",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2018-MEDIA-GAMELICENSE",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2019-08-14",
+        "campaign_year": 2019,
+        "checkpoint_count": 6,
+        "end": "2019-09-30",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2019-09-24",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2019-08-15",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-AD",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2019-AD",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2019-06-05",
+        "campaign_year": 2019,
+        "checkpoint_count": 6,
+        "end": "2022-10-11",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2020-02-25",
+        "security_layer_no_data": [],
+        "security_layer_ok": 5,
+        "security_layer_total": 5,
+        "start": "2019-06-06",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 5
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-COMM-5G",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2019-COMM-5G",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2019-11-05",
+        "campaign_year": 2019,
+        "checkpoint_count": 6,
+        "end": "2022-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "PARTIAL",
+        "peak": "2021-07-05",
+        "security_layer_no_data": [
+          "AIMEIKE",
+          "BLOOMAGE"
+        ],
+        "security_layer_ok": 1,
+        "security_layer_total": 3,
+        "start": "2019-11-06",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [
+        {
+          "field": "security_layer.per_security[AIMEIKE].status",
+          "reason": "NO_DATA"
+        },
+        {
+          "field": "security_layer.per_security[BLOOMAGE].status",
+          "reason": "NO_DATA"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-CONS-AESTHETICS",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2019-CONS-AESTHETICS",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2019-02-28",
+        "campaign_year": 2019,
+        "checkpoint_count": 6,
+        "end": "2021-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-02-18",
+        "security_layer_no_data": [],
+        "security_layer_ok": 6,
+        "security_layer_total": 6,
+        "start": "2019-03-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 6
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-CONS-BAIJIU-CORE",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2019-CONS-BAIJIU-CORE",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2019-01-03",
+        "campaign_year": 2019,
+        "checkpoint_count": 6,
+        "end": "2021-03-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2020-10-13",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2019-01-04",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-CONSUMER-TWS",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2019-CONSUMER-TWS",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2019-06-28",
+        "campaign_year": 2019,
+        "checkpoint_count": 6,
+        "end": "2019-11-26",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": null,
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2019-07-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-MIL-GROUP-RESTRUCTURE",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2019-MIL-GROUP-RESTRUCTURE",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2018-12-28",
+        "campaign_year": 2019,
+        "checkpoint_count": 6,
+        "end": "2022-10-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-07-01",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2019-01-02",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-PHARMA-INNOV",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2019-PHARMA-INNOV",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2019-03-20",
+        "campaign_year": 2019,
+        "checkpoint_count": 6,
+        "end": "2019-07-30",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2019-04-04",
+        "security_layer_no_data": [],
+        "security_layer_ok": 2,
+        "security_layer_total": 2,
+        "start": "2019-03-21",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 2
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-RES-DYE-SHOCK",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2019-RES-DYE-SHOCK",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2019-05-15",
+        "campaign_year": 2019,
+        "checkpoint_count": 6,
+        "end": "2020-09-30",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "PARTIAL",
+        "peak": "2020-07-14",
+        "security_layer_no_data": [
+          "MAXSCEND",
+          "SMIC"
+        ],
+        "security_layer_ok": 6,
+        "security_layer_total": 8,
+        "start": "2019-05-16",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 8
+        }
+      ],
+      "payload_gaps": [
+        {
+          "field": "security_layer.per_security[MAXSCEND].status",
+          "reason": "NO_DATA"
+        },
+        {
+          "field": "security_layer.per_security[SMIC].status",
+          "reason": "NO_DATA"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-SEMI-LOCALIZATION",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2019-SEMI-LOCALIZATION",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2020-06-24",
+        "campaign_year": 2020,
+        "checkpoint_count": 6,
+        "end": "2022-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "PARTIAL",
+        "peak": "2021-10-29",
+        "security_layer_no_data": [
+          "BETTENI"
+        ],
+        "security_layer_ok": 1,
+        "security_layer_total": 2,
+        "start": "2020-06-29",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 2
+        }
+      ],
+      "payload_gaps": [
+        {
+          "field": "security_layer.per_security[BETTENI].status",
+          "reason": "NO_DATA"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-CONS-BEAUTY-CN",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2020-CONS-BEAUTY-CN",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2020-05-29",
+        "campaign_year": 2020,
+        "checkpoint_count": 6,
+        "end": "2022-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-02-18",
+        "security_layer_no_data": [],
+        "security_layer_ok": 1,
+        "security_layer_total": 1,
+        "start": "2020-06-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 1
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-CONS-DUTYFREE",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2020-CONS-DUTYFREE",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2020-05-29",
+        "campaign_year": 2020,
+        "checkpoint_count": 6,
+        "end": "2021-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-02-18",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2020-06-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-CONS-WHITE-GOODS",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2020-CONS-WHITE-GOODS",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2020-10-29",
+        "campaign_year": 2020,
+        "checkpoint_count": 6,
+        "end": "2021-03-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-03-03",
+        "security_layer_no_data": [],
+        "security_layer_ok": 2,
+        "security_layer_total": 2,
+        "start": "2020-10-30",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 2
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-FIN-BANK-CREDIT",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2020-FIN-BANK-CREDIT",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2020-03-31",
+        "campaign_year": 2020,
+        "checkpoint_count": 6,
+        "end": "2022-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "PARTIAL",
+        "peak": "2021-07-01",
+        "security_layer_no_data": [
+          "KINCO",
+          "LEADERDRIVE"
+        ],
+        "security_layer_ok": 3,
+        "security_layer_total": 5,
+        "start": "2020-04-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 5
+        }
+      ],
+      "payload_gaps": [
+        {
+          "field": "security_layer.per_security[KINCO].status",
+          "reason": "NO_DATA"
+        },
+        {
+          "field": "security_layer.per_security[LEADERDRIVE].status",
+          "reason": "NO_DATA"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-HIEQ-AUTOMATION",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2020-HIEQ-AUTOMATION",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2020-06-24",
+        "campaign_year": 2020,
+        "checkpoint_count": 6,
+        "end": "2022-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "PARTIAL",
+        "peak": "2021-12-01",
+        "security_layer_no_data": [
+          "SWMIL"
+        ],
+        "security_layer_ok": 5,
+        "security_layer_total": 6,
+        "start": "2020-06-25",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 6
+        }
+      ],
+      "payload_gaps": [
+        {
+          "field": "security_layer.per_security[SWMIL].status",
+          "reason": "NO_DATA"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-MIL-EQUIP-ORDER",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2020-MIL-EQUIP-ORDER",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2020-05-29",
+        "campaign_year": 2020,
+        "checkpoint_count": 6,
+        "end": "2020-09-30",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2020-07-13",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2020-06-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-NEV",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2020-NEV",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2020-05-29",
+        "campaign_year": 2020,
+        "checkpoint_count": 6,
+        "end": "2021-08-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-07-31",
+        "security_layer_no_data": [],
+        "security_layer_ok": 2,
+        "security_layer_total": 2,
+        "start": "2020-06-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 2
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-PANEL-CYCLE",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2020-PANEL-CYCLE",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2020-09-21",
+        "campaign_year": 2020,
+        "checkpoint_count": 6,
+        "end": "2022-12-30",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-11-01",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2020-09-22",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-POWER-NE",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2020-POWER-NE",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2020-08-19",
+        "campaign_year": 2020,
+        "checkpoint_count": 6,
+        "end": "2022-07-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-12-03",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2020-08-20",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-RE-DEBT-RISK",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2020-RE-DEBT-RISK",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2020-10-26",
+        "campaign_year": 2020,
+        "checkpoint_count": 6,
+        "end": "2022-11-11",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-09-13",
+        "security_layer_no_data": [],
+        "security_layer_ok": 5,
+        "security_layer_total": 5,
+        "start": "2020-10-27",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 5
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-RES-LITHIUM",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2020-RES-LITHIUM",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2020-03-20",
+        "campaign_year": 2020,
+        "checkpoint_count": 6,
+        "end": "2021-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-09-13",
+        "security_layer_no_data": [],
+        "security_layer_ok": 6,
+        "security_layer_total": 6,
+        "start": "2020-03-23",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 6
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-RES-NONFERROUS",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2020-RES-NONFERROUS",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2020-04-30",
+        "campaign_year": 2020,
+        "checkpoint_count": 6,
+        "end": "2021-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-11-09",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2020-05-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-RES-RAREEARTH",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2020-RES-RAREEARTH",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2020-07-15",
+        "campaign_year": 2020,
+        "checkpoint_count": 6,
+        "end": "2021-09-30",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "PARTIAL",
+        "peak": "2021-07-30",
+        "security_layer_no_data": [
+          "NSIG",
+          "PIOTECH",
+          "SMIC"
+        ],
+        "security_layer_ok": 1,
+        "security_layer_total": 4,
+        "start": "2020-07-16",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [
+        {
+          "field": "security_layer.per_security[NSIG].status",
+          "reason": "NO_DATA"
+        },
+        {
+          "field": "security_layer.per_security[PIOTECH].status",
+          "reason": "NO_DATA"
+        },
+        {
+          "field": "security_layer.per_security[SMIC].status",
+          "reason": "NO_DATA"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-SEMI-EQUIPMENT",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2020-SEMI-EQUIPMENT",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2021-08-16",
+        "campaign_year": 2021,
+        "checkpoint_count": 6,
+        "end": "2022-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2022-10-15",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2021-08-17",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2021-CONS-HOG-REVERSAL",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2021-CONS-HOG-REVERSAL",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2021-09-03",
+        "campaign_year": 2021,
+        "checkpoint_count": 6,
+        "end": "2022-01-28",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2022-01-05",
+        "security_layer_no_data": [],
+        "security_layer_ok": 1,
+        "security_layer_total": 1,
+        "start": "2021-09-06",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 1
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2021-MEDIA-METAVERSE",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2021-MEDIA-METAVERSE",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2021-05-31",
+        "campaign_year": 2021,
+        "checkpoint_count": 6,
+        "end": "2021-09-30",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-08-06",
+        "security_layer_no_data": [],
+        "security_layer_ok": 5,
+        "security_layer_total": 5,
+        "start": "2021-06-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 5
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2021-NEV",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2021-NEV",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2021-09-06",
+        "campaign_year": 2021,
+        "checkpoint_count": 6,
+        "end": null,
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-09-28",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2021-09-07",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2021-POWER-GREEN",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2021-POWER-GREEN",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2021-08-11",
+        "campaign_year": 2021,
+        "checkpoint_count": 6,
+        "end": "2021-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-10-31",
+        "security_layer_no_data": [],
+        "security_layer_ok": 5,
+        "security_layer_total": 5,
+        "start": "2021-08-12",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 5
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2021-RES-CHEM-DUALCTRL",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2021-RES-CHEM-DUALCTRL",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2021-07-30",
+        "campaign_year": 2021,
+        "checkpoint_count": 6,
+        "end": "2021-11-30",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2021-10-19",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2021-08-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2021-RES-COAL",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2021-RES-COAL",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2022-12-06",
+        "campaign_year": 2022,
+        "checkpoint_count": 6,
+        "end": "2023-06-30",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2023-01-31",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2022-12-07",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2022-CONS-SERVICE-REBOUND",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2022-CONS-SERVICE-REBOUND",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2022-04-26",
+        "campaign_year": 2022,
+        "checkpoint_count": 6,
+        "end": "2022-08-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2022-06-10",
+        "security_layer_no_data": [],
+        "security_layer_ok": 5,
+        "security_layer_total": 5,
+        "start": "2022-04-27",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 5
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2022-POLICY",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2022-POLICY",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2022-01-07",
+        "campaign_year": 2022,
+        "checkpoint_count": 6,
+        "end": "2025-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2024-10-08",
+        "security_layer_no_data": [],
+        "security_layer_ok": 5,
+        "security_layer_total": 5,
+        "start": "2022-01-10",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 5
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2022-POWER-GRID",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2022-POWER-GRID",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2022-11-07",
+        "campaign_year": 2022,
+        "checkpoint_count": 6,
+        "end": "2023-02-28",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2022-11-29",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2022-11-08",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2022-RE-POLICY-THREE",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2022-RE-POLICY-THREE",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2021-12-31",
+        "campaign_year": 2022,
+        "checkpoint_count": 6,
+        "end": "2022-10-12",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "PARTIAL",
+        "peak": "2022-08-31",
+        "security_layer_no_data": [
+          "HYGON"
+        ],
+        "security_layer_ok": 2,
+        "security_layer_total": 3,
+        "start": "2022-01-04",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [
+        {
+          "field": "security_layer.per_security[HYGON].status",
+          "reason": "NO_DATA"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2022-SEMI-DOWNTURN",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2022-SEMI-DOWNTURN",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2023-06-09",
+        "campaign_year": 2023,
+        "checkpoint_count": 6,
+        "end": "2023-07-19",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2023-07-11",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2023-06-12",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-AD",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2023-AD",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2023-01-20",
+        "campaign_year": 2023,
+        "checkpoint_count": 6,
+        "end": "2023-08-25",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2023-04-10",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2023-01-30",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-AI-COMPUTE-SEMI",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2023-AI-COMPUTE-SEMI",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2023-03-20",
+        "campaign_year": 2023,
+        "checkpoint_count": 6,
+        "end": "2025-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2025-12-25",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2023-03-21",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-COMM-OPTICAL",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2023-COMM-OPTICAL",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2022-12-30",
+        "campaign_year": 2023,
+        "checkpoint_count": 6,
+        "end": null,
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2025-08-29",
+        "security_layer_no_data": [],
+        "security_layer_ok": 2,
+        "security_layer_total": 2,
+        "start": "2023-01-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 2
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-CONS-VALUE-RETAIL",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2023-CONS-VALUE-RETAIL",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2023-03-31",
+        "campaign_year": 2023,
+        "checkpoint_count": 6,
+        "end": "2023-06-30",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2023-05-11",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2023-04-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-FIN-SOE-VALUATION",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2023-FIN-SOE-VALUATION",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2023-04-28",
+        "campaign_year": 2023,
+        "checkpoint_count": 6,
+        "end": "2023-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2023-11-02",
+        "security_layer_no_data": [],
+        "security_layer_ok": 5,
+        "security_layer_total": 5,
+        "start": "2023-05-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 5
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-HIEQ-HUMANOID",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2023-HIEQ-HUMANOID",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2023-01-18",
+        "campaign_year": 2023,
+        "checkpoint_count": 6,
+        "end": null,
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2023-02-03",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2023-01-19",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-HIEQ-ROBOT-PLUS",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2023-HIEQ-ROBOT-PLUS",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2023-03-30",
+        "campaign_year": 2023,
+        "checkpoint_count": 6,
+        "end": "2023-07-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": null,
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2023-03-31",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-MEDIA-AI",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2023-MEDIA-AI",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2023-02-17",
+        "campaign_year": 2023,
+        "checkpoint_count": 6,
+        "end": "2023-04-15",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2023-03-20",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2023-02-20",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-PHARMA-FLU",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2023-PHARMA-FLU",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2023-09-07",
+        "campaign_year": 2023,
+        "checkpoint_count": 6,
+        "end": "2023-10-19",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2023-10-16",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2023-09-08",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-PHARMA-GLP1",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2023-PHARMA-GLP1",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2022-12-30",
+        "campaign_year": 2023,
+        "checkpoint_count": 6,
+        "end": "2023-10-23",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2023-05-29",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2023-01-03",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-POWEROP-THERMAL",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2023-POWEROP-THERMAL",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2023-08-18",
+        "campaign_year": 2023,
+        "checkpoint_count": 6,
+        "end": "2024-09-11",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2024-05-29",
+        "security_layer_no_data": [],
+        "security_layer_ok": 2,
+        "security_layer_total": 2,
+        "start": "2023-08-21",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 2
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-RES-COAL-DIVIDEND",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2023-RES-COAL-DIVIDEND",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2024-03-12",
+        "campaign_year": 2024,
+        "checkpoint_count": 6,
+        "end": "2025-12-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2024-10-08",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2024-03-13",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-CONS-TRADE-IN",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2024-CONS-TRADE-IN",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2023-12-29",
+        "campaign_year": 2024,
+        "checkpoint_count": 6,
+        "end": null,
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": null,
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2024-01-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-FIN-BANK-DIVIDEND",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2024-FIN-BANK-DIVIDEND",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2024-09-23",
+        "campaign_year": 2024,
+        "checkpoint_count": 6,
+        "end": "2024-10-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2024-10-08",
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2024-09-24",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-FIN-BROKER-POLICY",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2024-FIN-BROKER-POLICY",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2024-01-31",
+        "campaign_year": 2024,
+        "checkpoint_count": 6,
+        "end": null,
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": null,
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2024-02-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-RES-GOLD-CB",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2024-RES-GOLD-CB",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2024-07-05",
+        "campaign_year": 2024,
+        "checkpoint_count": 6,
+        "end": "2024-07-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2024-07-29",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2024-07-08",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-ROBOTAXI",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2024-ROBOTAXI",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2024-09-23",
+        "campaign_year": 2024,
+        "checkpoint_count": 6,
+        "end": null,
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2025-10-31",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2024-09-24",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-SEMI-MEMORY",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2024-SEMI-MEMORY",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2024-06-07",
+        "campaign_year": 2024,
+        "checkpoint_count": 6,
+        "end": "2024-06-25",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2024-06-18",
+        "security_layer_no_data": [],
+        "security_layer_ok": 4,
+        "security_layer_total": 4,
+        "start": "2024-06-11",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 4
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-V2X",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2024-V2X",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2024-12-31",
+        "campaign_year": 2025,
+        "checkpoint_count": 6,
+        "end": null,
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": null,
+        "security_layer_no_data": [],
+        "security_layer_ok": 3,
+        "security_layer_total": 3,
+        "start": "2025-01-01",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 3
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2025-FIN-INSURANCE",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2025-FIN-INSURANCE",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "early_observation",
+      "comparable_n": 6,
+      "conclusion": {
+        "at_last_day_date": "2025-06-20",
+        "campaign_year": 2025,
+        "checkpoint_count": 6,
+        "end": "2025-08-31",
+        "market_layer_series_id": "SH000300",
+        "observation_status": "OK",
+        "peak": "2025-06-24",
+        "security_layer_no_data": [],
+        "security_layer_ok": 2,
+        "security_layer_total": 2,
+        "start": "2025-06-22",
+        "t_minus_present": [
+          1,
+          5,
+          10,
+          20,
+          40,
+          60
+        ]
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "预期检查点 rules.checkpoints_t_minus（T-60/40/20/10/5/1，共 6 个）在 market_layer.checkpoints 中实际存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）非空的检查点数；仅 L1 市场层（基准 SH000300，非选出标的），不含 L2 标的层",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "exclusions": [],
+      "label": "0.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 6,
+      "non_denominator_counts": [
+        {
+          "field": "security_layer.per_security",
+          "note": "L2 标的层（事后选定，有选择偏差，不得与当前并列）；不是 L1 检查点分母",
+          "role": "NOT_DENOMINATOR",
+          "value": 2
+        }
+      ],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2025-ROBOTAXI",
+        "kind": "early_observation_campaign"
+      },
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_ref": "by_campaign.C-2025-ROBOTAXI",
+      "uncertainty": null,
+      "unknown_fields": [
+        {
+          "field": "verification",
+          "reason": "NOT_DECLARED_IN_PAYLOAD"
+        }
+      ],
+      "verification": "UNKNOWN",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    }
+  ],
+  "schema": "threec-row-confidence-derived-v0_1",
+  "source_artifact": {
+    "bytes": 1682862,
+    "label": "0.2",
+    "path": "research/research/reports/early_observation_v0_2.json",
+    "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671"
+  }
+}

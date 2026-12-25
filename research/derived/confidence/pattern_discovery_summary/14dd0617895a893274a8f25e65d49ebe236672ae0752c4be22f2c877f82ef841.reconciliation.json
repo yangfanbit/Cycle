@@ -1,0 +1,3000 @@
+{
+  "aggregate_checks": [
+    {
+      "extracted_value": "0.1",
+      "match": true,
+      "name": "embedded_version",
+      "payload_value": "0.1",
+      "source_path": "summary_version"
+    },
+    {
+      "extracted_value": 6,
+      "match": true,
+      "name": "counts.top_windows",
+      "payload_value": 6,
+      "source_path": "counts.top_windows"
+    },
+    {
+      "extracted_value": 6,
+      "match": true,
+      "name": "rows_extracted_vs_top_windows",
+      "payload_value": 6,
+      "source_path": "top_windows.length"
+    },
+    {
+      "extracted_value": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "match": true,
+      "name": "hit_rate_x_n_years_near_integer",
+      "payload_value": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_path": "RULE:hit_rate*n_years"
+    },
+    {
+      "extracted_value": true,
+      "match": true,
+      "name": "n_years_eq_len_years",
+      "payload_value": true,
+      "source_path": "RULE:n_years==len(years)"
+    }
+  ],
+  "aggregate_mismatch_count": 0,
+  "artifact_id": "pattern_discovery_summary",
+  "artifact_level_mismatches": [],
+  "contract_errors": [],
+  "extractor": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py",
+    "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+  },
+  "field_checks": [
+    {
+      "extracted_value": "SEAS-BK884189-M12",
+      "field": "row_key.pattern_id",
+      "match": true,
+      "payload_value": "SEAS-BK884189-M12",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].pattern_id"
+    },
+    {
+      "extracted_value": "啤酒",
+      "field": "row_key.board",
+      "match": true,
+      "payload_value": "啤酒",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].board"
+    },
+    {
+      "extracted_value": "industry_board",
+      "field": "row_key.kind",
+      "match": true,
+      "payload_value": "industry_board",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].kind"
+    },
+    {
+      "extracted_value": 12,
+      "field": "row_key.month",
+      "match": true,
+      "payload_value": 12,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].month"
+    },
+    {
+      "extracted_value": "STRICT",
+      "field": "conclusion.tier",
+      "match": true,
+      "payload_value": "STRICT",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].tier"
+    },
+    {
+      "extracted_value": 0.75,
+      "field": "conclusion.hit_rate",
+      "match": true,
+      "payload_value": 0.75,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].hit_rate"
+    },
+    {
+      "extracted_value": 4.15,
+      "field": "conclusion.median_excess_pct",
+      "match": true,
+      "payload_value": 4.15,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].median_excess_pct"
+    },
+    {
+      "extracted_value": 8,
+      "field": "conclusion.n_years",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].n_years"
+    },
+    {
+      "extracted_value": [
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "field": "conclusion.years",
+      "match": true,
+      "payload_value": [
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].years"
+    },
+    {
+      "extracted_value": {
+        "excess_pct": 10.07,
+        "year": "2022"
+      },
+      "field": "conclusion.best_year",
+      "match": true,
+      "payload_value": {
+        "excess_pct": 10.07,
+        "year": "2022"
+      },
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].best_year"
+    },
+    {
+      "extracted_value": {
+        "excess_pct": -4.26,
+        "year": "2025"
+      },
+      "field": "conclusion.worst_year",
+      "match": true,
+      "payload_value": {
+        "excess_pct": -4.26,
+        "year": "2025"
+      },
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].worst_year"
+    },
+    {
+      "extracted_value": "INSUFFICIENT_OOS",
+      "field": "conclusion.oos_status",
+      "match": true,
+      "payload_value": "INSUFFICIENT_OOS",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].oos_status"
+    },
+    {
+      "extracted_value": 3,
+      "field": "conclusion.oos_tests",
+      "match": true,
+      "payload_value": 3,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].oos_tests"
+    },
+    {
+      "extracted_value": 0.333,
+      "field": "conclusion.oos_hit_rate",
+      "match": true,
+      "payload_value": 0.333,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].oos_hit_rate"
+    },
+    {
+      "extracted_value": -2.38,
+      "field": "conclusion.oos_median_excess_pct",
+      "match": true,
+      "payload_value": -2.38,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].oos_median_excess_pct"
+    },
+    {
+      "extracted_value": "检验年数 < 5，不作结论",
+      "field": "conclusion.oos_note",
+      "match": true,
+      "payload_value": "检验年数 < 5，不作结论",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].oos_note"
+    },
+    {
+      "extracted_value": 3,
+      "field": "conclusion.pit_eligible_years",
+      "match": true,
+      "payload_value": 3,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].pit_eligible_years"
+    },
+    {
+      "extracted_value": 2023,
+      "field": "conclusion.pit_first_year",
+      "match": true,
+      "payload_value": 2023,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].pit_first_year"
+    },
+    {
+      "extracted_value": "IN_WINDOW",
+      "field": "conclusion.current_status",
+      "match": true,
+      "payload_value": "IN_WINDOW",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].current_status"
+    },
+    {
+      "extracted_value": "FORWARD_PENDING",
+      "field": "conclusion.outcome_type",
+      "match": true,
+      "payload_value": "FORWARD_PENDING",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].outcome.outcome_type"
+    },
+    {
+      "extracted_value": "2026-12-01",
+      "field": "conclusion.outcome_anchor",
+      "match": true,
+      "payload_value": "2026-12-01",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].outcome.anchor"
+    },
+    {
+      "extracted_value": 8,
+      "field": "n",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].n_years"
+    },
+    {
+      "extracted_value": 8,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "RULE:len(years)==n_years"
+    },
+    {
+      "extracted_value": 3,
+      "field": "non_denominator_counts.pit_eligible_years",
+      "match": true,
+      "payload_value": 3,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].pit_eligible_years"
+    },
+    {
+      "extracted_value": 3,
+      "field": "non_denominator_counts.oos_tests",
+      "match": true,
+      "payload_value": 3,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "top_windows[0].oos_tests"
+    },
+    {
+      "extracted_value": false,
+      "field": "non_denominator_counts.comparableYears.is_denominator",
+      "match": true,
+      "payload_value": false,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "contract.denominator_semantics.comparable_years_rule"
+    },
+    {
+      "extracted_value": "UNKNOWN",
+      "field": "verification",
+      "match": true,
+      "payload_value": "UNKNOWN",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "RULE:payload_has_no_verification_field"
+    },
+    {
+      "extracted_value": null,
+      "field": "exclusions",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "RULE:payload_lists_included_years_only"
+    },
+    {
+      "extracted_value": "pattern_discovery_summary",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "pattern_discovery_summary",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.1",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.1",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "HS-LEGACY-2026-12-03",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "HS-LEGACY-2026-12-03",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "IRREPRODUCIBLE_FROZEN",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "board": "啤酒",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884189-M12"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "SEAS-BK884056-M12",
+      "field": "row_key.pattern_id",
+      "match": true,
+      "payload_value": "SEAS-BK884056-M12",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].pattern_id"
+    },
+    {
+      "extracted_value": "其他金属新材料",
+      "field": "row_key.board",
+      "match": true,
+      "payload_value": "其他金属新材料",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].board"
+    },
+    {
+      "extracted_value": "industry_board",
+      "field": "row_key.kind",
+      "match": true,
+      "payload_value": "industry_board",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].kind"
+    },
+    {
+      "extracted_value": 12,
+      "field": "row_key.month",
+      "match": true,
+      "payload_value": 12,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].month"
+    },
+    {
+      "extracted_value": "STRICT",
+      "field": "conclusion.tier",
+      "match": true,
+      "payload_value": "STRICT",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].tier"
+    },
+    {
+      "extracted_value": 0.625,
+      "field": "conclusion.hit_rate",
+      "match": true,
+      "payload_value": 0.625,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].hit_rate"
+    },
+    {
+      "extracted_value": 1.96,
+      "field": "conclusion.median_excess_pct",
+      "match": true,
+      "payload_value": 1.96,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].median_excess_pct"
+    },
+    {
+      "extracted_value": 8,
+      "field": "conclusion.n_years",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].n_years"
+    },
+    {
+      "extracted_value": [
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "field": "conclusion.years",
+      "match": true,
+      "payload_value": [
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].years"
+    },
+    {
+      "extracted_value": {
+        "excess_pct": 13.91,
+        "year": "2025"
+      },
+      "field": "conclusion.best_year",
+      "match": true,
+      "payload_value": {
+        "excess_pct": 13.91,
+        "year": "2025"
+      },
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].best_year"
+    },
+    {
+      "extracted_value": {
+        "excess_pct": -5.5,
+        "year": "2022"
+      },
+      "field": "conclusion.worst_year",
+      "match": true,
+      "payload_value": {
+        "excess_pct": -5.5,
+        "year": "2022"
+      },
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].worst_year"
+    },
+    {
+      "extracted_value": "INSUFFICIENT_OOS",
+      "field": "conclusion.oos_status",
+      "match": true,
+      "payload_value": "INSUFFICIENT_OOS",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].oos_status"
+    },
+    {
+      "extracted_value": 1,
+      "field": "conclusion.oos_tests",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].oos_tests"
+    },
+    {
+      "extracted_value": 0.0,
+      "field": "conclusion.oos_hit_rate",
+      "match": true,
+      "payload_value": 0.0,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].oos_hit_rate"
+    },
+    {
+      "extracted_value": -3.86,
+      "field": "conclusion.oos_median_excess_pct",
+      "match": true,
+      "payload_value": -3.86,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].oos_median_excess_pct"
+    },
+    {
+      "extracted_value": "检验年数 < 5，不作结论",
+      "field": "conclusion.oos_note",
+      "match": true,
+      "payload_value": "检验年数 < 5，不作结论",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].oos_note"
+    },
+    {
+      "extracted_value": 1,
+      "field": "conclusion.pit_eligible_years",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].pit_eligible_years"
+    },
+    {
+      "extracted_value": 2024,
+      "field": "conclusion.pit_first_year",
+      "match": true,
+      "payload_value": 2024,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].pit_first_year"
+    },
+    {
+      "extracted_value": "IN_WINDOW",
+      "field": "conclusion.current_status",
+      "match": true,
+      "payload_value": "IN_WINDOW",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].current_status"
+    },
+    {
+      "extracted_value": "FORWARD_PENDING",
+      "field": "conclusion.outcome_type",
+      "match": true,
+      "payload_value": "FORWARD_PENDING",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].outcome.outcome_type"
+    },
+    {
+      "extracted_value": "2026-12-01",
+      "field": "conclusion.outcome_anchor",
+      "match": true,
+      "payload_value": "2026-12-01",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].outcome.anchor"
+    },
+    {
+      "extracted_value": 8,
+      "field": "n",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].n_years"
+    },
+    {
+      "extracted_value": 8,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "RULE:len(years)==n_years"
+    },
+    {
+      "extracted_value": 1,
+      "field": "non_denominator_counts.pit_eligible_years",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].pit_eligible_years"
+    },
+    {
+      "extracted_value": 1,
+      "field": "non_denominator_counts.oos_tests",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "top_windows[1].oos_tests"
+    },
+    {
+      "extracted_value": false,
+      "field": "non_denominator_counts.comparableYears.is_denominator",
+      "match": true,
+      "payload_value": false,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "contract.denominator_semantics.comparable_years_rule"
+    },
+    {
+      "extracted_value": "UNKNOWN",
+      "field": "verification",
+      "match": true,
+      "payload_value": "UNKNOWN",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "RULE:payload_has_no_verification_field"
+    },
+    {
+      "extracted_value": null,
+      "field": "exclusions",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "RULE:payload_lists_included_years_only"
+    },
+    {
+      "extracted_value": "pattern_discovery_summary",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "pattern_discovery_summary",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.1",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.1",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "HS-LEGACY-2026-12-03",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "HS-LEGACY-2026-12-03",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "IRREPRODUCIBLE_FROZEN",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "board": "其他金属新材料",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884056-M12"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "SEAS-CPT_nmgh-M12",
+      "field": "row_key.pattern_id",
+      "match": true,
+      "payload_value": "SEAS-CPT_nmgh-M12",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].pattern_id"
+    },
+    {
+      "extracted_value": "内贸规划",
+      "field": "row_key.board",
+      "match": true,
+      "payload_value": "内贸规划",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].board"
+    },
+    {
+      "extracted_value": "concept_basket",
+      "field": "row_key.kind",
+      "match": true,
+      "payload_value": "concept_basket",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].kind"
+    },
+    {
+      "extracted_value": 12,
+      "field": "row_key.month",
+      "match": true,
+      "payload_value": 12,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].month"
+    },
+    {
+      "extracted_value": "STRICT",
+      "field": "conclusion.tier",
+      "match": true,
+      "payload_value": "STRICT",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].tier"
+    },
+    {
+      "extracted_value": 0.75,
+      "field": "conclusion.hit_rate",
+      "match": true,
+      "payload_value": 0.75,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].hit_rate"
+    },
+    {
+      "extracted_value": 1.92,
+      "field": "conclusion.median_excess_pct",
+      "match": true,
+      "payload_value": 1.92,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].median_excess_pct"
+    },
+    {
+      "extracted_value": 12,
+      "field": "conclusion.n_years",
+      "match": true,
+      "payload_value": 12,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].n_years"
+    },
+    {
+      "extracted_value": [
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "field": "conclusion.years",
+      "match": true,
+      "payload_value": [
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].years"
+    },
+    {
+      "extracted_value": {
+        "excess_pct": 12.82,
+        "year": "2024"
+      },
+      "field": "conclusion.best_year",
+      "match": true,
+      "payload_value": {
+        "excess_pct": 12.82,
+        "year": "2024"
+      },
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].best_year"
+    },
+    {
+      "extracted_value": {
+        "excess_pct": -12.91,
+        "year": "2014"
+      },
+      "field": "conclusion.worst_year",
+      "match": true,
+      "payload_value": {
+        "excess_pct": -12.91,
+        "year": "2014"
+      },
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].worst_year"
+    },
+    {
+      "extracted_value": "REPORTED",
+      "field": "conclusion.oos_status",
+      "match": true,
+      "payload_value": "REPORTED",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].oos_status"
+    },
+    {
+      "extracted_value": 5,
+      "field": "conclusion.oos_tests",
+      "match": true,
+      "payload_value": 5,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].oos_tests"
+    },
+    {
+      "extracted_value": 0.6,
+      "field": "conclusion.oos_hit_rate",
+      "match": true,
+      "payload_value": 0.6,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].oos_hit_rate"
+    },
+    {
+      "extracted_value": 2.24,
+      "field": "conclusion.oos_median_excess_pct",
+      "match": true,
+      "payload_value": 2.24,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].oos_median_excess_pct"
+    },
+    {
+      "extracted_value": null,
+      "field": "conclusion.oos_note",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].oos_note"
+    },
+    {
+      "extracted_value": 5,
+      "field": "conclusion.pit_eligible_years",
+      "match": true,
+      "payload_value": 5,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].pit_eligible_years"
+    },
+    {
+      "extracted_value": 2020,
+      "field": "conclusion.pit_first_year",
+      "match": true,
+      "payload_value": 2020,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].pit_first_year"
+    },
+    {
+      "extracted_value": "IN_WINDOW",
+      "field": "conclusion.current_status",
+      "match": true,
+      "payload_value": "IN_WINDOW",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].current_status"
+    },
+    {
+      "extracted_value": "FORWARD_PENDING",
+      "field": "conclusion.outcome_type",
+      "match": true,
+      "payload_value": "FORWARD_PENDING",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].outcome.outcome_type"
+    },
+    {
+      "extracted_value": "2026-12-01",
+      "field": "conclusion.outcome_anchor",
+      "match": true,
+      "payload_value": "2026-12-01",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].outcome.anchor"
+    },
+    {
+      "extracted_value": 12,
+      "field": "n",
+      "match": true,
+      "payload_value": 12,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].n_years"
+    },
+    {
+      "extracted_value": 12,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": 12,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "RULE:len(years)==n_years"
+    },
+    {
+      "extracted_value": 5,
+      "field": "non_denominator_counts.pit_eligible_years",
+      "match": true,
+      "payload_value": 5,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].pit_eligible_years"
+    },
+    {
+      "extracted_value": 5,
+      "field": "non_denominator_counts.oos_tests",
+      "match": true,
+      "payload_value": 5,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "top_windows[2].oos_tests"
+    },
+    {
+      "extracted_value": false,
+      "field": "non_denominator_counts.comparableYears.is_denominator",
+      "match": true,
+      "payload_value": false,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "contract.denominator_semantics.comparable_years_rule"
+    },
+    {
+      "extracted_value": "UNKNOWN",
+      "field": "verification",
+      "match": true,
+      "payload_value": "UNKNOWN",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "RULE:payload_has_no_verification_field"
+    },
+    {
+      "extracted_value": null,
+      "field": "exclusions",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "RULE:payload_lists_included_years_only"
+    },
+    {
+      "extracted_value": "pattern_discovery_summary",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "pattern_discovery_summary",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.1",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.1",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "HS-LEGACY-2026-12-03",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "HS-LEGACY-2026-12-03",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "IRREPRODUCIBLE_FROZEN",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "board": "内贸规划",
+        "kind": "concept_basket",
+        "month": 12,
+        "pattern_id": "SEAS-CPT_nmgh-M12"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "SEAS-BK884001-M12",
+      "field": "row_key.pattern_id",
+      "match": true,
+      "payload_value": "SEAS-BK884001-M12",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].pattern_id"
+    },
+    {
+      "extracted_value": "种子生产",
+      "field": "row_key.board",
+      "match": true,
+      "payload_value": "种子生产",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].board"
+    },
+    {
+      "extracted_value": "industry_board",
+      "field": "row_key.kind",
+      "match": true,
+      "payload_value": "industry_board",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].kind"
+    },
+    {
+      "extracted_value": 12,
+      "field": "row_key.month",
+      "match": true,
+      "payload_value": 12,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].month"
+    },
+    {
+      "extracted_value": "STRICT",
+      "field": "conclusion.tier",
+      "match": true,
+      "payload_value": "STRICT",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].tier"
+    },
+    {
+      "extracted_value": 0.625,
+      "field": "conclusion.hit_rate",
+      "match": true,
+      "payload_value": 0.625,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].hit_rate"
+    },
+    {
+      "extracted_value": 1.83,
+      "field": "conclusion.median_excess_pct",
+      "match": true,
+      "payload_value": 1.83,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].median_excess_pct"
+    },
+    {
+      "extracted_value": 8,
+      "field": "conclusion.n_years",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].n_years"
+    },
+    {
+      "extracted_value": [
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "field": "conclusion.years",
+      "match": true,
+      "payload_value": [
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].years"
+    },
+    {
+      "extracted_value": {
+        "excess_pct": 27.13,
+        "year": "2020"
+      },
+      "field": "conclusion.best_year",
+      "match": true,
+      "payload_value": {
+        "excess_pct": 27.13,
+        "year": "2020"
+      },
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].best_year"
+    },
+    {
+      "extracted_value": {
+        "excess_pct": -9.13,
+        "year": "2024"
+      },
+      "field": "conclusion.worst_year",
+      "match": true,
+      "payload_value": {
+        "excess_pct": -9.13,
+        "year": "2024"
+      },
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].worst_year"
+    },
+    {
+      "extracted_value": "INSUFFICIENT_OOS",
+      "field": "conclusion.oos_status",
+      "match": true,
+      "payload_value": "INSUFFICIENT_OOS",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].oos_status"
+    },
+    {
+      "extracted_value": 3,
+      "field": "conclusion.oos_tests",
+      "match": true,
+      "payload_value": 3,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].oos_tests"
+    },
+    {
+      "extracted_value": 0.0,
+      "field": "conclusion.oos_hit_rate",
+      "match": true,
+      "payload_value": 0.0,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].oos_hit_rate"
+    },
+    {
+      "extracted_value": -3.74,
+      "field": "conclusion.oos_median_excess_pct",
+      "match": true,
+      "payload_value": -3.74,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].oos_median_excess_pct"
+    },
+    {
+      "extracted_value": "检验年数 < 5，不作结论",
+      "field": "conclusion.oos_note",
+      "match": true,
+      "payload_value": "检验年数 < 5，不作结论",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].oos_note"
+    },
+    {
+      "extracted_value": 3,
+      "field": "conclusion.pit_eligible_years",
+      "match": true,
+      "payload_value": 3,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].pit_eligible_years"
+    },
+    {
+      "extracted_value": 2023,
+      "field": "conclusion.pit_first_year",
+      "match": true,
+      "payload_value": 2023,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].pit_first_year"
+    },
+    {
+      "extracted_value": "IN_WINDOW",
+      "field": "conclusion.current_status",
+      "match": true,
+      "payload_value": "IN_WINDOW",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].current_status"
+    },
+    {
+      "extracted_value": "FORWARD_PENDING",
+      "field": "conclusion.outcome_type",
+      "match": true,
+      "payload_value": "FORWARD_PENDING",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].outcome.outcome_type"
+    },
+    {
+      "extracted_value": "2026-12-01",
+      "field": "conclusion.outcome_anchor",
+      "match": true,
+      "payload_value": "2026-12-01",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].outcome.anchor"
+    },
+    {
+      "extracted_value": 8,
+      "field": "n",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].n_years"
+    },
+    {
+      "extracted_value": 8,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "RULE:len(years)==n_years"
+    },
+    {
+      "extracted_value": 3,
+      "field": "non_denominator_counts.pit_eligible_years",
+      "match": true,
+      "payload_value": 3,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].pit_eligible_years"
+    },
+    {
+      "extracted_value": 3,
+      "field": "non_denominator_counts.oos_tests",
+      "match": true,
+      "payload_value": 3,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "top_windows[3].oos_tests"
+    },
+    {
+      "extracted_value": false,
+      "field": "non_denominator_counts.comparableYears.is_denominator",
+      "match": true,
+      "payload_value": false,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "contract.denominator_semantics.comparable_years_rule"
+    },
+    {
+      "extracted_value": "UNKNOWN",
+      "field": "verification",
+      "match": true,
+      "payload_value": "UNKNOWN",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "RULE:payload_has_no_verification_field"
+    },
+    {
+      "extracted_value": null,
+      "field": "exclusions",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "RULE:payload_lists_included_years_only"
+    },
+    {
+      "extracted_value": "pattern_discovery_summary",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "pattern_discovery_summary",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.1",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.1",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "HS-LEGACY-2026-12-03",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "HS-LEGACY-2026-12-03",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "IRREPRODUCIBLE_FROZEN",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "board": "种子生产",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884001-M12"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "SEAS-BK884073-M12",
+      "field": "row_key.pattern_id",
+      "match": true,
+      "payload_value": "SEAS-BK884073-M12",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].pattern_id"
+    },
+    {
+      "extracted_value": "制冷空调设备",
+      "field": "row_key.board",
+      "match": true,
+      "payload_value": "制冷空调设备",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].board"
+    },
+    {
+      "extracted_value": "industry_board",
+      "field": "row_key.kind",
+      "match": true,
+      "payload_value": "industry_board",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].kind"
+    },
+    {
+      "extracted_value": 12,
+      "field": "row_key.month",
+      "match": true,
+      "payload_value": 12,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].month"
+    },
+    {
+      "extracted_value": "STRICT",
+      "field": "conclusion.tier",
+      "match": true,
+      "payload_value": "STRICT",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].tier"
+    },
+    {
+      "extracted_value": 0.625,
+      "field": "conclusion.hit_rate",
+      "match": true,
+      "payload_value": 0.625,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].hit_rate"
+    },
+    {
+      "extracted_value": 1.81,
+      "field": "conclusion.median_excess_pct",
+      "match": true,
+      "payload_value": 1.81,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].median_excess_pct"
+    },
+    {
+      "extracted_value": 8,
+      "field": "conclusion.n_years",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].n_years"
+    },
+    {
+      "extracted_value": [
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "field": "conclusion.years",
+      "match": true,
+      "payload_value": [
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].years"
+    },
+    {
+      "extracted_value": {
+        "excess_pct": 11.07,
+        "year": "2025"
+      },
+      "field": "conclusion.best_year",
+      "match": true,
+      "payload_value": {
+        "excess_pct": 11.07,
+        "year": "2025"
+      },
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].best_year"
+    },
+    {
+      "extracted_value": {
+        "excess_pct": -4.78,
+        "year": "2022"
+      },
+      "field": "conclusion.worst_year",
+      "match": true,
+      "payload_value": {
+        "excess_pct": -4.78,
+        "year": "2022"
+      },
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].worst_year"
+    },
+    {
+      "extracted_value": "INSUFFICIENT_OOS",
+      "field": "conclusion.oos_status",
+      "match": true,
+      "payload_value": "INSUFFICIENT_OOS",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].oos_status"
+    },
+    {
+      "extracted_value": 2,
+      "field": "conclusion.oos_tests",
+      "match": true,
+      "payload_value": 2,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].oos_tests"
+    },
+    {
+      "extracted_value": 0.5,
+      "field": "conclusion.oos_hit_rate",
+      "match": true,
+      "payload_value": 0.5,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].oos_hit_rate"
+    },
+    {
+      "extracted_value": 4.6,
+      "field": "conclusion.oos_median_excess_pct",
+      "match": true,
+      "payload_value": 4.6,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].oos_median_excess_pct"
+    },
+    {
+      "extracted_value": "检验年数 < 5，不作结论",
+      "field": "conclusion.oos_note",
+      "match": true,
+      "payload_value": "检验年数 < 5，不作结论",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].oos_note"
+    },
+    {
+      "extracted_value": 2,
+      "field": "conclusion.pit_eligible_years",
+      "match": true,
+      "payload_value": 2,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].pit_eligible_years"
+    },
+    {
+      "extracted_value": 2023,
+      "field": "conclusion.pit_first_year",
+      "match": true,
+      "payload_value": 2023,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].pit_first_year"
+    },
+    {
+      "extracted_value": "IN_WINDOW",
+      "field": "conclusion.current_status",
+      "match": true,
+      "payload_value": "IN_WINDOW",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].current_status"
+    },
+    {
+      "extracted_value": "FORWARD_PENDING",
+      "field": "conclusion.outcome_type",
+      "match": true,
+      "payload_value": "FORWARD_PENDING",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].outcome.outcome_type"
+    },
+    {
+      "extracted_value": "2026-12-01",
+      "field": "conclusion.outcome_anchor",
+      "match": true,
+      "payload_value": "2026-12-01",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].outcome.anchor"
+    },
+    {
+      "extracted_value": 8,
+      "field": "n",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].n_years"
+    },
+    {
+      "extracted_value": 8,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "RULE:len(years)==n_years"
+    },
+    {
+      "extracted_value": 2,
+      "field": "non_denominator_counts.pit_eligible_years",
+      "match": true,
+      "payload_value": 2,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].pit_eligible_years"
+    },
+    {
+      "extracted_value": 2,
+      "field": "non_denominator_counts.oos_tests",
+      "match": true,
+      "payload_value": 2,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "top_windows[4].oos_tests"
+    },
+    {
+      "extracted_value": false,
+      "field": "non_denominator_counts.comparableYears.is_denominator",
+      "match": true,
+      "payload_value": false,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "contract.denominator_semantics.comparable_years_rule"
+    },
+    {
+      "extracted_value": "UNKNOWN",
+      "field": "verification",
+      "match": true,
+      "payload_value": "UNKNOWN",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "RULE:payload_has_no_verification_field"
+    },
+    {
+      "extracted_value": null,
+      "field": "exclusions",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "RULE:payload_lists_included_years_only"
+    },
+    {
+      "extracted_value": "pattern_discovery_summary",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "pattern_discovery_summary",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.1",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.1",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "HS-LEGACY-2026-12-03",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "HS-LEGACY-2026-12-03",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "IRREPRODUCIBLE_FROZEN",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "board": "制冷空调设备",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK884073-M12"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "SEAS-BK881133-M12",
+      "field": "row_key.pattern_id",
+      "match": true,
+      "payload_value": "SEAS-BK881133-M12",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].pattern_id"
+    },
+    {
+      "extracted_value": "饮料制造",
+      "field": "row_key.board",
+      "match": true,
+      "payload_value": "饮料制造",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].board"
+    },
+    {
+      "extracted_value": "industry_board",
+      "field": "row_key.kind",
+      "match": true,
+      "payload_value": "industry_board",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].kind"
+    },
+    {
+      "extracted_value": 12,
+      "field": "row_key.month",
+      "match": true,
+      "payload_value": 12,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].month"
+    },
+    {
+      "extracted_value": "EXPLORATORY",
+      "field": "conclusion.tier",
+      "match": true,
+      "payload_value": "EXPLORATORY",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].tier"
+    },
+    {
+      "extracted_value": 0.583,
+      "field": "conclusion.hit_rate",
+      "match": true,
+      "payload_value": 0.583,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].hit_rate"
+    },
+    {
+      "extracted_value": 1.65,
+      "field": "conclusion.median_excess_pct",
+      "match": true,
+      "payload_value": 1.65,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].median_excess_pct"
+    },
+    {
+      "extracted_value": 12,
+      "field": "conclusion.n_years",
+      "match": true,
+      "payload_value": 12,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].n_years"
+    },
+    {
+      "extracted_value": [
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "field": "conclusion.years",
+      "match": true,
+      "payload_value": [
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].years"
+    },
+    {
+      "extracted_value": {
+        "excess_pct": 28.48,
+        "year": "2020"
+      },
+      "field": "conclusion.best_year",
+      "match": true,
+      "payload_value": {
+        "excess_pct": 28.48,
+        "year": "2020"
+      },
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].best_year"
+    },
+    {
+      "extracted_value": {
+        "excess_pct": -23.28,
+        "year": "2014"
+      },
+      "field": "conclusion.worst_year",
+      "match": true,
+      "payload_value": {
+        "excess_pct": -23.28,
+        "year": "2014"
+      },
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].worst_year"
+    },
+    {
+      "extracted_value": "REPORTED",
+      "field": "conclusion.oos_status",
+      "match": true,
+      "payload_value": "REPORTED",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].oos_status"
+    },
+    {
+      "extracted_value": 7,
+      "field": "conclusion.oos_tests",
+      "match": true,
+      "payload_value": 7,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].oos_tests"
+    },
+    {
+      "extracted_value": 0.429,
+      "field": "conclusion.oos_hit_rate",
+      "match": true,
+      "payload_value": 0.429,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].oos_hit_rate"
+    },
+    {
+      "extracted_value": -0.9,
+      "field": "conclusion.oos_median_excess_pct",
+      "match": true,
+      "payload_value": -0.9,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].oos_median_excess_pct"
+    },
+    {
+      "extracted_value": null,
+      "field": "conclusion.oos_note",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].oos_note"
+    },
+    {
+      "extracted_value": 7,
+      "field": "conclusion.pit_eligible_years",
+      "match": true,
+      "payload_value": 7,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].pit_eligible_years"
+    },
+    {
+      "extracted_value": 2019,
+      "field": "conclusion.pit_first_year",
+      "match": true,
+      "payload_value": 2019,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].pit_first_year"
+    },
+    {
+      "extracted_value": "IN_WINDOW",
+      "field": "conclusion.current_status",
+      "match": true,
+      "payload_value": "IN_WINDOW",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].current_status"
+    },
+    {
+      "extracted_value": "FORWARD_PENDING",
+      "field": "conclusion.outcome_type",
+      "match": true,
+      "payload_value": "FORWARD_PENDING",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].outcome.outcome_type"
+    },
+    {
+      "extracted_value": "2026-12-01",
+      "field": "conclusion.outcome_anchor",
+      "match": true,
+      "payload_value": "2026-12-01",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].outcome.anchor"
+    },
+    {
+      "extracted_value": 12,
+      "field": "n",
+      "match": true,
+      "payload_value": 12,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].n_years"
+    },
+    {
+      "extracted_value": 12,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": 12,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "RULE:len(years)==n_years"
+    },
+    {
+      "extracted_value": 7,
+      "field": "non_denominator_counts.pit_eligible_years",
+      "match": true,
+      "payload_value": 7,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].pit_eligible_years"
+    },
+    {
+      "extracted_value": 7,
+      "field": "non_denominator_counts.oos_tests",
+      "match": true,
+      "payload_value": 7,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "top_windows[5].oos_tests"
+    },
+    {
+      "extracted_value": false,
+      "field": "non_denominator_counts.comparableYears.is_denominator",
+      "match": true,
+      "payload_value": false,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "contract.denominator_semantics.comparable_years_rule"
+    },
+    {
+      "extracted_value": "UNKNOWN",
+      "field": "verification",
+      "match": true,
+      "payload_value": "UNKNOWN",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "RULE:payload_has_no_verification_field"
+    },
+    {
+      "extracted_value": null,
+      "field": "exclusions",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "RULE:payload_lists_included_years_only"
+    },
+    {
+      "extracted_value": "pattern_discovery_summary",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "pattern_discovery_summary",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.1",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.1",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "HS-LEGACY-2026-12-03",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "HS-LEGACY-2026-12-03",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "IRREPRODUCIBLE_FROZEN",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "board": "饮料制造",
+        "kind": "industry_board",
+        "month": 12,
+        "pattern_id": "SEAS-BK881133-M12"
+      },
+      "source_path": "contract.layer_rules"
+    }
+  ],
+  "field_mismatch_count": 0,
+  "fields_checked": 210,
+  "mismatches": [],
+  "result": "PASS",
+  "schema": "threec-row-confidence-reconciliation-v0_1",
+  "source_artifact": {
+    "bytes": 211836,
+    "label": "0.1",
+    "path": "research/current/pattern_discovery_summary_v0_1.json",
+    "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841"
+  }
+}
