@@ -89,7 +89,9 @@ EXPORTS = {
     "row_confidence_pattern_discovery_summary": {"lazy": "loadRowConfidencePatternDiscovery"},
     "row_confidence_early_observation": {"lazy": "loadRowConfidenceEarlyObservation"},
     "row_confidence_candidate_digest": {"lazy": "loadRowConfidenceCandidateDigest"},
-    "row_confidence_theme_window": {"lazy": "loadRowConfidenceThemeWindow"},
+    # 2026-12-26：主题窗口派生升级到 CMTR v2（新 artifact 族 row_confidence_theme_window_v2@v0_2），
+    # 导出名保持不变；旧族 row_confidence_theme_window@v0_1 逐字节保留在账本，但不再被产品消费。
+    "row_confidence_theme_window_v2": {"lazy": "loadRowConfidenceThemeWindow"},
 }
 
 # 2026-12-25 新增：由 publish.py 写入 research/artifacts/ 的派生产物（不在影子账本中）。
@@ -101,6 +103,12 @@ DERIVED_CONFIDENCE_KEYS = frozenset({
     "row_confidence_pattern_discovery_summary",
     "row_confidence_early_observation",
     "row_confidence_candidate_digest",
+    "row_confidence_theme_window_v2",
+})
+
+# 已退役的产品消费 key：旧 artifact 仍保留在账本（逐字节保留），但产品不再 import；
+# 生成消费映射时跳过，避免把已退役 key 写回迁移表。
+RETIRED_CONSUMPTION_KEYS = frozenset({
     "row_confidence_theme_window",
 })
 
@@ -193,6 +201,8 @@ def build_doc() -> dict:
     rows = []
     for art in sorted(manifest.get("artifacts") or [], key=lambda x: x["key"]):
         key = art["key"]
+        if key in RETIRED_CONSUMPTION_KEYS:
+            continue
         rel = art["file"]
         ov = ALIAS_OVERRIDES.get(key, {})
         if key in DERIVED_CONFIDENCE_KEYS:

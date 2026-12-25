@@ -74,6 +74,26 @@
 .sm-wd-rc-title { margin: 0 0 4px; font-size: 11.5px; color: var(--ink); }
 .sm-wd-rc-line { margin: 0 0 3px; font-size: 11px; line-height: 1.65; color: var(--ink-2); }
 .sm-wd-rc-note { margin: 3px 0 0; font-size: 10.5px; line-height: 1.65; color: var(--ink-3); }
+.sm-wd-object-count {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+/* 两个计数口径的区分说明（本窗口历史对象数 vs 参与板块覆盖年份） */
+.sm-wd-count-note {
+  margin: 4px 0 5px;
+  padding: 6px 8px;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
 .sm-wd-rc .rc-block { margin: 4px 0; }
 .sm-wd-agg {
   margin: 4px 0 6px;

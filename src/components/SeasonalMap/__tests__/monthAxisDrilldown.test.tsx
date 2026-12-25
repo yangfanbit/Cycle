@@ -70,7 +70,12 @@ describe('月份轴地图 · 窗口下钻', () => {
     act(() => june.click());
     const detail = container.querySelector<HTMLElement>('[data-window-detail="1"]');
     expect(detail).not.toBeNull();
-    expect(detail!.textContent).toContain('汽车 · 6–8月 · 在 3 个年份出现');
+    expect(detail!.textContent).toContain('汽车 · 6–8月');
+    expect(detail!.textContent).toContain('本窗口历史对象数');
+    expect(detail!.textContent).toContain('覆盖 3 个年份');
+    expect(
+      detail!.querySelector('[data-window-object-count]')?.getAttribute('data-window-object-count'),
+    ).toBe('3');
     expect(detail!.textContent).toContain('年份：2020 · 2021 · 2025');
     const items = [...detail!.querySelectorAll('.sm-wd-item')];
     expect(items).toHaveLength(3);

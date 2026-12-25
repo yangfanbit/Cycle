@@ -25,9 +25,31 @@ export interface RowConfidenceBlockProps {
   compact?: boolean;
   /** 可选：替换分母定义的展示文案（季节窗口首屏用它避开绩效 / 命中类细则措辞） */
   denominatorNote?: string;
+  /** 可选：行级 n 的展示标签（默认「行级 n」）；主题窗口聚合行用它区分「覆盖年份数」与对象数 / 次数 */
+  nLabel?: string;
+  /** 可选：可比 n 的展示标签（默认「可比 n（计入分母）」） */
+  comparableNLabel?: string;
 }
 
-export function RowConfidenceBlock({ row, label, missingReason, compact = false, denominatorNote }: RowConfidenceBlockProps) {
+/** 非分母计数字段 → 可读名称（只做字段名映射，不改变数值与 role） */
+const NON_DENOMINATOR_FIELD_LABEL: Record<string, string> = {
+  'ThemeAnnualRow.comparableYears': 'ThemeAnnualRow.comparableYears（主题行全部历史年份数，不是本窗口计数）',
+  sum_board_n_years_before_dedup: 'sum_board_n_years_before_dedup（去重前各板块覆盖年份数之和，未去重）',
+  duplicate_year_occurrences_removed: 'duplicate_year_occurrences_removed（合并掉的重复年份计数）',
+  participating_board_count: 'participating_board_count（参与板块数）',
+  pit_eligible_years: 'pit_eligible_years（时点资格年份数）',
+  oos_tests: 'oos_tests（oos 检验年数，另一个指标的分母）',
+};
+
+export function RowConfidenceBlock({
+  row,
+  label,
+  missingReason,
+  compact = false,
+  denominatorNote,
+  nLabel = '行级 n',
+  comparableNLabel = '可比 n（计入分母）',
+}: RowConfidenceBlockProps) {
   if (!row) {
     return (
       <div
@@ -86,12 +108,12 @@ export function RowConfidenceBlock({ row, label, missingReason, compact = false,
 
       {!compact ? (
         <dl className="rc-kv">
-          <dt>行级 n</dt>
+          <dt>{nLabel}</dt>
           <dd>
             {row.n === null || row.n === undefined ? 'UNKNOWN' : row.n}
             {row.denominator_status === 'NOT_APPLICABLE' ? '（单对象行，分母不适用）' : ''}
           </dd>
-          <dt>可比 n（计入分母）</dt>
+          <dt>{comparableNLabel}</dt>
           <dd>{row.comparable_n === null || row.comparable_n === undefined ? 'UNKNOWN' : row.comparable_n}</dd>
           <dt>分母状态</dt>
           <dd>{DENOMINATOR_STATUS_LABEL[row.denominator_status] ?? row.denominator_status}</dd>
@@ -110,7 +132,7 @@ export function RowConfidenceBlock({ row, label, missingReason, compact = false,
           {row.non_denominator_counts
             .map(
               (c) =>
-                `${c.field ?? '未标注'}${
+                `${c.field ? (NON_DENOMINATOR_FIELD_LABEL[c.field] ?? c.field) : '未标注'}${
                   c.value !== null && c.value !== undefined ? ` = ${c.value}` : ''
                 }（${c.role ?? 'NOT_DENOMINATOR'}）`,
             )

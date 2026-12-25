@@ -5,7 +5,7 @@
 
 ## 1. 覆盖率
 
-- 影子账本条目：**396**（按层：{"exports": 1, "research/archive": 18, "research/artifacts": 10, "research/current": 199, "research/research/methodology": 15, "research/research/reports": 153}；distinct families=191）
+- 影子账本条目：**398**（按层：{"exports": 1, "research/archive": 18, "research/artifacts": 12, "research/current": 199, "research/research/methodology": 15, "research/research/reports": 153}；distinct families=193）
 - POINTERS：8 files；影子覆盖 8
 - consumption_manifest：44 files；影子覆盖 44
 - artifact_family_baseline：78 families / 223 files；影子覆盖 223 files
@@ -78,12 +78,12 @@
 | 32 | row_confidence_structural_analogy_explanations | declared_allowlisted | missing_in_shadow | `true` | `null` |
 | 33 | row_confidence_structural_analogy_explanations | consumers | missing_in_shadow | `["src/data/artifacts.generated.ts"]` | `null` |
 | 34 | row_confidence_structural_analogy_explanations | imports | missing_in_shadow | `["@artifacts/row_confidence_structural_analogy_explanations/e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd.json"]` | `null` |
-| 35 | row_confidence_theme_window | family | mismatch | `"row_confidence_theme_window"` | `"27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc"` |
-| 36 | row_confidence_theme_window | key | representation_difference | `"row_confidence_theme_window"` | `"27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc (label=unversioned)"` |
-| 37 | row_confidence_theme_window | alias | missing_in_shadow | `"@artifacts"` | `null` |
-| 38 | row_confidence_theme_window | declared_allowlisted | missing_in_shadow | `true` | `null` |
-| 39 | row_confidence_theme_window | consumers | missing_in_shadow | `["src/data/artifacts.generated.ts"]` | `null` |
-| 40 | row_confidence_theme_window | imports | missing_in_shadow | `["@artifacts/row_confidence_theme_window/27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json"]` | `null` |
+| 35 | row_confidence_theme_window_v2 | family | mismatch | `"row_confidence_theme_window_v2"` | `"9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3"` |
+| 36 | row_confidence_theme_window_v2 | key | representation_difference | `"row_confidence_theme_window_v2"` | `"9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3 (label=unversioned)"` |
+| 37 | row_confidence_theme_window_v2 | alias | missing_in_shadow | `"@artifacts"` | `null` |
+| 38 | row_confidence_theme_window_v2 | declared_allowlisted | missing_in_shadow | `true` | `null` |
+| 39 | row_confidence_theme_window_v2 | consumers | missing_in_shadow | `["src/data/artifacts.generated.ts"]` | `null` |
+| 40 | row_confidence_theme_window_v2 | imports | missing_in_shadow | `["@artifacts/row_confidence_theme_window_v2/9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3.json"]` | `null` |
 | 41 | row_confidence_timeline_export | family | mismatch | `"row_confidence_timeline_export"` | `"5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e"` |
 | 42 | row_confidence_timeline_export | key | representation_difference | `"row_confidence_timeline_export"` | `"5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e (label=unversioned)"` |
 | 43 | row_confidence_timeline_export | alias | missing_in_shadow | `"@artifacts"` | `null` |
@@ -242,7 +242,7 @@
 
 ## 4. vs artifact_family_baseline
 
-- 旧表记录数：78；影子匹配记录：78；字段级差异：144
+- 旧表记录数：78；影子匹配记录：78；字段级差异：146
 
 | # | record | field | kind | legacy | shadow |
 |---|---|---|---|---|---|
@@ -277,119 +277,121 @@
 | 29 | exports::timeline_export | family | extra_in_shadow | `null` | `["timeline_export_v1.json"]` |
 | 30 | research/archive/candidate_digest::candidate_digest | family | extra_in_shadow | `null` | `["candidate_digest_v0_1.json", "candidate_digest_v0_16.json", "candidate_digest_v0_2.json", "candidate_digest_v0_3.json", "candidate_digest_v0_4.json", "cand...` |
 | 31 | research/archive/pattern_discovery::pattern_discovery | family | extra_in_shadow | `null` | `["pattern_discovery_v0_1.json", "pattern_discovery_v0_2.json", "pattern_discovery_v0_3.json", "pattern_discovery_v0_4.json", "pattern_discovery_v0_5.json", "...` |
-| 32 | research/artifacts/row_confidence_candidate_digest::09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5 | family | extra_in_shadow | `null` | `["09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5.json"]` |
-| 33 | research/artifacts/row_confidence_candidate_digest::8a283256f46fcd867bfab45aaf931eb3e964b9a6c3bff11c27c57a9ed2c3b034 | family | extra_in_shadow | `null` | `["8a283256f46fcd867bfab45aaf931eb3e964b9a6c3bff11c27c57a9ed2c3b034.json"]` |
-| 34 | research/artifacts/row_confidence_early_observation::d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912 | family | extra_in_shadow | `null` | `["d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912.json"]` |
-| 35 | research/artifacts/row_confidence_kline_confirmation::bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c | family | extra_in_shadow | `null` | `["bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c.json"]` |
-| 36 | research/artifacts/row_confidence_pattern_discovery_summary::f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46 | family | extra_in_shadow | `null` | `["f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46.json"]` |
-| 37 | research/artifacts/row_confidence_structural_analogy_explanations::e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd | family | extra_in_shadow | `null` | `["e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd.json"]` |
-| 38 | research/artifacts/row_confidence_theme_window::27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc | family | extra_in_shadow | `null` | `["27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json"]` |
-| 39 | research/artifacts/row_confidence_timeline_export::5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e | family | extra_in_shadow | `null` | `["5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e.json"]` |
-| 40 | research/artifacts/stage_d_drill_probe::12ef27f548e0b819ec6bd79a07e74c3b81e0e03ac1708176e165f28346cc93af | family | extra_in_shadow | `null` | `["12ef27f548e0b819ec6bd79a07e74c3b81e0e03ac1708176e165f28346cc93af.json"]` |
-| 41 | research/artifacts/stage_d_drill_probe::6779eab936de91daab71aae798b6c2ac6900ebd4b240225af31e373908eaa692 | family | extra_in_shadow | `null` | `["6779eab936de91daab71aae798b6c2ac6900ebd4b240225af31e373908eaa692.json"]` |
-| 42 | research/current::CF-2026-10-23-01 | family | extra_in_shadow | `null` | `["CF-2026-10-23-01.json"]` |
-| 43 | research/current::CF-2026-11-05-01 | family | extra_in_shadow | `null` | `["CF-2026-11-05-01.json"]` |
-| 44 | research/current::CL-2026-10-23-v0_1 | family | extra_in_shadow | `null` | `["CL-2026-10-23-v0_1.json"]` |
-| 45 | research/current::CL-2026-10-23-v0_2 | family | extra_in_shadow | `null` | `["CL-2026-10-23-v0_2.json"]` |
-| 46 | research/current::CL-2026-10-29-v0_2 | family | extra_in_shadow | `null` | `["CL-2026-10-29-v0_2.json"]` |
-| 47 | research/current::CL-2026-10-30-v0_2 | family | extra_in_shadow | `null` | `["CL-2026-10-30-v0_2.json"]` |
-| 48 | research/current::CL-2026-11-05-v0_2 | family | extra_in_shadow | `null` | `["CL-2026-11-05-v0_2.json"]` |
-| 49 | research/current::CL-2026-11-06-v0_2 | family | extra_in_shadow | `null` | `["CL-2026-11-06-v0_2.json"]` |
-| 50 | research/current::CL-2026-12-03-v0_2 | family | extra_in_shadow | `null` | `["CL-2026-12-03-v0_2.json"]` |
-| 51 | research/current::FO-2026-10-23 | family | extra_in_shadow | `null` | `["FO-2026-10-23.json"]` |
-| 52 | research/current::FO-2026-10-23-v0_2 | family | extra_in_shadow | `null` | `["FO-2026-10-23-v0_2.json"]` |
-| 53 | research/current::FO-2026-10-23-v0_3 | family | extra_in_shadow | `null` | `["FO-2026-10-23-v0_3.json"]` |
-| 54 | research/current::FO-2026-10-29-v0_3 | family | extra_in_shadow | `null` | `["FO-2026-10-29-v0_3.json"]` |
-| 55 | research/current::FO-2026-10-30-v0_3 | family | extra_in_shadow | `null` | `["FO-2026-10-30-v0_3.json"]` |
-| 56 | research/current::FO-2026-11-05-v0_3 | family | extra_in_shadow | `null` | `["FO-2026-11-05-v0_3.json"]` |
-| 57 | research/current::FO-2026-12-03-v0_3 | family | extra_in_shadow | `null` | `["FO-2026-12-03-v0_3.json"]` |
-| 58 | research/current::MS-2026-09-15-01 | family | extra_in_shadow | `null` | `["MS-2026-09-15-01.json"]` |
-| 59 | research/current::MS-2026-10-06-01 | family | extra_in_shadow | `null` | `["MS-2026-10-06-01.json"]` |
-| 60 | research/current::MS-2026-10-06-02 | family | extra_in_shadow | `null` | `["MS-2026-10-06-02.json"]` |
-| 61 | research/current::MS-2026-10-06-03 | family | extra_in_shadow | `null` | `["MS-2026-10-06-03.json"]` |
-| 62 | research/current::MS-2026-10-06-04 | family | extra_in_shadow | `null` | `["MS-2026-10-06-04.json"]` |
-| 63 | research/current::MS-2026-10-06-05 | family | extra_in_shadow | `null` | `["MS-2026-10-06-05.json"]` |
-| 64 | research/current::MS-2026-10-06-06 | family | extra_in_shadow | `null` | `["MS-2026-10-06-06.json"]` |
-| 65 | research/current::MS-2026-10-06-07 | family | extra_in_shadow | `null` | `["MS-2026-10-06-07.json"]` |
-| 66 | research/current::MS-2026-10-06-08 | family | extra_in_shadow | `null` | `["MS-2026-10-06-08.json"]` |
-| 67 | research/current::MS-2026-10-06-09 | family | extra_in_shadow | `null` | `["MS-2026-10-06-09.json"]` |
-| 68 | research/current::MS-2026-10-06-10 | family | extra_in_shadow | `null` | `["MS-2026-10-06-10.json"]` |
-| 69 | research/current::MS-2026-10-11-01 | family | extra_in_shadow | `null` | `["MS-2026-10-11-01.json"]` |
-| 70 | research/current::MS-2026-10-12-01 | family | extra_in_shadow | `null` | `["MS-2026-10-12-01.json"]` |
-| 71 | research/current::MS-2026-10-13-01 | family | extra_in_shadow | `null` | `["MS-2026-10-13-01.json"]` |
-| 72 | research/current::MS-2026-10-23-01 | family | extra_in_shadow | `null` | `["MS-2026-10-23-01.json"]` |
-| 73 | research/current::README | family | extra_in_shadow | `null` | `["README.md"]` |
-| 74 | research/current::archive_index | family | extra_in_shadow | `null` | `["archive_index.json"]` |
-| 75 | research/current::current_candidates | family | extra_in_shadow | `null` | `["current_candidates.json"]` |
-| 76 | research/current::current_candidates_2026-09-15 | family | extra_in_shadow | `null` | `["current_candidates_2026-09-15.json"]` |
-| 77 | research/current::current_candidates_2026-10-08 | family | extra_in_shadow | `null` | `["current_candidates_2026-10-08.json"]` |
-| 78 | research/current::current_candidates_2026-10-23 | family | extra_in_shadow | `null` | `["current_candidates_2026-10-23.json"]` |
-| 79 | research/current::current_candidates_2026-12-03 | family | extra_in_shadow | `null` | `["current_candidates_2026-12-03.json"]` |
-| 80 | research/current::current_candidates_2026-12-03_5ad372013355 | family | extra_in_shadow | `null` | `["current_candidates_2026-12-03_5ad372013355.json"]` |
-| 81 | research/current::example_candidates | family | extra_in_shadow | `null` | `["example_candidates.json"]` |
-| 82 | research/current::example_market_regime_draft | family | extra_in_shadow | `null` | `["example_market_regime_draft.json"]` |
-| 83 | research/current::example_market_snapshot | family | extra_in_shadow | `null` | `["example_market_snapshot.json"]` |
-| 84 | research/current::historical_event_maps_index | family | extra_in_shadow | `null` | `["historical_event_maps_index.json"]` |
-| 85 | research/current::index | family | extra_in_shadow | `null` | `["index.json"]` |
-| 86 | research/current::manifest | family | extra_in_shadow | `null` | `["manifest.json"]` |
-| 87 | research/current::market_regime.schema | family | extra_in_shadow | `null` | `["market_regime.schema.json"]` |
-| 88 | research/current::market_snapshot.schema | family | extra_in_shadow | `null` | `["market_snapshot.schema.json"]` |
-| 89 | research/current::narrative_annotations | family | extra_in_shadow | `null` | `["narrative_annotations.json"]` |
-| 90 | research/current::new_theme_radar_v0_10_evidence | family | extra_in_shadow | `null` | `["new_theme_radar_v0_10_evidence.json"]` |
-| 91 | research/current::new_theme_radar_v0_10_view | family | extra_in_shadow | `null` | `["new_theme_radar_v0_10_view.json"]` |
-| 92 | research/current::new_theme_radar_v0_11_evidence | family | extra_in_shadow | `null` | `["new_theme_radar_v0_11_evidence.json"]` |
-| 93 | research/current::new_theme_radar_v0_11_view | family | extra_in_shadow | `null` | `["new_theme_radar_v0_11_view.json"]` |
-| 94 | research/current::new_theme_radar_v0_12_evidence | family | extra_in_shadow | `null` | `["new_theme_radar_v0_12_evidence.json"]` |
-| 95 | research/current::new_theme_radar_v0_12_view | family | extra_in_shadow | `null` | `["new_theme_radar_v0_12_view.json"]` |
-| 96 | research/current::new_theme_radar_v0_6_evidence | family | extra_in_shadow | `null` | `["new_theme_radar_v0_6_evidence.json"]` |
-| 97 | research/current::new_theme_radar_v0_6_view | family | extra_in_shadow | `null` | `["new_theme_radar_v0_6_view.json"]` |
-| 98 | research/current::new_theme_radar_v0_7_evidence | family | extra_in_shadow | `null` | `["new_theme_radar_v0_7_evidence.json"]` |
-| 99 | research/current::new_theme_radar_v0_7_view | family | extra_in_shadow | `null` | `["new_theme_radar_v0_7_view.json"]` |
-| 100 | research/current::new_theme_radar_v0_8_evidence | family | extra_in_shadow | `null` | `["new_theme_radar_v0_8_evidence.json"]` |
-| 101 | research/current::new_theme_radar_v0_8_view | family | extra_in_shadow | `null` | `["new_theme_radar_v0_8_view.json"]` |
-| 102 | research/current::new_theme_radar_v0_9_evidence | family | extra_in_shadow | `null` | `["new_theme_radar_v0_9_evidence.json"]` |
-| 103 | research/current::new_theme_radar_v0_9_view | family | extra_in_shadow | `null` | `["new_theme_radar_v0_9_view.json"]` |
-| 104 | research/current::phase_declaration_log_v0_1_view | family | extra_in_shadow | `null` | `["phase_declaration_log_v0_1_view.json"]` |
-| 105 | research/current::schema | family | extra_in_shadow | `null` | `["schema.json"]` |
-| 106 | research/research/methodology::campaign_date_quality | family | extra_in_shadow | `null` | `["campaign_date_quality.md"]` |
-| 107 | research/research/methodology::historical_campaign_validation | family | extra_in_shadow | `null` | `["historical_campaign_validation_v1.md"]` |
-| 108 | research/research/methodology::macro_theme_primary_related | family | extra_in_shadow | `null` | `["macro_theme_primary_related_v0_1.md"]` |
-| 109 | research/research/methodology::market_data_validation | family | extra_in_shadow | `null` | `["market_data_validation.md"]` |
-| 110 | research/research/methodology::point_in_time | family | extra_in_shadow | `null` | `["point_in_time.md"]` |
-| 111 | research/research/methodology::product_purpose_checkpoint | family | extra_in_shadow | `null` | `["product_purpose_checkpoint.md"]` |
-| 112 | research/research/methodology::research_model | family | extra_in_shadow | `null` | `["research_model_v1_0.md"]` |
-| 113 | research/research/methodology::rule_candidates | family | extra_in_shadow | `null` | `["rule_candidates_v1.md"]` |
-| 114 | research/research/methodology::structural_analogy_rule_set | family | extra_in_shadow | `null` | `["structural_analogy_rule_set_v0_2.md", "structural_analogy_rule_set_v0_3.md"]` |
-| 115 | research/research/methodology::theme_campaign_separation | family | extra_in_shadow | `null` | `["theme_campaign_separation_v1.md"]` |
-| 116 | research/research/methodology::theme_lifecycle | family | extra_in_shadow | `null` | `["theme_lifecycle_v0_1.md", "theme_lifecycle_v0_2.md"]` |
-| 117 | research/research/methodology::theme_lifecycle_schema | family | extra_in_shadow | `null` | `["theme_lifecycle_schema_v0_1.md"]` |
-| 118 | research/research/methodology::timeline_export_contract | family | extra_in_shadow | `null` | `["timeline_export_contract_v1.md"]` |
-| 119 | research/research/reports::FLU_BACKFILL_LIST | family | extra_in_shadow | `null` | `["FLU_BACKFILL_LIST_v0_1.md"]` |
-| 120 | research/research/reports::FLU_WINDOW_BACKFILL_LIST | family | extra_in_shadow | `null` | `["FLU_WINDOW_BACKFILL_LIST_v0_1.md"]` |
-| 121 | research/research/reports::Historical_Coverage_Audit | family | extra_in_shadow | `null` | `["Historical_Coverage_Audit_v0_1.md", "Historical_Coverage_Audit_v0_2.md"]` |
-| 122 | research/research/reports::MULTITHEME_EVENT_MAP | family | extra_in_shadow | `null` | `["MULTITHEME_EVENT_MAP_v0_1.md", "MULTITHEME_EVENT_MAP_v0_2.md", "MULTITHEME_EVENT_MAP_v0_3.md"]` |
-| 123 | research/research/reports::Medical_Health_Campaign_Boundary_Decision | family | extra_in_shadow | `null` | `["Medical_Health_Campaign_Boundary_Decision_v0_1.md"]` |
-| 124 | research/research/reports::Medical_Health_Data_Entry_v0_1_Audit | family | extra_in_shadow | `null` | `["Medical_Health_Data_Entry_v0_1_Audit.md"]` |
-| 125 | research/research/reports::README | family | extra_in_shadow | `null` | `["README.md"]` |
-| 126 | research/research/reports::SEASONAL_BATCH_SCAN | family | extra_in_shadow | `null` | `["SEASONAL_BATCH_SCAN_v0_1.md"]` |
-| 127 | research/research/reports::Seasonal_Observation_Pattern_Discovery | family | extra_in_shadow | `null` | `["Seasonal_Observation_Pattern_Discovery_v0_1.md"]` |
-| 128 | research/research/reports::Structural_Analogy_Feasibility | family | extra_in_shadow | `null` | `["Structural_Analogy_Feasibility_v0_1.md", "Structural_Analogy_Feasibility_v0_2.md", "Structural_Analogy_Feasibility_v0_3.md"]` |
-| 129 | research/research/reports::Structural_Analogy_Research | family | extra_in_shadow | `null` | `["Structural_Analogy_Research_v0_1.md", "Structural_Analogy_Research_v0_2.md"]` |
-| 130 | research/research/reports::Structural_Analogy_Robustness | family | extra_in_shadow | `null` | `["Structural_Analogy_Robustness_v0_1.md"]` |
-| 131 | research/research/reports::Structural_Analogy_Rule_Calibration | family | extra_in_shadow | `null` | `["Structural_Analogy_Rule_Calibration_v0_2.md"]` |
-| 132 | research/research/reports::Time_Observation_Discovery | family | extra_in_shadow | `null` | `["Time_Observation_Discovery_v0_2.md", "Time_Observation_Discovery_v0_3.md", "Time_Observation_Discovery_v0_4.md", "Time_Observation_Discovery_v0_5.md"]` |
-| 133 | research/research/reports::Time_Observation_Pattern_Integration | family | extra_in_shadow | `null` | `["Time_Observation_Pattern_Integration_v0_1.md"]` |
-| 134 | research/research/reports::baseline_analysis | family | extra_in_shadow | `null` | `["baseline_analysis.json"]` |
-| 135 | research/research/reports::candidate_ledger_refresh_2026-10-23 | family | extra_in_shadow | `null` | `["candidate_ledger_refresh_2026-10-23.json"]` |
-| 136 | research/research/reports::candidate_ledger_refresh_2026-10-29 | family | extra_in_shadow | `null` | `["candidate_ledger_refresh_2026-10-29.json"]` |
-| 137 | research/research/reports::candidate_ledger_refresh_2026-10-30 | family | extra_in_shadow | `null` | `["candidate_ledger_refresh_2026-10-30.json"]` |
-| 138 | research/research/reports::candidate_ledger_refresh_2026-11-05 | family | extra_in_shadow | `null` | `["candidate_ledger_refresh_2026-11-05.json"]` |
-| 139 | research/research/reports::data_fitness | family | extra_in_shadow | `null` | `["data_fitness.json"]` |
-| 140 | research/research/reports::family_analysis | family | extra_in_shadow | `null` | `["family_analysis.json"]` |
-| 141 | research/research/reports::market_fetch_v0_3_report | family | extra_in_shadow | `null` | `["market_fetch_v0_3_report.json"]` |
-| 142 | research/research/reports::monthly_refresh_2026-10-08 | family | extra_in_shadow | `null` | `["monthly_refresh_2026-10-08.json"]` |
-| 143 | research/research/reports::pattern_validation | family | extra_in_shadow | `null` | `["pattern_validation.json"]` |
-| 144 | research/research/reports::statistics_results | family | extra_in_shadow | `null` | `["statistics_results.json"]` |
+| 32 | research/artifacts/board_theme_classification::ccb302fd22a851ea73c8057d62887edd84c24a2fe4c02fb36335dff3fe7dc360 | family | extra_in_shadow | `null` | `["ccb302fd22a851ea73c8057d62887edd84c24a2fe4c02fb36335dff3fe7dc360.json"]` |
+| 33 | research/artifacts/row_confidence_candidate_digest::09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5 | family | extra_in_shadow | `null` | `["09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5.json"]` |
+| 34 | research/artifacts/row_confidence_candidate_digest::8a283256f46fcd867bfab45aaf931eb3e964b9a6c3bff11c27c57a9ed2c3b034 | family | extra_in_shadow | `null` | `["8a283256f46fcd867bfab45aaf931eb3e964b9a6c3bff11c27c57a9ed2c3b034.json"]` |
+| 35 | research/artifacts/row_confidence_early_observation::d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912 | family | extra_in_shadow | `null` | `["d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912.json"]` |
+| 36 | research/artifacts/row_confidence_kline_confirmation::bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c | family | extra_in_shadow | `null` | `["bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c.json"]` |
+| 37 | research/artifacts/row_confidence_pattern_discovery_summary::f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46 | family | extra_in_shadow | `null` | `["f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46.json"]` |
+| 38 | research/artifacts/row_confidence_structural_analogy_explanations::e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd | family | extra_in_shadow | `null` | `["e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd.json"]` |
+| 39 | research/artifacts/row_confidence_theme_window::27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc | family | extra_in_shadow | `null` | `["27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json"]` |
+| 40 | research/artifacts/row_confidence_theme_window_v2::9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3 | family | extra_in_shadow | `null` | `["9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3.json"]` |
+| 41 | research/artifacts/row_confidence_timeline_export::5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e | family | extra_in_shadow | `null` | `["5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e.json"]` |
+| 42 | research/artifacts/stage_d_drill_probe::12ef27f548e0b819ec6bd79a07e74c3b81e0e03ac1708176e165f28346cc93af | family | extra_in_shadow | `null` | `["12ef27f548e0b819ec6bd79a07e74c3b81e0e03ac1708176e165f28346cc93af.json"]` |
+| 43 | research/artifacts/stage_d_drill_probe::6779eab936de91daab71aae798b6c2ac6900ebd4b240225af31e373908eaa692 | family | extra_in_shadow | `null` | `["6779eab936de91daab71aae798b6c2ac6900ebd4b240225af31e373908eaa692.json"]` |
+| 44 | research/current::CF-2026-10-23-01 | family | extra_in_shadow | `null` | `["CF-2026-10-23-01.json"]` |
+| 45 | research/current::CF-2026-11-05-01 | family | extra_in_shadow | `null` | `["CF-2026-11-05-01.json"]` |
+| 46 | research/current::CL-2026-10-23-v0_1 | family | extra_in_shadow | `null` | `["CL-2026-10-23-v0_1.json"]` |
+| 47 | research/current::CL-2026-10-23-v0_2 | family | extra_in_shadow | `null` | `["CL-2026-10-23-v0_2.json"]` |
+| 48 | research/current::CL-2026-10-29-v0_2 | family | extra_in_shadow | `null` | `["CL-2026-10-29-v0_2.json"]` |
+| 49 | research/current::CL-2026-10-30-v0_2 | family | extra_in_shadow | `null` | `["CL-2026-10-30-v0_2.json"]` |
+| 50 | research/current::CL-2026-11-05-v0_2 | family | extra_in_shadow | `null` | `["CL-2026-11-05-v0_2.json"]` |
+| 51 | research/current::CL-2026-11-06-v0_2 | family | extra_in_shadow | `null` | `["CL-2026-11-06-v0_2.json"]` |
+| 52 | research/current::CL-2026-12-03-v0_2 | family | extra_in_shadow | `null` | `["CL-2026-12-03-v0_2.json"]` |
+| 53 | research/current::FO-2026-10-23 | family | extra_in_shadow | `null` | `["FO-2026-10-23.json"]` |
+| 54 | research/current::FO-2026-10-23-v0_2 | family | extra_in_shadow | `null` | `["FO-2026-10-23-v0_2.json"]` |
+| 55 | research/current::FO-2026-10-23-v0_3 | family | extra_in_shadow | `null` | `["FO-2026-10-23-v0_3.json"]` |
+| 56 | research/current::FO-2026-10-29-v0_3 | family | extra_in_shadow | `null` | `["FO-2026-10-29-v0_3.json"]` |
+| 57 | research/current::FO-2026-10-30-v0_3 | family | extra_in_shadow | `null` | `["FO-2026-10-30-v0_3.json"]` |
+| 58 | research/current::FO-2026-11-05-v0_3 | family | extra_in_shadow | `null` | `["FO-2026-11-05-v0_3.json"]` |
+| 59 | research/current::FO-2026-12-03-v0_3 | family | extra_in_shadow | `null` | `["FO-2026-12-03-v0_3.json"]` |
+| 60 | research/current::MS-2026-09-15-01 | family | extra_in_shadow | `null` | `["MS-2026-09-15-01.json"]` |
+| 61 | research/current::MS-2026-10-06-01 | family | extra_in_shadow | `null` | `["MS-2026-10-06-01.json"]` |
+| 62 | research/current::MS-2026-10-06-02 | family | extra_in_shadow | `null` | `["MS-2026-10-06-02.json"]` |
+| 63 | research/current::MS-2026-10-06-03 | family | extra_in_shadow | `null` | `["MS-2026-10-06-03.json"]` |
+| 64 | research/current::MS-2026-10-06-04 | family | extra_in_shadow | `null` | `["MS-2026-10-06-04.json"]` |
+| 65 | research/current::MS-2026-10-06-05 | family | extra_in_shadow | `null` | `["MS-2026-10-06-05.json"]` |
+| 66 | research/current::MS-2026-10-06-06 | family | extra_in_shadow | `null` | `["MS-2026-10-06-06.json"]` |
+| 67 | research/current::MS-2026-10-06-07 | family | extra_in_shadow | `null` | `["MS-2026-10-06-07.json"]` |
+| 68 | research/current::MS-2026-10-06-08 | family | extra_in_shadow | `null` | `["MS-2026-10-06-08.json"]` |
+| 69 | research/current::MS-2026-10-06-09 | family | extra_in_shadow | `null` | `["MS-2026-10-06-09.json"]` |
+| 70 | research/current::MS-2026-10-06-10 | family | extra_in_shadow | `null` | `["MS-2026-10-06-10.json"]` |
+| 71 | research/current::MS-2026-10-11-01 | family | extra_in_shadow | `null` | `["MS-2026-10-11-01.json"]` |
+| 72 | research/current::MS-2026-10-12-01 | family | extra_in_shadow | `null` | `["MS-2026-10-12-01.json"]` |
+| 73 | research/current::MS-2026-10-13-01 | family | extra_in_shadow | `null` | `["MS-2026-10-13-01.json"]` |
+| 74 | research/current::MS-2026-10-23-01 | family | extra_in_shadow | `null` | `["MS-2026-10-23-01.json"]` |
+| 75 | research/current::README | family | extra_in_shadow | `null` | `["README.md"]` |
+| 76 | research/current::archive_index | family | extra_in_shadow | `null` | `["archive_index.json"]` |
+| 77 | research/current::current_candidates | family | extra_in_shadow | `null` | `["current_candidates.json"]` |
+| 78 | research/current::current_candidates_2026-09-15 | family | extra_in_shadow | `null` | `["current_candidates_2026-09-15.json"]` |
+| 79 | research/current::current_candidates_2026-10-08 | family | extra_in_shadow | `null` | `["current_candidates_2026-10-08.json"]` |
+| 80 | research/current::current_candidates_2026-10-23 | family | extra_in_shadow | `null` | `["current_candidates_2026-10-23.json"]` |
+| 81 | research/current::current_candidates_2026-12-03 | family | extra_in_shadow | `null` | `["current_candidates_2026-12-03.json"]` |
+| 82 | research/current::current_candidates_2026-12-03_5ad372013355 | family | extra_in_shadow | `null` | `["current_candidates_2026-12-03_5ad372013355.json"]` |
+| 83 | research/current::example_candidates | family | extra_in_shadow | `null` | `["example_candidates.json"]` |
+| 84 | research/current::example_market_regime_draft | family | extra_in_shadow | `null` | `["example_market_regime_draft.json"]` |
+| 85 | research/current::example_market_snapshot | family | extra_in_shadow | `null` | `["example_market_snapshot.json"]` |
+| 86 | research/current::historical_event_maps_index | family | extra_in_shadow | `null` | `["historical_event_maps_index.json"]` |
+| 87 | research/current::index | family | extra_in_shadow | `null` | `["index.json"]` |
+| 88 | research/current::manifest | family | extra_in_shadow | `null` | `["manifest.json"]` |
+| 89 | research/current::market_regime.schema | family | extra_in_shadow | `null` | `["market_regime.schema.json"]` |
+| 90 | research/current::market_snapshot.schema | family | extra_in_shadow | `null` | `["market_snapshot.schema.json"]` |
+| 91 | research/current::narrative_annotations | family | extra_in_shadow | `null` | `["narrative_annotations.json"]` |
+| 92 | research/current::new_theme_radar_v0_10_evidence | family | extra_in_shadow | `null` | `["new_theme_radar_v0_10_evidence.json"]` |
+| 93 | research/current::new_theme_radar_v0_10_view | family | extra_in_shadow | `null` | `["new_theme_radar_v0_10_view.json"]` |
+| 94 | research/current::new_theme_radar_v0_11_evidence | family | extra_in_shadow | `null` | `["new_theme_radar_v0_11_evidence.json"]` |
+| 95 | research/current::new_theme_radar_v0_11_view | family | extra_in_shadow | `null` | `["new_theme_radar_v0_11_view.json"]` |
+| 96 | research/current::new_theme_radar_v0_12_evidence | family | extra_in_shadow | `null` | `["new_theme_radar_v0_12_evidence.json"]` |
+| 97 | research/current::new_theme_radar_v0_12_view | family | extra_in_shadow | `null` | `["new_theme_radar_v0_12_view.json"]` |
+| 98 | research/current::new_theme_radar_v0_6_evidence | family | extra_in_shadow | `null` | `["new_theme_radar_v0_6_evidence.json"]` |
+| 99 | research/current::new_theme_radar_v0_6_view | family | extra_in_shadow | `null` | `["new_theme_radar_v0_6_view.json"]` |
+| 100 | research/current::new_theme_radar_v0_7_evidence | family | extra_in_shadow | `null` | `["new_theme_radar_v0_7_evidence.json"]` |
+| 101 | research/current::new_theme_radar_v0_7_view | family | extra_in_shadow | `null` | `["new_theme_radar_v0_7_view.json"]` |
+| 102 | research/current::new_theme_radar_v0_8_evidence | family | extra_in_shadow | `null` | `["new_theme_radar_v0_8_evidence.json"]` |
+| 103 | research/current::new_theme_radar_v0_8_view | family | extra_in_shadow | `null` | `["new_theme_radar_v0_8_view.json"]` |
+| 104 | research/current::new_theme_radar_v0_9_evidence | family | extra_in_shadow | `null` | `["new_theme_radar_v0_9_evidence.json"]` |
+| 105 | research/current::new_theme_radar_v0_9_view | family | extra_in_shadow | `null` | `["new_theme_radar_v0_9_view.json"]` |
+| 106 | research/current::phase_declaration_log_v0_1_view | family | extra_in_shadow | `null` | `["phase_declaration_log_v0_1_view.json"]` |
+| 107 | research/current::schema | family | extra_in_shadow | `null` | `["schema.json"]` |
+| 108 | research/research/methodology::campaign_date_quality | family | extra_in_shadow | `null` | `["campaign_date_quality.md"]` |
+| 109 | research/research/methodology::historical_campaign_validation | family | extra_in_shadow | `null` | `["historical_campaign_validation_v1.md"]` |
+| 110 | research/research/methodology::macro_theme_primary_related | family | extra_in_shadow | `null` | `["macro_theme_primary_related_v0_1.md"]` |
+| 111 | research/research/methodology::market_data_validation | family | extra_in_shadow | `null` | `["market_data_validation.md"]` |
+| 112 | research/research/methodology::point_in_time | family | extra_in_shadow | `null` | `["point_in_time.md"]` |
+| 113 | research/research/methodology::product_purpose_checkpoint | family | extra_in_shadow | `null` | `["product_purpose_checkpoint.md"]` |
+| 114 | research/research/methodology::research_model | family | extra_in_shadow | `null` | `["research_model_v1_0.md"]` |
+| 115 | research/research/methodology::rule_candidates | family | extra_in_shadow | `null` | `["rule_candidates_v1.md"]` |
+| 116 | research/research/methodology::structural_analogy_rule_set | family | extra_in_shadow | `null` | `["structural_analogy_rule_set_v0_2.md", "structural_analogy_rule_set_v0_3.md"]` |
+| 117 | research/research/methodology::theme_campaign_separation | family | extra_in_shadow | `null` | `["theme_campaign_separation_v1.md"]` |
+| 118 | research/research/methodology::theme_lifecycle | family | extra_in_shadow | `null` | `["theme_lifecycle_v0_1.md", "theme_lifecycle_v0_2.md"]` |
+| 119 | research/research/methodology::theme_lifecycle_schema | family | extra_in_shadow | `null` | `["theme_lifecycle_schema_v0_1.md"]` |
+| 120 | research/research/methodology::timeline_export_contract | family | extra_in_shadow | `null` | `["timeline_export_contract_v1.md"]` |
+| 121 | research/research/reports::FLU_BACKFILL_LIST | family | extra_in_shadow | `null` | `["FLU_BACKFILL_LIST_v0_1.md"]` |
+| 122 | research/research/reports::FLU_WINDOW_BACKFILL_LIST | family | extra_in_shadow | `null` | `["FLU_WINDOW_BACKFILL_LIST_v0_1.md"]` |
+| 123 | research/research/reports::Historical_Coverage_Audit | family | extra_in_shadow | `null` | `["Historical_Coverage_Audit_v0_1.md", "Historical_Coverage_Audit_v0_2.md"]` |
+| 124 | research/research/reports::MULTITHEME_EVENT_MAP | family | extra_in_shadow | `null` | `["MULTITHEME_EVENT_MAP_v0_1.md", "MULTITHEME_EVENT_MAP_v0_2.md", "MULTITHEME_EVENT_MAP_v0_3.md"]` |
+| 125 | research/research/reports::Medical_Health_Campaign_Boundary_Decision | family | extra_in_shadow | `null` | `["Medical_Health_Campaign_Boundary_Decision_v0_1.md"]` |
+| 126 | research/research/reports::Medical_Health_Data_Entry_v0_1_Audit | family | extra_in_shadow | `null` | `["Medical_Health_Data_Entry_v0_1_Audit.md"]` |
+| 127 | research/research/reports::README | family | extra_in_shadow | `null` | `["README.md"]` |
+| 128 | research/research/reports::SEASONAL_BATCH_SCAN | family | extra_in_shadow | `null` | `["SEASONAL_BATCH_SCAN_v0_1.md"]` |
+| 129 | research/research/reports::Seasonal_Observation_Pattern_Discovery | family | extra_in_shadow | `null` | `["Seasonal_Observation_Pattern_Discovery_v0_1.md"]` |
+| 130 | research/research/reports::Structural_Analogy_Feasibility | family | extra_in_shadow | `null` | `["Structural_Analogy_Feasibility_v0_1.md", "Structural_Analogy_Feasibility_v0_2.md", "Structural_Analogy_Feasibility_v0_3.md"]` |
+| 131 | research/research/reports::Structural_Analogy_Research | family | extra_in_shadow | `null` | `["Structural_Analogy_Research_v0_1.md", "Structural_Analogy_Research_v0_2.md"]` |
+| 132 | research/research/reports::Structural_Analogy_Robustness | family | extra_in_shadow | `null` | `["Structural_Analogy_Robustness_v0_1.md"]` |
+| 133 | research/research/reports::Structural_Analogy_Rule_Calibration | family | extra_in_shadow | `null` | `["Structural_Analogy_Rule_Calibration_v0_2.md"]` |
+| 134 | research/research/reports::Time_Observation_Discovery | family | extra_in_shadow | `null` | `["Time_Observation_Discovery_v0_2.md", "Time_Observation_Discovery_v0_3.md", "Time_Observation_Discovery_v0_4.md", "Time_Observation_Discovery_v0_5.md"]` |
+| 135 | research/research/reports::Time_Observation_Pattern_Integration | family | extra_in_shadow | `null` | `["Time_Observation_Pattern_Integration_v0_1.md"]` |
+| 136 | research/research/reports::baseline_analysis | family | extra_in_shadow | `null` | `["baseline_analysis.json"]` |
+| 137 | research/research/reports::candidate_ledger_refresh_2026-10-23 | family | extra_in_shadow | `null` | `["candidate_ledger_refresh_2026-10-23.json"]` |
+| 138 | research/research/reports::candidate_ledger_refresh_2026-10-29 | family | extra_in_shadow | `null` | `["candidate_ledger_refresh_2026-10-29.json"]` |
+| 139 | research/research/reports::candidate_ledger_refresh_2026-10-30 | family | extra_in_shadow | `null` | `["candidate_ledger_refresh_2026-10-30.json"]` |
+| 140 | research/research/reports::candidate_ledger_refresh_2026-11-05 | family | extra_in_shadow | `null` | `["candidate_ledger_refresh_2026-11-05.json"]` |
+| 141 | research/research/reports::data_fitness | family | extra_in_shadow | `null` | `["data_fitness.json"]` |
+| 142 | research/research/reports::family_analysis | family | extra_in_shadow | `null` | `["family_analysis.json"]` |
+| 143 | research/research/reports::market_fetch_v0_3_report | family | extra_in_shadow | `null` | `["market_fetch_v0_3_report.json"]` |
+| 144 | research/research/reports::monthly_refresh_2026-10-08 | family | extra_in_shadow | `null` | `["monthly_refresh_2026-10-08.json"]` |
+| 145 | research/research/reports::pattern_validation | family | extra_in_shadow | `null` | `["pattern_validation.json"]` |
+| 146 | research/research/reports::statistics_results | family | extra_in_shadow | `null` | `["statistics_results.json"]` |
 
 ## 5. vs archive MANIFEST
 

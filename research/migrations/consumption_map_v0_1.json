@@ -812,19 +812,19 @@
     },
     {
       "alias": "current",
-      "artifact_id": "row_confidence_theme_window",
+      "artifact_id": "row_confidence_theme_window_v2",
       "embedded_version": null,
       "export_name": null,
       "extra_export_names": [],
-      "family": "row_confidence_theme_window",
-      "key": "row_confidence_theme_window",
-      "label": "v0_1",
+      "family": "row_confidence_theme_window_v2",
+      "key": "row_confidence_theme_window_v2",
+      "label": "v0_2",
       "lazy_export_name": "loadRowConfidenceThemeWindow",
       "legacy": false,
       "owner": "product",
       "reason": "Stage B 行级可信度派生（research/derived/confidence 正式登记）：产品通过访问层按需动态 import，不拖慢首屏；只读、不改源产物字节。",
-      "sha256": "27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc",
-      "source_file": "research/artifacts/row_confidence_theme_window/27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json"
+      "sha256": "9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3",
+      "source_file": "research/artifacts/row_confidence_theme_window_v2/9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3.json"
     },
     {
       "alias": "current",

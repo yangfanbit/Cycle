@@ -60063,7 +60063,7 @@
   "vintage_contracts": {
     "artifact_vintage_mapping": {
       "path": "contracts/artifact_vintage_mapping_v0_1.json",
-      "sha256": "8c25dfecf3428719dbbdae6a32fc7c2cc5a28ad3051de3bd397a6a02b438de8c"
+      "sha256": "0a89a9a4cd92e75c165414cd1aa9c7a736bbef0324c9ab6b8d3a47547796f9b4"
     },
     "data_vintages": {
       "path": "contracts/data_vintages.json",

@@ -1615,6 +1615,66 @@
         }
       }
     },
+    "board_theme_classification": {
+      "aliases": {
+        "current": {
+          "alias": "current",
+          "decided_at": "2026-12-25",
+          "decided_by": "governance:publish",
+          "expires_on": null,
+          "gate_run": "publish_preflight",
+          "label": "v0_1",
+          "owner": null,
+          "previous": null,
+          "reason": "CMTR v2 显式 EXACT 映射表 v0_1",
+          "seq": 454
+        }
+      },
+      "artifact_id": "board_theme_classification",
+      "family": "board_theme_classification",
+      "frozen": [],
+      "retracted": [],
+      "versions": {
+        "v0_1": {
+          "builder": {
+            "script": null,
+            "sha256": null
+          },
+          "bytes": 198626,
+          "claims_ref": "research/claims/board_theme_classification/ccb302fd22a851ea73c8057d62887edd84c24a2fe4c02fb36335dff3fe7dc360.json",
+          "confidence_summary": null,
+          "data_vintage": null,
+          "embedded_governance_fields": {},
+          "embedded_version": null,
+          "family": "board_theme_classification",
+          "inferred_inputs": [],
+          "inputs_declared": [
+            {
+              "artifact_id": "pattern_discovery",
+              "label": "v0_15",
+              "role": "unresolved_board_names_source",
+              "sha256": "b2560b8a1172a880608360896753d91336ec3ec5725599e509ef196a9b822c88"
+            }
+          ],
+          "inputs_observed_ref": null,
+          "kind": "RESEARCH_JUDGMENT",
+          "label": "v0_1",
+          "layer": "RESEARCH_JUDGMENT",
+          "observed_status": "NOT_COLLECTED",
+          "params_hash": "29486d2a472c52a64cc9fd3dff560238ea928022b536b31fe21b945511ef6e79",
+          "path": "research/artifacts/board_theme_classification/ccb302fd22a851ea73c8057d62887edd84c24a2fe4c02fb36335dff3fe7dc360.json",
+          "reproducibility": "STRUCTURE_ONLY",
+          "sha256": "ccb302fd22a851ea73c8057d62887edd84c24a2fe4c02fb36335dff3fe7dc360",
+          "source_event_seq": 453,
+          "status": "PUBLISHED",
+          "unverified_observed": [],
+          "verification": "PROVISIONAL",
+          "version_id": "sha256:ccb302fd22a851ea73c8057d62887edd84c24a2fe4c02fb36335dff3fe7dc360",
+          "vintage_id": null,
+          "vintage_state": null
+        }
+      }
+    },
     "campaign_date_quality": {
       "aliases": {},
       "artifact_id": "campaign_date_quality",
@@ -11533,6 +11593,84 @@
         }
       }
     },
+    "row_confidence_theme_window_v2": {
+      "aliases": {
+        "current": {
+          "alias": "current",
+          "decided_at": "2026-12-25",
+          "decided_by": "governance:publish",
+          "expires_on": null,
+          "gate_run": "publish_preflight",
+          "label": "v0_2",
+          "owner": null,
+          "previous": null,
+          "reason": "CMTR v2 主题窗口聚合行级可信度",
+          "seq": 456
+        }
+      },
+      "artifact_id": "row_confidence_theme_window_v2",
+      "family": "row_confidence_theme_window_v2",
+      "frozen": [],
+      "retracted": [],
+      "versions": {
+        "v0_2": {
+          "builder": {
+            "script": "research/scripts/build_theme_window_row_confidence_v0_2.py",
+            "sha256": "4b0fec743c026fd8005f68fd95b47094242ead8791ecd8c7f77aeec48448f8e0"
+          },
+          "bytes": 627576,
+          "claims_ref": "research/claims/row_confidence_theme_window_v2/9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3.json",
+          "confidence_summary": {
+            "COMPLETE": 0,
+            "PARTIAL": 61,
+            "UNKNOWN": 0,
+            "layer": "HISTORICAL_DESCRIPTION",
+            "rows": 61
+          },
+          "data_vintage": "HS-LEGACY-2026-12-03",
+          "embedded_governance_fields": {},
+          "embedded_version": null,
+          "family": "row_confidence_theme_window_v2",
+          "inferred_inputs": [],
+          "inputs_declared": [
+            {
+              "artifact_id": "pattern_discovery",
+              "label": "v0_15",
+              "role": "window_rows_source",
+              "sha256": "b2560b8a1172a880608360896753d91336ec3ec5725599e509ef196a9b822c88"
+            },
+            {
+              "artifact_id": "pattern_discovery_summary",
+              "label": "v0_1",
+              "role": "vintage_binding_parent",
+              "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841"
+            },
+            {
+              "artifact_id": "board_theme_classification",
+              "label": "v0_1",
+              "role": "cmtr_v2_exact_board_map",
+              "sha256": "ccb302fd22a851ea73c8057d62887edd84c24a2fe4c02fb36335dff3fe7dc360"
+            }
+          ],
+          "inputs_observed_ref": null,
+          "kind": "DERIVED_ROW_CONFIDENCE",
+          "label": "v0_2",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "observed_status": "NOT_COLLECTED",
+          "params_hash": "ba6f6b48773d734fd90fbd955975489a26c9fa8f2e9d6708c0ffdfa72ba16b2c",
+          "path": "research/artifacts/row_confidence_theme_window_v2/9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3.json",
+          "reproducibility": "IRREPRODUCIBLE_FROZEN",
+          "sha256": "9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3",
+          "source_event_seq": 455,
+          "status": "PUBLISHED",
+          "unverified_observed": [],
+          "verification": "PROVISIONAL",
+          "version_id": "sha256:9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+        }
+      }
+    },
     "row_confidence_timeline_export": {
       "aliases": {
         "current": {
@@ -14555,12 +14693,12 @@
       }
     }
   },
-  "event_count": 452,
+  "event_count": 456,
   "generated_by": "research/governance/build_registry.py",
-  "head_event_sha256": "f17eff62b8d19fd4702901baef942de037767ec02161104edca44d1a0330e85b",
-  "projection_sha256": "e7777a0410e25ebc61d75b7469f42ece2eb02be2d41b786aa9195d0681521351",
+  "head_event_sha256": "9b7d1ed97a3ce0261426fcfcccfdc23d3f0541b2ee3013d53ad6861852588b92",
+  "projection_sha256": "bf2cfebbf9370020e3e6d759e972614cc92bb0e96efae418b14d6891bad322c3",
   "schema_version": "v0_1",
-  "through_seq": 452,
+  "through_seq": 456,
   "vintages": {
     "HS-2026-12-11": {
       "availability": "AVAILABLE",

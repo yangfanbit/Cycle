@@ -28,13 +28,13 @@
     "coverage_by_layer": {
       "exports": 1,
       "research/archive": 18,
-      "research/artifacts": 10,
+      "research/artifacts": 12,
       "research/current": 199,
       "research/research/methodology": 15,
       "research/research/reports": 153
     },
-    "distinct_families": 191,
-    "entry_count": 396
+    "distinct_families": 193,
+    "entry_count": 398
   },
   "vs_archive_manifest": {
     "difference_count": 162,
@@ -1343,7 +1343,7 @@
   },
   "vs_artifact_family_baseline": {
     "baseline_additions": 14,
-    "difference_count": 144,
+    "difference_count": 146,
     "differences": [
       {
         "field": "added_at",
@@ -1619,6 +1619,16 @@
         "field": "family",
         "kind": "extra_in_shadow",
         "legacy": null,
+        "record": "research/artifacts/board_theme_classification::ccb302fd22a851ea73c8057d62887edd84c24a2fe4c02fb36335dff3fe7dc360",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "ccb302fd22a851ea73c8057d62887edd84c24a2fe4c02fb36335dff3fe7dc360.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
         "record": "research/artifacts/row_confidence_candidate_digest::09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5",
         "registry": "artifact_family_baseline",
         "shadow": [
@@ -1683,6 +1693,16 @@
         "registry": "artifact_family_baseline",
         "shadow": [
           "27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/artifacts/row_confidence_theme_window_v2::9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3.json"
         ]
       },
       {
@@ -2758,7 +2778,7 @@
       }
     ],
     "legacy_record_count": 78,
-    "shadow_family_count": 194,
+    "shadow_family_count": 196,
     "shadow_matched_records": 78
   },
   "vs_consumption_manifest": {
@@ -3063,24 +3083,24 @@
       {
         "field": "family",
         "kind": "mismatch",
-        "legacy": "row_confidence_theme_window",
-        "record": "row_confidence_theme_window",
+        "legacy": "row_confidence_theme_window_v2",
+        "record": "row_confidence_theme_window_v2",
         "registry": "consumption_manifest",
-        "shadow": "27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc"
+        "shadow": "9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3"
       },
       {
         "field": "key",
         "kind": "representation_difference",
-        "legacy": "row_confidence_theme_window",
-        "record": "row_confidence_theme_window",
+        "legacy": "row_confidence_theme_window_v2",
+        "record": "row_confidence_theme_window_v2",
         "registry": "consumption_manifest",
-        "shadow": "27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc (label=unversioned)"
+        "shadow": "9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3 (label=unversioned)"
       },
       {
         "field": "alias",
         "kind": "missing_in_shadow",
         "legacy": "@artifacts",
-        "record": "row_confidence_theme_window",
+        "record": "row_confidence_theme_window_v2",
         "registry": "consumption_manifest",
         "shadow": null
       },
@@ -3088,7 +3108,7 @@
         "field": "declared_allowlisted",
         "kind": "missing_in_shadow",
         "legacy": true,
-        "record": "row_confidence_theme_window",
+        "record": "row_confidence_theme_window_v2",
         "registry": "consumption_manifest",
         "shadow": null
       },
@@ -3098,7 +3118,7 @@
         "legacy": [
           "src/data/artifacts.generated.ts"
         ],
-        "record": "row_confidence_theme_window",
+        "record": "row_confidence_theme_window_v2",
         "registry": "consumption_manifest",
         "shadow": null
       },
@@ -3106,9 +3126,9 @@
         "field": "imports",
         "kind": "missing_in_shadow",
         "legacy": [
-          "@artifacts/row_confidence_theme_window/27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json"
+          "@artifacts/row_confidence_theme_window_v2/9974c6a8b64e1abbc8178d965198c47948532dd4b76697e9184d32cf4a75fab3.json"
         ],
-        "record": "row_confidence_theme_window",
+        "record": "row_confidence_theme_window_v2",
         "registry": "consumption_manifest",
         "shadow": null
       },

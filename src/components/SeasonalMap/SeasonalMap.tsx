@@ -26,6 +26,7 @@ import {
 } from '../../data/timeline/monthlyWindowClusters';
 import { monthFractionRange, themesOverlappingMonth } from '../../data/timeline/firstScreen';
 import {
+  cmtrRulesetLabel,
   CONFIDENCE_STATUS_LABEL,
   exclusionsLabel,
   nonComparableCount,
@@ -152,21 +153,26 @@ const SEASONAL_DENOMINATOR_NOTE =
 /** 主题窗口没有聚合行时的可读原因（只解释缺失，不猜测数值） */
 function themeWindowMissingNote(code: string, themeLabel: string, startMonth: number): string {
   if (code === 'THEME_NOT_A_MACRO_THEME') {
-    return `该行（${themeLabel}）未归属宏观主题或当前不是宏观粒度，因此不参与 CMTR v1 主题窗口聚合。`;
+    return `该行（${themeLabel}）未归属宏观主题或当前不是宏观粒度，因此不参与 CMTR v2 主题窗口聚合。`;
   }
   if (code === 'NO_CMTR_MAPPED_BOARD_FOR_THEME') {
-    return `该宏观主题（${themeLabel}）下没有经 CMTR v1 精确解析到本主题的板块窗口；未解析 / 冲突 / 歧义板块保持不映射，不按名称模糊匹配，也不把宏观主题硬套到板块指数。`;
+    return `该宏观主题（${themeLabel}）下没有经 CMTR v2 解析到本主题的板块窗口；NEEDS_REVIEW / EXCLUDE / 未解析板块保持不映射，不按名称模糊匹配，也不把宏观主题硬套到板块指数。`;
   }
   if (code === 'NO_CMTR_MAPPED_BOARD_FOR_THIS_THEME_MONTH') {
-    return `该宏观主题（${themeLabel}）存在经 CMTR v1 解析的板块窗口，但不覆盖本窗口的起始 ${startMonth} 月；不借用其它月份的板块窗口凑数。`;
+    return `该宏观主题（${themeLabel}）存在经 CMTR v2 解析的板块窗口，但不覆盖本窗口的起始 ${startMonth} 月；不借用其它月份的板块窗口凑数。`;
   }
   return `主题窗口聚合产物中没有「${themeLabel} · 起始 ${startMonth} 月」这一行。`;
 }
 
 /**
  * 窗口展开层的「行级可信度」。
- * ★ 有 CMTR 聚合行 → 显示聚合 n / 参与板块数 / 去重说明 / vintage 状态；
+ * ★ 有 CMTR 聚合行 → 显示聚合口径 / 参与板块数 / 参与板块覆盖年份（去重后）/ 去重说明 / vintage 状态；
  *   无行级数据 → 如实 UNKNOWN + missing_reason；**不得**把 comparableYears 当作分母 / n。
+ * ★★ 两个计数口径必须区分（2026-12-26）：
+ *   · 本窗口历史对象数 = Product 侧该窗口内的历史记录条数（data-window-object-count）；
+ *   · 参与板块覆盖年份（去重后） = Research CMTR 聚合行各参与板块 years 取并集后的年份数
+ *     （data-row-coverage-years）—— 不是「出现过 N 次」、不是对象计数、不是分母，
+ *     与本窗口历史对象数不可比较、不可相加。
  */
 function WindowRowConfidence({
   row,
@@ -175,8 +181,9 @@ function WindowRowConfidence({
   failed,
   themeLabel,
   startMonth,
-  comparableYears,
-  occurrences,
+  windowObjectCount,
+  windowYearCount,
+  themeComparableYears,
 }: {
   row: RowConfidenceRow | null;
   missingReasonCode: string | null;
@@ -184,8 +191,9 @@ function WindowRowConfidence({
   failed: boolean;
   themeLabel: string;
   startMonth: number;
-  comparableYears: number;
-  occurrences: number;
+  windowObjectCount: number;
+  windowYearCount: number;
+  themeComparableYears: number;
 }) {
   const agg: ThemeWindowAggregation | null = row ? themeWindowAggregationOf(row) : null;
   const reasonCode = missingReasonCode ?? 'NO_ROW_DATA_FOR_THIS_THEME_WINDOW';
@@ -210,22 +218,43 @@ function WindowRowConfidence({
           {agg ? (
             <div className="sm-wd-agg" data-theme-window-aggregation="1">
               <p className="sm-wd-rc-line">
-                聚合口径：CMTR v1 <code>{agg.cmtrRuleset ?? 'UNKNOWN'}</code>
+                聚合口径：{cmtrRulesetLabel(agg.cmtrRuleset)}{' '}
+                <code>{agg.cmtrRuleset ?? 'UNKNOWN'}</code>
                 {' · '}参与板块 <strong>{agg.participatingBoardCount}</strong> 个：
                 {agg.participatingBoards.length > 0
                   ? agg.participatingBoards.join('、')
                   : 'UNKNOWN'}
               </p>
-              <p className="sm-wd-rc-line">
+              <p className="sm-wd-rc-line sm-wd-count-note" data-row-coverage-years-note="1">
+                参与板块覆盖年份（{agg.participatingBoardCount} 个板块去重后）：
+                <strong
+                  data-row-coverage-years={
+                    agg.nYearsAfterDedup === null ? undefined : String(agg.nYearsAfterDedup)
+                  }
+                >
+                  {agg.nYearsAfterDedup ?? 'UNKNOWN'}
+                </strong>
+                {' '}—— 指参与板块（
+                {agg.participatingBoards.length > 0
+                  ? agg.participatingBoards.join('、')
+                  : 'UNKNOWN'}
+                ）各自覆盖年份取并集后的年份数；
+                <strong>
+                  不是「出现过 {agg.nYearsAfterDedup ?? 'N'} 次」、不是对象计数、不是分母
+                </strong>
+                。它与本窗口历史对象数 {windowObjectCount} 条（覆盖 {windowYearCount} 个年份）口径不同，
+                <strong>两者不可比较、不可相加</strong>。
+              </p>
+              <p className="sm-wd-rc-line" data-dedup-detail="1">
                 去重说明：{agg.dedupRule ?? 'UNKNOWN'}
-                {' '}去重前各板块 n 之和 = <strong>{agg.sumBoardNYearsBeforeDedup ?? 'UNKNOWN'}</strong>
-                {' → '}去重后行级 n = <strong>{agg.nYearsAfterDedup ?? 'UNKNOWN'}</strong>
+                {' '}去重前各板块覆盖年份数之和（未去重，仅说明去重量）= <strong>{agg.sumBoardNYearsBeforeDedup ?? 'UNKNOWN'}</strong>
+                {' → '}去重后行级覆盖年份数 = <strong>{agg.nYearsAfterDedup ?? 'UNKNOWN'}</strong>
                 {'（'}合并重复年份计数 {agg.duplicateYearOccurrencesRemoved ?? 'UNKNOWN'}{'）'}
               </p>
               {agg.yearContributors.length > 0 ? (
                 <details className="sm-wd-agg-years">
                   <summary>
-                    年份 → 贡献板块（{agg.yearContributors.length} 年）
+                    年份 → 贡献板块（去重后 {agg.yearContributors.length} 年）
                   </summary>
                   <ul>
                     {agg.yearContributors.map((yc) => (
@@ -238,7 +267,11 @@ function WindowRowConfidence({
               ) : null}
             </div>
           ) : null}
-          <RowConfidenceBlock row={row} />
+          <RowConfidenceBlock
+            row={row}
+            nLabel="行级覆盖年份（去重后）"
+            comparableNLabel="可比 n（本行为计数描述，不是比例分母）"
+          />
         </>
       ) : (
         <>
@@ -247,23 +280,24 @@ function WindowRowConfidence({
             {' · '}missing_reason：<code>{reasonCode}</code>
           </p>
           <p className="sm-wd-rc-line">
-            行级 n：<strong>UNKNOWN</strong>
+            行级覆盖年份数：<strong>UNKNOWN</strong>
             {' · '}分母定义：<strong>UNKNOWN</strong>
             {' · '}排除项：<strong>UNKNOWN</strong>
             {' · '}不可比较观察数：<strong>UNKNOWN</strong>
           </p>
           <p className="sm-wd-rc-note">
-            该主题窗口（{themeLabel} · 起始 {startMonth} 月）没有 CMTR v1 聚合行级口径：
+            该主题窗口（{themeLabel} · 起始 {startMonth} 月）没有 CMTR v2 聚合行级口径：
             {themeWindowMissingNote(reasonCode, themeLabel, startMonth)}
-            {' '}本窗口的 comparableYears = {comparableYears}（覆盖年份数）与 occurrences = {occurrences}
-            （历史记录数）只是 Product 侧计数事实，<strong>不是分母，也不得当作行级 n</strong>。
+            {' '}本窗口历史对象数 = {windowObjectCount} 条（覆盖 {windowYearCount} 个年份），
+            主题行 comparableYears = {themeComparableYears}（该主题全部历史年份数，不是本窗口计数）。
+            两者都只是 Product 侧计数事实，<strong>不是分母，也不得当作行级覆盖年份数</strong>。
           </p>
         </>
       )}
       {row ? (
         <p className="sm-wd-rc-note" data-comparable-years-not-denominator="1">
-          本窗口的 comparableYears = {comparableYears} 只是 Product 侧覆盖年份数，
-          <strong>不是分母，也不得当作行级 n</strong>。
+          主题行 ThemeAnnualRow.comparableYears = {themeComparableYears}（该主题全部历史年份数，不是本窗口计数）
+          只是 Product 侧覆盖年份数，<strong>不是分母，也不得当作行级覆盖年份数</strong>。
         </p>
       ) : null}
     </div>
@@ -284,7 +318,7 @@ export function SeasonalMap({
   const seasonality = useMemo(() => seasonalityByTheme(rows), [rows]);
   // ★ 行级可信度：图案窗口派生（24 KB）与原 6 条 top_windows 展示，按需懒加载
   const { doc: patternDoc, state: patternState } = useRowConfidenceDoc('pattern_discovery_summary');
-  // ★ 月份轴主题窗口的 CMTR v1 聚合行级派生（按需懒加载；不进首屏静态 bundle）
+  // ★ 月份轴主题窗口的 CMTR v2 聚合行级派生（按需懒加载；不进首屏静态 bundle）
   const { doc: themeWindowDoc, state: themeWindowState } = useRowConfidenceDoc('theme_window');
   // ★ 窗口聚类（按起始月；n = 年份数）
   const clustersByTheme = useMemo(() => {
@@ -583,8 +617,16 @@ export function SeasonalMap({
                   <div className="sm-cluster-detail" data-window-detail="1">
                     <div className="sm-wd-head">
                       <strong className="sm-wd-title">
-                        {row.label} · {clusterMonthLabel(activeCluster)} · {clusterSampleLabel(activeCluster)}
+                        {row.label} · {clusterMonthLabel(activeCluster)}
                       </strong>
+                      <span
+                        className="sm-wd-object-count"
+                        data-window-object-count={activeCluster.occurrences}
+                        data-window-year-count={activeCluster.n}
+                      >
+                        本窗口历史对象数 <strong>{activeCluster.occurrences}</strong> 条（覆盖{' '}
+                        <strong>{activeCluster.n}</strong> 个年份）
+                      </span>
                       <span className="sm-wd-years">年份：{clusterYearsLabel(activeCluster)}</span>
                       <button
                         type="button"
@@ -615,8 +657,9 @@ export function SeasonalMap({
                           failed={themeWindowState === 'failed'}
                           themeLabel={row.label}
                           startMonth={activeCluster.startMonth}
-                          comparableYears={row.comparableYears}
-                          occurrences={activeCluster.occurrences}
+                          windowObjectCount={activeCluster.occurrences}
+                          windowYearCount={activeCluster.n}
+                          themeComparableYears={row.comparableYears}
                         />
                       );
                     })()}
@@ -648,7 +691,9 @@ export function SeasonalMap({
                       {activeCluster.span >= 4
                         ? `该窗口跨 ${activeCluster.span} 个月，时长跨度较大，不构成集中窗口；`
                         : ''}
-                      只列该窗口内已登记的 {activeCluster.occurrences} 条历史记录；n = 覆盖的年份数，同年多个对象仍记 1 年。不构成概率、胜率或预测，也不代表明年仍会出现。
+                      只列该窗口内已登记的 {activeCluster.occurrences} 条历史记录（本窗口历史对象数）；
+                      本窗口覆盖年份数 = {activeCluster.n}（{clusterYearsLabel(activeCluster)}，同年多个对象仍记 1 年）。
+                      不构成概率、胜率或预测，也不代表明年仍会出现。
                     </p>
                   </div>
                 )}
@@ -671,8 +716,9 @@ export function SeasonalMap({
         </h3>
         <p className="sm-rc-patterns-note">
           本区保留原 6 个<strong>板块 / 概念</strong>窗口（5 个行业板块 + 1 个概念篮子）的逐窗口行级口径。
-          上方月份轴的<strong>主题行窗口</strong>另读 CMTR v1 聚合派生 <code>row_confidence_theme_window</code>：
-          只聚合经 CMTR v1 精确解析到宏观主题的板块窗口并按年份去重；没有映射的窗口仍如实显示 UNKNOWN
+          上方月份轴的<strong>主题行窗口</strong>另读 CMTR v2 聚合派生 <code>row_confidence_theme_window_v2</code>：
+          只聚合经 CMTR v2（v1 精确同名 + 仅 EXACT 显式板块映射）解析到宏观主题的板块窗口并按年份去重；
+          NEEDS_REVIEW / EXCLUDE 不映射，没有映射的窗口仍如实显示 UNKNOWN
           （不拿产物级计数或 comparableYears 顶替）。本区只展示行级可信度字段
           （n / 分母 / 排除项 / 不可比较观察数 / vintage），不渲染任何绩效数值。
         </p>

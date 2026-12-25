@@ -339,7 +339,7 @@ export function patternRowOf(
 }
 
 /**
- * 月份轴主题窗口 → Research 主题窗口聚合行级口径查找（CMTR v1 派生产物）。
+ * 月份轴主题窗口 → Research 主题窗口聚合行级口径查找（CMTR v2 派生产物）。
  * 只有稳定键 theme_id 与起始月 month 同时相等才算命中；无 theme_id（未归属 / 非宏观粒度）→ null。
  * **不得**按主题显示名或板块名做相似匹配。
  */
@@ -379,6 +379,16 @@ export function themeWindowMissingReason(
     return 'NO_CMTR_MAPPED_BOARD_FOR_THIS_THEME_MONTH';
   }
   return null;
+}
+
+/**
+ * CMTR 规则集 → 可读版本标签（只做规则集字符串的机械映射，不推断映射结果）。
+ * 未识别规则集如实返回 'CMTR'，不猜测版本号。
+ */
+export function cmtrRulesetLabel(ruleset: string | null | undefined): string {
+  if (ruleset === 'canonical-macro-theme-resolution-2') return 'CMTR v2';
+  if (ruleset === 'canonical-macro-theme-resolution-1') return 'CMTR v1';
+  return 'CMTR';
 }
 
 export interface ThemeWindowAggregation {
