@@ -8,9 +8,9 @@
 
 | status | 数量 |
 |---|---|
-| current | 1 |
+| current | 5 |
 | frozen | 0 |
-| audit | 4 |
+| audit | 8 |
 | deprecated | 0 |
 | unclassified | 136 |
 
@@ -18,10 +18,18 @@
 
 | 文件 | status | owner | date | supersedes | superseded_by | 标题 |
 |---|---|---|---|---|---|---|
+| [DESIGN_DATA_VINTAGE_AND_REPRODUCIBILITY_v0_1.md](DESIGN_DATA_VINTAGE_AND_REPRODUCIBILITY_v0_1.md) | current | AI-analysis | 2026-12-23 |  |  | 数据 vintage 与可复现性方案 v0.1 |
+| [DESIGN_LONG_CYCLE_ONSET_CHANNEL_v0_1.md](DESIGN_LONG_CYCLE_ONSET_CHANNEL_v0_1.md) | current | AI-analysis | 2026-12-23 |  |  | DESIGN_LONG_CYCLE_ONSET_CHANNEL_v0_1.md |
+| [DESIGN_RESEARCH_DELIVERY_REBUILD_v0_1.md](DESIGN_RESEARCH_DELIVERY_REBUILD_v0_1.md) | current | AI-analysis | 2026-12-23 |  | DESIGN_RESEARCH_DELIVERY_REBUILD_v0_2.md | ThreeC 研究/交付治理体系重构方案 v0.1 |
+| [DESIGN_RESEARCH_DELIVERY_REBUILD_v0_2.md](DESIGN_RESEARCH_DELIVERY_REBUILD_v0_2.md) | current | AI-analysis | 2026-12-24 | DESIGN_RESEARCH_DELIVERY_REBUILD_v0_1.md |  | ThreeC 研究/交付治理体系重构方案 v0.2（回应独立评审） |
 | [REAL_USE_DECISION_RULE_v0_2.md](REAL_USE_DECISION_RULE_v0_2.md) | current | AI-analysis | 2026-12-11 | REAL_USE_DECISION_RULE_v0_1.md |  | 真实使用验证 · 事前判定规则 v0.2（2026-12-11） |
 | [REFERENCE_BACKED_REVISION_2026-12-10.md](REFERENCE_BACKED_REVISION_2026-12-10.md) | audit | AI-analysis | 2026-12-10 |  |  | ThreeC 外部参考与规则修订方案（2026-12-10） |
 | [REVIEW_2026-12-10_WORKING_TREE.md](REVIEW_2026-12-10_WORKING_TREE.md) | audit | AI-analysis | 2026-12-10 |  |  | 工作区未提交改动 · 整体 Review（2026-12-10） |
 | [REVIEW_2026-12-11_B_CLASS_VALIDATION.md](REVIEW_2026-12-11_B_CLASS_VALIDATION.md) | audit | AI-analysis | 2026-12-11 |  |  | B 类修订后的遗留校验与整体验收（2026-12-11） |
+| [REVIEW_2026-12-24_DESIGN_RESEARCH_DELIVERY_REBUILD_v0_1.md](REVIEW_2026-12-24_DESIGN_RESEARCH_DELIVERY_REBUILD_v0_1.md) | audit | AI-analysis | 2026-12-24 |  |  | 独立评审：《ThreeC 研究/交付治理体系重构方案 v0.1》 |
+| [REVIEW_2026-12-24_STAGE_A_VINTAGE_VERIFIED.md](REVIEW_2026-12-24_STAGE_A_VINTAGE_VERIFIED.md) | audit | AI-analysis | 2026-12-24 |  |  | 独立复核：ThreeC 重构 Stage A（vintage sidecar / 门禁新状态 / 写前预检） |
+| [REVIEW_2026-12-24_STAGE_B_ROW_CONFIDENCE_VERIFIED.md](REVIEW_2026-12-24_STAGE_B_ROW_CONFIDENCE_VERIFIED.md) | audit | AI-analysis | 2026-12-24 |  |  | 独立复核：ThreeC 重构 Stage B（行级可信度契约与提取器） |
+| [REVIEW_2026-12-25_STAGE_C_LEDGER_VERIFIED.md](REVIEW_2026-12-25_STAGE_C_LEDGER_VERIFIED.md) | audit | AI-analysis | 2026-12-25 |  |  | 独立复核：ThreeC 重构 Stage C（事件账本 / 别名 legacy / 消费边界 / 生成访问层） |
 | [RULE_INVENTORY_AND_REVISION_PROPOSAL_2026-12-10.md](RULE_INVENTORY_AND_REVISION_PROPOSAL_2026-12-10.md) | audit | AI-analysis | 2026-12-10 |  |  | ThreeC 规则盘点与修订建议（2026-12-10） |
 | [ACCEPTANCE_v0_31_2026-10-23.md](ACCEPTANCE_v0_31_2026-10-23.md) | unclassified |  |  |  |  | v0.31 端到端验收与目标裁定（2026-10-23） |
 | [ANSWER_2026-10-08_CURRENT_UPDATES_AND_COVERAGE.md](ANSWER_2026-10-08_CURRENT_UPDATES_AND_COVERAGE.md) | unclassified |  |  |  |  | ANSWER_2026-10-08_CURRENT_UPDATES_AND_COVERAGE.md |
