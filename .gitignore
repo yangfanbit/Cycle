@@ -142,3 +142,11 @@ research/database/history_scan.db
 # Stage C 账本生成视图 / 运行期单写者锁（不提交）
 research/registry/ledger.jsonl
 research/ledger/.lock/
+
+# ---- 本地工具 / 运行日志 / 临时截图（2026-12-26）----
+# `.trae/` 是本地 agent 工具数据；`.vite-dev*.log` 是本地 dev server 日志；
+# `screenshots/` 与 `deliverables/` 是复核用临时截图（二进制、非产品源），不进入 Git。
+.trae/
+.vite-dev*.log
+screenshots/
+deliverables/
