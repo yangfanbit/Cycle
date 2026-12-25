@@ -137,6 +137,24 @@
       "denominator_basis": "criteria.completed_months_only=true；criteria.month_boundary；criteria.rule；hit_rate 的分母是全样本历史年份 n_years。oos_hit_rate 的分母是 oos_tests（另一个指标），pit_eligible_years 不是分母。",
       "verification_source": "NOT_DECLARED_IN_PAYLOAD（payload 无逐行 verification 字段 → UNKNOWN）"
     },
+    "theme_window": {
+      "source": "research/artifacts/row_confidence_theme_window/<sha256>.json#rows[]（由 research/current/pattern_discovery_v0_15.json#patterns[] + DB themes 经 CMTR v1 聚合派生）",
+      "row_key": "{kind: 'theme_window', theme_id, theme_name, month}；theme_id 为稳定键，theme_name 仅展示/对齐",
+      "n_rule": "去重后的年份数 = len(union(参与板块 years))；不是各板块 n_years 之和",
+      "comparable_n_rule": "同 n（仅当所有参与板块 len(years) == n_years；否则 null 并记录 mismatch）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "denominator_basis": "仅聚合经 CMTR v1（canonical-macro-theme-resolution-1，research/scripts/theme_taxonomy.py）把板块名按 DB themes 表精确解析到**同一个宏观根主题**的板块窗口；同一宏观主题下多个板块按年份取并集去重；未解析 / 冲突 / 歧义板块不聚合，不按名称模糊匹配、不新造主题↔板块对照表。",
+      "verification_source": "PROVISIONAL（Research 派生产物，未人工复核；源 vintage 继承 FROZEN_VINTAGE_LOST_INDIRECT）",
+      "dedup_rule": "同 (macro_theme_id, month) 下各参与板块的 years 取并集 → n = 去重年份数；payload 必须同时给出 participating_boards、sum_board_n_years_before_dedup、duplicate_year_occurrences_removed、year_contributors（每年由哪些板块贡献）。",
+      "forbidden_in_product": [
+        "命中率",
+        "超额收益",
+        "代表股",
+        "概率点估计",
+        "score",
+        "买卖措辞"
+      ]
+    },
     "early_observation_campaign": {
       "source": "research/research/reports/early_observation_v0_2.json#by_campaign.<campaign_id>",
       "n_rule": "market_layer.checkpoints 实际存在的检查点数（预期 = len(rules.checkpoints_t_minus) = 6）",
@@ -178,7 +196,10 @@
     "STRUCTURAL_STATUS_INSUFFICIENT_EVIDENCE": "structural_analogy_explanations：structural_status=INSUFFICIENT_EVIDENCE（缺证据维度逐条列在 payload_gaps）",
     "ALL_DIMENSIONS_UNKNOWN": "structural_analogy_explanations：4 个结构维度全部为 UNKNOWN/NOT_AVAILABLE，无可比较维度",
     "NO_DATA": "early_observation：status=NO_DATA 且无可用检查点",
-    "CORE_FIELDS_MISSING_IN_PAYLOAD": "candidate_digest：当前对象卡的关键 payload 字段缺失/null（逐条列在 payload_gaps，NULL_IN_PAYLOAD）"
+    "CORE_FIELDS_MISSING_IN_PAYLOAD": "candidate_digest：当前对象卡的关键 payload 字段缺失/null（逐条列在 payload_gaps，NULL_IN_PAYLOAD）",
+    "THEME_NOT_A_MACRO_THEME": "Product 侧月份轴：该行未归属宏观主题（或当前不是宏观粒度），不做主题窗口聚合",
+    "NO_CMTR_MAPPED_BOARD_FOR_THEME": "Product 侧月份轴：该宏观主题下没有经 CMTR v1 精确解析到本主题的板块窗口",
+    "NO_CMTR_MAPPED_BOARD_FOR_THIS_THEME_MONTH": "Product 侧月份轴：该宏观主题有经 CMTR v1 解析的板块窗口，但不覆盖本窗口起始月"
   },
   "confidence_status_rules": {
     "UNKNOWN": "missing_reason 非空（核心数据缺失或结论本身为 INSUFFICIENT）；missing_reason 必填，且 unknown_fields / payload_gaps 逐条写明缺什么。",

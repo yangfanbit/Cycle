@@ -1,0 +1,15 @@
+{
+  "artifact_id": "row_confidence_theme_window",
+  "claims": [
+    {
+      "evidence_refs": [
+        "research/derived/theme_window_row_confidence/row_confidence_theme_window_v0_1.json"
+      ],
+      "id": "row-confidence-theme-window-v0_1",
+      "layer": "HISTORICAL_DESCRIPTION"
+    }
+  ],
+  "label": "v0_1",
+  "schema_version": "v0_1",
+  "sha256": "27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc"
+}

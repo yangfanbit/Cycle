@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "row_confidence_theme_window",
+  "decided_at": "2026-12-25",
+  "decided_by": "governance:publish",
+  "gate_run": "publish_preflight",
+  "label": "v0_1",
+  "prev_event_sha256": "1dc2ecf277d379503d7403d1175a1e316f3c29d50c957af1be2a1b34b156c7ae",
+  "previous": null,
+  "reason": "月份轴主题窗口行级可信度：CMTR v1 聚合派生首次发布，current 指向 v0_1",
+  "seq": 452,
+  "ts": "2026-12-25T17:23:50Z",
+  "type": "ALIAS_SET"
+}

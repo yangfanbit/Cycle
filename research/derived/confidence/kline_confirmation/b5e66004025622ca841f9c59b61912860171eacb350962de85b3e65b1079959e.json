@@ -2,7 +2,7 @@
   "artifact_id": "kline_confirmation",
   "contract": {
     "path": "contracts/row_confidence_contract_v0_1.json",
-    "sha256": "70fa54238b893550f7b0068a16c6d3f04119b8f7185bb88e301a2c8396b5e544"
+    "sha256": "25f0f0c9d734e3f9638c3bd72e355e22d35854b40b96123b3c07624625fab09d"
   },
   "coverage": {
     "by_confidence_status": {

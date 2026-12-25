@@ -1,0 +1,49 @@
+{
+  "actor": "product-integration:row-confidence-theme-window",
+  "annotation_version": "v0_1",
+  "artifact_id": "row_confidence_theme_window",
+  "builder": {
+    "script": "research/scripts/build_theme_window_row_confidence_v0_1.py"
+  },
+  "claims": [
+    {
+      "evidence_refs": [
+        "research/derived/theme_window_row_confidence/row_confidence_theme_window_v0_1.json"
+      ],
+      "id": "row-confidence-theme-window-v0_1",
+      "layer": "HISTORICAL_DESCRIPTION"
+    }
+  ],
+  "confidence": {
+    "COMPLETE": 0,
+    "PARTIAL": 38,
+    "UNKNOWN": 0,
+    "layer": "HISTORICAL_DESCRIPTION",
+    "rows": 38
+  },
+  "data_vintage": "HS-LEGACY-2026-12-03",
+  "embedded_version": null,
+  "family": "row_confidence_theme_window",
+  "inputs_declared": [
+    {
+      "artifact_id": "pattern_discovery",
+      "label": "v0_15",
+      "role": "window_rows_source",
+      "sha256": "b2560b8a1172a880608360896753d91336ec3ec5725599e509ef196a9b822c88"
+    },
+    {
+      "artifact_id": "pattern_discovery_summary",
+      "label": "v0_1",
+      "role": "vintage_binding_parent",
+      "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841"
+    }
+  ],
+  "kind": "DERIVED_ROW_CONFIDENCE",
+  "label": "v0_1",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "notes": "月份轴主题窗口行级可信度：只对经 CMTR v1 精确解析到宏观主题的板块窗口按 (theme_id, month) 聚合、按年份去重；未解析板块不聚合。vintage 继承 pattern_discovery_summary 的 FROZEN_VINTAGE_LOST_INDIRECT（源 V1 冻结、不可复现）。只读派生，不改源产物字节；经账本 publish 登记供产品按需懒加载。",
+  "owner": "research-owner",
+  "reproducibility": "IRREPRODUCIBLE_FROZEN",
+  "verification": "PROVISIONAL",
+  "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+}
