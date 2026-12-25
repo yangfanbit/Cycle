@@ -125,13 +125,26 @@ class TestArtifactEvaluation(unittest.TestCase):
 
     def test_mapping_table_never_defaults_available(self):
         doc = vs.load_json(os.path.join(vs.CONTRACTS, "artifact_vintage_mapping_v0_1.json"))
-        self.assertEqual(doc["row_count"], 37)
-        self.assertEqual(len(doc["rows"]), 37)
+        manifest = vs.load_json(os.path.join(vs.CONTRACTS, "consumption_manifest.json"))
+        expected_keys = {a["key"] for a in manifest["artifacts"]}
+        self.assertEqual(doc["row_count"], len(doc["rows"]))
+        self.assertEqual(len(doc["rows"]), len(expected_keys))
+        self.assertEqual({r["product_key"] for r in doc["rows"]}, expected_keys,
+                         "映射表 key 集合必须与 consumption_manifest 逐一相等")
         for r in doc["rows"]:
             self.assertNotEqual(r["vintage_id"], "AVAILABLE")
             for k in ("product_key", "artifact_file", "reads_history_scan_db",
                       "indirect_sources", "vintage_id", "vintage_state", "ui_status"):
                 self.assertIn(k, r)
+            if r["product_key"].startswith("row_confidence_"):
+                dv = (vs.load_json(os.path.join(vs.ROOT, r["artifact_file"]))
+                      .get("data_vintage") or {})
+                self.assertEqual(r["vintage_id"], dv.get("vintage_id"),
+                                 "派生行 vintage 必须继承自 payload.data_vintage：%s"
+                                 % r["product_key"])
+                self.assertEqual(r["vintage_state"], dv.get("vintage_state"),
+                                 "派生行 vintage_state 必须继承自 payload.data_vintage：%s"
+                                 % r["product_key"])
 
     def test_theme_discovery_wrapper_restores_keyword_series_check(self):
         rc, out, err = _run("gate_theme_discovery_vintage.py", "--check")

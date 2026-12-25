@@ -66,7 +66,7 @@ def _norm_version(v):
 
 def _layer(rel: str) -> str:
     for layer in ("research/archive", "research/current", "research/research/reports",
-                  "research/research/methodology", "exports"):
+                  "research/research/methodology", "exports", "research/artifacts"):
         if rel == layer or rel.startswith(layer + "/"):
             return layer
     return "other"
@@ -87,7 +87,9 @@ def build_seed() -> dict:
     baseline = vs.load_baseline().get("files") or {}
     entries = []
     scanned = []
-    for d in vs.ARTIFACT_DIRS:
+    # Stage C 账本载荷目录（research/artifacts）也属于已发布产物，影子必须覆盖；
+    # 不并入 vs.ARTIFACT_DIRS，避免影响 Stage A 历史基线 / sidecar 门禁口径。
+    for d in vs.ARTIFACT_DIRS + ("research/artifacts",):
         root = os.path.join(vs.ROOT, d)
         if not os.path.isdir(root):
             continue

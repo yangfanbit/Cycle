@@ -10,7 +10,8 @@
    执行 G1「声明 ⊆ 实读」；未提供时标 `NOT_COLLECTED`（迁移期不阻塞，但计数）；
 5. 新发布产物（G0）不得内嵌旧治理字段；claims 只走 claims_ref；
 6. `registry/state.json` checkpoint 与全量重放投影一致；
-7. 43 个消费映射行（37 个基线 + 6 个行级可信度派生）均能解析到账本别名。
+7. 消费映射行集合与 contracts/consumption_manifest.json 的 key 集合逐一相等
+   （数量与集合均从清单推导，不写死），且均能解析到账本别名。
 
 用法：
   python research/governance/check_ledger_gates.py --check
@@ -35,8 +36,24 @@ def check_consumption_map(root_dir=None) -> tuple[list[str], dict]:
         return ["缺少 %s" % L.CONSUMPTION_MAP_REL], {"rows": 0}
     cmap = L.load_json(path)
     rows = cmap.get("rows") or []
-    if len(rows) != 43:
-        fails.append("consumption_map 行数=%d ≠ 43（37 基线 + 6 行级可信度派生）" % len(rows))
+    manifest_path = L.p(root_dir, "contracts/consumption_manifest.json")
+    if not os.path.isfile(manifest_path):
+        fails.append("缺少 contracts/consumption_manifest.json（无法推导消费映射行集合）")
+    else:
+        manifest = L.load_json(manifest_path)
+        manifest_keys = {a["key"] for a in (manifest.get("artifacts") or [])}
+        row_keys = [r.get("key") for r in rows]
+        dups = sorted({k for k in row_keys if row_keys.count(k) > 1})
+        if dups:
+            fails.append("consumption_map 存在重复 key：%s" % dups)
+        missing = sorted(manifest_keys - set(row_keys))
+        extra = sorted(k for k in set(row_keys) - manifest_keys if k is not None)
+        if missing or extra:
+            fails.append("consumption_map key 集合与 consumption_manifest 不一致："
+                         "缺失=%s；多余=%s" % (missing, extra))
+        if len(rows) != len(manifest_keys):
+            fails.append("consumption_map 行数=%d ≠ consumption_manifest key 数=%d"
+                         % (len(rows), len(manifest_keys)))
     events = L.load_events(root_dir)
     proj = L.replay(events)
     resolved = 0

@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
-"""build_vintage_mapping_v0_1.py —— 生成 / 校验 37 个被消费产物的 vintage 映射表。
+"""build_vintage_mapping_v0_1.py —— 生成 / 校验被消费产物的 vintage 映射表。
 
 依据 `docs/DESIGN_RESEARCH_DELIVERY_REBUILD_v0_2.md` Stage A：
-  机器生成 37 行表（product key / 是否读 history_scan.db / 间接依赖源 /
-  vintage_id 或 NO_MARKET_DATA / UI 状态）；**未判定默认 UNKNOWN**，
+  机器生成映射表（product key / 是否读 history_scan.db / 间接依赖源 /
+  vintage_id 或 NO_MARKET_DATA / UI 状态）；行集合由
+  `contracts/consumption_manifest.json` 的 key 集合推导（不写死行数），
+  并断言映射表 key 集合与之一一相等；**未判定默认 UNKNOWN**，
   禁止未登记产物默认为 AVAILABLE。
 
 判定只基于可见证据（不猜、不补）：
@@ -20,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import io
+import json
 import os
 import sys
 
@@ -27,7 +30,6 @@ import vintage_support as vs
 
 MANIFEST_PATH = os.path.join(vs.CONTRACTS, "consumption_manifest.json")
 OUT_PATH = os.path.join(vs.CONTRACTS, "artifact_vintage_mapping_v0_1.json")
-ROW_COUNT = 37
 V1_ID = "HS-LEGACY-2026-12-03"
 
 # ── 证据判定覆盖（sha256 钉死；产物字节一变即自动失效，回落到通用规则）──
@@ -135,6 +137,16 @@ def _ref_index():
     return by_path, haystack
 
 
+def _load_payload(raw: str):
+    if not raw:
+        return None
+    try:
+        doc = json.loads(raw)
+    except ValueError:
+        return None
+    return doc if isinstance(doc, dict) else None
+
+
 def build_rows() -> list:
     manifest = vs.load_json(MANIFEST_PATH)
     by_path, haystack = _ref_index()
@@ -147,8 +159,61 @@ def build_rows() -> list:
         refs = sorted({ap for token, ap in haystack.items()
                        if token and token in raw and ap != rel})
         has_db_mention = ("history_scan.db" in raw) or ("history_scan" in raw)
+        payload = _load_payload(raw)
+        dv = payload.get("data_vintage") if isinstance(payload, dict) else None
+        embedded_vid = None
+        embedded_src = None
+        if not (isinstance(dv, dict) and dv.get("vintage_id") and dv.get("vintage_state")):
+            embedded_vid, embedded_src = vs.resolve_embedded_vintage(
+                rel, payload if isinstance(payload, dict) else None)
         ov = EVIDENCE_OVERRIDES.get(rel)
-        if rel not in by_path and ov and ov.get("sha256") == sha:
+        if isinstance(dv, dict) and dv.get("vintage_id") and dv.get("vintage_state"):
+            if dv["vintage_id"] == "AVAILABLE":
+                raise SystemExit(
+                    "FAIL: 派生产物 %s 的 data_vintage 不得为 AVAILABLE（禁止默认 AVAILABLE）" % rel)
+            row = {
+                "product_key": art["key"],
+                "artifact_file": rel,
+                "family": art.get("family"),
+                "sha256": sha,
+                "sidecar_bound": bool(dv.get("sidecar_bound", False)),
+                "reads_history_scan_db": dv.get("reads_history_scan_db") or "UNKNOWN",
+                "indirect_sources": list(dv.get("indirect_sources") or []),
+                "vintage_id": dv["vintage_id"],
+                "vintage_state": dv["vintage_state"],
+                "ui_status": dv.get("ui_status") or "派生文件继承源产物 vintage 状态",
+                "decision_basis": dv.get("decision_basis")
+                or dv.get("binding_rule")
+                or "派生文件继承源产物 vintage 绑定",
+                "evidence": {
+                    "derivation": "embedded_data_vintage_inherited",
+                    "source_artifact": dv.get("source_artifact"),
+                    "source_sha256": dv.get("source_sha256"),
+                    "binding_rule": dv.get("binding_rule"),
+                    "reproducibility": dv.get("reproducibility"),
+                    "vintage_availability": dv.get("vintage_availability"),
+                },
+            }
+        elif embedded_vid:
+            row = {
+                "product_key": art["key"],
+                "artifact_file": rel,
+                "family": art.get("family"),
+                "sha256": sha,
+                "sidecar_bound": False,
+                "reads_history_scan_db": "direct",
+                "indirect_sources": [],
+                "vintage_id": embedded_vid,
+                "vintage_state": "EMBEDDED_DATA_VINTAGE",
+                "ui_status": "新版本内嵌 data_vintage · 与当前库指纹对齐（非旧口径冻结）",
+                "decision_basis": "payload（或同族主产物）内嵌 data_vintage 指向已登记 vintage：%s"
+                % embedded_src,
+                "evidence": {
+                    "derivation": embedded_src,
+                    "data_vintage": dv,
+                },
+            }
+        elif rel not in by_path and ov and ov.get("sha256") == sha:
             row = {
                 "product_key": art["key"],
                 "artifact_file": rel,
@@ -221,11 +286,39 @@ def build_rows() -> list:
                 "decision_basis": "payload 无 history_scan 引用、无可检出的 V1 冻结产物引用",
             }
         rows.append(row)
+    _validate_derived_inheritance(rows)
     return rows
+
+
+def _validate_derived_inheritance(rows: list) -> None:
+    """派生行必须与其源产物在映射表中的 vintage 归属一致（不得凭空改写）。"""
+    by_file = {r["artifact_file"]: r for r in rows}
+    for r in rows:
+        ev = r.get("evidence") or {}
+        if ev.get("derivation") != "embedded_data_vintage_inherited":
+            continue
+        src_rel = ev.get("source_artifact")
+        if not src_rel or src_rel not in by_file:
+            continue
+        src = by_file[src_rel]
+        pairs = {
+            "vintage_id": (r["vintage_id"], src["vintage_id"]),
+            "vintage_state": (r["vintage_state"], src["vintage_state"]),
+            "reads_history_scan_db": (r["reads_history_scan_db"],
+                                      src["reads_history_scan_db"]),
+            "indirect_sources": (sorted(r["indirect_sources"]),
+                                 sorted(src["indirect_sources"])),
+        }
+        for field, (got, want) in pairs.items():
+            if got != want:
+                raise SystemExit(
+                    "FAIL: 派生产物 %s 的 %s=%r 与源产物 %s 的 %r 不一致（应继承源产物 vintage）"
+                    % (r["artifact_file"], field, got, src_rel, want))
 
 
 def build_doc() -> dict:
     rows = build_rows()
+    manifest = vs.load_json(MANIFEST_PATH)
     summary = {}
     for r in rows:
         summary[r["vintage_state"]] = summary.get(r["vintage_state"], 0) + 1
@@ -233,12 +326,33 @@ def build_doc() -> dict:
         "schema_version": "v0_1",
         "generated_by": "research/scripts/build_vintage_mapping_v0_1.py",
         "source_manifest": "contracts/consumption_manifest.json",
-        "source_manifest_artifact_count": len(vs.load_json(MANIFEST_PATH).get("artifacts") or []),
+        "source_manifest_artifact_count": len(manifest.get("artifacts") or []),
         "rule": "未判定默认 UNKNOWN；禁止未登记产物默认为 AVAILABLE；本表不改变任何门禁",
         "row_count": len(rows),
         "summary_by_state": dict(sorted(summary.items())),
         "rows": rows,
     }
+
+
+def _validate_against_manifest(doc: dict, manifest: dict) -> list:
+    """断言：映射表行集合与 consumption_manifest 的 key 集合逐一相等（比数量更严格）。"""
+    fails = []
+    manifest_keys = {a["key"] for a in (manifest.get("artifacts") or [])}
+    row_keys = [r["product_key"] for r in doc["rows"]]
+    dups = sorted({k for k in row_keys if row_keys.count(k) > 1})
+    if dups:
+        fails.append("映射表存在重复 product_key：%s" % dups)
+    missing = sorted(manifest_keys - set(row_keys))
+    extra = sorted(set(row_keys) - manifest_keys)
+    if missing or extra:
+        fails.append("映射表 key 集合与 consumption_manifest 不一致：缺失=%s；多余=%s"
+                     % (missing, extra))
+    if len(row_keys) != len(manifest_keys):
+        fails.append("映射表行数=%d ≠ consumption_manifest key 数=%d"
+                     % (len(row_keys), len(manifest_keys)))
+    if doc["row_count"] != len(row_keys):
+        fails.append("row_count=%d ≠ rows 实际数=%d" % (doc["row_count"], len(row_keys)))
+    return fails
 
 
 def main(argv):
@@ -248,8 +362,10 @@ def main(argv):
     g.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
     doc = build_doc()
-    if len(doc["rows"]) != ROW_COUNT:
-        print("FAIL: 映射表行数 %d != %d" % (len(doc["rows"]), ROW_COUNT))
+    fails = _validate_against_manifest(doc, vs.load_json(MANIFEST_PATH))
+    if fails:
+        for f in fails:
+            print("FAIL: %s" % f)
         return 1
     if a.write:
         vs.write_text_lf(OUT_PATH, vs.dump_json(doc))

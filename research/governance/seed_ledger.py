@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """seed_ledger.py —— Stage C 一次性账本种子（旧版本只 seed，不重算）。
 
-从 `research/shadow_ledger/ledger_seed_v0_1.json`（386 条只读影子账本）导入：
+从 `research/shadow_ledger/ledger_seed_v0_1.json`（只读影子账本中的旧产物条目，
+不含 `research/artifacts/` 下 Stage B/C 派生载荷）导入：
 - VINTAGE_REGISTERED × 2（来自 contracts/data_vintages.json）；
 - LEGACY_IMPORTED × 386（旧产物只登记，不改字节；含 CHAIN 节点可恢复的 inferred_inputs）；
 - ARTIFACT_FROZEN × 1（frontier_board v0_1，SUPERSEDED）；
@@ -48,7 +49,12 @@ def _build_alias_plan():
 
 def build_events():
     shadow = L.load_json(os.path.join(ROOT, SHADOW_REL))
-    entries = sorted(shadow["entries"], key=lambda e: e["path"])
+    # 种子前缀只覆盖旧产物；research/artifacts 下的 Stage B/C 派生载荷
+    # 已在 seed 之后通过 ARTIFACT_PUBLISHED / ALIAS_SET 追加事件入账，
+    # 不能再进入 LEGACY_IMPORTED（否则会回溯改写不可变 seed 前缀）。
+    entries = sorted((e for e in shadow["entries"]
+                      if not e["path"].startswith("research/artifacts/")),
+                     key=lambda e: e["path"])
     by_path = {e["path"]: e for e in entries}
     vintages = L.load_json(os.path.join(ROOT, VINTAGES_REL)).get("vintages") or {}
     alias_plan = _build_alias_plan()

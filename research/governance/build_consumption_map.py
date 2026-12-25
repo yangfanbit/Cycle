@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""build_consumption_map.py —— 生成被消费 key 的一次性迁移裁决输入（37 个基线 + 行级可信度派生 5 个）。
+"""build_consumption_map.py —— 生成被消费 key 的一次性迁移裁决输入（基线 + 行级可信度派生）。
 
 产出：`research/migrations/consumption_map_v0_1.json`
 - 每行：product key → {artifact_id, alias, label, owner, export_name, lazy_export_name, ...}
@@ -366,11 +366,12 @@ def build_doc() -> dict:
         "generated_by": "research/governance/build_consumption_map.py",
         "adopted_at": ADOPTED_AT,
         "note": (
-            "Stage C 一次性迁移裁决输入：%d 个被消费 key（37 个基线 + 6 个行级可信度派生）"
+            "Stage C 一次性迁移裁决输入：%d 个被消费 key（%d 个基线 + %d 个行级可信度派生）"
             " → (artifact_id, alias, label)。"
             "旧表（consumption_manifest.json / POINTERS.json / consumption_legacy_allowlist.json）"
             "不删除、不降级；本文件只驱动账本别名与生成访问层。"
-        ) % len(rows),
+        ) % (len(rows), len(rows) - len(DERIVED_CONFIDENCE_KEYS),
+             len(DERIVED_CONFIDENCE_KEYS)),
         "row_count": len(rows),
         "rows": rows,
         "dual_version_adjudications": adjudications,
@@ -388,8 +389,10 @@ def main(argv=None) -> int:
     out = os.path.join(ROOT, OUT_REL)
     if args.write:
         L.write_text_lf(out, text)
-        print("已写 %s：%d 行（37 个基线 + %d 个行级可信度派生消费 key）"
-              % (OUT_REL, doc["row_count"], len(DERIVED_CONFIDENCE_KEYS)))
+        print("已写 %s：%d 行（%d 个基线 + %d 个行级可信度派生消费 key）"
+              % (OUT_REL, doc["row_count"],
+                 doc["row_count"] - len(DERIVED_CONFIDENCE_KEYS),
+                 len(DERIVED_CONFIDENCE_KEYS)))
         return 0
     if not os.path.isfile(out):
         print("FAIL: 缺少 %s" % OUT_REL)

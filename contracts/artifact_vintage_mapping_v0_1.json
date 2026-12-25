@@ -1,6 +1,6 @@
 {
   "generated_by": "research/scripts/build_vintage_mapping_v0_1.py",
-  "row_count": 37,
+  "row_count": 43,
   "rows": [
     {
       "artifact_file": "research/current/auto_intelligence_historical_events_v0_1.json",
@@ -348,30 +348,53 @@
       "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
     },
     {
-      "artifact_file": "research/current/new_theme_radar_v0_9_evidence.json",
-      "decision_basis": "sidecar 绑定：五族既有产物 → V1 冻结",
-      "family": "new_theme_radar_v0_9_evidence",
+      "artifact_file": "research/current/new_theme_radar_v0_12_evidence.json",
+      "decision_basis": "payload（或同族主产物）内嵌 data_vintage 指向已登记 vintage：embedded_data_vintage",
+      "evidence": {
+        "data_vintage": {
+          "as_of": "2026-12-11",
+          "concept_basket_policy": "ABSENT",
+          "db": "research/database/history_scan.db",
+          "db_sha256": "bb284af8e5dd60f8df40fe78d758bed6d4957603a1e4c3126916d2b64029c04b",
+          "manifest_sha256": "d73ce54bd6ca5e4be0b9c8ffd62c481ee8232774f13fcd0b9076c7306972c423",
+          "reproducibility": "FULL_WITHIN_VINTAGE",
+          "scope": "INDUSTRY_BOARD_ONLY",
+          "series_counts": {
+            "concept_basket": 0,
+            "index": 4,
+            "industry_board": 218,
+            "stock": 5582
+          },
+          "vintage_id": "HS-2026-12-11"
+        },
+        "derivation": "embedded_data_vintage"
+      },
+      "family": "new_theme_radar_v0_12_evidence",
       "indirect_sources": [],
-      "product_key": "new_theme_radar_v0_9_evidence",
+      "product_key": "new_theme_radar_v0_12_evidence",
       "reads_history_scan_db": "direct",
-      "sha256": "0c9d62aa423d155727a46ae6f21b12b863060cc22e76593526a40659b9af93d5",
-      "sidecar_bound": true,
-      "ui_status": "旧口径冻结 · 未重算（VINTAGE_FROZEN）",
-      "vintage_id": "HS-LEGACY-2026-12-03",
-      "vintage_state": "FROZEN_VINTAGE_LOST"
+      "sha256": "909b969281ac04f11b1f82a02e9c67484d979139e16948f8fa1fff2574982127",
+      "sidecar_bound": false,
+      "ui_status": "新版本内嵌 data_vintage · 与当前库指纹对齐（非旧口径冻结）",
+      "vintage_id": "HS-2026-12-11",
+      "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/current/new_theme_radar_v0_9_view.json",
-      "decision_basis": "sidecar 绑定：五族既有产物 → V1 冻结",
-      "family": "new_theme_radar_v0_9_view",
+      "artifact_file": "research/current/new_theme_radar_v0_12_view.json",
+      "decision_basis": "payload（或同族主产物）内嵌 data_vintage 指向已登记 vintage：embedded_data_vintage_inherited",
+      "evidence": {
+        "data_vintage": null,
+        "derivation": "embedded_data_vintage_inherited"
+      },
+      "family": "new_theme_radar_v0_12_view",
       "indirect_sources": [],
-      "product_key": "new_theme_radar_v0_9_view",
+      "product_key": "new_theme_radar_v0_12_view",
       "reads_history_scan_db": "direct",
-      "sha256": "8b31455879e2ac8c7d5ab733fc10f895258ca0019cf396f503be3928e3591b9d",
-      "sidecar_bound": true,
-      "ui_status": "旧口径冻结 · 未重算（VINTAGE_FROZEN）",
-      "vintage_id": "HS-LEGACY-2026-12-03",
-      "vintage_state": "FROZEN_VINTAGE_LOST"
+      "sha256": "fab685cb0f7557ab754b1cf17cbee273cbcb296fb0f04f2ab6bed2e29a46929e",
+      "sidecar_bound": false,
+      "ui_status": "新版本内嵌 data_vintage · 与当前库指纹对齐（非旧口径冻结）",
+      "vintage_id": "HS-2026-12-11",
+      "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
       "artifact_file": "research/current/participant_evidence_v0_4.json",
@@ -450,6 +473,139 @@
       "product_key": "robotics_historical_events",
       "reads_history_scan_db": "no",
       "sha256": "7666c80fd2b958e29764b4d74d7691f1e08236f9a711ec990dd19edffd1e127b",
+      "sidecar_bound": false,
+      "ui_status": "无行情数据 vintage 依赖（基于可见字段保守判定）",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_file": "research/artifacts/row_confidence_candidate_digest/09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5.json",
+      "decision_basis": "payload 可检出已绑 V1 冻结产物引用（sha/filename）",
+      "evidence": {
+        "binding_rule": "Stage B 派生文件继承源产物在 artifact_vintage_mapping_v0_1.json 中的 vintage 绑定；不新增/改写数据 vintage",
+        "derivation": "embedded_data_vintage_inherited",
+        "reproducibility": "IRREPRODUCIBLE_FROZEN",
+        "source_artifact": "research/current/candidate_digest_v0_20.json",
+        "source_sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+        "vintage_availability": "LOST_IRREPRODUCIBLE"
+      },
+      "family": "row_confidence_candidate_digest",
+      "indirect_sources": [
+        "research/current/candidate_ledger_v0_2.json",
+        "research/current/pattern_discovery_v0_15.json"
+      ],
+      "product_key": "row_confidence_candidate_digest",
+      "reads_history_scan_db": "indirect",
+      "sha256": "09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5",
+      "sidecar_bound": false,
+      "ui_status": "旧口径冻结（间接派生）· 未重算",
+      "vintage_id": "HS-LEGACY-2026-12-03",
+      "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+    },
+    {
+      "artifact_file": "research/artifacts/row_confidence_early_observation/d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912.json",
+      "decision_basis": "payload 无 history_scan 引用、无可检出的 V1 冻结产物引用",
+      "evidence": {
+        "binding_rule": "Stage B 派生文件继承源产物在 artifact_vintage_mapping_v0_1.json 中的 vintage 绑定；不新增/改写数据 vintage",
+        "derivation": "embedded_data_vintage_inherited",
+        "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+        "source_artifact": "research/research/reports/early_observation_v0_2.json",
+        "source_sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+        "vintage_availability": null
+      },
+      "family": "row_confidence_early_observation",
+      "indirect_sources": [],
+      "product_key": "row_confidence_early_observation",
+      "reads_history_scan_db": "no",
+      "sha256": "d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912",
+      "sidecar_bound": false,
+      "ui_status": "无行情数据 vintage 依赖（基于可见字段保守判定）",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_file": "research/artifacts/row_confidence_kline_confirmation/bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c.json",
+      "decision_basis": "证据判定不依赖 history_scan vintage：builder 读 cycle_research.db + market_data.db(market_daily，经 kline_alignment_v0_3.json) + peak_referent_v0_5.json；payload 中 2 处 history_scan 仅位于 evidence 原文摘录（'复核 history_scan.db 只读行情'），不是数据读取；当前可逐字节复算（--check exit 0）",
+      "evidence": {
+        "binding_rule": "Stage B 派生文件继承源产物在 artifact_vintage_mapping_v0_1.json 中的 vintage 绑定；不新增/改写数据 vintage",
+        "derivation": "embedded_data_vintage_inherited",
+        "reproducibility": "REPRODUCIBLE_NOW",
+        "source_artifact": "research/research/reports/kline_confirmation_v0_5.json",
+        "source_sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+        "vintage_availability": null
+      },
+      "family": "row_confidence_kline_confirmation",
+      "indirect_sources": [],
+      "product_key": "row_confidence_kline_confirmation",
+      "reads_history_scan_db": "no",
+      "sha256": "bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c",
+      "sidecar_bound": false,
+      "ui_status": "行情来自独立 market_data.db 便携快照（非 history_scan）· 可逐字节复算",
+      "vintage_id": "MARKET_DATA_SNAPSHOT",
+      "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT"
+    },
+    {
+      "artifact_file": "research/artifacts/row_confidence_pattern_discovery_summary/f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46.json",
+      "decision_basis": "payload 可检出已绑 V1 冻结产物引用（sha/filename）",
+      "evidence": {
+        "binding_rule": "Stage B 派生文件继承源产物在 artifact_vintage_mapping_v0_1.json 中的 vintage 绑定；不新增/改写数据 vintage",
+        "derivation": "embedded_data_vintage_inherited",
+        "reproducibility": "IRREPRODUCIBLE_FROZEN",
+        "source_artifact": "research/current/pattern_discovery_summary_v0_1.json",
+        "source_sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+        "vintage_availability": "LOST_IRREPRODUCIBLE"
+      },
+      "family": "row_confidence_pattern_discovery_summary",
+      "indirect_sources": [
+        "research/current/candidate_formation_log_v0_1.json",
+        "research/current/candidate_ledger_v0_2.json",
+        "research/current/pattern_discovery_v0_15.json"
+      ],
+      "product_key": "row_confidence_pattern_discovery_summary",
+      "reads_history_scan_db": "indirect",
+      "sha256": "f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46",
+      "sidecar_bound": false,
+      "ui_status": "旧口径冻结（间接派生）· 未重算",
+      "vintage_id": "HS-LEGACY-2026-12-03",
+      "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+    },
+    {
+      "artifact_file": "research/artifacts/row_confidence_structural_analogy_explanations/e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd.json",
+      "decision_basis": "payload 无 history_scan 引用、无可检出的 V1 冻结产物引用",
+      "evidence": {
+        "binding_rule": "Stage B 派生文件继承源产物在 artifact_vintage_mapping_v0_1.json 中的 vintage 绑定；不新增/改写数据 vintage",
+        "derivation": "embedded_data_vintage_inherited",
+        "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+        "source_artifact": "research/research/reports/structural_analogy_explanations_v0_15.json",
+        "source_sha256": "999787be71cad28625a68d8b94c7145e25dc157f2fddbb1d47739ecb0c4427ff",
+        "vintage_availability": null
+      },
+      "family": "row_confidence_structural_analogy_explanations",
+      "indirect_sources": [],
+      "product_key": "row_confidence_structural_analogy_explanations",
+      "reads_history_scan_db": "no",
+      "sha256": "e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd",
+      "sidecar_bound": false,
+      "ui_status": "无行情数据 vintage 依赖（基于可见字段保守判定）",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_file": "research/artifacts/row_confidence_timeline_export/5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e.json",
+      "decision_basis": "payload 无 history_scan 引用、无可检出的 V1 冻结产物引用",
+      "evidence": {
+        "binding_rule": "Stage B 派生文件继承源产物在 artifact_vintage_mapping_v0_1.json 中的 vintage 绑定；不新增/改写数据 vintage",
+        "derivation": "embedded_data_vintage_inherited",
+        "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+        "source_artifact": "exports/timeline_export_v1.json",
+        "source_sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+        "vintage_availability": null
+      },
+      "family": "row_confidence_timeline_export",
+      "indirect_sources": [],
+      "product_key": "row_confidence_timeline_export",
+      "reads_history_scan_db": "no",
+      "sha256": "5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e",
       "sidecar_bound": false,
       "ui_status": "无行情数据 vintage 依赖（基于可见字段保守判定）",
       "vintage_id": "NO_MARKET_DATA",
@@ -570,12 +726,13 @@
   "rule": "未判定默认 UNKNOWN；禁止未登记产物默认为 AVAILABLE；本表不改变任何门禁",
   "schema_version": "v0_1",
   "source_manifest": "contracts/consumption_manifest.json",
-  "source_manifest_artifact_count": 37,
+  "source_manifest_artifact_count": 43,
   "summary_by_state": {
-    "FROZEN_VINTAGE_LOST": 3,
+    "EMBEDDED_DATA_VINTAGE": 2,
+    "FROZEN_VINTAGE_LOST": 1,
     "FROZEN_VINTAGE_LOST_EVIDENCED": 1,
-    "FROZEN_VINTAGE_LOST_INDIRECT": 7,
-    "NO_MARKET_DATA_DEPENDENCY": 25,
-    "REPRODUCIBLE_MARKET_DATA_SNAPSHOT": 1
+    "FROZEN_VINTAGE_LOST_INDIRECT": 9,
+    "NO_MARKET_DATA_DEPENDENCY": 28,
+    "REPRODUCIBLE_MARKET_DATA_SNAPSHOT": 2
   }
 }

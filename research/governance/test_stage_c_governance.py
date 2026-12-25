@@ -3,7 +3,7 @@
 
 覆盖：
 1. 等价夹具（字段级，不是数量级）：
-   - 37 个消费 key：账本投影 vs contracts/consumption_manifest.json（含 2 个已登记的
+   - 消费 key（集合由 consumption_manifest.json 推导）：账本投影 vs manifest（含 2 个已登记的
      version 表示差异：manifest null vs payload 内嵌 current_candidates_version）；
    - 8 个 POINTERS：账本投影 vs research/current/POINTERS.json 逐字段；
    - 78 个 family / 223 个文件：账本 family 投影 vs contracts/artifact_family_baseline.json；
@@ -63,10 +63,12 @@ class EquivalenceTests(unittest.TestCase):
         cls.generated_ts = _read_text(os.path.join(REPO, L.GENERATED_TS_REL))
 
     def test_01_consumption_map_field_level_equivalence(self):
-        rows = {r["key"]: r for r in self.cmap["rows"]}
-        self.assertEqual(len(rows), 43)
+        row_list = self.cmap["rows"]
+        rows = {r["key"]: r for r in row_list}
         manifest_arts = {a["key"]: a for a in self.manifest["artifacts"]}
-        self.assertEqual(len(manifest_arts), 43)
+        self.assertEqual(len(row_list), len(rows), "consumption_map 存在重复 key")
+        self.assertEqual(len(row_list), len(manifest_arts),
+                         "consumption_map 行数应与 consumption_manifest key 数相等")
         self.assertEqual(set(rows), set(manifest_arts))
         rep_diffs = []
         disk_files = set()
@@ -114,8 +116,8 @@ class EquivalenceTests(unittest.TestCase):
              ("fixtures.example_candidates", None,
               {"field": "current_candidates_version", "value": "1.0"})],
             "version 表示差异超出 Stage A 已登记范围")
-        # 反向：消费清单/映射里登记的每个产物文件都在磁盘集合中（43 个）
-        self.assertEqual(len(disk_files), 43)
+        # 反向：消费清单/映射里登记的每个产物文件都在磁盘集合中（数量由 manifest 推导）
+        self.assertEqual(len(disk_files), len(manifest_arts))
         self.assertEqual(disk_files, {a["file"] for a in manifest_arts.values()})
         self.assertEqual(disk_files, {r["source_file"] for r in self.cmap["rows"]})
 
@@ -303,7 +305,7 @@ class EquivalenceTests(unittest.TestCase):
     def test_07_generated_ts_covers_all_manifest_imports(self):
         meta = json.loads(self.generated_ts.split("ARTIFACT_META = ", 1)[1]
                           .rsplit(" as const;", 1)[0])
-        self.assertEqual(len(meta), 43)
+        self.assertEqual(len(meta), len(self.manifest["artifacts"]))
         for a in self.manifest["artifacts"]:
             self.assertIn(a["key"], meta)
             self.assertIn(a["imports"][0], self.generated_ts)

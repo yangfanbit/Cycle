@@ -73,7 +73,8 @@ class RowConfidenceStageBTest(unittest.TestCase):
 
     def test_05_pattern_comparable_years_is_not_denominator(self):
         rows = self.current["artifacts"]["pattern_discovery_summary"]["rows"]
-        self.assertEqual(len(rows), 6)
+        self.assertEqual(len(rows), 6,
+                         "pattern_discovery_summary 业务不变量：应覆盖 6 个板块窗口行")
         for row in rows:
             self.assertEqual(row["n"], row["comparable_n"])
             self.assertEqual(row["comparable_n"], row["conclusion"]["n_years"])
@@ -96,7 +97,8 @@ class RowConfidenceStageBTest(unittest.TestCase):
     def test_06_kline_state_semantics_and_unknown(self):
         a = self.current["artifacts"]["kline_confirmation"]
         rows = a["rows"]
-        self.assertEqual(len(rows), 68)
+        self.assertEqual(len(rows), 68,
+                         "kline_confirmation 业务不变量：应覆盖 68 个 Campaign 对象")
         self.assertEqual(a["coverage"]["by_confidence_status"]["UNKNOWN"], 8)
         for row in rows:
             st = row["conclusion"]["confirmation"]
@@ -123,10 +125,12 @@ class RowConfidenceStageBTest(unittest.TestCase):
 
     def test_07_sa_insufficient_evidence_rows_unknown_with_dimension_gaps(self):
         rows = self.current["artifacts"]["structural_analogy_explanations"]["rows"]
-        self.assertEqual(len(rows), 623)
+        self.assertEqual(len(rows), 623,
+                         "SA explanations 业务不变量：当前结构对象 × 历史对照 共 623 行")
         insufficient = [r for r in rows
                         if r["conclusion"]["structural_status"] == "INSUFFICIENT_EVIDENCE"]
-        self.assertEqual(len(insufficient), 238)
+        self.assertEqual(len(insufficient), 238,
+                         "SA 业务不变量：INSUFFICIENT_EVIDENCE 应为 238 行")
         for row in insufficient:
             self.assertEqual(row["confidence_status"], "UNKNOWN")
             self.assertEqual(row["missing_reason"],
@@ -143,12 +147,15 @@ class RowConfidenceStageBTest(unittest.TestCase):
 
     def test_08_timeline_single_object_and_insufficient(self):
         rows = self.current["artifacts"]["timeline_export"]["rows"]
-        self.assertEqual(len(rows), 89)
+        self.assertEqual(len(rows), 89,
+                         "timeline_export 业务不变量：89 个历史对象（68 Campaign + 21 RC）")
         self.assertEqual(sum(1 for r in rows
-                             if r["row_key"]["kind"] == "timeline_campaign"), 68)
+                             if r["row_key"]["kind"] == "timeline_campaign"), 68,
+                         "timeline_export 业务不变量：Campaign 应为 68 个")
         self.assertEqual(sum(1 for r in rows
                              if r["row_key"]["kind"] == "timeline_research_candidate"),
-                         21)
+                         21,
+                         "timeline_export 业务不变量：Research Candidate 应为 21 个")
         for row in rows:
             self.assertEqual(row["n"], 1)
             self.assertIsNone(row["comparable_n"])
@@ -157,7 +164,8 @@ class RowConfidenceStageBTest(unittest.TestCase):
                              row["conclusion"]["research_status"])
         insufficient = [r for r in rows
                         if r["verification"] == "INSUFFICIENT"]
-        self.assertEqual(len(insufficient), 14)
+        self.assertEqual(len(insufficient), 14,
+                         "timeline_export 业务不变量：INSUFFICIENT 对象应为 14 个")
         for row in insufficient:
             self.assertEqual(row["confidence_status"], "UNKNOWN")
             self.assertEqual(row["missing_reason"], "RESEARCH_STATUS_INSUFFICIENT")
@@ -165,7 +173,8 @@ class RowConfidenceStageBTest(unittest.TestCase):
     def test_09_early_observation_l1_denominator_and_l2_gaps(self):
         a = self.current["artifacts"]["early_observation"]
         rows = a["rows"]
-        self.assertEqual(len(rows), 62)
+        self.assertEqual(len(rows), 62,
+                         "early_observation 业务不变量：应覆盖 62 个 Campaign 对象")
         self.assertEqual(a["coverage"]["by_confidence_status"]["UNKNOWN"], 0)
         for row in rows:
             self.assertEqual(row["n"], 6)
@@ -174,7 +183,8 @@ class RowConfidenceStageBTest(unittest.TestCase):
             self.assertIn("不含 L2", row["denominator_definition"])
         partial_rows = [r for r in rows
                         if r["conclusion"]["observation_status"] == "PARTIAL"]
-        self.assertEqual(len(partial_rows), 8)
+        self.assertEqual(len(partial_rows), 8,
+                         "early_observation 业务不变量：PARTIAL 应为 8 行")
         self.assertEqual(sum(len(r["payload_gaps"]) for r in rows), 13)
         missing = a["coverage"]["rows_missing_expected"][0]
         self.assertEqual(missing["missing_count"], 6)
@@ -201,7 +211,8 @@ class RowConfidenceStageBTest(unittest.TestCase):
     def test_12_candidate_digest_non_sampling_no_denominator(self):
         a = self.current["artifacts"]["candidate_digest"]
         rows = a["rows"]
-        self.assertEqual(len(rows), 7)
+        self.assertEqual(len(rows), 7,
+                         "candidate_digest 业务不变量：当前候选卡片应为 7 行")
         self.assertEqual(a["coverage"]["by_confidence_status"],
                          {"COMPLETE": 6, "PARTIAL": 1, "UNKNOWN": 0})
         self.assertEqual(a["coverage"]["rows_in_payload"], 7)

@@ -170,7 +170,8 @@ jobs:
       #   旧库 V1 已丢失（LOST_IRREPRODUCIBLE）→ 五族既有产物只做冻结绑定，
       #   不重算、不改字节；旧五道门禁以显式退出码 20 输出 VINTAGE_FROZEN（WARN，
       #   非 PASS；FROZEN ≠ VERIFIED）。新产物缺 vintage → VINTAGE_UNBOUND 判红。
-      #   本步只校验 sidecar 契约 / 绑定 / 37 行映射 / 影子账本 diff，不切换旧表。
+      #   本步只校验 sidecar 契约 / 绑定 / 消费清单全量行映射（行集合由 manifest 推导）/
+#   影子账本 diff，不切换旧表。
       # ----------------------------------------------------------------------
       - name: Vintage sidecar (Stage A, shadow mode)
         run: |
