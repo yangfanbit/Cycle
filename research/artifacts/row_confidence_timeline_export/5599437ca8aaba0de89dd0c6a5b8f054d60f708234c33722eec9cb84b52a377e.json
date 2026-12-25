@@ -1,0 +1,4832 @@
+{
+  "artifact_id": "timeline_export",
+  "contract": {
+    "path": "contracts/row_confidence_contract_v0_1.json",
+    "sha256": "01cea3c95250c51d67a9394317554dda4220c54a48b92ebb8a8f233df98b1cdc"
+  },
+  "coverage": {
+    "by_confidence_status": {
+      "COMPLETE": 56,
+      "PARTIAL": 19,
+      "UNKNOWN": 14
+    },
+    "notes": [
+      "★ ThemeAnnualRow.comparableYears（Product 侧 themeAnnualWindow 的『覆盖的可比年份数』）不是任何比例的分母：它只数含历史窗口的年份。本产物的行级口径不使用它；分母见 non_denominator_counts 契约说明。",
+      "campaign / research_candidate 为单对象行：n=1、分母不适用；日期缺失（peak_date/end_date/lifecycle）逐条记在 payload_gaps。"
+    ],
+    "rows_extracted": 89,
+    "rows_in_payload": 89,
+    "rows_missing_expected": [],
+    "unknown_rows": [
+      {
+        "artifact_id": "timeline_export",
+        "missing": [
+          {
+            "field": "research_status",
+            "reason": "VALUE_INSUFFICIENT",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+        "row_key": {
+          "campaign_id": "RC-2020-CONS-SMALL-APPLIANCE",
+          "kind": "timeline_research_candidate"
+        }
+      },
+      {
+        "artifact_id": "timeline_export",
+        "missing": [
+          {
+            "field": "research_status",
+            "reason": "VALUE_INSUFFICIENT",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "end_date",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+        "row_key": {
+          "campaign_id": "RC-2024-CONS-PET-FOOD",
+          "kind": "timeline_research_candidate"
+        }
+      },
+      {
+        "artifact_id": "timeline_export",
+        "missing": [
+          {
+            "field": "research_status",
+            "reason": "VALUE_INSUFFICIENT",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+        "row_key": {
+          "campaign_id": "RC-2020-RES-GOLD-RATES",
+          "kind": "timeline_research_candidate"
+        }
+      },
+      {
+        "artifact_id": "timeline_export",
+        "missing": [
+          {
+            "field": "research_status",
+            "reason": "VALUE_INSUFFICIENT",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+        "row_key": {
+          "campaign_id": "RC-2022-RES-FERTILIZER",
+          "kind": "timeline_research_candidate"
+        }
+      },
+      {
+        "artifact_id": "timeline_export",
+        "missing": [
+          {
+            "field": "research_status",
+            "reason": "VALUE_INSUFFICIENT",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "peak_date",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "end_date",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+        "row_key": {
+          "campaign_id": "RC-2016-RES-CHEM-ENV",
+          "kind": "timeline_research_candidate"
+        }
+      },
+      {
+        "artifact_id": "timeline_export",
+        "missing": [
+          {
+            "field": "research_status",
+            "reason": "VALUE_INSUFFICIENT",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "start_date",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "peak_date",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+        "row_key": {
+          "campaign_id": "RC-2022-SEMI-CHIPSHORTAGE",
+          "kind": "timeline_research_candidate"
+        }
+      },
+      {
+        "artifact_id": "timeline_export",
+        "missing": [
+          {
+            "field": "research_status",
+            "reason": "VALUE_INSUFFICIENT",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "end_date",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+        "row_key": {
+          "campaign_id": "RC-2024-SEMI-FUND3",
+          "kind": "timeline_research_candidate"
+        }
+      },
+      {
+        "artifact_id": "timeline_export",
+        "missing": [
+          {
+            "field": "research_status",
+            "reason": "VALUE_INSUFFICIENT",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+        "row_key": {
+          "campaign_id": "RC-2015-SEMI-LEVERAGE",
+          "kind": "timeline_research_candidate"
+        }
+      },
+      {
+        "artifact_id": "timeline_export",
+        "missing": [
+          {
+            "field": "research_status",
+            "reason": "VALUE_INSUFFICIENT",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+        "row_key": {
+          "campaign_id": "RC-2017-GPU-MINING",
+          "kind": "timeline_research_candidate"
+        }
+      },
+      {
+        "artifact_id": "timeline_export",
+        "missing": [
+          {
+            "field": "research_status",
+            "reason": "VALUE_INSUFFICIENT",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "end_date",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+        "row_key": {
+          "campaign_id": "RC-2024-HIEQ-EQUIP-UPDATE",
+          "kind": "timeline_research_candidate"
+        }
+      },
+      {
+        "artifact_id": "timeline_export",
+        "missing": [
+          {
+            "field": "research_status",
+            "reason": "VALUE_INSUFFICIENT",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+        "row_key": {
+          "campaign_id": "RC-2024-RE-POLICY-517",
+          "kind": "timeline_research_candidate"
+        }
+      },
+      {
+        "artifact_id": "timeline_export",
+        "missing": [
+          {
+            "field": "research_status",
+            "reason": "VALUE_INSUFFICIENT",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "peak_date",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "lifecycle[stage=MAIN_RISE]",
+            "reason": "ABSENT_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+        "row_key": {
+          "campaign_id": "RC-2019-RE-EASING",
+          "kind": "timeline_research_candidate"
+        }
+      },
+      {
+        "artifact_id": "timeline_export",
+        "missing": [
+          {
+            "field": "research_status",
+            "reason": "VALUE_INSUFFICIENT",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "peak_date",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "end_date",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "lifecycle[stage=MAIN_RISE]",
+            "reason": "ABSENT_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+        "row_key": {
+          "campaign_id": "RC-2016-RE-SHANTY",
+          "kind": "timeline_research_candidate"
+        }
+      },
+      {
+        "artifact_id": "timeline_export",
+        "missing": [
+          {
+            "field": "research_status",
+            "reason": "VALUE_INSUFFICIENT",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "start_date",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "peak_date",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "end_date",
+            "reason": "NULL_IN_PAYLOAD",
+            "where": "payload_gaps"
+          },
+          {
+            "field": "lifecycle[stage=MAIN_RISE]",
+            "reason": "ABSENT_IN_PAYLOAD",
+            "where": "payload_gaps"
+          }
+        ],
+        "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+        "row_key": {
+          "campaign_id": "RC-2015-FIN-LEVERAGE",
+          "kind": "timeline_research_candidate"
+        }
+      }
+    ]
+  },
+  "data_vintage": {
+    "binding_rule": "Stage B 派生文件继承源产物在 artifact_vintage_mapping_v0_1.json 中的 vintage 绑定；不新增/改写数据 vintage",
+    "decision_basis": "payload 无 history_scan 引用、无可检出的 V1 冻结产物引用",
+    "indirect_sources": [],
+    "product_key": "timeline_export",
+    "reads_history_scan_db": "no",
+    "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+    "sidecar_bound": false,
+    "source_artifact": "exports/timeline_export_v1.json",
+    "source_sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+    "ui_status": "无行情数据 vintage 依赖（基于可见字段保守判定）",
+    "vintage_availability": null,
+    "vintage_id": "NO_MARKET_DATA",
+    "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+  },
+  "extractor": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py",
+    "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+  },
+  "layer": "HISTORICAL_DESCRIPTION",
+  "reconciliation": {
+    "aggregate_mismatch_count": 0,
+    "field_mismatch_count": 0,
+    "fields_checked": 2324,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "reconciliation_file": "research/derived/confidence/timeline_export/ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748.reconciliation.json",
+    "result": "PASS"
+  },
+  "row_count": 89,
+  "rows": [
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "event_driven",
+        "confidence": "medium",
+        "end_date": "2019-09-30",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "MAIN_RISE",
+          "PEAK",
+          "MAIN_END"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "智能驾驶/无人驾驶"
+        ],
+        "peak_date": "2019-09-24",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "weak",
+        "start_date": "2019-08-15",
+        "year": 2019
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-AD",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[0]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2020-09-30",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "MAIN_RISE",
+          "PEAK",
+          "RETRACEMENT",
+          "SECONDARY",
+          "MAIN_END"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "新能源汽车/电池",
+          "特斯拉产业链"
+        ],
+        "peak_date": "2020-07-13",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2020-06-01",
+        "year": 2020
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-NEV",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[1]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2021-09-30",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING",
+          "MAIN_END"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "新能源汽车/电池"
+        ],
+        "peak_date": "2021-08-06",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2021-06-01",
+        "year": 2021
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2021-NEV",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[2]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2022-08-31",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "THEME_FORMING",
+          "BROAD_CONFIRMATION",
+          "MAIN_RISE",
+          "PEAK",
+          "SECONDARY",
+          "RETRACEMENT",
+          "DECLINING",
+          "MAIN_END"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "汽车消费/购置税刺激"
+        ],
+        "peak_date": "2022-06-10",
+        "promotion_status": "READY_FOR_HUMAN_REVIEW",
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2022-04-27",
+        "year": 2022
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2022-POLICY",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[3]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2023-07-19",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "THEME_FORMING",
+          "BROAD_CONFIRMATION",
+          "MAIN_RISE",
+          "PEAK",
+          "SECONDARY",
+          "DECLINING",
+          "MAIN_END"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "智能驾驶/无人驾驶"
+        ],
+        "peak_date": "2023-07-11",
+        "promotion_status": "READY_FOR_HUMAN_REVIEW",
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2023-06-12",
+        "year": 2023
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-AD",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[4]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2024-06-25",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "THEME_FORMING",
+          "PEAK",
+          "MAIN_END"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "车路云一体化/车路协同"
+        ],
+        "peak_date": "2024-06-18",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2024-06-11",
+        "year": 2024
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "lifecycle[stage=MAIN_RISE]",
+          "reason": "ABSENT_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-V2X",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[5]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "conflict",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2024-07-31",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "BROAD_CONFIRMATION",
+          "MAIN_RISE",
+          "PEAK",
+          "FIRST_DECLINE",
+          "DECLINING",
+          "MAIN_END",
+          "SECONDARY"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "Robotaxi/无人驾驶/智能网约车"
+        ],
+        "peak_date": "2024-07-29",
+        "promotion_status": "READY_FOR_HUMAN_REVIEW",
+        "research_status": "CONFLICT",
+        "result": "positive",
+        "start_date": "2024-07-08",
+        "year": 2024
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-ROBOTAXI",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[6]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "CONFLICT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2025-08-31",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "BROAD_CONFIRMATION",
+          "MAIN_RISE",
+          "PEAK",
+          "MAIN_END"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "Robotaxi/无人驾驶/智能网约车"
+        ],
+        "peak_date": "2025-06-24",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2025-06-22",
+        "year": 2025
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2025-ROBOTAXI",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[7]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "medium",
+        "end_date": "2018-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "食品饮料"
+        ],
+        "peak_date": "2018-01-31",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2016-06-01",
+        "year": 2016
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2016-CONS-BAIJIU-UPGRADE",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[8]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "medium",
+        "end_date": "2021-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "农林牧渔"
+        ],
+        "peak_date": "2020-03-09",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2018-08-03",
+        "year": 2018
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2018-CONS-HOG-AFRICAN",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[9]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "medium",
+        "end_date": "2021-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "食品饮料"
+        ],
+        "peak_date": "2021-02-18",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2019-03-01",
+        "year": 2019
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-CONS-BAIJIU-CORE",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[10]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2022-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "消费"
+        ],
+        "peak_date": "2021-07-05",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2019-11-06",
+        "year": 2019
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-CONS-AESTHETICS",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[11]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "mixed",
+        "confidence": "medium",
+        "end_date": "2022-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "社会服务"
+        ],
+        "peak_date": "2021-02-18",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2020-06-01",
+        "year": 2020
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-CONS-DUTYFREE",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[12]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "medium",
+        "end_date": "2021-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "家用电器"
+        ],
+        "peak_date": "2021-02-18",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2020-06-01",
+        "year": 2020
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-CONS-WHITE-GOODS",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[13]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "medium",
+        "end_date": "2022-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "消费"
+        ],
+        "peak_date": "2021-10-29",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2020-06-29",
+        "year": 2020
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-CONS-BEAUTY-CN",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[14]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "medium",
+        "end_date": "2022-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "农林牧渔"
+        ],
+        "peak_date": "2022-10-15",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2021-08-17",
+        "year": 2021
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2021-CONS-HOG-REVERSAL",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[15]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "event_driven",
+        "confidence": "medium",
+        "end_date": "2023-06-30",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "社会服务"
+        ],
+        "peak_date": "2023-01-31",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2022-12-07",
+        "year": 2022
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2022-CONS-SERVICE-REBOUND",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[16]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "low",
+        "end_date": null,
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "消费"
+        ],
+        "peak_date": "2025-08-29",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2023-01-01",
+        "year": 2023
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-CONS-VALUE-RETAIL",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[17]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "mixed",
+        "confidence": "medium",
+        "end_date": "2025-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "家用电器"
+        ],
+        "peak_date": "2024-10-08",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2024-03-13",
+        "year": 2024
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-CONS-TRADE-IN",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[18]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "event_driven",
+        "confidence": "medium",
+        "end_date": "2019-11-26",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "SECONDARY",
+          "ENDED"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "船舶制造"
+        ],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2019-07-01",
+        "year": 2019
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-MIL-GROUP-RESTRUCTURE",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[19]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "mixed",
+        "confidence": "medium",
+        "end_date": "2022-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "RETRACEMENT",
+          "MAIN_RISE",
+          "RETRACEMENT",
+          "SECONDARY",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "航空装备"
+        ],
+        "peak_date": "2021-12-01",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2020-06-25",
+        "year": 2020
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-MIL-EQUIP-ORDER",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[20]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "event_driven",
+        "confidence": "medium",
+        "end_date": "2025-09-30",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "RETRACEMENT"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "航空装备"
+        ],
+        "peak_date": "2025-08-13",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2025-06-24",
+        "year": 2025
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[21]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "medium",
+        "end_date": "2022-07-31",
+        "lifecycle_stages": [
+          "DECLINING",
+          "ENDED"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "房地产开发"
+        ],
+        "peak_date": "2021-12-03",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "weak",
+        "start_date": "2020-08-20",
+        "year": 2020
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "lifecycle[stage=MAIN_RISE]",
+          "reason": "ABSENT_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-RE-DEBT-RISK",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[22]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "low",
+        "end_date": "2021-03-31",
+        "lifecycle_stages": [
+          "MAIN_RISE"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "银行"
+        ],
+        "peak_date": "2021-03-03",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2020-10-30",
+        "year": 2020
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-FIN-BANK-CREDIT",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[23]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "event_driven",
+        "confidence": "medium",
+        "end_date": "2023-02-28",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "房地产开发"
+        ],
+        "peak_date": "2022-11-29",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2022-11-08",
+        "year": 2022
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2022-RE-POLICY-THREE",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[24]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "low",
+        "end_date": "2023-06-30",
+        "lifecycle_stages": [
+          "MAIN_RISE"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "银行"
+        ],
+        "peak_date": "2023-05-11",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2023-04-01",
+        "year": 2023
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-FIN-SOE-VALUATION",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[25]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "mixed",
+        "confidence": "low",
+        "end_date": "2024-10-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "非银金融"
+        ],
+        "peak_date": "2024-10-08",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2024-09-24",
+        "year": 2024
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-FIN-BROKER-POLICY",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[26]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "low",
+        "end_date": null,
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "SECONDARY"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "银行"
+        ],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2024-01-01",
+        "year": 2024
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-FIN-BANK-DIVIDEND",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[27]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "low",
+        "end_date": null,
+        "lifecycle_stages": [
+          "MAIN_RISE"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "非银金融"
+        ],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2025-01-01",
+        "year": 2025
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2025-FIN-INSURANCE",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[28]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "medium",
+        "end_date": "2021-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "RETRACEMENT"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "工程机械"
+        ],
+        "peak_date": "2021-01-25",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2016-08-01",
+        "year": 2016
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2016-HIEQ-CONSTR",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[29]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "medium",
+        "end_date": "2019-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "DECLINING",
+          "SECONDARY"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "机器人"
+        ],
+        "peak_date": "2019-09-30",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "weak",
+        "start_date": "2018-09-30",
+        "year": 2018
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2018-HIEQ-ROBOT-DOWN",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[30]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "medium",
+        "end_date": "2022-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "工业自动化"
+        ],
+        "peak_date": "2021-07-01",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2020-04-01",
+        "year": 2020
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-HIEQ-AUTOMATION",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[31]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "event_driven",
+        "confidence": "medium",
+        "end_date": null,
+        "lifecycle_stages": [
+          "MAIN_RISE"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "机器人"
+        ],
+        "peak_date": "2023-02-03",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2023-01-19",
+        "year": 2023
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-HIEQ-ROBOT-PLUS",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[32]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2023-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "人形机器人"
+        ],
+        "peak_date": "2023-11-02",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2023-05-01",
+        "year": 2023
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-HIEQ-HUMANOID",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[33]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2026-11-26",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "RETRACEMENT"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "机器人"
+        ],
+        "peak_date": "2026-06-18",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2024-09-01",
+        "year": 2024
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[34]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2018-02-09",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "RETRACEMENT"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "5G网络建设/通信设备"
+        ],
+        "peak_date": "2017-11-21",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2017-08-31",
+        "year": 2017
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2017-COMM-5G-SPECTRUM",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[35]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2022-10-11",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "THEME_FORMING",
+          "BROAD_CONFIRMATION",
+          "MAIN_RISE",
+          "PEAK",
+          "RETRACEMENT",
+          "SECONDARY",
+          "DECLINING",
+          "MAIN_END"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "5G网络建设/通信设备"
+        ],
+        "peak_date": "2020-02-25",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2019-06-06",
+        "year": 2019
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-COMM-5G",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[36]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2025-12-31",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "THEME_FORMING",
+          "BROAD_CONFIRMATION",
+          "MAIN_RISE",
+          "RETRACEMENT",
+          "MAIN_RISE",
+          "PEAK"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "光模块/高速光互联"
+        ],
+        "peak_date": "2025-12-25",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2023-03-21",
+        "year": 2023
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-COMM-OPTICAL",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[37]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "event_driven",
+        "confidence": "medium",
+        "end_date": "2019-08-09",
+        "lifecycle_stages": [
+          "DECLINING",
+          "MAIN_RISE",
+          "PEAK",
+          "RETRACEMENT"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "文化传媒"
+        ],
+        "peak_date": "2019-03-12",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2018-12-21",
+        "year": 2018
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2018-MEDIA-GAMELICENSE",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[38]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "event_driven",
+        "confidence": "medium",
+        "end_date": "2022-01-28",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "RETRACEMENT"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "文化传媒"
+        ],
+        "peak_date": "2022-01-05",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2021-09-06",
+        "year": 2021
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2021-MEDIA-METAVERSE",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[39]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "low",
+        "end_date": "2023-07-31",
+        "lifecycle_stages": [
+          "MAIN_RISE"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "文化传媒"
+        ],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2023-03-31",
+        "year": 2023
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-MEDIA-AI",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[40]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "event_driven",
+        "confidence": "medium",
+        "end_date": "2018-07-23",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "创新药"
+        ],
+        "peak_date": "2018-05-28",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2017-10-08",
+        "year": 2017
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[41]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2022-10-31",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "THEME_FORMING",
+          "BROAD_CONFIRMATION",
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING",
+          "MAIN_END"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "创新药"
+        ],
+        "peak_date": "2021-07-01",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2019-01-02",
+        "year": 2019
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-PHARMA-INNOV",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[42]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "mixed",
+        "confidence": "medium",
+        "end_date": "2023-10-19",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "RETRACEMENT"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "减重 / GLP-1"
+        ],
+        "peak_date": "2023-10-16",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2023-09-08",
+        "year": 2023
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-PHARMA-GLP1",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[43]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "event_driven",
+        "confidence": "medium",
+        "end_date": "2023-04-15",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "RETRACEMENT"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "流感疫苗"
+        ],
+        "peak_date": "2023-03-20",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2023-02-20",
+        "year": 2023
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-PHARMA-FLU",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[44]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "low",
+        "end_date": "2026-11-26",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "创新药"
+        ],
+        "peak_date": "2025-08-25",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2025-01-01",
+        "year": 2025
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[45]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2022-12-30",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "THEME_FORMING",
+          "BROAD_CONFIRMATION",
+          "MAIN_RISE",
+          "PEAK",
+          "RETRACEMENT",
+          "SECONDARY",
+          "DECLINING",
+          "MAIN_END"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "光伏/新能源发电设备"
+        ],
+        "peak_date": "2021-11-01",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2020-09-22",
+        "year": 2020
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-POWER-NE",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[46]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "medium",
+        "end_date": "2025-12-31",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "THEME_FORMING",
+          "RETRACEMENT",
+          "BROAD_CONFIRMATION",
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING",
+          "MAIN_END"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "电网/输变电设备"
+        ],
+        "peak_date": "2024-10-08",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2022-01-10",
+        "year": 2022
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2022-POWER-GRID",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[47]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": null,
+        "lifecycle_stages": [
+          "MAIN_RISE"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "绿电 / 新能源运营商"
+        ],
+        "peak_date": "2021-09-28",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2021-09-07",
+        "year": 2021
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2021-POWER-GREEN",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[48]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "mixed",
+        "confidence": "medium",
+        "end_date": "2023-10-23",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "火电 / 煤电"
+        ],
+        "peak_date": "2023-05-29",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2023-01-03",
+        "year": 2023
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-POWEROP-THERMAL",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[49]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2017-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "RETRACEMENT"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "有色金属"
+        ],
+        "peak_date": "2017-09-20",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2017-04-12",
+        "year": 2017
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[50]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "event_driven",
+        "confidence": "medium",
+        "end_date": "2019-07-30",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "基础化工"
+        ],
+        "peak_date": "2019-04-04",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2019-03-21",
+        "year": 2019
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-RES-DYE-SHOCK",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[51]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2021-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "有色金属"
+        ],
+        "peak_date": "2021-09-13",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2020-03-23",
+        "year": 2020
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-RES-NONFERROUS",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[52]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2022-11-11",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "有色金属"
+        ],
+        "peak_date": "2021-09-13",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2020-10-27",
+        "year": 2020
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-RES-LITHIUM",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[53]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2021-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "稀有金属/稀土"
+        ],
+        "peak_date": "2021-11-09",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2020-05-01",
+        "year": 2020
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-RES-RAREEARTH",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[54]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2021-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "基础化工"
+        ],
+        "peak_date": "2021-10-31",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2021-08-12",
+        "year": 2021
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2021-RES-CHEM-DUALCTRL",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[55]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2021-11-30",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "RETRACEMENT"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "煤炭"
+        ],
+        "peak_date": "2021-10-19",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2021-08-01",
+        "year": 2021
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2021-RES-COAL",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[56]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "mixed",
+        "confidence": "high",
+        "end_date": "2024-09-11",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "RETRACEMENT",
+          "SECONDARY"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "煤炭"
+        ],
+        "peak_date": "2024-05-29",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2023-08-21",
+        "year": 2023
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-RES-COAL-DIVIDEND",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[57]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "low",
+        "end_date": null,
+        "lifecycle_stages": [
+          "MAIN_RISE"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "贵金属"
+        ],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2024-02-01",
+        "year": 2024
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-RES-GOLD-CB",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[58]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2026-11-25",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "有色金属"
+        ],
+        "peak_date": "2026-01-29",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2025-06-01",
+        "year": 2025
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[59]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "low",
+        "end_date": "2017-06-30",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "面板/显示"
+        ],
+        "peak_date": "2017-06-30",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2016-02-01",
+        "year": 2016
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2016-PANEL-CYCLE",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[60]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2020-09-30",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "RETRACEMENT"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "半导体"
+        ],
+        "peak_date": "2020-07-14",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2019-05-16",
+        "year": 2019
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-SEMI-LOCALIZATION",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[61]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2021-03-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "SECONDARY",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "电子"
+        ],
+        "peak_date": "2020-10-13",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2019-01-04",
+        "year": 2019
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2019-CONSUMER-TWS",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[62]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2021-09-30",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "半导体设备"
+        ],
+        "peak_date": "2021-07-30",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2020-07-16",
+        "year": 2020
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-SEMI-EQUIPMENT",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[63]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "medium",
+        "end_date": "2021-08-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "面板/显示"
+        ],
+        "peak_date": "2021-07-31",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2020-06-01",
+        "year": 2020
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2020-PANEL-CYCLE",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[64]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "industry_trend",
+        "confidence": "medium",
+        "end_date": "2022-10-12",
+        "lifecycle_stages": [
+          "DECLINING",
+          "SECONDARY"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "半导体"
+        ],
+        "peak_date": "2022-08-31",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "weak",
+        "start_date": "2022-01-04",
+        "year": 2022
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "lifecycle[stage=MAIN_RISE]",
+          "reason": "ABSENT_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2022-SEMI-DOWNTURN",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[65]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": "2023-08-25",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "半导体"
+        ],
+        "peak_date": "2023-04-10",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2023-01-30",
+        "year": 2023
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2023-AI-COMPUTE-SEMI",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[66]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": "provisional",
+        "classification": "theme_campaign",
+        "confidence": "medium",
+        "end_date": null,
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "半导体"
+        ],
+        "peak_date": "2025-10-31",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": "positive",
+        "start_date": "2024-09-24",
+        "year": 2024
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-SEMI-MEMORY",
+        "kind": "timeline_campaign"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "campaigns[67]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": "2023-08-29",
+        "end_date": null,
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "THEME_FORMING",
+          "BROAD_CONFIRMATION",
+          "MAIN_RISE"
+        ],
+        "macro_theme_root_status": "UNRESOLVED_NAME",
+        "main_themes": [
+          "华为汽车"
+        ],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": null,
+        "start_date": "2023-09-12",
+        "title": "Huawei Auto 2023（华为汽车 / AITO M7 / ADS2.0）",
+        "year": 2023
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2023-HUAWEI",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[0]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": "2024-09-06",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "MAIN_END"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "Robotaxi/无人驾驶/智能网约车"
+        ],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": null,
+        "start_date": "2024-09-05",
+        "title": "2024 Robotaxi Secondary（弱次级行情候选）",
+        "year": 2024
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "lifecycle[stage=MAIN_RISE]",
+          "reason": "ABSENT_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2024-SECONDARY",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[1]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": "2020-01-23",
+        "end_date": "2021-12-31",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING",
+          "MAIN_END"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "疫情医疗"
+        ],
+        "peak_date": "2021-01-25",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": null,
+        "start_date": "2020-01-23",
+        "title": "2020 疫情医疗（防护耗材 / 体外诊断 / 疫苗）",
+        "year": 2020
+      },
+      "confidence_status": "COMPLETE",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2020-PANDEMIC",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[2]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": "2021-11-01",
+        "end_date": "2022-12-30",
+        "lifecycle_stages": [
+          "EARLY_SIGNAL",
+          "THEME_FORMING",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "中医药"
+        ],
+        "peak_date": "2022-12-08",
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": null,
+        "start_date": "2021-11-01",
+        "title": "2021–2022 中医药（品牌中药 / 中药创新 / 抗疫中药）",
+        "year": 2021
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "lifecycle[stage=MAIN_RISE]",
+          "reason": "ABSENT_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2021-TCM",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[3]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": "2021-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "家用电器"
+        ],
+        "peak_date": "2021-07-15",
+        "promotion_status": null,
+        "research_status": "INSUFFICIENT",
+        "result": null,
+        "start_date": "2020-02-01",
+        "title": "2020–2021 小家电与清洁电器（疫情居家需求 + 产品创新 + 渗透率提升 + 出口）",
+        "year": 2020
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "research_status",
+          "reason": "VALUE_INSUFFICIENT"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2020-CONS-SMALL-APPLIANCE",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[4]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "INSUFFICIENT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": null,
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "农林牧渔"
+        ],
+        "peak_date": "2025-06-30",
+        "promotion_status": null,
+        "research_status": "INSUFFICIENT",
+        "result": null,
+        "start_date": "2024-10-01",
+        "title": "2024–2025 宠物食品（情感消费 + 出口增长）",
+        "year": 2024
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "research_status",
+          "reason": "VALUE_INSUFFICIENT"
+        },
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2024-CONS-PET-FOOD",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[5]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "INSUFFICIENT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": "2020-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "贵金属"
+        ],
+        "peak_date": "2020-08-07",
+        "promotion_status": null,
+        "research_status": "INSUFFICIENT",
+        "result": null,
+        "start_date": "2019-05-01",
+        "title": "2019–2020 黄金：实际利率下行与避险驱动行情",
+        "year": 2020
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "research_status",
+          "reason": "VALUE_INSUFFICIENT"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2020-RES-GOLD-RATES",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[6]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "INSUFFICIENT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": "2022-11-30",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "农化"
+        ],
+        "peak_date": "2022-03-31",
+        "promotion_status": null,
+        "research_status": "INSUFFICIENT",
+        "result": null,
+        "start_date": "2021-01-01",
+        "title": "2021–2022 农化（化肥）成本冲击与出口限制驱动行情",
+        "year": 2022
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "research_status",
+          "reason": "VALUE_INSUFFICIENT"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2022-RES-FERTILIZER",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[7]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "INSUFFICIENT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": null,
+        "lifecycle_stages": [
+          "MAIN_RISE"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "基础化工"
+        ],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "INSUFFICIENT",
+        "result": null,
+        "start_date": "2016-01-04",
+        "title": "2016 化工：环保约束下的商品涨价与 A 股板块背离（待定）",
+        "year": 2016
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "research_status",
+          "reason": "VALUE_INSUFFICIENT"
+        },
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2016-RES-CHEM-ENV",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[8]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "INSUFFICIENT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": "2022-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "半导体"
+        ],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "INSUFFICIENT",
+        "result": null,
+        "start_date": null,
+        "title": "2020–2022 全球「缺芯」与半导体全产业链涨价（供给约束 + 重复下单）",
+        "year": 2022
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "research_status",
+          "reason": "VALUE_INSUFFICIENT"
+        },
+        {
+          "field": "start_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2022-SEMI-CHIPSHORTAGE",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[9]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "INSUFFICIENT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": null,
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "RETRACEMENT"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "半导体"
+        ],
+        "peak_date": "2024-12-31",
+        "promotion_status": null,
+        "research_status": "INSUFFICIENT",
+        "result": null,
+        "start_date": "2024-05-24",
+        "title": "2024 半导体自主可控「破局」：大基金三期 + 出口管制升级（设备/材料/先进制程）",
+        "year": 2024
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "research_status",
+          "reason": "VALUE_INSUFFICIENT"
+        },
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2024-SEMI-FUND3",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[10]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "INSUFFICIENT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": "2015-12-31",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "半导体"
+        ],
+        "peak_date": "2015-06-03",
+        "promotion_status": null,
+        "research_status": "INSUFFICIENT",
+        "result": null,
+        "start_date": "2015-01-05",
+        "title": "2015 半导体杠杆牛：大基金一期 + 全面牛市流动性",
+        "year": 2015
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "research_status",
+          "reason": "VALUE_INSUFFICIENT"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2015-SEMI-LEVERAGE",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[11]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "INSUFFICIENT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": "2018-06-30",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "半导体"
+        ],
+        "peak_date": "2017-11-14",
+        "promotion_status": null,
+        "research_status": "INSUFFICIENT",
+        "result": null,
+        "start_date": "2017-06-01",
+        "title": "2017 显卡与矿机芯片需求：比特币价格周期外溢至半导体",
+        "year": 2017
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "research_status",
+          "reason": "VALUE_INSUFFICIENT"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2017-GPU-MINING",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[12]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "INSUFFICIENT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": null,
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "PEAK"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "高端装备"
+        ],
+        "peak_date": "2024-07-24",
+        "promotion_status": null,
+        "research_status": "INSUFFICIENT",
+        "result": null,
+        "start_date": "2024-03-07",
+        "title": "大规模设备更新政策驱动的装备需求（2024-03 行动方案至 2024-07 资金加码）",
+        "year": 2024
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "research_status",
+          "reason": "VALUE_INSUFFICIENT"
+        },
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2024-HIEQ-EQUIP-UPDATE",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[13]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "INSUFFICIENT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": "2024-09-13",
+        "lifecycle_stages": [
+          "MAIN_RISE",
+          "DECLINING"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "房地产开发"
+        ],
+        "peak_date": "2024-05-17",
+        "promotion_status": null,
+        "research_status": "INSUFFICIENT",
+        "result": null,
+        "start_date": "2024-05-17",
+        "title": "2024-05-17「5·17」地产新政驱动的 A 股地产脉冲行情（政策发布 ≠ 周期反转）",
+        "year": 2024
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "research_status",
+          "reason": "VALUE_INSUFFICIENT"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2024-RE-POLICY-517",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[14]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "INSUFFICIENT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": "2019-04-19",
+        "lifecycle_stages": [],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "房地产开发"
+        ],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "INSUFFICIENT",
+        "result": null,
+        "start_date": "2018-12-18",
+        "title": "2018-10—2019-04 地产调控边际放松与信用扩张预期驱动的地产修复行情（Beta 不可分离）",
+        "year": 2019
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "research_status",
+          "reason": "VALUE_INSUFFICIENT"
+        },
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "lifecycle[stage=MAIN_RISE]",
+          "reason": "ABSENT_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2019-RE-EASING",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[15]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "INSUFFICIENT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": null,
+        "lifecycle_stages": [],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "非银金融"
+        ],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "CONFLICT",
+        "result": null,
+        "start_date": "2020-07-02",
+        "title": "2020-06—07 成交量放大与资本市场改革预期驱动的券商行情（Beta 代理风险）",
+        "year": 2020
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "lifecycle[stage=MAIN_RISE]",
+          "reason": "ABSENT_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2020-FIN-BROKER-VOLUME",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[16]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "CONFLICT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": null,
+        "lifecycle_stages": [],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "房地产开发"
+        ],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "INSUFFICIENT",
+        "result": null,
+        "start_date": "2015-12-21",
+        "title": "2015—2017 去库存与棚改货币化驱动的房地产基本面周期（Priority B 回填，A 股响应受杠杆牛污染）",
+        "year": 2016
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "research_status",
+          "reason": "VALUE_INSUFFICIENT"
+        },
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "lifecycle[stage=MAIN_RISE]",
+          "reason": "ABSENT_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2016-RE-SHANTY",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[17]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "INSUFFICIENT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": null,
+        "lifecycle_stages": [],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "金融"
+        ],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "INSUFFICIENT",
+        "result": null,
+        "start_date": null,
+        "title": "2015 年杠杆牛市中的金融股（券商/银行）启动段（Beta 主导，建议 Observation）",
+        "year": 2015
+      },
+      "confidence_status": "UNKNOWN",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": "RESEARCH_STATUS_INSUFFICIENT",
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "research_status",
+          "reason": "VALUE_INSUFFICIENT"
+        },
+        {
+          "field": "start_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "lifecycle[stage=MAIN_RISE]",
+          "reason": "ABSENT_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2015-FIN-LEVERAGE",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[18]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "INSUFFICIENT",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": null,
+        "lifecycle_stages": [
+          "MAIN_RISE"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [
+          "国防军工"
+        ],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": null,
+        "start_date": "2017-01-04",
+        "title": "2017 年军民融合 / 军工混改结构（Priority B 回填，生命周期未闭合）",
+        "year": 2017
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2017-MIL-MIXED-REFORM",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[19]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_id": "timeline_export",
+      "comparable_n": null,
+      "conclusion": {
+        "campaign_status": null,
+        "classification": null,
+        "confidence": null,
+        "early_signal": null,
+        "end_date": null,
+        "lifecycle_stages": [
+          "MAIN_RISE"
+        ],
+        "macro_theme_root_status": "RESOLVED",
+        "main_themes": [],
+        "peak_date": null,
+        "promotion_status": null,
+        "research_status": "PROVISIONAL",
+        "result": null,
+        "start_date": "2024-08-06",
+        "title": "2024–2025 商业航天 / 卫星互联网（跨族边界候选，族属未定）",
+        "year": 2024
+      },
+      "confidence_status": "PARTIAL",
+      "denominator_definition": "单对象行：n 恒为 1（该历史对象本身）；不是频率/比例统计，分母不适用",
+      "denominator_status": "NOT_APPLICABLE",
+      "exclusions": [],
+      "label": "1.2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "missing_reason": null,
+      "n": 1,
+      "non_denominator_counts": [],
+      "payload_gaps": [
+        {
+          "field": "peak_date",
+          "reason": "NULL_IN_PAYLOAD"
+        },
+        {
+          "field": "end_date",
+          "reason": "NULL_IN_PAYLOAD"
+        }
+      ],
+      "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "RC-2024-MIL-COMMERCIAL-SPACE",
+        "kind": "timeline_research_candidate"
+      },
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_ref": "research_candidates[20]",
+      "uncertainty": null,
+      "unknown_fields": [],
+      "verification": "PROVISIONAL",
+      "vintage_id": "NO_MARKET_DATA",
+      "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    }
+  ],
+  "schema": "threec-row-confidence-derived-v0_1",
+  "source_artifact": {
+    "bytes": 392044,
+    "label": "1.2",
+    "path": "exports/timeline_export_v1.json",
+    "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748"
+  }
+}

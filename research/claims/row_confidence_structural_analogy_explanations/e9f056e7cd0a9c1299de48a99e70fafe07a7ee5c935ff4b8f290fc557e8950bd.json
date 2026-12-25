@@ -1,0 +1,15 @@
+{
+  "artifact_id": "row_confidence_structural_analogy_explanations",
+  "claims": [
+    {
+      "evidence_refs": [
+        "research/derived/confidence/structural_analogy_explanations/999787be71cad28625a68d8b94c7145e25dc157f2fddbb1d47739ecb0c4427ff.json"
+      ],
+      "id": "row-confidence-sa-explanations-v0_1",
+      "layer": "HISTORICAL_DESCRIPTION"
+    }
+  ],
+  "label": "v0_1",
+  "schema_version": "v0_1",
+  "sha256": "e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd"
+}

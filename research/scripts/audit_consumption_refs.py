@@ -85,6 +85,7 @@ DECLARED_ALLOWLIST = [
     "research/research/reports/historical_driver_canonicalization_",
     "research/research/reports/kline_confirmation_",
     "research/research/reports/early_observation_",
+    "research/artifacts/",  # Stage C 账本载荷目录（仅通过生成的访问层消费）
 ]
 
 _VERSION_RE = re.compile(r"_v(\d+)_(\d+)$")
@@ -148,6 +149,12 @@ def _document_version(path: str):
 
 
 def _key_for(alias: str, rel: str) -> str:
+    # ★ 2026-12-25：research/artifacts/<artifact_id>/<sha256>.json 的唯一 key
+    # 就是 artifact_id（文件名是内容寻址 sha，不含版本后缀）。
+    if alias == "@artifacts":
+        parts = rel.split("/")
+        if len(parts) >= 2:
+            return parts[0]
     stem = rel[:-5] if rel.endswith(".json") else rel
     stem = _strip_version(stem)
     return stem.replace("/", ".") or alias.lstrip("@") + ".index"
@@ -155,6 +162,9 @@ def _key_for(alias: str, rel: str) -> str:
 
 def _family_for(rel: str) -> str:
     """family = 文件名去掉版本后缀（跨目录同名视为同族，便于双版本检测）。"""
+    parts = rel.replace("\\", "/").split("/")
+    if len(parts) >= 3 and parts[0] == "research" and parts[1] == "artifacts":
+        return parts[2]
     stem = os.path.basename(rel)
     stem = stem[:-5] if stem.endswith(".json") else stem
     return _strip_version(stem)

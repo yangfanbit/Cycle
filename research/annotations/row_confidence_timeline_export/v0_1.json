@@ -1,0 +1,43 @@
+{
+  "annotation_version": "v0_1",
+  "artifact_id": "row_confidence_timeline_export",
+  "label": "v0_1",
+  "owner": "research-owner",
+  "family": "row_confidence_timeline_export",
+  "kind": "DERIVED_ROW_CONFIDENCE",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "inputs_declared": [
+    {
+      "artifact_id": "timeline_export",
+      "label": "v1",
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "role": "source"
+    }
+  ],
+  "reproducibility": "STRUCTURE_ONLY",
+  "verification": "PROVISIONAL",
+  "data_vintage": "NO_MARKET_DATA",
+  "vintage_state": "NO_MARKET_DATA_DEPENDENCY",
+  "embedded_version": null,
+  "confidence": {
+    "layer": "HISTORICAL_DESCRIPTION",
+    "rows": 89,
+    "COMPLETE": 56,
+    "PARTIAL": 19,
+    "UNKNOWN": 14
+  },
+  "builder": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py"
+  },
+  "claims": [
+    {
+      "id": "row-confidence-timeline-export-v0_1",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "evidence_refs": [
+        "research/derived/confidence/timeline_export/ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748.json"
+      ]
+    }
+  ],
+  "actor": "product-integration:row-confidence",
+  "notes": "Stage B 行级可信度派生（timeline_export 89 行，含 14 行 UNKNOWN）；只读派生，不改源产物字节；发布以便产品按需懒加载。"
+}

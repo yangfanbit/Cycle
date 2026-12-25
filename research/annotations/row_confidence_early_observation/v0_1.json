@@ -1,0 +1,44 @@
+{
+  "annotation_version": "v0_1",
+  "artifact_id": "row_confidence_early_observation",
+  "label": "v0_1",
+  "owner": "research-owner",
+  "family": "row_confidence_early_observation",
+  "kind": "DERIVED_ROW_CONFIDENCE",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "inputs_declared": [
+    {
+      "artifact_id": "early_observation",
+      "label": "v0_2",
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "role": "source"
+    }
+  ],
+  "reproducibility": "STRUCTURE_ONLY",
+  "verification": "PROVISIONAL",
+  "data_vintage": "NO_MARKET_DATA",
+  "vintage_state": "NO_MARKET_DATA_DEPENDENCY",
+  "embedded_version": null,
+  "confidence": {
+    "layer": "HISTORICAL_DESCRIPTION",
+    "rows": 62,
+    "COMPLETE": 0,
+    "PARTIAL": 62,
+    "UNKNOWN": 0,
+    "coverage_gap": "6 campaigns absent from early_observation payload"
+  },
+  "builder": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py"
+  },
+  "claims": [
+    {
+      "id": "row-confidence-early-observation-v0_1",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "evidence_refs": [
+        "research/derived/confidence/early_observation/a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671.json"
+      ]
+    }
+  ],
+  "actor": "product-integration:row-confidence",
+  "notes": "Stage B 行级可信度派生（early_observation 62 行；覆盖缺口 6 个 campaign 未在源 payload 中）；只读派生，不改源产物字节；发布以便产品按需懒加载。"
+}

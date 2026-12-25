@@ -22,6 +22,13 @@ import {
 import type { ExportConflictV1, ExportDriversV1, TimelineCampaign } from '../../data/timeline/timelineTypes';
 import { klineConfirmationOf } from '../../data/timeline/klineConfirmation';
 import { earlyObservationOf } from '../../data/timeline/earlyObservation';
+import {
+  earlyRowOf,
+  klineRowOf,
+  timelineRowOf,
+  useRowConfidenceDocs,
+} from '../../data/timeline/rowConfidence';
+import { RowConfidenceBlock } from '../RowConfidence/RowConfidenceBlock';
 import { diffDays } from '../../utils';
 import {
   conflictLine,
@@ -197,6 +204,16 @@ export function CampaignDetail({
   const kline = klineConfirmationOf(m.campaignId);
   // ★ 「启动前观察」：**只读** Research 描述性产物（不含概率 / 评分 / 排序）。
   const early = earlyObservationOf(m.campaignId);
+  /** ★ Stage B 行级可信度：按需懒加载（不改写任何源产物字段） */
+  const { docs: rcDocs, state: rcState } = useRowConfidenceDocs([
+    'timeline_export',
+    'kline_confirmation',
+    'early_observation',
+  ]);
+  const rcReady = rcState === 'ready';
+  const timelineRc = rcReady ? timelineRowOf(rcDocs.timeline_export, m.campaignId) : null;
+  const klineRc = rcReady ? klineRowOf(rcDocs.kline_confirmation, m.campaignId) : null;
+  const earlyRc = rcReady ? earlyRowOf(rcDocs.early_observation, m.campaignId) : null;
   /** 数值展示：缺值显示「—」，不补零、不推断 */
   const num = (v: number | null | undefined, digits = 2, suffix = '') =>
     v === null || v === undefined ? '—' : `${v.toFixed(digits)}${suffix}`;
@@ -394,6 +411,50 @@ export function CampaignDetail({
 
         <dt>峰值</dt>
         <dd>{m.peak ?? '未核验（合法空状态）'}</dd>
+
+        {/* ---------- 行级可信度（Research Stage B · 只读 · 按需懒加载） ---------- */}
+        <dt>行级可信度</dt>
+        <dd className="rc-campaign" data-campaign-row-confidence="1">
+          {rcState === 'loading' ? (
+            <p className="rc-note">正在加载行级可信度…</p>
+          ) : rcState === 'failed' ? (
+            <p className="rc-note" role="alert">
+              行级可信度加载失败 —— 这不代表没有数据；请刷新重试。这里不显示猜测值。
+            </p>
+          ) : (
+            <>
+              <RowConfidenceBlock
+                row={timelineRc}
+                label="timeline_export · 本对象行"
+                missingReason={
+                  m.production
+                    ? '生产 verified 层对象不在 Research Stage B 行级派生中（Stage B 覆盖 5 个代表研究产物）'
+                    : 'timeline_export 行级派生中未找到该对象 —— 这里我们不知道，不回退用产物级计数顶替。'
+                }
+              />
+              <RowConfidenceBlock
+                row={klineRc}
+                label="kline_confirmation · 本对象行"
+                compact
+                missingReason={
+                  m.kind === 'candidate'
+                    ? 'kline_confirmation 只覆盖 Campaign；Research Candidate 没有 K 线证实行。'
+                    : 'kline_confirmation 行级派生中未找到该对象 —— 这里我们不知道。'
+                }
+              />
+              <RowConfidenceBlock
+                row={earlyRc}
+                label="early_observation · 本对象行"
+                compact
+                missingReason={
+                  m.kind === 'candidate'
+                    ? 'early_observation 只覆盖 Campaign；Research Candidate 没有启动前观察行。'
+                    : 'early_observation 覆盖缺口（6 个 Campaign 未在源 payload 中）或该对象不在其中 —— 这里我们不知道。'
+                }
+              />
+            </>
+          )}
+        </dd>
 
         {/* ---------- K 线证实状态（ThreeC 1.2 · 只读消费，不改动任何研究数据） ---------- */}
         {kline && (

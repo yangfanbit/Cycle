@@ -1,0 +1,15 @@
+{
+  "artifact_id": "row_confidence_timeline_export",
+  "claims": [
+    {
+      "evidence_refs": [
+        "research/derived/confidence/timeline_export/ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748.json"
+      ],
+      "id": "row-confidence-timeline-export-v0_1",
+      "layer": "HISTORICAL_DESCRIPTION"
+    }
+  ],
+  "label": "v0_1",
+  "schema_version": "v0_1",
+  "sha256": "5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e"
+}

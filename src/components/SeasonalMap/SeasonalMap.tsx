@@ -25,6 +25,16 @@ import {
   type MonthlyWindowCluster,
 } from '../../data/timeline/monthlyWindowClusters';
 import { monthFractionRange, themesOverlappingMonth } from '../../data/timeline/firstScreen';
+import {
+  CONFIDENCE_STATUS_LABEL,
+  exclusionsLabel,
+  nonComparableCount,
+  patternRowOf,
+  useRowConfidenceDoc,
+  vintageStateLabel,
+  type RowConfidenceRow,
+} from '../../data/timeline/rowConfidence';
+import { RowConfidenceBlock } from '../RowConfidence/RowConfidenceBlock';
 import { themeColorOf, themeOnsetColorOf } from './themeColors';
 import { dayOfYearISO, daysInYear } from '../../utils';
 
@@ -129,6 +139,82 @@ function clusterObjects(cluster: MonthlyWindowCluster): {
   return out.sort((a, b) => a.year - b.year || a.window.startFrac - b.window.startFrac);
 }
 
+/**
+ * 季节窗口首屏的分母定义展示：保留 Research 的分母口径要点，
+ * 不把其中关于绩效 / 命中类指标的细则原文铺到季节首屏。
+ */
+const SEASONAL_DENOMINATOR_NOTE =
+  '全样本历史年份：n = n_years = years 列表长度；仅完整已结束月份；序列两端都要有收盘（完整原文见 source_ref）。';
+
+/**
+ * 窗口展开层的「行级可信度」。
+ * ★ 无行级数据时如实 UNKNOWN + missing_reason；**不得**把 comparableYears 当作分母 / n。
+ */
+function WindowRowConfidence({
+  row,
+  loading,
+  failed,
+  themeLabel,
+  startMonth,
+  comparableYears,
+  occurrences,
+}: {
+  row: RowConfidenceRow | null;
+  loading: boolean;
+  failed: boolean;
+  themeLabel: string;
+  startMonth: number;
+  comparableYears: number;
+  occurrences: number;
+}) {
+  return (
+    <div
+      className="sm-wd-rc"
+      data-window-row-confidence={row ? row.confidence_status : 'UNKNOWN'}
+      data-window-row-confidence-loading={loading ? '1' : undefined}
+    >
+      <p className="sm-wd-rc-title">
+        <strong>行级可信度（Research Stage B）</strong>
+      </p>
+      {loading ? (
+        <p className="sm-wd-rc-note">正在加载行级可信度…</p>
+      ) : failed ? (
+        <p className="sm-wd-rc-note" role="alert">
+          行级可信度加载失败 —— 这不代表没有数据；刷新后重试。这里不显示猜测值。
+        </p>
+      ) : row ? (
+        <RowConfidenceBlock row={row} denominatorNote={SEASONAL_DENOMINATOR_NOTE} />
+      ) : (
+        <>
+          <p className="sm-wd-rc-line">
+            行级可信度：<strong>UNKNOWN（不知道）</strong>
+            {' · '}missing_reason：<code>NO_ROW_DATA_FOR_THIS_THEME_WINDOW</code>
+          </p>
+          <p className="sm-wd-rc-line">
+            行级 n：<strong>UNKNOWN</strong>
+            {' · '}分母定义：<strong>UNKNOWN</strong>
+            {' · '}排除项：<strong>UNKNOWN</strong>
+            {' · '}不可比较观察数：<strong>UNKNOWN</strong>
+          </p>
+          <p className="sm-wd-rc-note">
+            该主题窗口（{themeLabel} · 起始 {startMonth} 月）没有 Research 逐窗口行级口径：
+            Stage B 仅对 <code>pattern_discovery_summary</code> 的 6 个 <code>top_windows</code>
+            （5 个行业板块 + 1 个概念篮子）产出逐窗口行级数据，本主题窗口不在其中。
+            本窗口的 comparableYears = {comparableYears}（覆盖年份数）与 occurrences = {occurrences}
+            （历史记录数）只是 Product 侧计数事实，<strong>不是分母，也不得当作行级 n</strong>。
+          </p>
+        </>
+      )}
+      {row ? (
+        <p className="sm-wd-rc-note" data-comparable-years-not-denominator="1">
+          本窗口的 comparableYears = {comparableYears} 只是 Product 侧覆盖年份数，
+          <strong>不是分母，也不得当作行级 n</strong>。
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 export function SeasonalMap({
   rows,
   today,
@@ -141,6 +227,8 @@ export function SeasonalMap({
 }: SeasonalMapProps) {
   // ★ 年内时间集中度（**纯计数**派生；不新增研究结论、不给强度）
   const seasonality = useMemo(() => seasonalityByTheme(rows), [rows]);
+  // ★ 行级可信度：图案窗口派生（24 KB）按需懒加载，不进首屏静态 bundle
+  const { doc: patternDoc, state: patternState } = useRowConfidenceDoc('pattern_discovery_summary');
   // ★ 窗口聚类（按起始月；n = 年份数）
   const clustersByTheme = useMemo(() => {
     const m = new Map<string, MonthlyWindowCluster[]>();
@@ -449,6 +537,15 @@ export function SeasonalMap({
                         收起
                       </button>
                     </div>
+                    <WindowRowConfidence
+                      row={patternRowOf(patternDoc, row.label, activeCluster.startMonth)}
+                      loading={patternState === 'loading'}
+                      failed={patternState === 'failed'}
+                      themeLabel={row.label}
+                      startMonth={activeCluster.startMonth}
+                      comparableYears={row.comparableYears}
+                      occurrences={activeCluster.occurrences}
+                    />
                     <ul className="sm-wd-list">
                       {clusterObjects(activeCluster).map(({ key: ok, year, object, window }) => (
                         <li key={ok} className="sm-wd-item">
@@ -490,6 +587,73 @@ export function SeasonalMap({
             <TodaySpan frac={todayFrac} />
           </div>
         </div>
+      </div>
+
+      {/* ★★ Research 行级可信度：季节窗口（Stage B 只覆盖 6 个行业板块 top_windows）
+          ★ 只展示行级可信度字段；不渲染任何绩效数值，也不把 hit_rate / oos 之类结论带入首屏。 */}
+      <div className="sm-rc-patterns" data-pattern-rows="1">
+        <h3 className="sm-rc-patterns-title">
+          Research 行级可信度 · 季节窗口（<code>pattern_discovery_summary</code> · 6 条 top_windows）
+        </h3>
+        <p className="sm-rc-patterns-note">
+          Research 本轮只对这 6 个<strong>板块 / 概念</strong>窗口（5 个行业板块 + 1 个概念篮子）给出逐窗口行级口径；
+          上方月份轴的<strong>主题行窗口</strong>不在这 6 条里 → 展开时行级可信度如实显示 UNKNOWN
+          （不拿产物级计数或 comparableYears 顶替）。本区只展示行级可信度字段
+          （n / 分母 / 排除项 / 不可比较观察数 / vintage），不渲染任何绩效数值。
+        </p>
+        {patternState === 'loading' ? (
+          <p className="sm-rc-patterns-state">正在加载行级可信度…</p>
+        ) : patternState === 'failed' ? (
+          <p className="sm-rc-patterns-state" role="alert">
+            行级可信度加载失败 —— 这不代表没有数据；刷新后重试。
+          </p>
+        ) : patternDoc ? (
+          <>
+            {(() => {
+              const cov = patternDoc.coverage as
+                | { rows_missing_expected?: { expected_total?: number; missing_count?: number; present?: number; reason?: string }[] }
+                | undefined;
+              const gap = cov?.rows_missing_expected?.[0];
+              if (!gap) return null;
+              return (
+                <p className="sm-rc-patterns-state" data-pattern-coverage-gap="1">
+                  覆盖缺口：本 payload 只收录 <strong>{gap.present ?? 0}</strong> / {gap.expected_total ?? 'UNKNOWN'} 个当前窗口，
+                  另 <strong>{gap.missing_count ?? 'UNKNOWN'}</strong> 个窗口不在 payload 中（<code>{gap.reason ?? 'NOT_PROVIDED'}</code>）
+                  → 没有行级口径，不在本区伪造展示。
+                </p>
+              );
+            })()}
+            <ul className="sm-rc-pattern-list">
+            {patternDoc.rows.map((r) => {
+              const board = String(r.row_key?.board ?? '未标注板块');
+              const month = r.row_key?.month;
+              const pid = String(r.row_key?.pattern_id ?? `${board}-${String(month)}`);
+              const nc = nonComparableCount(r);
+              return (
+                <li
+                  key={pid}
+                  className={`sm-rc-pattern rc-${r.confidence_status.toLowerCase()}`}
+                  data-pattern-id={pid}
+                  data-row-confidence={r.confidence_status}
+                  data-vintage-state={r.vintage_state}
+                >
+                  <details className="sm-rc-pattern-detail">
+                    <summary className="sm-rc-pattern-summary">
+                      <strong>{board}</strong> · {String(month)} 月 · 行级 n = {r.n ?? 'UNKNOWN'} ·
+                      行级可信度 {CONFIDENCE_STATUS_LABEL[r.confidence_status]}（{r.confidence_status}）·
+                      vintage：{vintageStateLabel(r.vintage_state)}
+                    </summary>
+                    <RowConfidenceBlock row={r} denominatorNote={SEASONAL_DENOMINATOR_NOTE} />
+                    {r.exclusions === null ? (
+                      <p className="rc-note">排除项：{exclusionsLabel(r)}</p>
+                    ) : null}
+                  </details>
+                </li>
+              );
+            })}
+            </ul>
+          </>
+        ) : null}
       </div>
 
       {/* ★ 时间集中度的语义边界：与标注同显，避免被读成「明年也会」 */}

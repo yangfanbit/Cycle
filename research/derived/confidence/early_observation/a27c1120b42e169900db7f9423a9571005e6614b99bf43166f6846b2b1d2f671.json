@@ -2,7 +2,7 @@
   "artifact_id": "early_observation",
   "contract": {
     "path": "contracts/row_confidence_contract_v0_1.json",
-    "sha256": "01cea3c95250c51d67a9394317554dda4220c54a48b92ebb8a8f233df98b1cdc"
+    "sha256": "70fa54238b893550f7b0068a16c6d3f04119b8f7185bb88e301a2c8396b5e544"
   },
   "coverage": {
     "by_confidence_status": {
@@ -54,7 +54,7 @@
   },
   "extractor": {
     "script": "research/scripts/extract_row_confidence_v0_1.py",
-    "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+    "sha256": "0be6ea6a854c457e3ed1e5fc383d3279dd8d682c6105d85cd0fffec633f849e9"
   },
   "layer": "HISTORICAL_DESCRIPTION",
   "reconciliation": {

@@ -1,0 +1,139 @@
+/**
+ * RowConfidenceBlock —— 行级可信度的只读展示块（Campaign / SA / 季节窗口共用）。
+ *
+ * 边界：只展示 Research Stage B 行级字段与契约枚举文案；
+ * 不评分、不排名、不产生任何预测概率；无行级数据时显示 UNKNOWN + 原因。
+ */
+import {
+  CONFIDENCE_STATUS_LABEL,
+  DENOMINATOR_STATUS_LABEL,
+  exclusionsLabel,
+  frozenVintageMessage,
+  missingFieldsOf,
+  nonComparableCount,
+  vintageStateLabel,
+  type RowConfidenceRow,
+} from '../../data/timeline/rowConfidence';
+
+export interface RowConfidenceBlockProps {
+  row: RowConfidenceRow | null;
+  /** 可选标签（例如「timeline_export · 本对象行」） */
+  label?: string | null;
+  /** row 为 null 时的原因（缺失原因必须写清，不得用 0 / 空白代替） */
+  missingReason?: string;
+  /** 紧凑模式：只显示状态 / vintage / 冻结提示 / UNKNOWN 缺失项 */
+  compact?: boolean;
+  /** 可选：替换分母定义的展示文案（季节窗口首屏用它避开绩效 / 命中类细则措辞） */
+  denominatorNote?: string;
+}
+
+export function RowConfidenceBlock({ row, label, missingReason, compact = false, denominatorNote }: RowConfidenceBlockProps) {
+  if (!row) {
+    return (
+      <div
+        className="rc-block rc-unknown"
+        data-row-confidence="UNKNOWN"
+        data-row-confidence-missing="1"
+      >
+        {label ? <div className="rc-label">{label}</div> : null}
+        <p className="rc-line">
+          行级可信度：<strong>UNKNOWN（不知道）</strong>
+          {' · '}missing_reason：<code>NO_ROW_DATA</code>
+        </p>
+        <p className="rc-note">
+          {missingReason ?? '该对象没有行级口径 —— 这里我们不知道，不编造、不回退用产物级计数顶替。'}
+        </p>
+      </div>
+    );
+  }
+
+  const frozen = frozenVintageMessage(row.vintage_state);
+  const missing = missingFieldsOf(row);
+  const nonComparable = nonComparableCount(row);
+  const isUnknown = row.confidence_status === 'UNKNOWN';
+
+  return (
+    <div
+      className={`rc-block rc-${row.confidence_status.toLowerCase()}`}
+      data-row-confidence={row.confidence_status}
+      data-vintage-state={row.vintage_state}
+    >
+      {label ? <div className="rc-label">{label}</div> : null}
+      <p className="rc-line">
+        行级可信度：<strong>{CONFIDENCE_STATUS_LABEL[row.confidence_status]}</strong>
+        {' · '}vintage 状态：<span className="rc-vintage">{vintageStateLabel(row.vintage_state)}</span>
+        {row.vintage_id ? <>（<code>{row.vintage_id}</code>）</> : null}
+      </p>
+      {frozen ? (
+        <p className="rc-frozen" data-frozen-vintage="1">★ {frozen}</p>
+      ) : null}
+
+      {isUnknown ? (
+        <div className="rc-unknown-detail" data-unknown-detail="1">
+          <p className="rc-unknown-line">
+            <strong>这里我们不知道：</strong>行级可信度为 UNKNOWN，missing_reason：{' '}
+            <code>{row.missing_reason ?? 'UNKNOWN'}</code>
+            {missing.length > 0 ? (
+              <>
+                ；缺的是：<strong>{missing.join('；')}</strong>
+              </>
+            ) : (
+              '；缺失字段未在派生文件中逐条列出'
+            )}
+          </p>
+        </div>
+      ) : null}
+
+      {!compact ? (
+        <dl className="rc-kv">
+          <dt>行级 n</dt>
+          <dd>
+            {row.n === null || row.n === undefined ? 'UNKNOWN' : row.n}
+            {row.denominator_status === 'NOT_APPLICABLE' ? '（单对象行，分母不适用）' : ''}
+          </dd>
+          <dt>可比 n（计入分母）</dt>
+          <dd>{row.comparable_n === null || row.comparable_n === undefined ? 'UNKNOWN' : row.comparable_n}</dd>
+          <dt>分母状态</dt>
+          <dd>{DENOMINATOR_STATUS_LABEL[row.denominator_status] ?? row.denominator_status}</dd>
+          <dt>分母定义</dt>
+          <dd>{denominatorNote ?? row.denominator_definition ?? 'UNKNOWN'}</dd>
+          <dt>排除项</dt>
+          <dd>{exclusionsLabel(row)}</dd>
+          <dt>不可比较观察数</dt>
+          <dd>{nonComparable === null ? 'UNKNOWN' : nonComparable}</dd>
+        </dl>
+      ) : null}
+
+      {row.non_denominator_counts && row.non_denominator_counts.length > 0 ? (
+        <p className="rc-note">
+          显式不是分母的计数：
+          {row.non_denominator_counts
+            .map(
+              (c) =>
+                `${c.field ?? '未标注'}${
+                  c.value !== null && c.value !== undefined ? ` = ${c.value}` : ''
+                }（${c.role ?? 'NOT_DENOMINATOR'}）`,
+            )
+            .join('；')}
+        </p>
+      ) : null}
+
+      {!isUnknown && missing.length > 0 ? (
+        <p className="rc-note">部分字段缺失：{missing.join('；')}</p>
+      ) : null}
+
+      {row.uncertainty === null || row.uncertainty === undefined ? (
+        row.conclusion !== null &&
+        row.conclusion !== undefined &&
+        Object.prototype.hasOwnProperty.call(row.conclusion, 'hit_rate') ? (
+          <p className="rc-note">区间未由 payload 提供（UNKNOWN）—— 不用点估计冒充精度。</p>
+        ) : null
+      ) : null}
+
+      <p className="rc-note">
+        来源：<code>{row.artifact_id}</code> · <code>{row.source_ref}</code> · layer <code>{row.layer}</code> ·
+        confidence_status <code>{row.confidence_status}</code>
+      </p>
+    </div>
+  );
+}

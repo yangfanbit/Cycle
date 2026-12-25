@@ -1,0 +1,43 @@
+{
+  "annotation_version": "v0_1",
+  "artifact_id": "row_confidence_kline_confirmation",
+  "label": "v0_1",
+  "owner": "research-owner",
+  "family": "row_confidence_kline_confirmation",
+  "kind": "DERIVED_ROW_CONFIDENCE",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "inputs_declared": [
+    {
+      "artifact_id": "kline_confirmation",
+      "label": "v0_5",
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "role": "source"
+    }
+  ],
+  "reproducibility": "FULL",
+  "verification": "PROVISIONAL",
+  "data_vintage": "MARKET_DATA_SNAPSHOT",
+  "vintage_state": "REPRODUCIBLE_MARKET_DATA_SNAPSHOT",
+  "embedded_version": null,
+  "confidence": {
+    "layer": "HISTORICAL_DESCRIPTION",
+    "rows": 68,
+    "COMPLETE": 55,
+    "PARTIAL": 5,
+    "UNKNOWN": 8
+  },
+  "builder": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py"
+  },
+  "claims": [
+    {
+      "id": "row-confidence-kline-confirmation-v0_1",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "evidence_refs": [
+        "research/derived/confidence/kline_confirmation/b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e.json"
+      ]
+    }
+  ],
+  "actor": "product-integration:row-confidence",
+  "notes": "Stage B 行级可信度派生（kline_confirmation 68 行，含 8 行 UNKNOWN）；只读派生，不改源产物字节；发布以便产品按需懒加载。"
+}

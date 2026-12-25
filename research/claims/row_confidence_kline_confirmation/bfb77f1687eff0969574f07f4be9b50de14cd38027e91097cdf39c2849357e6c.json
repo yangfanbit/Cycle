@@ -1,0 +1,15 @@
+{
+  "artifact_id": "row_confidence_kline_confirmation",
+  "claims": [
+    {
+      "evidence_refs": [
+        "research/derived/confidence/kline_confirmation/b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e.json"
+      ],
+      "id": "row-confidence-kline-confirmation-v0_1",
+      "layer": "HISTORICAL_DESCRIPTION"
+    }
+  ],
+  "label": "v0_1",
+  "schema_version": "v0_1",
+  "sha256": "bfb77f1687eff0969574f07f4be9b50de14cd38027e91097cdf39c2849357e6c"
+}

@@ -1,0 +1,138 @@
+/* 行级可信度（Research Stage B）—— 只读展示块 / 窗口 / 列表 */
+
+.rc-block {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.rc-block.rc-complete { border-left-color: #2f855a; }
+.rc-block.rc-partial { border-left-color: #b7791f; }
+.rc-block.rc-unknown { border-left-color: var(--today); border-style: dashed; background: #fdf7f6; }
+.rc-label { font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.rc-line { margin: 0 0 2px; }
+.rc-vintage { font-weight: 600; }
+.rc-frozen {
+  margin: 4px 0;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: #fdf2e3;
+  color: #8a4b06;
+  font-weight: 600;
+}
+.rc-unknown-line { margin: 4px 0; color: #9b2c2c; }
+.rc-unknown-line code,
+.rc-line code,
+.rc-note code { font-family: var(--mono); font-size: 10px; }
+.rc-kv {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 1px 8px;
+  margin: 6px 0 4px;
+  font-size: 10.5px;
+}
+.rc-kv dt { color: var(--ink-3); }
+.rc-kv dd { margin: 0; overflow-wrap: anywhere; }
+.rc-note { margin: 3px 0 0; font-size: 10.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+
+.rc-unknown-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.rc-unknown-list li { overflow-wrap: anywhere; }
+
+/* 首屏结论卡 */
+.fs-frozen-vintage {
+  margin: 2px 0 4px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #fdf2e3;
+  color: #8a4b06;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.fs-rowconf { margin: 0 0 4px; font-size: 10.5px; line-height: 1.6; color: var(--ink-3); }
+.fs-rowconf code { font-family: var(--mono); font-size: 10px; }
+.fs-chip-ok { color: #1f6f3f; border-color: #9ccfae; background: #f2faf5; }
+
+/* 月份轴窗口展开层的行级可信度 */
+.sm-wd-rc {
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.sm-wd-rc-title { margin: 0 0 4px; font-size: 11.5px; color: var(--ink); }
+.sm-wd-rc-line { margin: 0 0 3px; font-size: 11px; line-height: 1.65; color: var(--ink-2); }
+.sm-wd-rc-note { margin: 3px 0 0; font-size: 10.5px; line-height: 1.65; color: var(--ink-3); }
+.sm-wd-rc .rc-block { margin: 4px 0; }
+
+/* Research 季节窗口行级可信度（6 条 top_windows） */
+.sm-rc-patterns {
+  margin: 12px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.sm-rc-patterns-title { margin: 0 0 4px; font-size: 13px; }
+.sm-rc-patterns-note { margin: 0 0 6px; font-size: 11px; line-height: 1.65; color: var(--ink-2); }
+.sm-rc-patterns-state { margin: 4px 0; font-size: 11px; color: var(--ink-3); }
+.sm-rc-pattern-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.sm-rc-pattern {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  padding: 4px 8px;
+}
+.sm-rc-pattern.rc-partial { border-left-color: #b7791f; }
+.sm-rc-pattern.rc-unknown { border-left-color: var(--today); border-style: dashed; }
+.sm-rc-pattern-summary { cursor: pointer; font-size: 11.5px; line-height: 1.6; color: var(--ink); }
+.sm-rc-pattern-detail[open] { padding-bottom: 4px; }
+
+/* Structural Analogy 行级可信度 */
+.sa-rc-summary {
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.sa-rc-line { margin: 0 0 4px; font-size: 11px; line-height: 1.65; color: var(--ink-2); }
+.sa-rc-unknown-title { margin: 4px 0 2px; font-size: 11px; font-weight: 600; color: #9b2c2c; }
+.sa-chip.sa-rc-chip { border-style: solid; }
+.sa-chip.sa-rc-chip.rc-unknown { color: #9b2c2c; border-color: #e6c3be; background: #fdf5f4; }
+.sa-chip.sa-rc-chip.rc-partial { color: #8a4b06; border-color: #ecd3ae; background: #fdf8ef; }
+.sa-chip.sa-rc-chip.rc-complete { color: #276749; border-color: #b7e0c8; background: #f2fbf5; }
+.sa-rc-block .rc-block { margin-top: 4px; }
+
+/* Campaign 详情 */
+.rc-campaign .rc-block:first-child { margin-top: 0; }
+
+/* 移动端：窗口展开层贴住视口宽度，避免横向滚动容器把行级可信度文字截断 */
+@media (max-width: 720px) {
+  .sm-cluster-detail {
+    margin-left: 0;
+    margin-right: 0;
+    width: calc(100vw - 108px);
+    max-width: calc(100vw - 108px);
+    min-width: 0;
+    position: sticky;
+    left: 0;
+    overflow-wrap: anywhere;
+  }
+  .sm-cluster-detail .sm-wd-head { flex-wrap: wrap; gap: 4px 8px; }
+  .sm-wd-rc { padding: 8px; }
+  .sm-rc-pattern-summary { font-size: 11px; }
+  .rc-kv { grid-template-columns: 78px minmax(0, 1fr); }
+}

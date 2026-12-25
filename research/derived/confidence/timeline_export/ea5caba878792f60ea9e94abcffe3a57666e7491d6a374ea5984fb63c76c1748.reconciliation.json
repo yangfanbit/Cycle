@@ -35,7 +35,7 @@
   "contract_errors": [],
   "extractor": {
     "script": "research/scripts/extract_row_confidence_v0_1.py",
-    "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+    "sha256": "0be6ea6a854c457e3ed1e5fc383d3279dd8d682c6105d85cd0fffec633f849e9"
   },
   "field_checks": [
     {

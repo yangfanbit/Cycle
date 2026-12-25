@@ -1,0 +1,15 @@
+{
+  "artifact_id": "row_confidence_early_observation",
+  "claims": [
+    {
+      "evidence_refs": [
+        "research/derived/confidence/early_observation/a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671.json"
+      ],
+      "id": "row-confidence-early-observation-v0_1",
+      "layer": "HISTORICAL_DESCRIPTION"
+    }
+  ],
+  "label": "v0_1",
+  "schema_version": "v0_1",
+  "sha256": "d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912"
+}

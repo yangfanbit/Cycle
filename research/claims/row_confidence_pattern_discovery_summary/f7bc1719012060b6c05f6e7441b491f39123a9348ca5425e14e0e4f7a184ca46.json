@@ -1,0 +1,15 @@
+{
+  "artifact_id": "row_confidence_pattern_discovery_summary",
+  "claims": [
+    {
+      "evidence_refs": [
+        "research/derived/confidence/pattern_discovery_summary/14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841.json"
+      ],
+      "id": "row-confidence-pattern-windows-v0_1",
+      "layer": "HISTORICAL_DESCRIPTION"
+    }
+  ],
+  "label": "v0_1",
+  "schema_version": "v0_1",
+  "sha256": "f7bc1719012060b6c05f6e7441b491f39123a9348ca5425e14e0e4f7a184ca46"
+}

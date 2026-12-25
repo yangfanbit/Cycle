@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "row_confidence_early_observation",
+  "decided_at": "2026-12-25",
+  "decided_by": "product-integration:row-confidence",
+  "gate_run": "publish_preflight",
+  "label": "v0_1",
+  "prev_event_sha256": "1b1fe03a9292f5c9c03115df0a1895af6c5d90aa6f8c69abd2a04c3061d9c588",
+  "previous": null,
+  "reason": "行级可信度派生：产品按需懒加载；登记到账本以便消费边界可审计",
+  "seq": 446,
+  "ts": "2026-12-25T15:04:37Z",
+  "type": "ALIAS_SET"
+}

@@ -1,0 +1,43 @@
+{
+  "annotation_version": "v0_1",
+  "artifact_id": "row_confidence_pattern_discovery_summary",
+  "label": "v0_1",
+  "owner": "research-owner",
+  "family": "row_confidence_pattern_discovery_summary",
+  "kind": "DERIVED_ROW_CONFIDENCE",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "inputs_declared": [
+    {
+      "artifact_id": "pattern_discovery_summary",
+      "label": "v0_1",
+      "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "role": "source"
+    }
+  ],
+  "reproducibility": "IRREPRODUCIBLE_FROZEN",
+  "verification": "PROVISIONAL",
+  "data_vintage": "HS-LEGACY-2026-12-03",
+  "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT",
+  "embedded_version": null,
+  "confidence": {
+    "layer": "HISTORICAL_DESCRIPTION",
+    "rows": 6,
+    "COMPLETE": 0,
+    "PARTIAL": 6,
+    "UNKNOWN": 0
+  },
+  "builder": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py"
+  },
+  "claims": [
+    {
+      "id": "row-confidence-pattern-windows-v0_1",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "evidence_refs": [
+        "research/derived/confidence/pattern_discovery_summary/14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841.json"
+      ]
+    }
+  ],
+  "actor": "product-integration:row-confidence",
+  "notes": "Stage B 行级可信度派生（pattern_discovery_summary 6 行 top_windows，vintage 继承 FROZEN_VINTAGE_LOST_INDIRECT）；只读派生，不改源产物字节；发布以便产品按需懒加载。"
+}

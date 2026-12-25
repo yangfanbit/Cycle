@@ -1,0 +1,43 @@
+{
+  "annotation_version": "v0_1",
+  "artifact_id": "row_confidence_structural_analogy_explanations",
+  "label": "v0_1",
+  "owner": "research-owner",
+  "family": "row_confidence_structural_analogy_explanations",
+  "kind": "DERIVED_ROW_CONFIDENCE",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "inputs_declared": [
+    {
+      "artifact_id": "structural_analogy_explanations",
+      "label": "v0_15",
+      "sha256": "999787be71cad28625a68d8b94c7145e25dc157f2fddbb1d47739ecb0c4427ff",
+      "role": "source"
+    }
+  ],
+  "reproducibility": "STRUCTURE_ONLY",
+  "verification": "PROVISIONAL",
+  "data_vintage": "NO_MARKET_DATA",
+  "vintage_state": "NO_MARKET_DATA_DEPENDENCY",
+  "embedded_version": null,
+  "confidence": {
+    "layer": "HISTORICAL_DESCRIPTION",
+    "rows": 623,
+    "COMPLETE": 0,
+    "PARTIAL": 385,
+    "UNKNOWN": 238
+  },
+  "builder": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py"
+  },
+  "claims": [
+    {
+      "id": "row-confidence-sa-explanations-v0_1",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "evidence_refs": [
+        "research/derived/confidence/structural_analogy_explanations/999787be71cad28625a68d8b94c7145e25dc157f2fddbb1d47739ecb0c4427ff.json"
+      ]
+    }
+  ],
+  "actor": "product-integration:row-confidence",
+  "notes": "Stage B 行级可信度派生（structural_analogy_explanations 623 行，含 238 行 UNKNOWN）；只读派生，不改源产物字节；发布以便产品按需懒加载。"
+}

@@ -49,6 +49,14 @@ import {
   type StructuralAnalogyExplanationView,
   type StructuralStatus,
 } from '../../data/timeline/structuralAnalogy';
+import {
+  missingFieldsOf,
+  saConfidenceCountsForCandidate,
+  saRowOf,
+  useRowConfidenceDoc,
+  type RowConfidenceDoc,
+} from '../../data/timeline/rowConfidence';
+import { RowConfidenceBlock } from '../RowConfidence/RowConfidenceBlock';
 
 /* ================= 文案（研究措辞，不做营销化改写） ================= */
 
@@ -180,6 +188,8 @@ export function StructuralAnalogySection({
     };
   }, [injectedDataset]);
 
+  // ★ Stage B 行级可信度（SA 派生 1.6 MB）：只在组件挂载后按需懒加载，不进首屏 bundle
+  const { doc: rcDoc, state: rcState } = useRowConfidenceDoc('structural_analogy_explanations');
   const dataset = loaded ?? EMPTY_STRUCTURAL_ANALOGY_DATASET;
 
   const candidate = useMemo(
@@ -249,6 +259,10 @@ export function StructuralAnalogySection({
 
   const total = explanationCount(dataset);
 
+  // ★ 行级可信度计数与 UNKNOWN 行：数据就绪后才渲染（渲染了也不隐藏 UNKNOWN 行）
+  const rcReady = rcState === 'ready' && rcDoc !== null;
+  const rcCounts = rcReady ? saConfidenceCountsForCandidate(rcDoc, candidate.candidateId) : null;
+
   return (
     <section className="ccs-sec sa-sec" aria-label="Structural Analogy">
       <h5>
@@ -315,6 +329,45 @@ export function StructuralAnalogySection({
         列表按<strong>历史对象稳定顺序</strong>排列（不是从强到弱）；上方按钮仅做筛选。
       </p>
 
+      {/* ---------- 行级可信度（Research Stage B · 只读） ---------- */}
+      <div className="sa-rc-summary" data-sa-row-confidence-summary="1">
+        {rcState === 'loading' ? (
+          <p className="ccs-dim">正在加载行级可信度（Structural Analogy 行级派生）…</p>
+        ) : rcState === 'failed' ? (
+          <p className="ccs-dim" role="alert">
+            行级可信度加载失败 —— 这不代表没有数据；刷新后重试。这里不显示猜测值。
+          </p>
+        ) : rcCounts ? (
+          <>
+            <p className="sa-rc-line">
+              行级可信度（Research Stage B · 本候选 <strong>{rcCounts.total}</strong> 条）：
+              COMPLETE <strong>{rcCounts.COMPLETE}</strong> · PARTIAL <strong>{rcCounts.PARTIAL}</strong> ·{' '}
+              UNKNOWN <strong>{rcCounts.UNKNOWN}</strong>
+            </p>
+            {rcCounts.UNKNOWN > 0 ? (
+              <div className="sa-unknown-block" data-unknown-list="1">
+                <p className="sa-rc-unknown-title">
+                  UNKNOWN（不知道）行 <strong>{rcCounts.UNKNOWN}</strong> 条 —— 全部列出，不折叠、不用 0 或空白代替：
+                </p>
+                <ul className="rc-unknown-list">
+                  {rcCounts.unknownRows.map((r) => {
+                    const hid = String(r.row_key?.historical_cycle_id ?? '未标注历史对象');
+                    const miss = missingFieldsOf(r);
+                    return (
+                      <li key={hid} data-unknown-row={hid}>
+                        <code>{hid}</code> · <strong>UNKNOWN（不知道）</strong> · missing_reason：
+                        <code>{r.missing_reason ?? 'UNKNOWN'}</code> · 缺的是：
+                        {miss.length > 0 ? miss.join('；') : '派生文件未逐条列出'}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ) : null}
+          </>
+        ) : null}
+      </div>
+
       {/* ---------- 历史结构对应 ---------- */}
       {visible.length === 0 ? (
         <p className="ccs-none">该筛选下没有历史对象。</p>
@@ -333,6 +386,7 @@ export function StructuralAnalogySection({
               candidateId={candidate.candidateId}
               candidateName={candidate.displayName}
               historicalLabelOf={historicalLabelOf}
+              rcDoc={rcReady ? rcDoc : null}
             />
           ))}
         </ul>
@@ -377,6 +431,7 @@ function ExplanationItem({
   candidateId,
   candidateName,
   historicalLabelOf,
+  rcDoc,
 }: {
   e: StructuralAnalogyExplanationView;
   open: boolean;
@@ -386,8 +441,10 @@ function ExplanationItem({
   candidateId: string;
   candidateName: string | null;
   historicalLabelOf?: (cycleId: string) => string | null;
+  rcDoc: RowConfidenceDoc | null;
 }) {
   const cycleId = e.identity.historicalCycleId;
+  const rcRow = rcDoc ? saRowOf(rcDoc, candidateId, cycleId) : null;
   const label = historicalLabelOf?.(cycleId) ?? null;
   const macroTheme = macroThemeOf(e);
   const unknownDims = DIMENSION_ORDER.filter((k) => isIndeterminate(dimensionStatusOf(e, k)));
@@ -418,6 +475,21 @@ function ExplanationItem({
         <span className="sa-chip sa-theme" title={e.themeRelation.role}>
           {THEME_RELATION_LABEL[e.themeRelation.value]}（背景信息）
         </span>
+        {rcDoc ? (
+          rcRow ? (
+            <span
+              className={`sa-chip sa-rc-chip rc-${rcRow.confidence_status.toLowerCase()}`}
+              data-sa-row-confidence={rcRow.confidence_status}
+              data-vintage-state={rcRow.vintage_state}
+            >
+              行级可信度：{rcRow.confidence_status}
+            </span>
+          ) : (
+            <span className="sa-chip sa-rc-chip" data-sa-row-confidence="UNKNOWN" data-row-confidence-missing="1">
+              行级可信度：UNKNOWN
+            </span>
+          )
+        ) : null}
       </div>
 
       {/* ---------- 四维（始终可见） ---------- */}
@@ -436,6 +508,21 @@ function ExplanationItem({
       {/* ---------- 展开详情 ---------- */}
       {open && (
         <div className="sa-detail">
+          {/* 行级可信度（vintage / 缺失字段；无行数据 → UNKNOWN + 原因） */}
+          {rcDoc ? (
+            <div className="sa-block sa-rc-block" data-sa-row-confidence-detail="1">
+              <h6>行级可信度（Research Stage B）</h6>
+              {rcRow ? (
+                <RowConfidenceBlock row={rcRow} />
+              ) : (
+                <RowConfidenceBlock
+                  row={null}
+                  missingReason="structural_analogy_explanations 行级派生中未找到该历史对象 —— 这里我们不知道，不编造。"
+                />
+              )}
+            </div>
+          ) : null}
+
           {/* 为什么对应 */}
           <div className="sa-block">
             <h6>为什么对应</h6>
