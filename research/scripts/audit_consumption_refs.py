@@ -65,9 +65,10 @@ ALIASES = {
     "@current": "research/current",
     "@observation": "research/research/reports",
     "@market": "research/current/market_snapshots",
+    "@artifacts": "research/artifacts",
 }
 
-_ALIAS_RE = r"@(?:exports|current|observation|market)/[^'\"]+"
+_ALIAS_RE = r"@(?:exports|current|observation|market|artifacts)/[^'\"]+"
 IMPORT_PATTERNS = [
     re.compile(r"""\bfrom\s+['"](%s)['"]""" % _ALIAS_RE),
     re.compile(r"""\bimport\s+['"](%s)['"]""" % _ALIAS_RE),

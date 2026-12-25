@@ -1,0 +1,25 @@
+{
+  "artifact_id": "power_historical_events",
+  "bytes": 9572,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "power_historical_events",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/power_historical_events_v0_1.json",
+  "prev_event_sha256": "3bddd879de6f848ce2d78bb8f8df928870988497ce9351148e349b64272d6cab",
+  "seq": 196,
+  "sha256": "54b841def7cc6eeb0c91878cd22555c5fb30f13f63151138140b63aa550f24bb",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

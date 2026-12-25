@@ -1,0 +1,25 @@
+{
+  "artifact_id": "kuochan_semantics_decision",
+  "bytes": 2109,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.3"
+  },
+  "family": "kuochan_semantics_decision",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.3"
+  },
+  "inferred_label": "v0_3",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/kuochan_semantics_decision_v0_3.json",
+  "prev_event_sha256": "f9a68151de644d9cb259d216959e5116d1a165f063030b4dd066a81bfa27eada",
+  "seq": 306,
+  "sha256": "84d40da856a75ed257c6d72798a85248828f6539d7b88caf9fca48ec36c3e101",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

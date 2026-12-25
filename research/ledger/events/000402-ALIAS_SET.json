@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "frontier_board",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "v0_2",
+  "prev_event_sha256": "50e812aef396275a1b544ad5eac26848199dee934367bafaf221ef28efcc0d3e",
+  "previous": null,
+  "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+  "seq": 402,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

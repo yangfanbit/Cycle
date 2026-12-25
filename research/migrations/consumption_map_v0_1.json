@@ -1,0 +1,887 @@
+{
+  "adopted_at": "2026-12-25",
+  "dual_version_adjudications": {
+    "flu_historical_events": {
+      "current": {
+        "alias": "current",
+        "label": "v0_7"
+      },
+      "evidence": [
+        "src/data/artifacts.ts:43-44 同时导出 fluHistoricalEventsV0_4 与 fluHistoricalEventsV0_7。",
+        "src/data/timeline/fluHistoricalEvents.ts:17 消费 fluHistoricalEventsV0_4（FluEventMap 详细适配器）。",
+        "src/data/timeline/historicalEventMaps.ts:23 消费 fluHistoricalEventsV0_7（历史题材地图）。",
+        "contracts/consumption_legacy_allowlist.json：legacy_version=0.4 / current_version=0.7，reason=「迁移到 v0_7 属研究判断（事件结构可能不同），A-7 只暴露冲突，不顺手改」。",
+        "flu_historical_events_v0_7.json 内嵌 supersedes_note：相对 v0_6 只为 FLU-2023-H1N1 补对象关联（campaign_facts → C-2023-PHARMA-FLU），事件/行情/跨年份数值零变化。"
+      ],
+      "legacy": [
+        {
+          "alias": "legacy:flu",
+          "expires_on": "2027-03-31",
+          "label": "v0_4",
+          "owner": "product"
+        }
+      ],
+      "product_impact": "Stage C：零行为变化——生成访问层仍导出 fluHistoricalEventsV0_4 / V0_7 及兼容别名；G4 会在 expires_on 过期后判红，迫使到期前裁决。",
+      "recommendation": "保留 v0_7 为 current、v0_4 为 legacy:flu（owner=product，expires_on=2027-03-31）。Stage C 不改产品行为（两条导出都在）；到期前由研究侧确认 FluEventMap 适配 v0_7 后，把 legacy 别名移除并让产品只消费 current。若研究侧判定 v0_4 事件结构仍需长期保留，应改为独立 artifact_id（而非同 artifact_id 的 legacy 别名）并另行登记。",
+      "versions": [
+        {
+          "bytes": 56679,
+          "embedded_version": {
+            "field": "artifact_version",
+            "value": "0.4"
+          },
+          "file": "research/current/flu_historical_events_v0_4.json",
+          "label": "v0_4",
+          "sha256": "2c6ed864583dee0a9bbec75db0993f84051d72f08611bbe687663816768cca06",
+          "vintage_id": null,
+          "vintage_state": "UNBOUND"
+        },
+        {
+          "bytes": 147800,
+          "embedded_version": {
+            "field": "artifact_version",
+            "value": "0.7"
+          },
+          "file": "research/current/flu_historical_events_v0_7.json",
+          "label": "v0_7",
+          "sha256": "7bb88cd10d619080d3e6a8d024eacd841be2f09fb7629d82ae5faaf0ac68093a",
+          "vintage_id": null,
+          "vintage_state": "UNBOUND"
+        }
+      ]
+    },
+    "new_theme_radar": {
+      "current": {
+        "alias": "current",
+        "artifact_ids": [
+          "new_theme_radar_view",
+          "new_theme_radar_evidence"
+        ],
+        "evidence": "v0_9",
+        "view": "v0_9"
+      },
+      "evidence": [
+        "src/data/artifacts.ts:34 newThemeRadarView 指向 new_theme_radar_v0_9_view.json；src/data/artifacts.ts:68-69 loadNewThemeRadarEvidence 指向 new_theme_radar_v0_9_evidence.json。",
+        "src/components/NewThemeRadar/NewThemeRadarSection.tsx:23 只 import 上述两个 v0_9 产物；src/** 无任何 v0_11 或 v0_12 的 import。",
+        "contracts/consumption_manifest.json 只登记 v0_9 view/evidence（key=new_theme_radar_v0_9_view / _evidence）。",
+        "contracts/artifact_vintage_bindings.json：v0_9/v0_11 均绑定 HS-LEGACY-2026-12-03（FROZEN_VINTAGE_LOST）。",
+        "Stage A 收尾已产出 v0_12（research/current/new_theme_radar_v0_12*.json），内嵌 data_vintage.vintage_id=HS-2026-12-11（V2，concept_basket_policy=ABSENT）；v0_12 同样未被产品 import。"
+      ],
+      "product_impact": "Stage C：零行为变化——产品继续读 v0_9；v0_11 不进入访问层；v0_12 仅在账本/注册表中可见。若未来切到 v0_12，需同步更新消费清单与测试断言（V2 缺失 CPT 观察为 NOT_AVAILABLE_IN_VINTAGE）。",
+      "recommendation": "new_theme_radar_view / new_theme_radar_evidence 的 current 保持 v0_9（产品实际消费版本）；v0_11 作为未别名构建版本保留（V1 冻结、从未被产品消费、已被 v0_12 取代）；v0_12 作为未别名 V2 构建版本保留，是否升级为 current 由研究侧裁决（vintage 文档 Path C 允许），架构迁移不擅自切换。若研究侧批准升级：追加 ALIAS_SET current→v0_12，重生成访问层，跑 tsc/test/build 并部署（分钟级、可审计）。",
+      "unaliased_build_versions": [
+        "v0_11",
+        "v0_12"
+      ],
+      "versions": [
+        {
+          "bytes": 861794,
+          "embedded_version": {
+            "field": "artifact_version",
+            "value": "0.7"
+          },
+          "file": "research/current/new_theme_radar_v0_9.json",
+          "label": "v0_9",
+          "sha256": "e9a8dcf871cecd930f3507da410c37f5f8ebb15a142111890b4749171433bf81",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST"
+        },
+        {
+          "bytes": 536682,
+          "embedded_version": {
+            "field": "artifact_version",
+            "value": "0.7"
+          },
+          "file": "research/current/new_theme_radar_v0_9_view.json",
+          "label": "unversioned",
+          "sha256": "8b31455879e2ac8c7d5ab733fc10f895258ca0019cf396f503be3928e3591b9d",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST"
+        },
+        {
+          "bytes": 311261,
+          "embedded_version": null,
+          "file": "research/current/new_theme_radar_v0_9_evidence.json",
+          "label": "unversioned",
+          "sha256": "0c9d62aa423d155727a46ae6f21b12b863060cc22e76593526a40659b9af93d5",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST"
+        },
+        {
+          "bytes": 979770,
+          "embedded_version": {
+            "field": "artifact_version",
+            "value": "0.7"
+          },
+          "file": "research/current/new_theme_radar_v0_11.json",
+          "label": "v0_11",
+          "sha256": "c3732112094b5a8b4c7b076f138f1dac4794a8c1edd837f5c4b76bba9dff62d6",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST"
+        },
+        {
+          "bytes": 600821,
+          "embedded_version": {
+            "field": "artifact_version",
+            "value": "0.7"
+          },
+          "file": "research/current/new_theme_radar_v0_11_view.json",
+          "label": "unversioned",
+          "sha256": "15597ef0b3a87942a3085d80fd9f1f5e429ee360af1f6e68a58e20c2c8921390",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST"
+        },
+        {
+          "bytes": 346501,
+          "embedded_version": null,
+          "file": "research/current/new_theme_radar_v0_11_evidence.json",
+          "label": "unversioned",
+          "sha256": "2f60f25c5f58301b579c7d2c815220ef3590da163d444d3e4337321a399cc336",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST"
+        },
+        {
+          "bytes": 978495,
+          "embedded_version": {
+            "field": "artifact_version",
+            "value": "0.12"
+          },
+          "file": "research/current/new_theme_radar_v0_12.json",
+          "label": "v0_12",
+          "sha256": "ae54bbc4cc6d8a1f13ab462397d50e64ae02fff9e121a339d1f9b942a08c861b",
+          "vintage_id": "HS-2026-12-11",
+          "vintage_state": "EMBEDDED"
+        },
+        {
+          "bytes": 599799,
+          "embedded_version": {
+            "field": "artifact_version",
+            "value": "0.12"
+          },
+          "file": "research/current/new_theme_radar_v0_12_view.json",
+          "label": "unversioned",
+          "sha256": "fab685cb0f7557ab754b1cf17cbee273cbcb296fb0f04f2ab6bed2e29a46929e",
+          "vintage_id": "HS-2026-12-11",
+          "vintage_state": "EMBEDDED"
+        },
+        {
+          "bytes": 347021,
+          "embedded_version": null,
+          "file": "research/current/new_theme_radar_v0_12_evidence.json",
+          "label": "unversioned",
+          "sha256": "909b969281ac04f11b1f82a02e9c67484d979139e16948f8fa1fff2574982127",
+          "vintage_id": "HS-2026-12-11",
+          "vintage_state": "EMBEDDED"
+        }
+      ]
+    }
+  },
+  "generated_by": "research/governance/build_consumption_map.py",
+  "note": "Stage C 一次性迁移裁决输入：37 个被消费 key → (artifact_id, alias, label)。旧表（consumption_manifest.json / POINTERS.json / consumption_legacy_allowlist.json）不删除、不降级；本文件只驱动账本别名与生成访问层。",
+  "row_count": 37,
+  "rows": [
+    {
+      "alias": "current",
+      "artifact_id": "auto_intelligence_historical_events",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "export_name": "autoIntelligenceHistoricalEvents",
+      "extra_export_names": [],
+      "family": "auto_intelligence_historical_events",
+      "key": "auto_intelligence_historical_events",
+      "label": "v0_1",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "35d6f7b27b3218ce4e4a5ced22928406f3e7c911d02345822c7a8fba45379bef",
+      "source_file": "research/current/auto_intelligence_historical_events_v0_1.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "benchmark_parallel",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "export_name": null,
+      "extra_export_names": [],
+      "family": "benchmark_parallel",
+      "key": "benchmark_parallel",
+      "label": "v0_1",
+      "lazy_export_name": "loadBenchmarkParallel",
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "b6147f9e27ea6fe5b0aa2fbfe3cc31c8dacb57b8da014a5afbbd6fa95949e485",
+      "source_file": "research/current/benchmark_parallel_v0_1.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "candidate_digest",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.20"
+      },
+      "export_name": "candidateDigest",
+      "extra_export_names": [],
+      "family": "candidate_digest",
+      "key": "candidate_digest",
+      "label": "v0_20",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "source_file": "research/current/candidate_digest_v0_20.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "consumer_season_historical_events",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "v0.1"
+      },
+      "export_name": "consumerSeasonHistoricalEvents",
+      "extra_export_names": [],
+      "family": "consumer_season_historical_events",
+      "key": "consumer_season_historical_events",
+      "label": "v0_3",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "9026a18ae5001d431b31904d1388659510f41ff2bb4b5328355587b69cf14e90",
+      "source_file": "research/current/consumer_season_historical_events_v0_3.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "current_candidates",
+      "embedded_version": {
+        "field": "current_candidates_version",
+        "value": "1.2"
+      },
+      "export_name": "currentCandidates",
+      "extra_export_names": [],
+      "family": "current_candidates",
+      "key": "current_candidates",
+      "label": "unversioned",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "752fecf367fc31fa2e3dbfdd4e2382f8e39a47e8c542e62865aab3a819fb9241",
+      "source_file": "research/current/current_candidates.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "early_observation",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.2"
+      },
+      "export_name": "earlyObservation",
+      "extra_export_names": [],
+      "family": "early_observation",
+      "key": "early_observation",
+      "label": "v0_2",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "source_file": "research/research/reports/early_observation_v0_2.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "event_calendar",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "export_name": "eventCalendar",
+      "extra_export_names": [],
+      "family": "event_calendar",
+      "key": "event_calendar",
+      "label": "v0_1",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "02f100aa26eb8a4ece72072387fb3322f765fea53f1dcb1bf8902fe0d71d246f",
+      "source_file": "research/current/event_calendar_v0_1.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "external_claim_verification",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "export_name": "externalClaimVerification",
+      "extra_export_names": [],
+      "family": "external_claim_verification",
+      "key": "external_claim_verification",
+      "label": "v0_1",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "5b75f8968db692190a8a1013384af0f0dca273d1258ddc55a74367c13ad41ff7",
+      "source_file": "research/current/external_claim_verification_v0_1.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "external_seasonal_calendar",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.2"
+      },
+      "export_name": "externalSeasonalCalendar",
+      "extra_export_names": [],
+      "family": "external_seasonal_calendar",
+      "key": "external_seasonal_calendar",
+      "label": "v0_2",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "31d4ad18f0ffff7fa8c76a12fb47d167b63fae7cb997fe64fdd92054f4bf3470",
+      "source_file": "research/current/external_seasonal_calendar_v0_2.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "example_candidates",
+      "embedded_version": {
+        "field": "current_candidates_version",
+        "value": "1.0"
+      },
+      "export_name": "exampleCandidatesFixture",
+      "extra_export_names": [],
+      "family": "example_candidates",
+      "key": "fixtures.example_candidates",
+      "label": "unversioned",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "ce339ec875d3b0adbe27a0986822000a142e1906bd3583657617cc34505c16aa",
+      "source_file": "research/current/fixtures/example_candidates.json"
+    },
+    {
+      "alias": "legacy:flu",
+      "artifact_id": "flu_historical_events",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.4"
+      },
+      "expires_on": "2027-03-31",
+      "export_name": "fluHistoricalEventsV0_4",
+      "extra_export_names": [
+        "fluHistoricalEventsLegacy"
+      ],
+      "family": "flu_historical_events",
+      "key": "flu_historical_events@0.4",
+      "label": "v0_4",
+      "lazy_export_name": null,
+      "legacy": true,
+      "owner": "product",
+      "reason": "FluEventMap 仍消费 v0_4 的事件结构（src/data/timeline/fluHistoricalEvents.ts:17 import fluHistoricalEventsV0_4）；v0_7 只补 FLU-2023-H1N1 的对象关联，不改事件/行情数值。迁移期以 legacy:flu 显式并存，到期前由研究侧裁决是否收敛到 v0_7。",
+      "sha256": "2c6ed864583dee0a9bbec75db0993f84051d72f08611bbe687663816768cca06",
+      "source_file": "research/current/flu_historical_events_v0_4.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "flu_historical_events",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.7"
+      },
+      "export_name": "fluHistoricalEventsV0_7",
+      "extra_export_names": [
+        "fluHistoricalEvents"
+      ],
+      "family": "flu_historical_events",
+      "key": "flu_historical_events@0.7",
+      "label": "v0_7",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "historicalEventMaps 消费 v0_7（src/data/timeline/historicalEventMaps.ts:23），且 contracts/consumption_legacy_allowlist.json 登记 current_version=0.7；作为 current 不改变产品行为。",
+      "sha256": "7bb88cd10d619080d3e6a8d024eacd841be2f09fb7629d82ae5faaf0ac68093a",
+      "source_file": "research/current/flu_historical_events_v0_7.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "forward_observation",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.6"
+      },
+      "export_name": "forwardObservation",
+      "extra_export_names": [],
+      "family": "forward_observation",
+      "key": "forward_observation",
+      "label": "v0_6",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "333d1cbe758c371a5fbdc8149fc1023fc023529af9b6b95ee0cd9d18ade989be",
+      "source_file": "research/current/forward_observation_v0_6.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "frontier_board",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.2"
+      },
+      "export_name": "frontierBoard",
+      "extra_export_names": [],
+      "family": "frontier_board",
+      "key": "frontier_board",
+      "label": "v0_2",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "241ac712f16093ca9638dc5281ca6f504a5462709820cf7fb1f192ee95ffbfb5",
+      "source_file": "research/current/frontier_board_v0_2.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "historical_driver_canonicalization",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "export_name": null,
+      "extra_export_names": [],
+      "family": "historical_driver_canonicalization",
+      "key": "historical_driver_canonicalization",
+      "label": "v0_1",
+      "lazy_export_name": "loadHistoricalDriverCanonicalization",
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "0f8bed720cfd3c30eb0d2917b97bbfc3aa7e6074889a1ddd66b911542372301b",
+      "source_file": "research/research/reports/historical_driver_canonicalization_v0_1.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "historical_event_maps_index",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.7"
+      },
+      "export_name": "historicalEventMapsIndex",
+      "extra_export_names": [],
+      "family": "historical_event_maps_index",
+      "key": "historical_event_maps_index",
+      "label": "unversioned",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "95bf3caf74695897649b5e93fcee728cb9957f2d27cf559e274bbad4dcd5288f",
+      "source_file": "research/current/historical_event_maps_index.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "historical_market_roles",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.13"
+      },
+      "export_name": "historicalMarketRoles",
+      "extra_export_names": [],
+      "family": "historical_market_roles",
+      "key": "historical_market_roles",
+      "label": "v0_13",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "d429f863c2c70acc5fb370c7055869454fcab1cd548cd0104422a808d277ef93",
+      "source_file": "research/current/historical_market_roles_v0_13.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "market_snapshot_index",
+      "embedded_version": {
+        "field": "index_version",
+        "value": "0.1"
+      },
+      "export_name": "marketSnapshotIndex",
+      "extra_export_names": [],
+      "family": "index",
+      "key": "index",
+      "label": "unversioned",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "市场快照索引（research/current/market_snapshots/index.json）；POINTERS.market_snapshot 指向同一文件，当前 resolved_snapshot=MS-2026-10-23-01（payload DRAFT），Stage C 只显式化 DRAFT_CONSUMED，不改消费行为。",
+      "sha256": "64ad35ac65a9c32973c87c84aeabac9060c94efc979ff960db9f78891f012a2d",
+      "source_file": "research/current/market_snapshots/index.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "kline_confirmation",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.5"
+      },
+      "export_name": "klineConfirmation",
+      "extra_export_names": [],
+      "family": "kline_confirmation",
+      "key": "kline_confirmation",
+      "label": "v0_5",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e",
+      "source_file": "research/research/reports/kline_confirmation_v0_5.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "media_historical_events",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "export_name": "mediaHistoricalEvents",
+      "extra_export_names": [],
+      "family": "media_historical_events",
+      "key": "media_historical_events",
+      "label": "v0_1",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "cfefa7d3518ef8f73b0fb285872d18d93ec6dbea1fd0bf186fa14637002ea9dc",
+      "source_file": "research/current/media_historical_events_v0_1.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "narrative_annotations",
+      "embedded_version": null,
+      "export_name": "narrativeAnnotations",
+      "extra_export_names": [],
+      "family": "narrative_annotations",
+      "key": "narrative_annotations",
+      "label": "unversioned",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "b77bf0c999951d5721276a448d7ccbdb13dec9431534af6cb2076bc2f45cfd4e",
+      "source_file": "research/current/narrative_annotations.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "new_theme_radar_evidence",
+      "embedded_version": null,
+      "export_name": null,
+      "extra_export_names": [],
+      "family": "new_theme_radar_v0_9_evidence",
+      "key": "new_theme_radar_v0_9_evidence",
+      "label": "v0_9",
+      "lazy_export_name": "loadNewThemeRadarEvidence",
+      "legacy": false,
+      "owner": "product",
+      "reason": "产品实际按需加载 v0_9 evidence（src/data/artifacts.ts:68-69 loadNewThemeRadarEvidence）；v0_11 / v0_12 evidence 未被产品 import。",
+      "sha256": "0c9d62aa423d155727a46ae6f21b12b863060cc22e76593526a40659b9af93d5",
+      "source_file": "research/current/new_theme_radar_v0_9_evidence.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "new_theme_radar_view",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.7"
+      },
+      "export_name": "newThemeRadarView",
+      "extra_export_names": [],
+      "family": "new_theme_radar_v0_9_view",
+      "key": "new_theme_radar_v0_9_view",
+      "label": "v0_9",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "产品实际消费 v0_9 view（src/data/artifacts.ts:34 newThemeRadarView）；v0_11 / v0_12 均未被产品 import。current 指向产品实际消费版本，不擅自升级。",
+      "sha256": "8b31455879e2ac8c7d5ab733fc10f895258ca0019cf396f503be3928e3591b9d",
+      "source_file": "research/current/new_theme_radar_v0_9_view.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "participant_evidence",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.4"
+      },
+      "export_name": "participantEvidence",
+      "extra_export_names": [],
+      "family": "participant_evidence",
+      "key": "participant_evidence",
+      "label": "v0_4",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "1fa55dd0654913fa774628e3ddccaad5f3b2349fa3badfdd9f16c5f3b765c2cf",
+      "source_file": "research/current/participant_evidence_v0_4.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "pattern_discovery_summary",
+      "embedded_version": {
+        "field": "filename",
+        "value": "v0_1"
+      },
+      "export_name": "patternDiscoverySummary",
+      "extra_export_names": [],
+      "family": "pattern_discovery_summary",
+      "key": "pattern_discovery_summary",
+      "label": "v0_1",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+      "source_file": "research/current/pattern_discovery_summary_v0_1.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "phase_declaration_log_view",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "export_name": null,
+      "extra_export_names": [],
+      "family": "phase_declaration_log_v0_1_view",
+      "key": "phase_declaration_log_v0_1_view",
+      "label": "v0_1",
+      "lazy_export_name": "loadPhaseDeclarationLog",
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "24164ef2401e87f0dd011277c8a9d1a64013d328bfa14a3da39edae709806652",
+      "source_file": "research/current/phase_declaration_log_v0_1_view.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "power_historical_events",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "v0.5"
+      },
+      "export_name": "powerHistoricalEvents",
+      "extra_export_names": [],
+      "family": "power_historical_events",
+      "key": "power_historical_events",
+      "label": "v0_5",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "804f1409c0758451748affe29bb1013f4afa4e7bed0785ebbd55909ea5b02a84",
+      "source_file": "research/current/power_historical_events_v0_5.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "resource_metal_historical_events",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "v0.3"
+      },
+      "export_name": "resourceMetalHistoricalEvents",
+      "extra_export_names": [],
+      "family": "resource_metal_historical_events",
+      "key": "resource_metal_historical_events",
+      "label": "v0_3",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "fe0072b053978bf0338df38f7a50185ee00ec8285419b935530af4c07b054f27",
+      "source_file": "research/current/resource_metal_historical_events_v0_3.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "robotics_historical_events",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "export_name": "roboticsHistoricalEvents",
+      "extra_export_names": [],
+      "family": "robotics_historical_events",
+      "key": "robotics_historical_events",
+      "label": "v0_1",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "7666c80fd2b958e29764b4d74d7691f1e08236f9a711ec990dd19edffd1e127b",
+      "source_file": "research/current/robotics_historical_events_v0_1.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "semiconductor_ai_compute_historical_events",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "v0.6"
+      },
+      "export_name": "semiconductorHistoricalEvents",
+      "extra_export_names": [],
+      "family": "semiconductor_ai_compute_historical_events",
+      "key": "semiconductor_ai_compute_historical_events",
+      "label": "v0_6",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "be120c8c095d38e0a0d656c6c86060d176b9c772845d3e64051c23be1d0bf2da",
+      "source_file": "research/current/semiconductor_ai_compute_historical_events_v0_6.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "structural_analogy_explanations",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.15"
+      },
+      "export_name": "structuralAnalogyExplanations",
+      "extra_export_names": [],
+      "family": "structural_analogy_explanations",
+      "key": "structural_analogy_explanations",
+      "label": "v0_15",
+      "lazy_export_name": "loadStructuralAnalogyExplanations",
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "999787be71cad28625a68d8b94c7145e25dc157f2fddbb1d47739ecb0c4427ff",
+      "source_file": "research/research/reports/structural_analogy_explanations_v0_15.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "theme_discovery",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "export_name": "themeDiscovery",
+      "extra_export_names": [],
+      "family": "theme_discovery",
+      "key": "theme_discovery",
+      "label": "v0_1",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "ed9c1d10f981b9e07931e9a0f7d95fda7dea096c2e31f9c604cbe39ff7ebd093",
+      "source_file": "research/current/theme_discovery_v0_1.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "time_observation_patterns",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.3"
+      },
+      "export_name": "timeObservationPatterns",
+      "extra_export_names": [],
+      "family": "time_observation_patterns",
+      "key": "time_observation_patterns",
+      "label": "v0_2",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "1a95833c7c191f75771c0187697b9157e0f488a27c83520ddb521565b270d1dc",
+      "source_file": "research/research/reports/time_observation_patterns_v0_2.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "timeline_export",
+      "embedded_version": {
+        "field": "timeline_export_version",
+        "value": "1.2"
+      },
+      "export_name": "timelineExportV1",
+      "extra_export_names": [],
+      "family": "timeline_export",
+      "key": "timeline_export",
+      "label": "v1",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+      "source_file": "exports/timeline_export_v1.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "weekly_research",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "export_name": "weeklyResearch",
+      "extra_export_names": [],
+      "family": "weekly_research",
+      "key": "weekly_research",
+      "label": "v0_1",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "924b4f33d3bab3aa829ed214ff9e7e0316fd6f82c30a0d0a44779237aebc6142",
+      "source_file": "research/current/weekly_research_v0_1.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "workbench_eval_basis",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "export_name": null,
+      "extra_export_names": [],
+      "family": "workbench_eval_basis",
+      "key": "workbench_eval_basis",
+      "label": "v0_1",
+      "lazy_export_name": "loadWorkbenchEvalBasis",
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "2ec6e54e23bbf4afbed1c0c7e283c4a550c94d3502aabbf64378dfb5a549faab",
+      "source_file": "research/current/workbench_eval_basis_v0_1.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "workbench_index",
+      "embedded_version": {
+        "field": "artifact_version",
+        "value": "0.1"
+      },
+      "export_name": "workbenchIndex",
+      "extra_export_names": [],
+      "family": "workbench_index",
+      "key": "workbench_index",
+      "label": "v0_1",
+      "lazy_export_name": null,
+      "legacy": false,
+      "owner": "product",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+      "sha256": "34edbcad6cff33c74611b410cd3b87b68be14381e3889d526eb34dbba5538d0b",
+      "source_file": "research/current/workbench_index_v0_1.json"
+    }
+  ],
+  "schema_version": "v0_1"
+}

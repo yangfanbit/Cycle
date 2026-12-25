@@ -1,0 +1,25 @@
+{
+  "artifact_id": "pattern_discovery",
+  "bytes": 2564174,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.5"
+  },
+  "family": "pattern_discovery",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.5"
+  },
+  "inferred_label": "v0_6",
+  "kind": "json",
+  "layer": "research/archive",
+  "original_path": "research/archive/pattern_discovery/pattern_discovery_v0_6.json",
+  "prev_event_sha256": "5334fd07442940aec5458ed8b744f9a23b2e0290ab32aae3ad38c874866e7c86",
+  "seq": 18,
+  "sha256": "57967d56223d4a3ca6e0a0769c9dd9371acce8578cccc531bbc3d135a66af58f",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": "HS-LEGACY-2026-12-03",
+  "vintage_state": "FROZEN_VINTAGE_LOST"
+}

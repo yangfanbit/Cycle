@@ -1,0 +1,25 @@
+{
+  "artifact_id": "index_data_pilot",
+  "bytes": 15372,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "index_data_pilot",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/index_data_pilot_v0_1.json",
+  "prev_event_sha256": "1fba26a2198d5af09c3e4e0f439ce72197c9ad9bc043140e24598d2208f2d615",
+  "seq": 294,
+  "sha256": "03e5a307bb767d14a783311fc7e7405f9241584b030a2eccabe814ec9b862ee4",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

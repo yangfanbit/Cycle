@@ -1,0 +1,23 @@
+{
+  "artifact_id": "macro_theme_primary_related",
+  "bytes": 8800,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "macro_theme_primary_related",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_1",
+  "kind": "markdown",
+  "layer": "research/research/methodology",
+  "original_path": "research/research/methodology/macro_theme_primary_related_v0_1.md",
+  "prev_event_sha256": "a5a02cbf2c1c9d0a0bd7c6f2dcaa4a4d7132d5c76cf17535b331b348f76b4b89",
+  "seq": 223,
+  "sha256": "e74a534210b2fc794109c2010231137809232e47462a6f7e47eede6de823e50e",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

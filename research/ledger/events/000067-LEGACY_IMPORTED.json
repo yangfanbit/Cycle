@@ -1,0 +1,27 @@
+{
+  "artifact_id": "flu_historical_events",
+  "bytes": 146694,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.6"
+  },
+  "family": "flu_historical_events",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.6",
+    "supersedes": "flu_historical_events_v0_5.json",
+    "supersedes_note": "v0_1~v0_4 **逐字节保留**。本版新增 **2 个「窗口可比」的跨年份事件**（2018 / 2024），均为**反例**（机制池跑输）；并新增 `cross_year` 段（2016–2025 逐年结论）。"
+  },
+  "inferred_label": "v0_6",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/flu_historical_events_v0_6.json",
+  "prev_event_sha256": "21fb83266674aaf0e3a3750a0bd721bad3254a9ac7da389d901ba67ab35d82b4",
+  "seq": 67,
+  "sha256": "44444060cc0ba80518448aceff1eb40ab793ab91dc69fe8513177814c983af4d",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

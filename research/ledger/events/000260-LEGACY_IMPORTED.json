@@ -1,0 +1,20 @@
+{
+  "artifact_id": "baseline_analysis",
+  "bytes": 5446,
+  "embedded_version": null,
+  "family": "baseline_analysis",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/_seasonal_analysis/baseline_analysis.json",
+  "prev_event_sha256": "24624d68fc846a74f9b21a4d5b9ef599021cf0574d7f3bf09ef32f17159338db",
+  "seq": 260,
+  "sha256": "3d38da29b4a9f010b2bfc1e3362f9d474ed56a03f1ae89da52d15641938e96a7",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

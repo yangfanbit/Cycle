@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "stage_d_drill_probe",
+  "decided_at": "2026-12-25",
+  "decided_by": "governance:stage_d_drill",
+  "gate_run": "stage_d_drill",
+  "label": "v0_1",
+  "prev_event_sha256": "36ab951b214a477d99ff7232df5860d58f2a765952dd6eb3524f56995355a413",
+  "previous": "v0_2",
+  "reason": "Stage D 演练：回滚/恢复别名 current v0_2 -> v0_1",
+  "seq": 433,
+  "ts": "2026-12-25T00:00:04Z",
+  "type": "ALIAS_SET"
+}

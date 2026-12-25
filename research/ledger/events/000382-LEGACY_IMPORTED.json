@@ -1,0 +1,23 @@
+{
+  "artifact_id": "time_observation_candidate_diff_v0_4_to",
+  "bytes": 131912,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_5"
+  },
+  "family": "time_observation_candidate_diff_v0_4_to",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_5",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/time_observation_candidate_diff_v0_4_to_v0_5.json",
+  "prev_event_sha256": "15715909ca9f0859ea0d7114eee27b8271043ee45d2d78aa5c757a697e18d669",
+  "seq": 382,
+  "sha256": "1e75f7ed74fc2218c3d7d73f2df538d287560cd3cb927d7862029c4ec6bcadb6",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

@@ -1,0 +1,62 @@
+{
+  "_meta": {
+    "generated_by": "research/governance/build_registry.py",
+    "governance_flag": "DRAFT_CONSUMED",
+    "note": "Stage C 并行视图：字段与 research/current/POINTERS.json 对齐，由账本投影生成；旧 POINTERS.json 保留为只读兼容表，Stage D 再退役。",
+    "resolved_snapshot_status": "DRAFT",
+    "source": "research/ledger",
+    "status": "GENERATED_COMPAT_VIEW"
+  },
+  "pointer_version": "v0_1",
+  "pointers": {
+    "candidate_digest": {
+      "file": "research/current/candidate_digest_v0_20.json",
+      "must_match_src_import": true,
+      "status": "CURRENT",
+      "version": "0.20"
+    },
+    "current_candidates": {
+      "file": "research/current/current_candidates.json",
+      "must_match_src_import": true,
+      "status": "CURRENT",
+      "version": null
+    },
+    "kline_confirmation": {
+      "file": "research/research/reports/kline_confirmation_v0_5.json",
+      "must_match_src_import": true,
+      "status": "CURRENT",
+      "version": "0.5"
+    },
+    "market_snapshot": {
+      "file": "research/current/market_snapshots/index.json",
+      "must_match_src_import": true,
+      "resolved_snapshot": "MS-2026-10-23-01",
+      "status": "CURRENT",
+      "version": null
+    },
+    "peak_referent": {
+      "file": "research/research/reports/peak_referent_v0_5.json",
+      "must_match_src_import": false,
+      "status": "CURRENT",
+      "version": "0.5"
+    },
+    "structural_analogy_explanations": {
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
+      "must_match_src_import": true,
+      "status": "CURRENT",
+      "version": "0.15"
+    },
+    "structural_analogy_rule_set": {
+      "file": "research/research/methodology/structural_analogy_rule_set_v0_3.md",
+      "must_match_src_import": false,
+      "status": "CURRENT",
+      "version": "v0.3"
+    },
+    "timeline_export": {
+      "file": "exports/timeline_export_v1.json",
+      "must_match_src_import": true,
+      "status": "CURRENT",
+      "version": "1.2"
+    }
+  }
+}

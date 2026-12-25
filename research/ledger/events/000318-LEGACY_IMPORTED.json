@@ -1,0 +1,26 @@
+{
+  "artifact_id": "limit_up_audit",
+  "bytes": 8238,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.9"
+  },
+  "family": "limit_up_audit",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.9",
+    "supersedes": "research/research/reports/limit_up_audit_v0_8.json"
+  },
+  "inferred_label": "v0_9",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/limit_up_audit_v0_9.json",
+  "prev_event_sha256": "fcf3c0ba2234a94f4356b40127a40207070d788a39ed231373e3e9debd2f6d17",
+  "seq": 318,
+  "sha256": "a3ef1023da1453559a2fef5e91a5fab2259f146508168f18e5080593c3c82bf1",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

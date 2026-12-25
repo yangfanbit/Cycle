@@ -1,0 +1,12 @@
+{
+  "artifact_id": "frontier_board",
+  "decided_by": "migration:stage_c",
+  "frozen_kind": "SUPERSEDED",
+  "label": "v0_1",
+  "prev_event_sha256": "c0ab3c984221cfc54e8c73912af1ed34e00fce008874b47475e946ec97d40fa1",
+  "reason": "被 frontier_board_v0_2.json 取代（产品只读 v0_2）；保留顺序图位置与引用，不归档、不重算。",
+  "review_by": "2027-06-30",
+  "seq": 428,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ARTIFACT_FROZEN"
+}

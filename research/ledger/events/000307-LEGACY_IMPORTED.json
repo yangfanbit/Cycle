@@ -1,0 +1,25 @@
+{
+  "artifact_id": "lifecycle_from_intake",
+  "bytes": 36544,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "lifecycle_from_intake",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/lifecycle_from_intake_v0_1.json",
+  "prev_event_sha256": "47f9fbb4494f7498f491ed9161aedffca8b700d7db215cd7489fbbaad6611f88",
+  "seq": 307,
+  "sha256": "9f6efeb359fc50fe4cecee6ffc018f1fdec0c29c7c67ee8b9a298596e1b64fad",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

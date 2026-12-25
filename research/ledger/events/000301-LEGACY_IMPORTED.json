@@ -1,0 +1,25 @@
+{
+  "artifact_id": "kline_confirmation",
+  "bytes": 35560,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "kline_confirmation",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/kline_confirmation_v0_1.json",
+  "prev_event_sha256": "98888d9c774069058c7476d73c0ae8aef2691d7659c5962ad7772a3cc64f5789",
+  "seq": 301,
+  "sha256": "54493d7b907da48934392f7c90aa0bfb2317b9054a84584a35b44bf890e7e31e",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

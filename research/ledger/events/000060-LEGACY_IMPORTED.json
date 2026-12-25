@@ -1,0 +1,26 @@
+{
+  "artifact_id": "external_seasonal_calendar",
+  "bytes": 76031,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.2"
+  },
+  "family": "external_seasonal_calendar",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "artifact_version": "0.2",
+    "supersedes": "external_seasonal_calendar_v0_1.json"
+  },
+  "inferred_label": "v0_2",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/external_seasonal_calendar_v0_2.json",
+  "prev_event_sha256": "eb1dcc21454a414be4a75917a6a14f469e5a4ab1a01fc23c3720e86396b64f6c",
+  "seq": 60,
+  "sha256": "31d4ad18f0ffff7fa8c76a12fb47d167b63fae7cb997fe64fdd92054f4bf3470",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

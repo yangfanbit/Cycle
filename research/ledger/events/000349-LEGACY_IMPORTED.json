@@ -1,0 +1,26 @@
+{
+  "artifact_id": "structural_analogy_explanations",
+  "bytes": 3467110,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.15"
+  },
+  "family": "structural_analogy_explanations",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "artifact_version": "0.15",
+    "supersedes_note": "v0_14（`structural_analogy_explanations_v0_14.json`）**逐字节保留**；本版规则与契约语义不变，变化 = ① 快照 2026-12-03 ② 覆盖 7 个当前对象（新增 CC-2026-CONSUMER-INFRA）③ 候选事件升版 v0_4（新增证据）④ 历史宇宙仍 89。"
+  },
+  "inferred_label": "v0_15",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/structural_analogy_explanations_v0_15.json",
+  "prev_event_sha256": "0394137787e7fe00bddab99379c72ab1b0f57eb170ee2a3856377d367cbaa6b6",
+  "seq": 349,
+  "sha256": "999787be71cad28625a68d8b94c7145e25dc157f2fddbb1d47739ecb0c4427ff",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

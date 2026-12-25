@@ -1,0 +1,26 @@
+{
+  "artifact_id": "jump_guard_audit",
+  "bytes": 64145,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "jump_guard_audit",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1",
+    "supersedes": null
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/jump_guard_audit_v0_1.json",
+  "prev_event_sha256": "17b823d5869212b34b7ae6e60cbf71cac1618d144f89ae88f18d8000bc6897b2",
+  "seq": 297,
+  "sha256": "075b77d5e7d750f98e3a39704c911dd525305446732683a6014831cef5653249",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

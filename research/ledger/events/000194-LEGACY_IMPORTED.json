@@ -1,0 +1,25 @@
+{
+  "artifact_id": "phase_declaration_log",
+  "bytes": 42124,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "phase_declaration_log",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/phase_declaration_log_v0_1.json",
+  "prev_event_sha256": "cb952623ed47b32727ac32a4cc100a7940abbc6e8f2d34ddbcf8badb90a4320d",
+  "seq": 194,
+  "sha256": "70006623d050e150e6898c037163c4bbe19c1660f65a95c8994a6696d24c3966",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

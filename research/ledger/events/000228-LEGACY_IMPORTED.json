@@ -1,0 +1,23 @@
+{
+  "artifact_id": "rule_candidates",
+  "bytes": 3251,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v1"
+  },
+  "family": "rule_candidates",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v1",
+  "kind": "markdown",
+  "layer": "research/research/methodology",
+  "original_path": "research/research/methodology/rule_candidates_v1.md",
+  "prev_event_sha256": "ba4feecdfd1cb908261a9ccd27dd45803c7cffd0501bd5df341854f6b8d792f8",
+  "seq": 228,
+  "sha256": "5b6122161e6ea18fd6ce28f1a7a5a40c27eaeb526d77d8708c79a524e891ddfb",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

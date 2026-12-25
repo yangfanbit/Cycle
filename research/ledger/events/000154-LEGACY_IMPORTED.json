@@ -1,0 +1,25 @@
+{
+  "artifact_id": "mechanism_board_link",
+  "bytes": 31780,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "mechanism_board_link",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/mechanism_board_link_v0_1.json",
+  "prev_event_sha256": "adebbcb108392d8ec7cfa2d1987795d639ada3c2896dc9add4bf7a0c8add4b91",
+  "seq": 154,
+  "sha256": "8be638aac84bdb89826437f61ab78dd6fb26b05053c9dcca166958d710766968",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

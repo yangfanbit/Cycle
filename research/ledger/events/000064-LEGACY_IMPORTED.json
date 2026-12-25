@@ -1,0 +1,27 @@
+{
+  "artifact_id": "flu_historical_events",
+  "bytes": 47568,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.3"
+  },
+  "family": "flu_historical_events",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.3",
+    "supersedes": "flu_historical_events_v0_2.json",
+    "supersedes_note": "v0_1 / v0_2 **逐字节保留**。本版新增 `market_performance`：为三个历史事件补入**实测行情**（17 只标的历史行情已于 2026-10-14 按授权区间入库）。★ 行情为**事后描述**，**不是** Campaign 的起止/峰值裁定。"
+  },
+  "inferred_label": "v0_3",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/flu_historical_events_v0_3.json",
+  "prev_event_sha256": "526fd45b36931bc35d68e6fdd2b36094a86ca0f84a4c581d6779f4db5143a640",
+  "seq": 64,
+  "sha256": "495683e963dcd304d5c0ea3bac5cf659f883a140924c744c3c707530c8e9907a",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

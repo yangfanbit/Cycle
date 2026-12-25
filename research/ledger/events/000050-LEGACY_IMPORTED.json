@@ -1,0 +1,25 @@
+{
+  "artifact_id": "current_candidates_2026-10-23",
+  "bytes": 77726,
+  "embedded_version": {
+    "field": "current_candidates_version",
+    "value": "1.0"
+  },
+  "family": "current_candidates_2026-10-23",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "current_candidates_version": "1.0"
+  },
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/candidates_archive/current_candidates_2026-10-23.json",
+  "prev_event_sha256": "fbd62d6e64bc8dab32f189c69569e5f28af29a9cc2362684223d6ca9bbedc6d9",
+  "seq": 50,
+  "sha256": "0a139533e00c99d37fa6ee0c32f84d20bafd3bf466244a07c947dd2d14cc6ebe",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

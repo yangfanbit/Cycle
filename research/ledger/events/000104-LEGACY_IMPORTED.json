@@ -1,0 +1,20 @@
+{
+  "artifact_id": "market_snapshots_readme",
+  "bytes": 5924,
+  "embedded_version": null,
+  "family": "README",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "markdown",
+  "layer": "research/current",
+  "original_path": "research/current/market_snapshots/README.md",
+  "prev_event_sha256": "4779a447d61d63629c6724c3a486cf4ca61f70513ce239c82f3c1fb593f3ac25",
+  "seq": 104,
+  "sha256": "c8ed65ae0f94af9b579e79f0e24ffc8b851f29bfab935ab96cf1755c5b762356",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

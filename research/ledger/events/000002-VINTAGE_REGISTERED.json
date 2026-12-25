@@ -1,0 +1,32 @@
+{
+  "availability": "LOST_IRREPRODUCIBLE",
+  "backup_location": null,
+  "content": {
+    "as_of": "2026-12-03",
+    "bytes": null,
+    "concept_basket_policy": "PRESENT_MEMBERS_LOST",
+    "db_path": "research/database/history_scan.db",
+    "db_sha256": null,
+    "label": "V1 · 旧库口径（2026-10）",
+    "manifest_sha256": null,
+    "series_counts": {
+      "concept_basket": 173,
+      "industry_board_plus_concept_basket": 399,
+      "note": "来自 docs/DESIGN_DATA_VINTAGE_AND_REPRODUCIBILITY_v0_1.md §1.1；旧库无不可变副本，无法重算更细的 kind 计数"
+    }
+  },
+  "limitations": [
+    "旧库已被覆盖，无不可变副本；整库 sha / manifest 不可恢复（保持 null，不编造）",
+    "概念成员快照 scan_meta.members:CPT_* 随旧库丢失，永久不可恢复",
+    "不得用今日成分重建 CPT_* 序列；不得用新库重算冒充旧结论",
+    "冻结 ≠ 认证：旧口径的成分回溯限制仍在，仅停止漂移并保住可追溯性"
+  ],
+  "prev_event_sha256": "1570fa72e2e785ab1aad2529aa42335184d5833bb11fd613666b9302253c683d",
+  "recorded_at": "2026-12-24",
+  "seq": 2,
+  "source": "contracts/data_vintages.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "VINTAGE_REGISTERED",
+  "verified_at": null,
+  "vintage_id": "HS-LEGACY-2026-12-03"
+}

@@ -1,0 +1,26 @@
+{
+  "artifact_id": "semiconductor_ai_compute_historical_events",
+  "bytes": 66172,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "v0.5"
+  },
+  "family": "semiconductor_ai_compute_historical_events",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "v0.5",
+    "supersedes": "semiconductor_ai_compute_historical_events_v0_4.json"
+  },
+  "inferred_label": "v0_5",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/semiconductor_ai_compute_historical_events_v0_5.json",
+  "prev_event_sha256": "f2d6572095a4a3a60281854089491944d695d5039fec59e0a791b02290253e1a",
+  "seq": 212,
+  "sha256": "b54a954b8872070263017574ceef4cf94d73d5bfb5c7348e7b0d32cf65b656c5",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

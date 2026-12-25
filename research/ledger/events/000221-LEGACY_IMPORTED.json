@@ -1,0 +1,20 @@
+{
+  "artifact_id": "campaign_date_quality",
+  "bytes": 1986,
+  "embedded_version": null,
+  "family": "campaign_date_quality",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "markdown",
+  "layer": "research/research/methodology",
+  "original_path": "research/research/methodology/campaign_date_quality.md",
+  "prev_event_sha256": "1e1b955419752068b34860dab519b54805e6ee2dd9ef8cd28b05d4c54f252297",
+  "seq": 221,
+  "sha256": "142bae9987f94fd252ee1cde2a4330aea46e8b462645fd2145c76b461a3e8789",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

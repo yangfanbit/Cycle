@@ -1,0 +1,26 @@
+{
+  "artifact_id": "resource_metal_historical_events",
+  "bytes": 22744,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "v0.3"
+  },
+  "family": "resource_metal_historical_events",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "artifact_version": "v0.3",
+    "supersedes": "resource_metal_historical_events_v0_2.json"
+  },
+  "inferred_label": "v0_3",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/resource_metal_historical_events_v0_3.json",
+  "prev_event_sha256": "ac5544420082deb27b227d88ea9403ed531b8800d52ad217f93d2665cc433b2b",
+  "seq": 205,
+  "sha256": "fe0072b053978bf0338df38f7a50185ee00ec8285419b935530af4c07b054f27",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

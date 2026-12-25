@@ -1,0 +1,23 @@
+{
+  "artifact_id": "FLU_BACKFILL_LIST",
+  "bytes": 8967,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "FLU_BACKFILL_LIST",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_1",
+  "kind": "markdown",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/FLU_BACKFILL_LIST_v0_1.md",
+  "prev_event_sha256": "860112bdbb41df9a351b60ce126b843236f5014b7c01aaabf3f5d6a9c8190c84",
+  "seq": 236,
+  "sha256": "9a43c9138cf5ba04f7c937ec2af02e969cd15b2a7641aebd24ce020dcd0cefbc",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

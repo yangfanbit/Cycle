@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "structural_analogy_rule_set",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "v0_3",
+  "prev_event_sha256": "a3d45096f97c42660c9b3a9096896b89b6618fff0646ea1100faf0678015287c",
+  "previous": null,
+  "reason": "POINTERS.structural_analogy_rule_set 指向 methodology v0_3（.md 方法论文档，产品不 import）；账本显式化现行指针。",
+  "seq": 427,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

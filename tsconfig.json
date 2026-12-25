@@ -22,7 +22,8 @@
       "@exports/*": ["exports/*"],
       "@current/*": ["research/current/*"],
       "@observation/*": ["research/research/reports/*"],
-      "@market/*": ["research/current/market_snapshots/*"]
+      "@market/*": ["research/current/market_snapshots/*"],
+      "@artifacts/*": ["research/artifacts/*"]
     }
   },
   "include": ["src", "data", "exports", "research/current", "tests", "vite.config.ts"]

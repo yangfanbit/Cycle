@@ -1,0 +1,25 @@
+{
+  "artifact_id": "kline_alignment",
+  "bytes": 166278,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.2"
+  },
+  "family": "kline_alignment",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.2"
+  },
+  "inferred_label": "v0_2",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/kline_alignment_v0_2.json",
+  "prev_event_sha256": "2d71eb81493a4a877ad07f5a3b0ec76c1333bf5d51efc8976575be0b9c782240",
+  "seq": 299,
+  "sha256": "fae32eb46b4d415078bbd5a2f8301149d762467eb89bb96ef4c1d25e029e35ae",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

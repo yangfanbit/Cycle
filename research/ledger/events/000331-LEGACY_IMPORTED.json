@@ -1,0 +1,25 @@
+{
+  "artifact_id": "rc_export_driver_gap_audit",
+  "bytes": 34964,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.3"
+  },
+  "family": "rc_export_driver_gap_audit",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.3"
+  },
+  "inferred_label": "v0_3",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/rc_export_driver_gap_audit_v0_3.json",
+  "prev_event_sha256": "3c2d6ecef55d807936d319844d9aa77b52c9d34bc921ae4ccc10b0da4e875df4",
+  "seq": 331,
+  "sha256": "99505d6b3f512847194f4d14cfc3d2c9c88a4a538b3fd63649dd6f778dfbecb9",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

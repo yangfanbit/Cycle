@@ -1,0 +1,25 @@
+{
+  "artifact_id": "security_list_alignment",
+  "bytes": 22065,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "security_list_alignment",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/security_list_alignment_v0_1.json",
+  "prev_event_sha256": "e03deeb68e81ecba646bd5ddb8b14158c2f6cbda5bf0cfbfeb4529016011487a",
+  "seq": 335,
+  "sha256": "4ccc0c5b17c0cb09f500a84244208565f97b3464e73638f352ef010441bb31a4",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

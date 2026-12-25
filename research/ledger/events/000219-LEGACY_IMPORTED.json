@@ -1,0 +1,37 @@
+{
+  "artifact_id": "workbench_eval_basis",
+  "bytes": 889519,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "workbench_eval_basis",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_inputs": [
+    {
+      "actual_sha": "b2560b8a1172a880",
+      "artifact_id": "pattern_discovery",
+      "declared_sha": "b2560b8a1172a880",
+      "file": "research/current/pattern_discovery_v0_15.json",
+      "label": "v0_15",
+      "sha256": "b2560b8a1172a880608360896753d91336ec3ec5725599e509ef196a9b822c88",
+      "sha_match": true,
+      "status": "RESOLVED"
+    }
+  ],
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/workbench_eval_basis_v0_1.json",
+  "prev_event_sha256": "17f03858e8d50378fe2ef34cfb5536803b74dac0d185b357c565c4c6bcccfde4",
+  "seq": 219,
+  "sha256": "2ec6e54e23bbf4afbed1c0c7e283c4a550c94d3502aabbf64378dfb5a549faab",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

@@ -1,0 +1,23 @@
+{
+  "artifact_id": "Medical_Health_Campaign_Boundary_Decision",
+  "bytes": 22178,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "Medical_Health_Campaign_Boundary_Decision",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_1",
+  "kind": "markdown",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/Medical_Health_Campaign_Boundary_Decision_v0_1.md",
+  "prev_event_sha256": "386148142a88d283747957d01bdeb4ec911e2a5e5559a88f5cdd1d53b8d6a841",
+  "seq": 243,
+  "sha256": "58900033f507a056ff9201e3ce74df74199a2d3293e32e3db4f1ecfdb6a73eac",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

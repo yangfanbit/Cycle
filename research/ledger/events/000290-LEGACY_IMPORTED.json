@@ -1,0 +1,25 @@
+{
+  "artifact_id": "historical_driver_evidence_ledger",
+  "bytes": 84490,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "historical_driver_evidence_ledger",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/historical_driver_evidence_ledger_v0_1.json",
+  "prev_event_sha256": "af216c737e691b8a774214daf9388a7d1d8078da87eb0854bbacdb2390377029",
+  "seq": 290,
+  "sha256": "8bb0542edba31f5225215681b33f993d498b1965f815bba30122a1c1342f64fd",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

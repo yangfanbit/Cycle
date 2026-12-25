@@ -1,0 +1,20 @@
+{
+  "artifact_id": "Medical_Health_Data_Entry_v0_1_Audit",
+  "bytes": 17726,
+  "embedded_version": null,
+  "family": "Medical_Health_Data_Entry_v0_1_Audit",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "markdown",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/Medical_Health_Data_Entry_v0_1_Audit.md",
+  "prev_event_sha256": "e327b000ada606e2f5b3bc9b8c70717d0da7f29ab7d79a3667991c534418c81d",
+  "seq": 244,
+  "sha256": "6ba1fad9a11dbc59ecc84cc28cfd30d8f25208c7392fa0823552cab800b06022",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

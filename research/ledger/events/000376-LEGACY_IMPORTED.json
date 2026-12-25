@@ -1,0 +1,25 @@
+{
+  "artifact_id": "structural_analogy_robustness",
+  "bytes": 42003,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "structural_analogy_robustness",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/structural_analogy_robustness_v0_1.json",
+  "prev_event_sha256": "fa4217a68044d3da9aaabed550b10f05b9ca8c79e7d709822a546892c550d693",
+  "seq": 376,
+  "sha256": "cd36e95e2ece00ad0feb5b4775af4f3a7603dafb4fadf928c19100bbee7ef85a",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

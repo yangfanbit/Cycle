@@ -1,0 +1,20 @@
+{
+  "artifact_id": "pattern_validation",
+  "bytes": 23315,
+  "embedded_version": null,
+  "family": "pattern_validation",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/_seasonal_analysis/pattern_validation.json",
+  "prev_event_sha256": "8be07014f3f19a322c42dbd24438511ffd03695a9b70cb25263457e96371d7c1",
+  "seq": 263,
+  "sha256": "20d451733928c51f79247409709f12bdfd7e2343cb96de712b3ce8118ab3587e",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

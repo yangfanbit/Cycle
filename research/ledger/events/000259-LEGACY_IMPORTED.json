@@ -1,0 +1,20 @@
+{
+  "artifact_id": "research_research_reports__seasonal_analysis_README",
+  "bytes": 1772,
+  "embedded_version": null,
+  "family": "README",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "markdown",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/_seasonal_analysis/README.md",
+  "prev_event_sha256": "d37717b1788ae5858c9c2cfcf0de0a1658823467c9497b4ed51e1f942dcb1b28",
+  "seq": 259,
+  "sha256": "670838d4530f33236ad05f24e6b32318c592bec1feaaa468555885d08a29c6d8",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

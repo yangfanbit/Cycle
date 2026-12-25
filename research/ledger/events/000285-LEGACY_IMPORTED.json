@@ -1,0 +1,25 @@
+{
+  "artifact_id": "historical_coverage_matrix",
+  "bytes": 94776,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.3"
+  },
+  "family": "historical_coverage_matrix",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.3"
+  },
+  "inferred_label": "v0_3",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/historical_coverage_matrix_v0_3.json",
+  "prev_event_sha256": "1e6c0135fb0105a45d1aa50c51cb77819066b373f94eb0a95f88b2b4d1e263c8",
+  "seq": 285,
+  "sha256": "f6a41b9bd4675c3020850ac288b0e889eb0520e3eff8a890db696c68c84e8c3d",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

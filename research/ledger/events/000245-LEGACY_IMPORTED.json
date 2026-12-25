@@ -1,0 +1,23 @@
+{
+  "artifact_id": "SEASONAL_BATCH_SCAN",
+  "bytes": 28705,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "SEASONAL_BATCH_SCAN",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_1",
+  "kind": "markdown",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/SEASONAL_BATCH_SCAN_v0_1.md",
+  "prev_event_sha256": "1c08cf34f48cdd6eac2b15d9734b1150b320a8b843e4ed374cc182fc3796040b",
+  "seq": 245,
+  "sha256": "9dd7b24604beb17ed9be77a9456dc05e9bc37e67023aea47bd1ff04e621ca2e3",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

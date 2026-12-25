@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "phase_declaration_log_view",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "v0_1",
+  "prev_event_sha256": "3ce0807f35834a3975a2f2432ffbffc21a3a01cc3946af88bf71edeeb3c9a414",
+  "previous": null,
+  "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+  "seq": 414,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

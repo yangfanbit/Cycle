@@ -1,0 +1,25 @@
+{
+  "artifact_id": "intake_security_map_check",
+  "bytes": 34910,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.2"
+  },
+  "family": "intake_security_map_check",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.2"
+  },
+  "inferred_label": "v0_2",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/intake_security_map_check_v0_2.json",
+  "prev_event_sha256": "a7ca10ecb7f4be398401d4298ac8f4623ac7842ec7692547f4c58a1b5cd321c5",
+  "seq": 296,
+  "sha256": "f09f4306c9dd31a60d213d4e0662f2bc4998b3bd0e3598c8d0c64fcb7bcfb687",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

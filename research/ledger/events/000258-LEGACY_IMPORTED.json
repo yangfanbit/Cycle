@@ -1,0 +1,23 @@
+{
+  "artifact_id": "Time_Observation_Pattern_Integration",
+  "bytes": 19542,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "Time_Observation_Pattern_Integration",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_1",
+  "kind": "markdown",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/Time_Observation_Pattern_Integration_v0_1.md",
+  "prev_event_sha256": "86047676eebce1003452b11e0f9d4de2afe4958d858dd98672842a2b648de5d2",
+  "seq": 258,
+  "sha256": "391efc50de31715294c7324034edfe3d3a6f13ac1b41a218793bc5f28f6996d2",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

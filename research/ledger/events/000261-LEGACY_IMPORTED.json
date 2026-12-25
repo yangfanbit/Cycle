@@ -1,0 +1,20 @@
+{
+  "artifact_id": "data_fitness",
+  "bytes": 1172,
+  "embedded_version": null,
+  "family": "data_fitness",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/_seasonal_analysis/data_fitness.json",
+  "prev_event_sha256": "3fc9c0797f6ff87cc41c9acd7a66614c413c9de8ba73dc8882bcd5fd7e01bccb",
+  "seq": 261,
+  "sha256": "9bcfc1d8853d338fddf9654b33751e5ef5ec1f48e4fcafdc938a1261e0436c03",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

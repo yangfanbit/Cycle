@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "structural_analogy_explanations",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "v0_15",
+  "prev_event_sha256": "120b4380fc6d136d491b1e779c6295256b9a3ce0ef1ffedbffc529b9ef3dfda5",
+  "previous": null,
+  "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+  "seq": 419,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

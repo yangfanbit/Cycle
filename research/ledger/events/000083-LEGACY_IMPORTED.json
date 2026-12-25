@@ -1,0 +1,25 @@
+{
+  "artifact_id": "frontier_board",
+  "bytes": 118506,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "frontier_board",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/frontier_board_v0_1.json",
+  "prev_event_sha256": "bbc3ba1faff54c16e7582ba07bfa22562b667bc19a02f69d9f19ca6e9789f050",
+  "seq": 83,
+  "sha256": "fdb0a89a1ae8af0e87134f561d729165d6997f2eeea44a82764598909e90a03f",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

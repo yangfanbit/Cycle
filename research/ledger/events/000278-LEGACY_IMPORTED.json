@@ -1,0 +1,23 @@
+{
+  "artifact_id": "flu_window_backfill_report",
+  "bytes": 2843,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "flu_window_backfill_report",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/flu_window_backfill_report_v0_1.json",
+  "prev_event_sha256": "2226090c6f36a0555ff8140255cdddc68f775b730661cedc2ab4c75e680abd68",
+  "seq": 278,
+  "sha256": "e4c453f7ff77c0d0eb27cc5755d1b6fa5e48b734cde0f035b924b99b2f8fc43e",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

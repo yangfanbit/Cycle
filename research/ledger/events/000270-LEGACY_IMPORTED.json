@@ -1,0 +1,26 @@
+{
+  "artifact_id": "data_gap_ticker_identity",
+  "bytes": 11035,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "data_gap_ticker_identity",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1",
+    "supersedes": null
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/data_gap_ticker_identity_v0_1.json",
+  "prev_event_sha256": "f781739b5f49a905b89ff78ca5b87e2ddab4ce339753793964847276d7b9aa9f",
+  "seq": 270,
+  "sha256": "45c0756bc437c7acb7ed4bc464b8e0c9904d06d250994ff43702202db6f557ad",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

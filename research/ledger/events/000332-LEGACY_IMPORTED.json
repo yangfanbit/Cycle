@@ -1,0 +1,25 @@
+{
+  "artifact_id": "residual_collision_analysis",
+  "bytes": 25429,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.3"
+  },
+  "family": "residual_collision_analysis",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.3"
+  },
+  "inferred_label": "v0_3",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/residual_collision_analysis_v0_3.json",
+  "prev_event_sha256": "12d83d6b3a7afdd903f929621936a08d69ac3a330a21116782c9d8cfc9aac09f",
+  "seq": 332,
+  "sha256": "cc1cbe19e5c3919e80ee7173c77939c4c65af065bdda69a66b0dc78173f9abbe",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

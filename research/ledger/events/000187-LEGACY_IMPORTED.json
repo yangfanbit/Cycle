@@ -1,0 +1,45 @@
+{
+  "artifact_id": "pattern_discovery_summary",
+  "bytes": 211836,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "pattern_discovery_summary",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {},
+  "inferred_inputs": [
+    {
+      "actual_sha": "b2560b8a1172a880608360896753d91336ec3ec5725599e509ef196a9b822c88",
+      "artifact_id": "pattern_discovery",
+      "declared_sha": "b2560b8a1172a880608360896753d91336ec3ec5725599e509ef196a9b822c88",
+      "file": "pattern_discovery_v0_15.json",
+      "label": "v0_15",
+      "sha256": "b2560b8a1172a880608360896753d91336ec3ec5725599e509ef196a9b822c88",
+      "sha_match": true,
+      "status": "RESOLVED"
+    },
+    {
+      "actual_sha": "a58bb65824517470e8cfd64c7e452bd258f6fb6783001ab664aaea2a6d6520ef",
+      "artifact_id": "candidate_ledger",
+      "declared_sha": "a58bb65824517470e8cfd64c7e452bd258f6fb6783001ab664aaea2a6d6520ef",
+      "file": "candidate_ledger_v0_2.json",
+      "label": "v0_2",
+      "sha256": "a58bb65824517470e8cfd64c7e452bd258f6fb6783001ab664aaea2a6d6520ef",
+      "sha_match": true,
+      "status": "RESOLVED"
+    }
+  ],
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/pattern_discovery_summary_v0_1.json",
+  "prev_event_sha256": "2cb537c5888db39995d6c66fdec26a3e9364ec9d42f663e9d361fed9acf4f331",
+  "seq": 187,
+  "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

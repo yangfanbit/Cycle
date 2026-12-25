@@ -1,0 +1,23 @@
+{
+  "artifact_id": "theme_campaign_separation",
+  "bytes": 16530,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v1"
+  },
+  "family": "theme_campaign_separation",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v1",
+  "kind": "markdown",
+  "layer": "research/research/methodology",
+  "original_path": "research/research/methodology/theme_campaign_separation_v1.md",
+  "prev_event_sha256": "989a29fb0dc43ee7e8fcc2e743f531080c13ae966aed83e0d41e2e88679f83a6",
+  "seq": 231,
+  "sha256": "66bb1ba3cc97f49b622ea5b49874a07942ba8582b4d236ce1ab917356ffcfe29",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

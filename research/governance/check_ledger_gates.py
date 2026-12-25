@@ -1,0 +1,125 @@
+# -*- coding: utf-8 -*-
+"""check_ledger_gates.py —— Stage C 账本门禁（G1 / G4 的账本侧）。
+
+检查项：
+1. 事件文件名/序号连续/type 合法/UTF-8 无 BOM/LF/≤8KB/哈希链/必需字段/无内联 claims；
+2. 版本文件存在且 sha256 与账本一致；版本 (artifact_id, label) 唯一；
+3. 别名键 `(artifact_id, alias)` 合法；legacy 必须带 owner/reason/expires_on，
+   过期由 G4 判红（今天日期比较）；current/candidate 指向未撤回版本；
+4. `inputs_declared` 解析到账本版本且 sha 一致；若提供 `inputs_observed_ref`，
+   执行 G1「声明 ⊆ 实读」；未提供时标 `NOT_COLLECTED`（迁移期不阻塞，但计数）；
+5. 新发布产物（G0）不得内嵌旧治理字段；claims 只走 claims_ref；
+6. `registry/state.json` checkpoint 与全量重放投影一致；
+7. 37 个消费映射行均能解析到账本别名。
+
+用法：
+  python research/governance/check_ledger_gates.py --check
+退出码：0 PASS / 1 FAIL。
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+
+GOV_DIR = os.path.dirname(os.path.abspath(__file__))
+if GOV_DIR not in sys.path:
+    sys.path.insert(0, GOV_DIR)
+import ledger as L  # noqa: E402
+
+
+def check_consumption_map(root_dir=None) -> tuple[list[str], dict]:
+    fails = []
+    path = L.p(root_dir, L.CONSUMPTION_MAP_REL)
+    if not os.path.isfile(path):
+        return ["缺少 %s" % L.CONSUMPTION_MAP_REL], {"rows": 0}
+    cmap = L.load_json(path)
+    rows = cmap.get("rows") or []
+    if len(rows) != 37:
+        fails.append("consumption_map 行数=%d ≠ 37" % len(rows))
+    events = L.load_events(root_dir)
+    proj = L.replay(events)
+    resolved = 0
+    for row in rows:
+        res = L.resolve_alias(proj, row["artifact_id"], row["alias"])
+        if not res:
+            fails.append("消费映射无法解析：%s → %s@%s"
+                         % (row["key"], row["artifact_id"], row["alias"]))
+            continue
+        if res["label"] != row["label"]:
+            fails.append("消费映射 label 不一致：%s 账本=%s 映射=%s"
+                         % (row["key"], res["label"], row["label"]))
+        if res["sha256"] != row["sha256"]:
+            fails.append("消费映射 sha256 不一致：%s" % row["key"])
+        if res["path"] != row["source_file"]:
+            fails.append("消费映射文件不一致：%s 账本=%s 映射=%s"
+                         % (row["key"], res["path"], row["source_file"]))
+        resolved += 1
+    return fails, {"rows": len(rows), "resolved": resolved}
+
+
+def check_published_inputs(root_dir=None) -> tuple[list[str], dict]:
+    fails = []
+    events = L.load_events(root_dir)
+    proj = L.replay(events)
+    versions_by_sha = set()
+    for art in proj["artifacts"].values():
+        for v in art["versions"].values():
+            versions_by_sha.add(v["sha256"])
+    declared_checked = 0
+    for item in events:
+        ev = item["event"]
+        if ev["type"] != "ARTIFACT_PUBLISHED":
+            continue
+        for d in ev.get("inputs_declared") or []:
+            declared_checked += 1
+            aid, label = d.get("artifact_id"), d.get("label")
+            sha = d.get("sha256")
+            if aid and label:
+                art = proj["artifacts"].get(aid)
+                v = art["versions"].get(label) if art else None
+                if not v:
+                    fails.append("G1：%s@%s 声明的输入不在账本：%s@%s"
+                                 % (ev["artifact_id"], ev["label"], aid, label))
+                elif sha and v["sha256"] != sha:
+                    fails.append("G1：%s@%s 声明的输入 sha 不一致：%s@%s"
+                                 % (ev["artifact_id"], ev["label"], aid, label))
+            elif sha:
+                if sha not in versions_by_sha:
+                    fails.append("G1：%s@%s 声明的输入 sha 不在账本：%s"
+                                 % (ev["artifact_id"], ev["label"], sha[:16]))
+            else:
+                fails.append("G1：%s@%s 的 inputs_declared 项缺 artifact_id/label/sha"
+                             % (ev["artifact_id"], ev["label"]))
+    return fails, {"declared_inputs_checked": declared_checked}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", required=True)
+    ap.parse_args(argv)
+    fails, warns, stats = L.validate_ledger(None, full=True)
+    cmap_fails, cmap_stats = check_consumption_map(None)
+    pub_fails, pub_stats = check_published_inputs(None)
+    fails.extend(cmap_fails)
+    fails.extend(pub_fails)
+    for w in warns:
+        print("WARN:", w)
+    if fails:
+        for f in fails:
+            print("FAIL:", f)
+        print("GATE FAIL: ledger（%d 项失败）" % len(fails))
+        return 1
+    print("PASS: ledger gates（events=%d versions=%d aliases=%d vintages=%d；"
+          "消费映射 %d/%d；observed checked=%d not_collected=%d；legacy_expired=%d）"
+          % (stats.get("events", 0), stats.get("versions", 0),
+             stats.get("aliases", 0), stats.get("vintages", 0),
+             cmap_stats["resolved"], cmap_stats["rows"],
+             stats.get("observed_checked", 0),
+             stats.get("observed_not_collected", 0),
+             stats.get("legacy_expired", 0)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

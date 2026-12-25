@@ -1,0 +1,25 @@
+{
+  "artifact_id": "monthly_refresh_2026-10-08",
+  "bytes": 1844,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "monthly_refresh_2026-10-08",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/monthly_refresh_2026-10-08.json",
+  "prev_event_sha256": "fa4de1038ff199687527453cd469414f54f7fda33aed38c44c57e5bea018bf78",
+  "seq": 320,
+  "sha256": "7e4b32526afab0bf53e87c88e238116fbfb9d2cfc75a7930eae47001291d8282",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

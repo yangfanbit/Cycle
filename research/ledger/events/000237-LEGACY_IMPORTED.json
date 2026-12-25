@@ -1,0 +1,23 @@
+{
+  "artifact_id": "FLU_WINDOW_BACKFILL_LIST",
+  "bytes": 6769,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "FLU_WINDOW_BACKFILL_LIST",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_1",
+  "kind": "markdown",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/FLU_WINDOW_BACKFILL_LIST_v0_1.md",
+  "prev_event_sha256": "6a5308a0f1c8b6c79d361795b57c0c40e1e13cf9126064a244c4e95495f01bbf",
+  "seq": 237,
+  "sha256": "802983280ccba21ffca2fa950bf3b882d5061379520e64cc8e342ee6e0a614d1",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

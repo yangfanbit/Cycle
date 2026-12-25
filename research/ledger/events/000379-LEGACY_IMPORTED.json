@@ -1,0 +1,25 @@
+{
+  "artifact_id": "structural_analogy_rule_calibration",
+  "bytes": 52211,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.4"
+  },
+  "family": "structural_analogy_rule_calibration",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.4"
+  },
+  "inferred_label": "v0_4",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/structural_analogy_rule_calibration_v0_4.json",
+  "prev_event_sha256": "ca0614afc70a1d2a494d24712449191ae3f10be527ad9bcf1ee54b50e1f74bfb",
+  "seq": 379,
+  "sha256": "a28f67d49118b89f1f5642ad09f5d5a373d11474c42c8e72d8494a892be05b51",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

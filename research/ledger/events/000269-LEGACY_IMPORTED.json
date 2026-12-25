@@ -1,0 +1,26 @@
+{
+  "artifact_id": "data_gap_audit",
+  "bytes": 42331,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "data_gap_audit",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1",
+    "supersedes": null
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/data_gap_audit_v0_1.json",
+  "prev_event_sha256": "a4577a026884f74a57eb7a86a8f3b0cb80374e25b218bfb2acb264b9a79e684a",
+  "seq": 269,
+  "sha256": "11a419ac3771d8bcbde32a66f3960434198fe92c715dc899cd71e5cb1d4ad0bb",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

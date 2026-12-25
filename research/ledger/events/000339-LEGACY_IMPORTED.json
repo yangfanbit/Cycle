@@ -1,0 +1,25 @@
+{
+  "artifact_id": "structural_analogy_candidate_events",
+  "bytes": 49238,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.4"
+  },
+  "family": "structural_analogy_candidate_events",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.4"
+  },
+  "inferred_label": "v0_4",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/structural_analogy_candidate_events_v0_4.json",
+  "prev_event_sha256": "da862d3c12676e5fa192c7cee7e2db8501d9c844853ca34e6e13bbb8f497fccf",
+  "seq": 339,
+  "sha256": "ceda8da5f61d5c0f383be782a9a34c07aad10fabb6b8349e28b627726b0c7691",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

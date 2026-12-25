@@ -1,0 +1,20 @@
+{
+  "artifact_id": "point_in_time",
+  "bytes": 3176,
+  "embedded_version": null,
+  "family": "point_in_time",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "markdown",
+  "layer": "research/research/methodology",
+  "original_path": "research/research/methodology/point_in_time.md",
+  "prev_event_sha256": "fb1c5e4742ec35efb6de8acdf2fd5254ee3362eac8599a5e277028098edf5c01",
+  "seq": 225,
+  "sha256": "3f34557afbbeafaaa7e107792de983d261d4499025caee3016c83c24a2597d00",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

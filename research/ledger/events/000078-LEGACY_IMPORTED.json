@@ -1,0 +1,26 @@
+{
+  "artifact_id": "forward_observation",
+  "bytes": 40049,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.3"
+  },
+  "family": "forward_observation",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.3",
+    "supersedes": "research/current/forward_observation_v0_2.json"
+  },
+  "inferred_label": "v0_3",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/forward_observation_v0_3.json",
+  "prev_event_sha256": "c5b5abf8804669be7f857094819955dbe9a065e2be50256fb464c199868dcdb8",
+  "seq": 78,
+  "sha256": "0b09211e7c39ad18006c2423f0c165328711f4dfefe600e7f36ed3b1e08b4fd1",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

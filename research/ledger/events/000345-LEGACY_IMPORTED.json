@@ -1,0 +1,26 @@
+{
+  "artifact_id": "structural_analogy_explanations",
+  "bytes": 2811565,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.11"
+  },
+  "family": "structural_analogy_explanations",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.11",
+    "supersedes_note": "v0.1 / v0.2 / v0.3（`structural_analogy_explanations_v0_1/v0_2/v0_3.json`）**逐字节保留**；本版**规则与契约语义不变**，唯一变化 = Historical Universe 扩容至 79 cycle，并新增 `governance_context`（supplementary only）。"
+  },
+  "inferred_label": "v0_11",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/structural_analogy_explanations_v0_11.json",
+  "prev_event_sha256": "9a4ea5d5c6a0bac2ea4979b50a6afe31d58ad76819220f513765ea830fd574df",
+  "seq": 345,
+  "sha256": "eb88ddfd534e0bb87c011d2fa2a947d08186db95c2001c4a7cb59c3ba5e33d3b",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

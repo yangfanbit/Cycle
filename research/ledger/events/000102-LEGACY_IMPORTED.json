@@ -1,0 +1,108 @@
+{
+  "artifact_id": "historical_replay",
+  "bytes": 34922,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.3"
+  },
+  "family": "historical_replay",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.3",
+    "supersedes": "historical_replay_v0_2.json（逐字节保留，未覆盖）"
+  },
+  "inferred_inputs": [
+    {
+      "actual_sha": "74928a7191bebf26",
+      "artifact_id": null,
+      "declared_sha": "74928a7191bebf26",
+      "file": "HISTORICAL_INFO_SOURCES_DESIGN_v0_1.md",
+      "label": null,
+      "sha256": null,
+      "sha_match": true,
+      "status": "RESOLVED"
+    },
+    {
+      "actual_sha": "32ad700f0e0a2692",
+      "artifact_id": null,
+      "declared_sha": "32ad700f0e0a2692",
+      "file": "HISTORICAL_REPLAY_DESIGN_v0_2.md",
+      "label": null,
+      "sha256": null,
+      "sha_match": true,
+      "status": "RESOLVED"
+    },
+    {
+      "actual_sha": "246f40038ed2301a",
+      "artifact_id": "board_semantics",
+      "declared_sha": "246f40038ed2301a",
+      "file": "board_semantics_v0_1.json",
+      "label": "v0_1",
+      "sha256": "246f40038ed2301ac9e9a47db3ddf04d61e698eb7b134c82a5cc6a9c2991ad25",
+      "sha_match": true,
+      "status": "RESOLVED"
+    },
+    {
+      "actual_sha": "ef0200eca849f254",
+      "artifact_id": null,
+      "declared_sha": "ef0200eca849f254",
+      "file": "build_theme_discovery_v0_1.py",
+      "label": null,
+      "sha256": null,
+      "sha_match": true,
+      "status": "RESOLVED"
+    },
+    {
+      "actual_sha": "b8c4c9de834d7659",
+      "artifact_id": "historical_info_events",
+      "declared_sha": "b8c4c9de834d7659",
+      "file": "historical_info_events_v0_1.json",
+      "label": "v0_1",
+      "sha256": "b8c4c9de834d7659893cdd0c8ff9158cea0d4785dec85ca4a0b04a5f44426fb3",
+      "sha_match": true,
+      "status": "RESOLVED"
+    },
+    {
+      "actual_sha": "d429f863c2c70acc",
+      "artifact_id": "historical_market_roles",
+      "declared_sha": "d429f863c2c70acc",
+      "file": "historical_market_roles_v0_13.json",
+      "label": "v0_13",
+      "sha256": "d429f863c2c70acc5fb370c7055869454fcab1cd548cd0104422a808d277ef93",
+      "sha_match": true,
+      "status": "RESOLVED"
+    },
+    {
+      "actual_sha": "682b879e7d6cec9e",
+      "artifact_id": "new_theme_radar_view",
+      "declared_sha": "682b879e7d6cec9e",
+      "file": "new_theme_radar_v0_10_view.json",
+      "label": "v0_10",
+      "sha256": "682b879e7d6cec9ea8b004eb3339536ce2976b3e7447b31b54e9271a341da8d8",
+      "sha_match": true,
+      "status": "RESOLVED"
+    },
+    {
+      "actual_sha": "ed9c1d10f981b9e0",
+      "artifact_id": "theme_discovery",
+      "declared_sha": "ed9c1d10f981b9e0",
+      "file": "theme_discovery_v0_1.json",
+      "label": "v0_1",
+      "sha256": "ed9c1d10f981b9e07931e9a0f7d95fda7dea096c2e31f9c604cbe39ff7ebd093",
+      "sha_match": true,
+      "status": "RESOLVED"
+    }
+  ],
+  "inferred_label": "v0_3",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/historical_replay_v0_3.json",
+  "prev_event_sha256": "c3e72cf41201327708dd17e75afa3372a69eac907040ac4d319f562887362d9a",
+  "seq": 102,
+  "sha256": "fb78ff7794b8759445f4fa75229ab6c265d4ccefb29b4f97904024009600613b",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": "HS-LEGACY-2026-12-03",
+  "vintage_state": "FROZEN_VINTAGE_LOST"
+}

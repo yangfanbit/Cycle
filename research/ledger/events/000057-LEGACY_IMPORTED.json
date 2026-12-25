@@ -1,0 +1,37 @@
+{
+  "artifact_id": "event_calendar",
+  "bytes": 8664,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "event_calendar",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_inputs": [
+    {
+      "actual_sha": "cffaef53b6c56445",
+      "artifact_id": "forward_observation",
+      "declared_sha": "cffaef53b6c56445",
+      "file": "forward_observation_v0_7.json",
+      "label": "v0_7",
+      "sha256": "cffaef53b6c56445b33e0f41c0b52e59559e63f85c1aa9345f309e2db7a85b00",
+      "sha_match": true,
+      "status": "RESOLVED"
+    }
+  ],
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/event_calendar_v0_1.json",
+  "prev_event_sha256": "c0abc7499682ed87df0575545ac33fc30279462f50a962f6176cb5cef9e3d400",
+  "seq": 57,
+  "sha256": "02f100aa26eb8a4ece72072387fb3322f765fea53f1dcb1bf8902fe0d71d246f",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

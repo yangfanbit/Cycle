@@ -1,0 +1,25 @@
+{
+  "artifact_id": "historical_driver_canonicalization",
+  "bytes": 51018,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.2"
+  },
+  "family": "historical_driver_canonicalization",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.2"
+  },
+  "inferred_label": "v0_2",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/historical_driver_canonicalization_v0_2.json",
+  "prev_event_sha256": "f5ccd16fe315e5ec4de6681adb4f2825d4aba17c0f0d911190e436c9c2e38b50",
+  "seq": 287,
+  "sha256": "317b20d01ae7dc5c6a3c059375c082af41faef6c042e0b298ea56a28b5c64431",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

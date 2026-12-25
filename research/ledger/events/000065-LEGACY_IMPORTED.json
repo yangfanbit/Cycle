@@ -1,0 +1,27 @@
+{
+  "artifact_id": "flu_historical_events",
+  "bytes": 56679,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.4"
+  },
+  "family": "flu_historical_events",
+  "inferred_alias": "legacy:flu",
+  "inferred_embedded_fields": {
+    "artifact_version": "0.4",
+    "supersedes": "flu_historical_events_v0_3.json",
+    "supersedes_note": "v0_1 / v0_2 / v0_3 **逐字节保留**。本版：① 纳入 **2023 甲流事件**（复用库内 Campaign 与行情，**未抓新行情**）；② 为部分标的补 `business_mechanism`（**业务机制的独立证据**）。"
+  },
+  "inferred_label": "v0_4",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/flu_historical_events_v0_4.json",
+  "prev_event_sha256": "ee98f02b373d9a201d3a73e62778d28a77568893e10f824a24c99e7683268974",
+  "seq": 65,
+  "sha256": "2c6ed864583dee0a9bbec75db0993f84051d72f08611bbe687663816768cca06",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

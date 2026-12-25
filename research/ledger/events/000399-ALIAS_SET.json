@@ -1,0 +1,16 @@
+{
+  "alias": "legacy:flu",
+  "artifact_id": "flu_historical_events",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "expires_on": "2027-03-31",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "v0_4",
+  "owner": "product",
+  "prev_event_sha256": "0382149e14cfad57d64d60dbb22c19abf50ee1aed0917c1210692e272a09bac5",
+  "previous": null,
+  "reason": "FluEventMap 仍消费 v0_4 的事件结构（src/data/timeline/fluHistoricalEvents.ts:17 import fluHistoricalEventsV0_4）；v0_7 只补 FLU-2023-H1N1 的对象关联，不改事件/行情数值。迁移期以 legacy:flu 显式并存，到期前由研究侧裁决是否收敛到 v0_7。",
+  "seq": 399,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

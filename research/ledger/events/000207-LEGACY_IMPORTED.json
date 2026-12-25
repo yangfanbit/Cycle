@@ -1,0 +1,20 @@
+{
+  "artifact_id": "schema",
+  "bytes": 8872,
+  "embedded_version": null,
+  "family": "schema",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/schema.json",
+  "prev_event_sha256": "b7c700dbe09aabcbb36a0c3853a0d50118c79d09523e66bbc5e0033353237c37",
+  "seq": 207,
+  "sha256": "284bbd2e9b9021e0c33469f22b51e097a2b282b74d061534fb8f4ce07dae6981",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "market_snapshot_index",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "unversioned",
+  "prev_event_sha256": "761beb4821d83beb62e4bc7aad32af6b06042c1111f5e38bebd96b73acb3b8b5",
+  "previous": null,
+  "reason": "市场快照索引（research/current/market_snapshots/index.json）；POINTERS.market_snapshot 指向同一文件，当前 resolved_snapshot=MS-2026-10-23-01（payload DRAFT），Stage C 只显式化 DRAFT_CONSUMED，不改消费行为。",
+  "seq": 406,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

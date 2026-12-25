@@ -1,0 +1,31 @@
+{
+  "annotation_version": "v0_1",
+  "artifact_id": "stage_d_drill_probe",
+  "label": "v0_2",
+  "owner": "governance",
+  "actor": "governance:stage_d_drill",
+  "family": "stage_d_drill_probe",
+  "layer": "GOVERNANCE_DRILL",
+  "kind": "json",
+  "inputs_declared": [
+    {
+      "artifact_id": "theme_admission_log",
+      "label": "v0_1",
+      "sha256": "dbf62c4e5a663b19de38a0751f4242bef236c39f8616bec1a9fd4accec5c0a80",
+      "role": "drill_input"
+    }
+  ],
+  "inputs_observed_ref": "research/annotations/stage_d_drill_probe/observed_v0_1.json",
+  "builder": {
+    "script": "research/annotations/stage_d_drill_probe/builder.py"
+  },
+  "reproducibility": "FULL",
+  "verification": "PROVISIONAL",
+  "claims": [
+    {
+      "id": "stage-d-drill-2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "text": "治理演练探针 v0_2：用于演练别名切换与回滚；不是研究结论。"
+    }
+  ]
+}

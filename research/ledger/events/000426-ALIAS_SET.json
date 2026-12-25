@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "peak_referent",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "v0_5",
+  "prev_event_sha256": "d21b3d56b0dccb588dd2d5e3fcd4817e1d94e4d11356fccf4af7fd8eee86be38",
+  "previous": null,
+  "reason": "POINTERS.peak_referent 指向 peak_referent_v0_5.json（Research-only，产品不 import）；账本显式化现行指针。",
+  "seq": 426,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

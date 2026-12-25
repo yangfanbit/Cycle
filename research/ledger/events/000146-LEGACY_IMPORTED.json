@@ -1,0 +1,22 @@
+{
+  "artifact_id": "market_snapshot_snapshots_MS-2026-10-06-07",
+  "bytes": 238645,
+  "embedded_version": null,
+  "family": "MS-2026-10-06-07",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "status": "ARCHIVED"
+  },
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/market_snapshots/snapshots/MS-2026-10-06-07.json",
+  "prev_event_sha256": "b84f8ece3a910610dfb78b0bbc13efac0380882f327da388f1eb9df1cd161135",
+  "seq": 146,
+  "sha256": "4af6195df8425e72af5310aaba6f04c77ababe985a7f354068e9a9f298fbd830",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

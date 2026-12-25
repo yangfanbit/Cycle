@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "flu_historical_events",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "v0_7",
+  "prev_event_sha256": "804e6158f55abdcb8c6d7272f1f711b02a5abad3028a3d7b106661aaa6845361",
+  "previous": null,
+  "reason": "historicalEventMaps 消费 v0_7（src/data/timeline/historicalEventMaps.ts:23），且 contracts/consumption_legacy_allowlist.json 登记 current_version=0.7；作为 current 不改变产品行为。",
+  "seq": 400,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

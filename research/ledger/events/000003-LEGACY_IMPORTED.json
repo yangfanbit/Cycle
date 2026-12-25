@@ -1,0 +1,25 @@
+{
+  "artifact_id": "timeline_export",
+  "bytes": 392044,
+  "embedded_version": {
+    "field": "timeline_export_version",
+    "value": "1.2"
+  },
+  "family": "timeline_export",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "timeline_export_version": "1.2"
+  },
+  "inferred_label": "v1",
+  "kind": "json",
+  "layer": "exports",
+  "original_path": "exports/timeline_export_v1.json",
+  "prev_event_sha256": "ef8b190fd532af82e30241739cc10a28e4b6e54030ff85976d00645d166f2769",
+  "seq": 3,
+  "sha256": "ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

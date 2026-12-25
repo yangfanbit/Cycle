@@ -1,0 +1,36 @@
+{
+  "artifact_id": "board_semantics",
+  "bytes": 35683,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "board_semantics",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_inputs": [
+    {
+      "artifact_id": null,
+      "declared_sha": "1fec4f8f68411eb5",
+      "file": "cache_v0_1.json",
+      "label": null,
+      "sha256": null,
+      "sha_match": null,
+      "status": "OPTIONAL_MISSING"
+    }
+  ],
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/board_semantics_v0_1.json",
+  "prev_event_sha256": "9103f3d9b05c8db32ebdfa6610a08df7f35970a481e223b8df82865524942fc1",
+  "seq": 25,
+  "sha256": "246f40038ed2301ac9e9a47db3ddf04d61e698eb7b134c82a5cc6a9c2991ad25",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

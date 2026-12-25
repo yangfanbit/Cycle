@@ -1,0 +1,37 @@
+{
+  "artifact_id": "theme_market",
+  "bytes": 35904,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "theme_market",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_inputs": [
+    {
+      "actual_sha": "752fecf367fc31fa",
+      "artifact_id": "current_candidates",
+      "declared_sha": "752fecf367fc31fa",
+      "file": "current_candidates.json",
+      "label": "unversioned",
+      "sha256": "752fecf367fc31fa2e3dbfdd4e2382f8e39a47e8c542e62865aab3a819fb9241",
+      "sha_match": true,
+      "status": "RESOLVED"
+    }
+  ],
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/theme_market_v0_1.json",
+  "prev_event_sha256": "3f735f4221ff0e796a8059628119532e200f068c667a5bc21ab306d9f94977e0",
+  "seq": 217,
+  "sha256": "ea94db34e929ee486df319391eca4ba2f1d0f8fa23f722c32070a0d0637bb5e0",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

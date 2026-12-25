@@ -1,0 +1,20 @@
+{
+  "artifact_id": "research_current_README",
+  "bytes": 21675,
+  "embedded_version": null,
+  "family": "README",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "markdown",
+  "layer": "research/current",
+  "original_path": "research/current/README.md",
+  "prev_event_sha256": "7fa6521c11e7266a9e34cdc24f7c091f75c54a22eeba57c41d82354e56458025",
+  "seq": 22,
+  "sha256": "14284ff40d1af514c69fe04d37bf4e2177cf1ef1bb55ac4fabee86b2a292c3bb",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

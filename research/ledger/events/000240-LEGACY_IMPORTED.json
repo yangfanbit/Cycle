@@ -1,0 +1,23 @@
+{
+  "artifact_id": "MULTITHEME_EVENT_MAP",
+  "bytes": 8621,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "MULTITHEME_EVENT_MAP",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_1",
+  "kind": "markdown",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/MULTITHEME_EVENT_MAP_v0_1.md",
+  "prev_event_sha256": "adcfae0d0186e0c8ede1e061cc397c9e2755ee5d38c60765b32a1d20ad6b09e4",
+  "seq": 240,
+  "sha256": "a74ce01e172e253b363ebe69d128d0bc2bb35535ff80466ee575447cd7178035",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

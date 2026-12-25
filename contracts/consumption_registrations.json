@@ -77,6 +77,191 @@
       "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
       "consumer": "src/data/timeline/__tests__/structuralAnalogySection.test.tsx",
       "reason": "测试对照：直接读产物断言 SA 区块的 89 个历史对象与渲染（§5.1 允许 __tests__ 直读并登记）。"
+    },
+    {
+      "file": "exports/timeline_export_v1.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/auto_intelligence_historical_events_v0_1.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/benchmark_parallel_v0_1.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/candidate_digest_v0_20.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/consumer_season_historical_events_v0_3.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/current_candidates.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/event_calendar_v0_1.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/external_claim_verification_v0_1.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/external_seasonal_calendar_v0_2.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/fixtures/example_candidates.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/flu_historical_events_v0_4.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/flu_historical_events_v0_7.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/forward_observation_v0_6.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/frontier_board_v0_2.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/historical_event_maps_index.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/historical_market_roles_v0_13.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/market_snapshots/index.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/media_historical_events_v0_1.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/narrative_annotations.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/new_theme_radar_v0_9_evidence.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/new_theme_radar_v0_9_view.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/participant_evidence_v0_4.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/pattern_discovery_summary_v0_1.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/phase_declaration_log_v0_1_view.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/power_historical_events_v0_5.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/resource_metal_historical_events_v0_3.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/robotics_historical_events_v0_1.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/semiconductor_ai_compute_historical_events_v0_6.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/theme_discovery_v0_1.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/weekly_research_v0_1.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/workbench_eval_basis_v0_1.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/current/workbench_index_v0_1.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/research/reports/early_observation_v0_2.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/research/reports/historical_driver_canonicalization_v0_1.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/research/reports/kline_confirmation_v0_5.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/research/reports/structural_analogy_explanations_v0_15.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
+    },
+    {
+      "file": "research/research/reports/time_observation_patterns_v0_2.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "Stage C：访问层静态 import 从 src/data/artifacts.ts 迁到账本生成的 src/data/artifacts.generated.ts（artifacts.ts 保留为兼容 re-export 层）；产物文件/版本/sha256 未变。"
     }
   ]
 }

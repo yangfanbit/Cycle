@@ -1,0 +1,25 @@
+{
+  "artifact_id": "external_claim_verification",
+  "bytes": 15656,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "external_claim_verification",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/external_claim_verification_v0_1.json",
+  "prev_event_sha256": "c2e3f26b07658cb06693c533a70156730776131c51c878a77075e8e30e076d11",
+  "seq": 58,
+  "sha256": "5b75f8968db692190a8a1013384af0f0dca273d1258ddc55a74367c13ad41ff7",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

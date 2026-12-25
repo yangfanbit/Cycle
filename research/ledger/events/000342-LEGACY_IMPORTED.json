@@ -1,0 +1,25 @@
+{
+  "artifact_id": "structural_analogy_candidate_market_map",
+  "bytes": 11441,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.2"
+  },
+  "family": "structural_analogy_candidate_market_map",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.2"
+  },
+  "inferred_label": "v0_2",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/structural_analogy_candidate_market_map_v0_2.json",
+  "prev_event_sha256": "723aebef12a7aa5de54c39465c66adfc5000b2fb6ac2d5e29925eaefa76a5662",
+  "seq": 342,
+  "sha256": "e55b63b642a882f4bc354c3147684b9fdd17f63843bad78fa13e97358f4d22dc",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

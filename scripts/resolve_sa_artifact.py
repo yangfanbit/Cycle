@@ -13,8 +13,8 @@
 
 ## ★★ 版本选择规则（明确、可测试）
 
-1. **权威来源 = 产品实际消费**：`src/data/artifacts.ts`（单一访问层）与
-   `src/data/buildProvenance.ts` 的静态 import。
+1. **权威来源 = 产品实际消费**：`src/data/artifacts.generated.ts`（Stage C 账本生成访问层；
+   `src/data/artifacts.ts` 保留为兼容 re-export 层）与 `src/data/buildProvenance.ts` 的静态 import。
    它回答「线上这个 build 到底消费了哪一版 Research」，**不是**推断。
 2. **最新 artifact = 按 (minor, patch) 数值比较取最大** ——
    ★ **不是**「文件名最大」（字典序会把 `v0_9` 排到 `v0_13` 之后），
@@ -47,7 +47,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPORTS_DIR = os.path.join(ROOT, "research", "research", "reports")
 PROVENANCE_TS = os.path.join(ROOT, "src", "data", "buildProvenance.ts")
 # A-6b：产品运行时通过单一访问层取产物，SA 的静态 import 现在也在这里。
-ACCESS_LAYER_TS = os.path.join(ROOT, "src", "data", "artifacts.ts")
+# Stage C：静态 import 迁到 build_registry 生成的 artifacts.generated.ts；
+# artifacts.ts 保留为兼容 re-export 层，两者都纳入扫描（同一版本去重）。
+ACCESS_LAYER_TS = (
+    os.path.join(ROOT, "src", "data", "artifacts.ts"),
+    os.path.join(ROOT, "src", "data", "artifacts.generated.ts"),
+)
 
 # ★ 严格命名：必须两段数字（minor_patch）。不匹配即报错，不猜。
 SA_FILE_RE = re.compile(r"^structural_analogy_explanations_v(\d+)_(\d+)\.json$")
@@ -74,7 +79,7 @@ def list_sa_artifacts(reports_dir: str = REPORTS_DIR) -> list[tuple[tuple[int, i
 
 def read_imported_sa(*provenance_paths: str) -> str | None:
     """从产品源码（访问层 + provenance）读出**实际消费**的 SA 文件名（权威来源）。"""
-    paths = provenance_paths or (ACCESS_LAYER_TS, PROVENANCE_TS)
+    paths = provenance_paths or (ACCESS_LAYER_TS + (PROVENANCE_TS,))
     src = ""
     for p in paths:
         try:

@@ -1,0 +1,26 @@
+{
+  "artifact_id": "early_observation",
+  "bytes": 1682862,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.2"
+  },
+  "family": "early_observation",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "artifact_version": "0.2",
+    "supersedes": "research/research/reports/early_observation_v0_1.json"
+  },
+  "inferred_label": "v0_2",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/early_observation_v0_2.json",
+  "prev_event_sha256": "cf11621bc4cc1c79f16ae58f26cde353a20a58d03fe0e591f3be2e7502da5435",
+  "seq": 273,
+  "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "new_theme_radar_view",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "v0_9",
+  "prev_event_sha256": "15b668afac6964d703cdf3e21f985e7f870d17d551848c2555beb7453781cb89",
+  "previous": null,
+  "reason": "产品实际消费 v0_9 view（src/data/artifacts.ts:34 newThemeRadarView）；v0_11 / v0_12 均未被产品 import。current 指向产品实际消费版本，不擅自升级。",
+  "seq": 411,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

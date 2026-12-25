@@ -1,0 +1,25 @@
+{
+  "artifact_id": "benchmark_parallel",
+  "bytes": 3884,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "benchmark_parallel",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/benchmark_parallel_v0_1.json",
+  "prev_event_sha256": "f97cfbc019fd29ea0d215866292a7c348f81588b7a22bde10340eb948232f3ed",
+  "seq": 24,
+  "sha256": "b6147f9e27ea6fe5b0aa2fbfe3cc31c8dacb57b8da014a5afbbd6fa95949e485",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

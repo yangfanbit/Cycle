@@ -1,0 +1,26 @@
+{
+  "artifact_id": "participant_evidence",
+  "bytes": 263250,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.4"
+  },
+  "family": "participant_evidence",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "artifact_version": "0.4",
+    "supersedes": "research/current/participant_evidence_v0_3.json"
+  },
+  "inferred_label": "v0_4",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/participant_evidence_v0_4.json",
+  "prev_event_sha256": "1779cd77fae3428a90905d93ab81807f48d4b434fcf164b4389a756034cba653",
+  "seq": 186,
+  "sha256": "1fa55dd0654913fa774628e3ddccaad5f3b2349fa3badfdd9f16c5f3b765c2cf",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

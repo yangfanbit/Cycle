@@ -138,3 +138,7 @@ research/data/forward_scan/
 
 # v0.34 全市场回补库（可重建，不入库）
 research/database/history_scan.db
+
+# Stage C 账本生成视图 / 运行期单写者锁（不提交）
+research/registry/ledger.jsonl
+research/ledger/.lock/

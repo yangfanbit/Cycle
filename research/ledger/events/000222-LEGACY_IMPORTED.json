@@ -1,0 +1,23 @@
+{
+  "artifact_id": "historical_campaign_validation",
+  "bytes": 5856,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v1"
+  },
+  "family": "historical_campaign_validation",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v1",
+  "kind": "markdown",
+  "layer": "research/research/methodology",
+  "original_path": "research/research/methodology/historical_campaign_validation_v1.md",
+  "prev_event_sha256": "b678f4d59680e5ba497bf794c4af2eec70747190622e52e2c42d470f9c8d530c",
+  "seq": 222,
+  "sha256": "3212d1e19f815ac39304c51bf615b93731623b451c76a0d085da64c191ac44d6",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

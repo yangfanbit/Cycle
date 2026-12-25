@@ -1,0 +1,30 @@
+{
+  "artifact_id": "time_observation_patterns",
+  "bytes": 132732,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.3"
+  },
+  "family": "time_observation_patterns",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "artifact_version": "0.3",
+    "supersedes": {
+      "exploratory_artifact": "research/research/reports/seasonal_observation_patterns_v0_1.json",
+      "exploratory_report": "research/research/reports/Seasonal_Observation_Pattern_Discovery_v0_1.md",
+      "note": "上游探索研究确立了锚点口径与拒绝规则；本 Artifact 是可复现生成器重新计算后的**产品可消费版本**，模式编号改为 TOP-*（与 SOP-* 一一对应并由 source_pattern_id 保留）。"
+    }
+  },
+  "inferred_label": "v0_2",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/time_observation_patterns_v0_2.json",
+  "prev_event_sha256": "63e79b85da0e874c4061c9f16119eae7aee9fc07c6aca0451b9400b09603ecb2",
+  "seq": 388,
+  "sha256": "1a95833c7c191f75771c0187697b9157e0f488a27c83520ddb521565b270d1dc",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

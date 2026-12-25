@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "historical_market_roles",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "v0_13",
+  "prev_event_sha256": "3a0097dc553f73b658c74d1197956c09b2b597dc526ddf7215de88e2bd6c359a",
+  "previous": null,
+  "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+  "seq": 405,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

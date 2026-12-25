@@ -92,6 +92,9 @@ export default defineConfig({
       // ★ 只静态 import 极小的 index.json；快照本体按需 lazy import（见 snapshotAdapter.ts），
       //   避免主包随月份增长（快照 ~192 KB/份）。
       '@market': fileURLToPath(new URL('./research/current/market_snapshots', import.meta.url)),
+      // Stage C：账本发布的新版本落在 research/artifacts/<artifact_id>/<sha256>.json；
+      // 访问层由 build_registry 生成，Product 仍只读静态 import。
+      '@artifacts': fileURLToPath(new URL('./research/artifacts', import.meta.url)),
     },
   },
   test: {

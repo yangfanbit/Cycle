@@ -1,0 +1,25 @@
+{
+  "artifact_id": "peak_referent_review",
+  "bytes": 21503,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "peak_referent_review",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/peak_referent_review_v0_1.json",
+  "prev_event_sha256": "7a370e834c70879e0e209b005a1a5ecf40491bb7fd37eddcd11f43b19c7df541",
+  "seq": 323,
+  "sha256": "225307a11b2b0b104d478648422d1ebf4fbdaa2080d856472fac0627a94d046e",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

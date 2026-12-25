@@ -1,0 +1,20 @@
+{
+  "artifact_id": "product_purpose_checkpoint",
+  "bytes": 1909,
+  "embedded_version": null,
+  "family": "product_purpose_checkpoint",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "markdown",
+  "layer": "research/research/methodology",
+  "original_path": "research/research/methodology/product_purpose_checkpoint.md",
+  "prev_event_sha256": "117da5c105bc4259fca26d136792c986e9b14d2dce044e928ac0a2f114b8850b",
+  "seq": 226,
+  "sha256": "79d22ee20ca45386a81b486e5587265f43648a54c45e12765cab11e0f7e18890",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

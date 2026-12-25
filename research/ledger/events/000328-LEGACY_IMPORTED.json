@@ -1,0 +1,26 @@
+{
+  "artifact_id": "peak_referent",
+  "bytes": 122788,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.4"
+  },
+  "family": "peak_referent",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.4",
+    "supersedes": "research/research/reports/peak_referent_v0_3.json"
+  },
+  "inferred_label": "v0_4",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/peak_referent_v0_4.json",
+  "prev_event_sha256": "482879eb74776e4dc57ba57ea0c92dc8637cded98da2085164d538fc8a772854",
+  "seq": 328,
+  "sha256": "940ab82e6607dbdfecd7982264d07d429c9313dce1e0ca2353b3faeba8bf5bc8",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

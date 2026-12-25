@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "consumer_season_historical_events",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "v0_3",
+  "prev_event_sha256": "cb479e34c4a95737a43e2de5dcc03dd11c2926dd794e07c0c2f4992ffa3748d7",
+  "previous": null,
+  "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+  "seq": 392,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

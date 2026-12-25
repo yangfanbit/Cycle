@@ -1,0 +1,27 @@
+{
+  "artifact_id": "power_historical_events",
+  "bytes": 106037,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "v0.4"
+  },
+  "family": "power_historical_events",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "v0.4",
+    "supersedes": "power_historical_events_v0_3.json",
+    "supersedes_note": "v0_1 **逐字节保留**。本版新增：① **2022 年**事件（10 年中唯一「火电池一致上涨」年）；② **2017 / 2024 两个反例年**（强基本面但股价下跌）；③ 顶层 `cross_year_comparison`（2016–2025 × 5–7 月窗口）；④ 每个事件显式标注 **窗口口径**（季节窗口 vs Campaign 全周期）。"
+  },
+  "inferred_label": "v0_4",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/power_historical_events_v0_4.json",
+  "prev_event_sha256": "12c4266689d69a2b3a636ac2e72e30a613f5958d6f692b64baf9fb46ef16ade4",
+  "seq": 199,
+  "sha256": "9b608c61893c8b74d55120afdab2ca316842dbecc3ee53c5f47c197eee0160f8",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

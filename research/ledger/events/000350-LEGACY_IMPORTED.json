@@ -1,0 +1,26 @@
+{
+  "artifact_id": "structural_analogy_explanations",
+  "bytes": 499736,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.2"
+  },
+  "family": "structural_analogy_explanations",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.2",
+    "supersedes_note": "v0.1（`structural_analogy_explanations_v0_1.json`）**逐字节保留**；本版仅做 **Product-facing 契约语义修正**，**不改变任何研究结论**（structural_status 计数与 v0.1 完全一致）。"
+  },
+  "inferred_label": "v0_2",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/structural_analogy_explanations_v0_2.json",
+  "prev_event_sha256": "2d96e4726cd7ce00167eafcf64780e7254b4debe2eb894cf4d3ab3724767ed72",
+  "seq": 350,
+  "sha256": "bf61aa6e0321e598d4fa12cf627167380161f675daf0e9c72d32bd94176ac1ca",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

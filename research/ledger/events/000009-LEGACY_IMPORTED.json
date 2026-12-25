@@ -1,0 +1,25 @@
+{
+  "artifact_id": "candidate_digest",
+  "bytes": 378337,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "candidate_digest",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_5",
+  "kind": "json",
+  "layer": "research/archive",
+  "original_path": "research/archive/candidate_digest/candidate_digest_v0_5.json",
+  "prev_event_sha256": "bc90c0348267b29b8da3339c8049cfdb140ca5d6a605ca59961872a96777c7cc",
+  "seq": 9,
+  "sha256": "5bd487e9a915cb816526f1741a815605e3a8a825146c9dc4e278b153bc9f802c",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

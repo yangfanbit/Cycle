@@ -1,0 +1,23 @@
+{
+  "artifact_id": "governance_classification",
+  "bytes": 59594,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "governance_classification",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/governance_classification_v0_1.json",
+  "prev_event_sha256": "a4fa1de1580122e6d6869c51000498d0ba6791961eaa3e889a4e42ce1b7611a9",
+  "seq": 279,
+  "sha256": "57eea0e8ced600a148cdcb76cd0e6860b3ecef7d19a3474fc9eb7b799de7fd48",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

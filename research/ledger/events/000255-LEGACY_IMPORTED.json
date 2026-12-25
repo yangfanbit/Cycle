@@ -1,0 +1,23 @@
+{
+  "artifact_id": "Time_Observation_Discovery",
+  "bytes": 19993,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_3"
+  },
+  "family": "Time_Observation_Discovery",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_3",
+  "kind": "markdown",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/Time_Observation_Discovery_v0_3.md",
+  "prev_event_sha256": "cde07baa02bfdadee43db69e6e44bd1ab08e5b863cf3499e3b8c27b4835688db",
+  "seq": 255,
+  "sha256": "92fab845466c3a6dbdabbfca719dd9f734478815addf5d7a9b116687648b4385",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

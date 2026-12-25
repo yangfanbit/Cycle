@@ -1,0 +1,20 @@
+{
+  "artifact_id": "market_fetch_v0_3_report",
+  "bytes": 1409,
+  "embedded_version": null,
+  "family": "market_fetch_v0_3_report",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/market_fetch_v0_3_report.json",
+  "prev_event_sha256": "1783531b103c210ea36098e1dddec36be445de6d1f61511631b80c7e04934954",
+  "seq": 319,
+  "sha256": "d467bb29ebb29cfa3cbe2bf9334cd6ffcfbb3320994cb9b4927da4abbaebd60a",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

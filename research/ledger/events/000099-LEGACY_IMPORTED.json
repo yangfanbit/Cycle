@@ -1,0 +1,26 @@
+{
+  "artifact_id": "historical_market_roles",
+  "bytes": 277934,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.9"
+  },
+  "family": "historical_market_roles",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.9",
+    "supersedes": "research/current/historical_market_roles_v0_8.json"
+  },
+  "inferred_label": "v0_9",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/historical_market_roles_v0_9.json",
+  "prev_event_sha256": "8a92f66fa3d81411f41d0fe832805e6f61b51a69be3f49c49c099e21379d0df4",
+  "seq": 99,
+  "sha256": "04d8b82d7ca01e7e8de206c91f331287f3c07ffafc9f225742f52f9429b59612",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

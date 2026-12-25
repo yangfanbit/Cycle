@@ -1,0 +1,25 @@
+{
+  "artifact_id": "industry_board_constituent_pilot",
+  "bytes": 6149,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "industry_board_constituent_pilot",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/industry_board_constituent_pilot_v0_1.json",
+  "prev_event_sha256": "965765ef54b61c989af7af5686ddcabee94a087d6805156e8464449d06c94e52",
+  "seq": 103,
+  "sha256": "8240c981485a22ae4ed715eef0160636dca110c9520ac36f41c6c4cd5bb26345",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

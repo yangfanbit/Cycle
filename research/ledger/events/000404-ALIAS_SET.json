@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "historical_event_maps_index",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "unversioned",
+  "prev_event_sha256": "be94e01c528eec1ed3338593d8af810b355df6baa484effe92bbcb2eaf88cccc",
+  "previous": null,
+  "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+  "seq": 404,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

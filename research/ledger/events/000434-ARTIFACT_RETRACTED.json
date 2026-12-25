@@ -1,0 +1,11 @@
+{
+  "artifact_id": "stage_d_drill_probe",
+  "decided_by": "governance:stage_d_drill",
+  "label": "v0_2",
+  "prev_event_sha256": "06e3c50173c42f7ca931c29ed8520507b47ea39d7b7c2078fc28b0a46de619c9",
+  "reason": "Stage D 演练：撤回演练版本 v0_2（非研究结论）",
+  "seq": 434,
+  "target_seq": 431,
+  "ts": "2026-12-25T00:00:05Z",
+  "type": "ARTIFACT_RETRACTED"
+}

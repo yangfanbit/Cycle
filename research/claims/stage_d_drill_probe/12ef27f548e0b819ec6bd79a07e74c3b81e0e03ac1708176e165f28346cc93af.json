@@ -1,0 +1,13 @@
+{
+  "artifact_id": "stage_d_drill_probe",
+  "claims": [
+    {
+      "id": "stage-d-drill-2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "text": "治理演练探针 v0_2：用于演练别名切换与回滚；不是研究结论。"
+    }
+  ],
+  "label": "v0_2",
+  "schema_version": "v0_1",
+  "sha256": "12ef27f548e0b819ec6bd79a07e74c3b81e0e03ac1708176e165f28346cc93af"
+}

@@ -1,0 +1,23 @@
+{
+  "artifact_id": "timeline_export_contract",
+  "bytes": 14178,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v1"
+  },
+  "family": "timeline_export_contract",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v1",
+  "kind": "markdown",
+  "layer": "research/research/methodology",
+  "original_path": "research/research/methodology/timeline_export_contract_v1.md",
+  "prev_event_sha256": "28c7f90f159718b6ef9c4550c047e5d0ce5276f6e45a3fec5a0a5b41b802bffb",
+  "seq": 235,
+  "sha256": "5dea0ef950f51ca501b7b33dc1897b22b3ddfdbfca016bdf74a7894e0e0872e4",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

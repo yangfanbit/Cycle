@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "stage_d_drill_probe",
+  "decided_at": "2026-12-25",
+  "decided_by": "governance:stage_d_drill",
+  "gate_run": "stage_d_drill",
+  "label": "v0_1",
+  "prev_event_sha256": "e76f25d5f1b095a6215100f1f75fddb7e4cb062a9a8cd74c1369872b16838876",
+  "previous": null,
+  "reason": "Stage D 演练：首次发布探针并设 current",
+  "seq": 430,
+  "ts": "2026-12-25T00:00:01Z",
+  "type": "ALIAS_SET"
+}

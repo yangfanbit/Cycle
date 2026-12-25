@@ -1,0 +1,25 @@
+{
+  "artifact_id": "candidate_ledger",
+  "bytes": 492979,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.2"
+  },
+  "family": "candidate_ledger",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.2"
+  },
+  "inferred_label": "v0_2",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/candidate_ledger_v0_2.json",
+  "prev_event_sha256": "b309c77451cad20844aa9546d6ce55f372377205c45b3522b2c0a8118e7edcc6",
+  "seq": 46,
+  "sha256": "a58bb65824517470e8cfd64c7e452bd258f6fb6783001ab664aaea2a6d6520ef",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": "HS-LEGACY-2026-12-03",
+  "vintage_state": "FROZEN_VINTAGE_LOST"
+}

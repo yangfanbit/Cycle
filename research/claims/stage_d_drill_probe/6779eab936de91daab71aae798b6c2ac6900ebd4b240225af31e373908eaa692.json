@@ -1,0 +1,13 @@
+{
+  "artifact_id": "stage_d_drill_probe",
+  "claims": [
+    {
+      "id": "stage-d-drill-1",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "text": "治理演练探针：仅验证 traced_run→publish→ALIAS_SET→撤回 链路，不是研究结论。"
+    }
+  ],
+  "label": "v0_1",
+  "schema_version": "v0_1",
+  "sha256": "6779eab936de91daab71aae798b6c2ac6900ebd4b240225af31e373908eaa692"
+}

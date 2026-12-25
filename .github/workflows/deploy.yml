@@ -165,6 +165,51 @@ jobs:
           python research/scripts/build_docs_index_v0_1.py --check
 
       # ----------------------------------------------------------------------
+      # ★★ Stage A（2026-12-24）：数据 vintage sidecar（影子模式）
+      #
+      #   旧库 V1 已丢失（LOST_IRREPRODUCIBLE）→ 五族既有产物只做冻结绑定，
+      #   不重算、不改字节；旧五道门禁以显式退出码 20 输出 VINTAGE_FROZEN（WARN，
+      #   非 PASS；FROZEN ≠ VERIFIED）。新产物缺 vintage → VINTAGE_UNBOUND 判红。
+      #   本步只校验 sidecar 契约 / 绑定 / 37 行映射 / 影子账本 diff，不切换旧表。
+      # ----------------------------------------------------------------------
+      - name: Vintage sidecar (Stage A, shadow mode)
+        run: |
+          set -euo pipefail
+          python research/scripts/gate.py --id vintage_sidecar -- \
+            python research/scripts/build_vintage_sidecar_v0_1.py --check
+          python research/scripts/gate.py --id vintage_bindings -- \
+            python research/scripts/check_vintage_bindings.py --check
+          python research/scripts/gate.py --id vintage_mapping -- \
+            python research/scripts/build_vintage_mapping_v0_1.py --check
+          python research/scripts/gate.py --id shadow_ledger -- \
+            python research/scripts/build_shadow_ledger_v0_1.py --check
+          python research/scripts/test_vintage_governance.py
+
+      # ----------------------------------------------------------------------
+      # ★★ Stage C（2026-12-25）：事件账本 + 生成访问层 + 消费边界（影子切换）。
+      #
+      #   规则（只读）：
+      #     · 事件账本：每事件一文件、LF/无 BOM/≤8KB、哈希链、state checkpoint；
+      #     · 别名键 (artifact_id, alias)：current/legacy 可并存，legacy 必须带
+      #       owner/reason/expires_on（过期 G4 判红）；
+      #     · G1：inputs_declared ⊆ inputs_observed（审计钩子实读）；
+      #     · 生成物一致：state/current/pointers_compat/artifacts.generated.ts 与账本重算一致；
+      #     · G4 消费边界：非测试文件只允许 src/data/artifacts.generated.ts 直连，
+      #       src/**/__tests__/ 按路径规则豁免并自动列入报告（不写手工白名单）；
+      #     · 旧表（POINTERS/consumption_manifest/family_baseline/archive MANIFEST/docs
+      #       index_baseline）不删除、不降级，并行比对；旧 gates 继续跑。
+      # ----------------------------------------------------------------------
+      - name: Ledger governance (Stage C)
+        run: |
+          set -euo pipefail
+          python research/governance/build_consumption_map.py --check
+          python research/governance/check_ledger_gates.py --check
+          python research/governance/build_registry.py --check --full
+          python research/governance/chain_coverage.py --check
+          python research/governance/check_consumption_boundary.py --check
+          python research/governance/test_stage_c_governance.py
+
+      # ----------------------------------------------------------------------
       # ★★ 行情数据库恢复（2026-10-16 拆分）
       #
       # 背景：`market_daily`（373k 行）/ `market_series` / `trading_calendar` 已从
@@ -301,8 +346,11 @@ jobs:
           #   行情复算在 CI 里**显式 SKIP**（无 1.3GB history_scan.db），不会被静默通过。
           # ★ v0.67：口径回归（保守时点 / 正文提及不建关联 / 多板块 / 增量保留）。
           echo "::group::build_new_theme_radar_v0_1 --check"
+          # ★ Stage A：原脚本字节被 historical_info_events_v0_1 的
+          #   source_sha256_16 锁定（改一字节 check_derived_chain 变红）→
+          #   vintage 分支放在只读包装器，原模块 check() 其余断言照常执行。
           python research/scripts/gate.py --id new_theme_radar -- \
-            python research/scripts/build_new_theme_radar_v0_1.py --check
+            python research/scripts/gate_new_theme_radar_vintage.py --check
           echo "::endgroup::"
           python research/scripts/test_build_new_theme_radar.py
 
@@ -310,8 +358,10 @@ jobs:
           #   CI 无 1.3GB history_scan.db → 行情复算与词表→库内序列存在性**显式 SKIP 并打印范围**；
           #   互斥计数 / 事件 URL / 成分与角色缺口原因 / 禁用字段与措辞**照常校验**，不静默通过。
           echo "::group::build_theme_discovery_v0_1 --check"
+          # ★ Stage A：原脚本字节被 historical_replay_v0_3 / historical_info_events_v0_1
+          #   的 source_sha256_16 锁定 → vintage 分支放在只读包装器。
           python research/scripts/gate.py --id theme_discovery -- \
-            python research/scripts/build_theme_discovery_v0_1.py --check
+            python research/scripts/gate_theme_discovery_vintage.py --check
           echo "::endgroup::"
 
       - name: Research read-only gates

@@ -1,0 +1,29 @@
+{
+  "builder": "research/annotations/stage_d_drill_probe/builder.py",
+  "builder_sha256": "86b8687a1395704f20cf0cb888d6f1a2bdbf3c2bae1c6f47735b83918fa56898",
+  "excluded_prefixes": [
+    "research/scripts/",
+    "research/governance/",
+    "research/ledger/",
+    "research/registry/",
+    "research/annotations/",
+    "research/claims/",
+    "research/derived/"
+  ],
+  "exit_code": 0,
+  "monitored_roots": [
+    "research/",
+    "exports/"
+  ],
+  "note": "由 sys.addaudithook 捕获的 open() 读取；仅记录产物类扩展名，不含脚本/账本/生成物。",
+  "observed_inputs": [
+    {
+      "access": "read",
+      "bytes": 2538,
+      "path": "research/current/theme_admission_log_v0_1.json",
+      "sha256": "dbf62c4e5a663b19de38a0751f4242bef236c39f8616bec1a9fd4accec5c0a80"
+    }
+  ],
+  "run_id": "stage_d_drill_20261225",
+  "schema_version": "v0_1"
+}

@@ -1,0 +1,23 @@
+{
+  "artifact_id": "flu_seasonal_fetch_report",
+  "bytes": 1903,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "flu_seasonal_fetch_report",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/flu_seasonal_fetch_report_v0_1.json",
+  "prev_event_sha256": "b7780d25aec41b09824bc986e0df149cf92ddd4718b6c3762ff5fb8047c85a83",
+  "seq": 277,
+  "sha256": "e44aef4c1444432696750b82b523963571e62bb60b2d3493d2761c861f2c6d03",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

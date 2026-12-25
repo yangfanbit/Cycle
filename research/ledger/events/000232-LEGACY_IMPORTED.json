@@ -1,0 +1,23 @@
+{
+  "artifact_id": "theme_lifecycle_schema",
+  "bytes": 11585,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "theme_lifecycle_schema",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_1",
+  "kind": "markdown",
+  "layer": "research/research/methodology",
+  "original_path": "research/research/methodology/theme_lifecycle_schema_v0_1.md",
+  "prev_event_sha256": "5238b907bfa825a4afff0bf8ba4055e77e537e0a695326e5a1894dbb0ba5cab9",
+  "seq": 232,
+  "sha256": "0615a804842b4f657a0bb1a75a4424e5d288c4ac3bae0be5ab1ffc15d2cbe93d",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

@@ -1,0 +1,25 @@
+{
+  "artifact_id": "price_cross_check",
+  "bytes": 3396,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "price_cross_check",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/price_cross_check_v0_1.json",
+  "prev_event_sha256": "599bdf4b1cdfd961204f7b8835e4dee54a5091a5f65a7f0f87da1f5e94231602",
+  "seq": 330,
+  "sha256": "0512fe2ccda6dae1b42d513b2099d591466ea4b3752d34736b41905d354cea70",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

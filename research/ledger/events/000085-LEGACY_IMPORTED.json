@@ -1,0 +1,25 @@
+{
+  "artifact_id": "historical_event_maps_index",
+  "bytes": 14136,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.7"
+  },
+  "family": "historical_event_maps_index",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "artifact_version": "0.7"
+  },
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/historical_event_maps_index.json",
+  "prev_event_sha256": "5e095b25e3f1be0cc8aa50858bbd1ce5d2b440e32aed50973faa2451c3af5bcd",
+  "seq": 85,
+  "sha256": "95bf3caf74695897649b5e93fcee728cb9957f2d27cf559e274bbad4dcd5288f",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

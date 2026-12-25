@@ -1,0 +1,23 @@
+{
+  "artifact_id": "Historical_Coverage_Audit",
+  "bytes": 13067,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_2"
+  },
+  "family": "Historical_Coverage_Audit",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_2",
+  "kind": "markdown",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/Historical_Coverage_Audit_v0_2.md",
+  "prev_event_sha256": "f3ae53b06dbc84181b232414e0bb798d3e70c9873695406f061dfc563e7bafd9",
+  "seq": 239,
+  "sha256": "cbc0ad4090565f32f736f3a9b3248d1fffd45d0a8d173b9d9370850a1d0a7bdf",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

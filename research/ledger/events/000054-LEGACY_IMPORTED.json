@@ -1,0 +1,26 @@
+{
+  "artifact_id": "consumer_season_historical_events",
+  "bytes": 44325,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "v0.1"
+  },
+  "family": "consumer_season_historical_events",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "v0.1",
+    "supersedes": null
+  },
+  "inferred_label": "v0_2",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/consumer_season_historical_events_v0_2.json",
+  "prev_event_sha256": "d86f04e9f8c44b6af7657e5df122f6a3c0c00173ccd05f21dd5923091e4f34b4",
+  "seq": 54,
+  "sha256": "76e4be9f893c7c0e9d8278b6a465b29f0035c1c63b00cd0ccbc2e3fa55565985",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

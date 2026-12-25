@@ -1,0 +1,26 @@
+{
+  "artifact_id": "historical_driver_canonicalization",
+  "bytes": 79871,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.4"
+  },
+  "family": "historical_driver_canonicalization",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.4",
+    "supersedes_note": "v0.1 / v0.2 产物**逐字节保留**；本版**只扩展关键词覆盖**，canonical vocabulary / mapping_status 语义 / 映射逻辑**完全不变**。"
+  },
+  "inferred_label": "v0_4",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/historical_driver_canonicalization_v0_4.json",
+  "prev_event_sha256": "c911d0ef789a6404f030ce51a2a3a8118fecb2be83a2e4556870b9a28ae5f305",
+  "seq": 289,
+  "sha256": "37c54e00508f6ed9bef55fd0460c04f3883425b97f6ea2b03a17c104f6b306b1",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

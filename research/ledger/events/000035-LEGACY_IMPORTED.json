@@ -1,0 +1,25 @@
+{
+  "artifact_id": "candidate_formation_log",
+  "bytes": 305500,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "candidate_formation_log",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/candidate_formation_log_v0_1.json",
+  "prev_event_sha256": "f7e967d632c843b4187fa50233d6377e8ce31f5b5e97b8674bb7e7693f019e73",
+  "seq": 35,
+  "sha256": "2e8ca9ad5367548c8a0d15ebbd489e1c8ca084fe4719ec23209bd6ff6fbcbc0c",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": "HS-LEGACY-2026-12-03",
+  "vintage_state": "FROZEN_VINTAGE_LOST"
+}

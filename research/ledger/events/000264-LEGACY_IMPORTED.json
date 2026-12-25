@@ -1,0 +1,20 @@
+{
+  "artifact_id": "statistics_results",
+  "bytes": 146093,
+  "embedded_version": null,
+  "family": "statistics_results",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/_seasonal_analysis/statistics_results.json",
+  "prev_event_sha256": "41aa1dc2d9738293e88ff6db8dac2ca01bbd2878e5292a1fb2f3e40afa0a7e3c",
+  "seq": 264,
+  "sha256": "816454555637929d6c72b055f96966626cec8266c53f574e5e64546cb3b45915",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

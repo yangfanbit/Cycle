@@ -1,0 +1,25 @@
+{
+  "artifact_id": "CL-2026-10-30-v0_2",
+  "bytes": 459517,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.2"
+  },
+  "family": "CL-2026-10-30-v0_2",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.2"
+  },
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/candidate_ledger_snapshots/CL-2026-10-30-v0_2.json",
+  "prev_event_sha256": "97d26a33cb8fe94bbf5d92f9509898604fbf30164dbefb91807b21980108c6b8",
+  "seq": 41,
+  "sha256": "8f45cf4df8bd8e686605dfc842ce923b32b500d00b892eebda315c83e51d2dd4",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": "HS-LEGACY-2026-12-03",
+  "vintage_state": "FROZEN_VINTAGE_LOST"
+}

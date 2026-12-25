@@ -1,0 +1,23 @@
+{
+  "artifact_id": "multitheme_backfill_report",
+  "bytes": 1409,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "multitheme_backfill_report",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/multitheme_backfill_report_v0_1.json",
+  "prev_event_sha256": "9e50a7ab9127a6746438a7e5618317cf270d42032520a6d5a04374b7929082f4",
+  "seq": 321,
+  "sha256": "c87bbb9f590af94b8b4158f787da9a11dd3c681689ae5921370a986bd4dfbcaf",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

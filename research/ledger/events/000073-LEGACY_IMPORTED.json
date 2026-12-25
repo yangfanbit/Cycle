@@ -1,0 +1,26 @@
+{
+  "artifact_id": "FO-2026-10-30-v0_3",
+  "bytes": 40081,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.5"
+  },
+  "family": "FO-2026-10-30-v0_3",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.5",
+    "supersedes": "research/current/forward_observation_v0_4.json"
+  },
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/forward_observation_snapshots/FO-2026-10-30-v0_3.json",
+  "prev_event_sha256": "c32ebd12e5a9be461aae573687d0178548dd188ed474bc316c4e779c069e0ca3",
+  "seq": 73,
+  "sha256": "9a295692ef30c36cc6cfd167c664e6360bfc4af3fb7e1a71a4929480a76234c0",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

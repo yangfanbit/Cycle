@@ -1,0 +1,25 @@
+{
+  "artifact_id": "candidate_ledger_refresh_2026-10-29",
+  "bytes": 842,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "candidate_ledger_refresh_2026-10-29",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/candidate_ledger_refresh_2026-10-29.json",
+  "prev_event_sha256": "8c4ccf5e58ec83827d304d53269f547a0d6dd946e1631d1344bc9243dfd96f06",
+  "seq": 266,
+  "sha256": "a1061119f9f1ce5376d40d630b6201113067812ffcc20e7961b0e2c8b53cb96a",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": "HS-LEGACY-2026-12-03",
+  "vintage_state": "FROZEN_VINTAGE_LOST"
+}

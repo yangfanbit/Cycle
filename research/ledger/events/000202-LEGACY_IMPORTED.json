@@ -1,0 +1,25 @@
+{
+  "artifact_id": "research_round_2026-12-03",
+  "bytes": 32688,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": 0.1
+  },
+  "family": "research_round_2026-12-03",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": 0.1
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/research_round_2026-12-03_v0_1.json",
+  "prev_event_sha256": "419bb60cbb722752252325257f222bfa5f53539d0da5a7d1a58b692a72208925",
+  "seq": 202,
+  "sha256": "65c620e2fcbf0a8179a50099540e0a1415aacd16db84253df732a59f18d04489",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

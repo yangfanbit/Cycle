@@ -1,0 +1,25 @@
+{
+  "artifact_id": "archive_index",
+  "bytes": 2185,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "archive_index",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/candidates_archive/archive_index.json",
+  "prev_event_sha256": "5a5b4eb44a11d1027c54933785361ce461941c5fa317a868d47d3a0876664f2d",
+  "seq": 47,
+  "sha256": "abfc7def21975b0cccf2c686dee293912bb4b17419f93e59fb729eb8300c539a",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

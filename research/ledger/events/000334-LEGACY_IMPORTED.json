@@ -1,0 +1,26 @@
+{
+  "artifact_id": "seasonal_observation_patterns",
+  "bytes": 28387,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "seasonal_observation_patterns",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1",
+    "status": "RESEARCH_ARTIFACT — 不是产品 schema，不进入 DB / export / contracts"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/seasonal_observation_patterns_v0_1.json",
+  "prev_event_sha256": "4554e183b72de3d511788d07aa48f6189d41e0ef0ee0f7ae3566a8aef22f97bf",
+  "seq": 334,
+  "sha256": "1355e07ea50ebd69a70c8cc1c980816ab5b54f6fb98a4d684383bc18f55a7743",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

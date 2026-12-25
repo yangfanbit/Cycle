@@ -43,9 +43,12 @@ function saFilesOnDisk(): { version: number; file: string }[] {
 describe('★ 部署溯源一致性（deploy.yml ↔ 产品实际消费）', () => {
   const onDisk = saFilesOnDisk();
   const latest = onDisk[onDisk.length - 1];
-  // A-6b：SA 的静态 import 位于单一访问层；provenance 仍保留其余引用逻辑。
+  // A-6b：SA 的静态 import 位于单一访问层；Stage C 起由账本生成 artifacts.generated.ts，
+  // artifacts.ts 保留为兼容 re-export 层。provenance 仍保留其余引用逻辑。
   const provenanceSrc =
-    read('src/data/artifacts.ts') + '\n' + read('src/data/buildProvenance.ts');
+    read('src/data/artifacts.ts') + '\n' +
+    read('src/data/artifacts.generated.ts') + '\n' +
+    read('src/data/buildProvenance.ts');
   const deployYml = read('.github/workflows/deploy.yml');
 
   it('SA artifact 至少存在一个版本（前置事实）', () => {

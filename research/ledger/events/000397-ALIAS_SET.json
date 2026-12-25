@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "external_seasonal_calendar",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "v0_2",
+  "prev_event_sha256": "9b3d465b6a6cf9d1031e08fe98b1a4598cde1293bd61db6667622b7e0a5fe781",
+  "previous": null,
+  "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+  "seq": 397,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

@@ -1,0 +1,25 @@
+{
+  "artifact_id": "workbench_index",
+  "bytes": 398110,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "workbench_index",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/workbench_index_v0_1.json",
+  "prev_event_sha256": "c0d3d5b1efab3ed82f63b78a813bac3a640e4a88b41d7ee62a1d306480a5461a",
+  "seq": 220,
+  "sha256": "34edbcad6cff33c74611b410cd3b87b68be14381e3889d526eb34dbba5538d0b",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

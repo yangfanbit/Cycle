@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "new_theme_radar_evidence",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "v0_9",
+  "prev_event_sha256": "5251e8931f63084c6678a31c64e5a8f74293d3b28207f4095c1dee6bd653e26b",
+  "previous": null,
+  "reason": "产品实际按需加载 v0_9 evidence（src/data/artifacts.ts:68-69 loadNewThemeRadarEvidence）；v0_11 / v0_12 evidence 未被产品 import。",
+  "seq": 410,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

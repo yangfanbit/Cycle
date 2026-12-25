@@ -1,0 +1,26 @@
+{
+  "artifact_id": "new_theme_radar",
+  "bytes": 816866,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.7"
+  },
+  "family": "new_theme_radar",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.7",
+    "supersedes": "new_theme_radar_v0_6.json"
+  },
+  "inferred_label": "v0_7",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/new_theme_radar_v0_7.json",
+  "prev_event_sha256": "0b42369982dd307fa743984f9c458e1452f9c86a8529d05942a1a4e60f09221c",
+  "seq": 174,
+  "sha256": "57a0c30cc380358d013de746de0ab1795d18ea95cb8b1904c0bf7ecb7122df22",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": "HS-LEGACY-2026-12-03",
+  "vintage_state": "FROZEN_VINTAGE_LOST"
+}

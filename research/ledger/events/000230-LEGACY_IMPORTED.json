@@ -1,0 +1,23 @@
+{
+  "artifact_id": "structural_analogy_rule_set",
+  "bytes": 13303,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_3"
+  },
+  "family": "structural_analogy_rule_set",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_3",
+  "kind": "markdown",
+  "layer": "research/research/methodology",
+  "original_path": "research/research/methodology/structural_analogy_rule_set_v0_3.md",
+  "prev_event_sha256": "359d2d2145f22abad9356cbad2be77f0620cb4fa4accde0f2449e7eeb67bac9a",
+  "seq": 230,
+  "sha256": "ed7b0f33810cc06c6cdeaa57b9d7753bfcc11742cd7f39de3810dcc361639aa6",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

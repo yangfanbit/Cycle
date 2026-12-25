@@ -1,0 +1,20 @@
+{
+  "artifact_id": "market_data_validation",
+  "bytes": 5987,
+  "embedded_version": null,
+  "family": "market_data_validation",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "markdown",
+  "layer": "research/research/methodology",
+  "original_path": "research/research/methodology/market_data_validation.md",
+  "prev_event_sha256": "6801c613ddcd26643ffffad7311abf9847277bd1708f106e36bd384d75512080",
+  "seq": 224,
+  "sha256": "5e74050e827c462a01691f9d22806b9a8a67532c98dfa57388b373863ec5c03a",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

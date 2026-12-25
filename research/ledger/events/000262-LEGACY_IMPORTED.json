@@ -1,0 +1,20 @@
+{
+  "artifact_id": "family_analysis",
+  "bytes": 6217,
+  "embedded_version": null,
+  "family": "family_analysis",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/_seasonal_analysis/family_analysis.json",
+  "prev_event_sha256": "74345dbc17945a49464f87b6fa72b40d917086c93dcd8464535bf85a82b5d934",
+  "seq": 262,
+  "sha256": "f35cebaee05f8142ff8cbf88d942257b84660d735f5079c19ab36ccbb375274e",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

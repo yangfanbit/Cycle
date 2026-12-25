@@ -1,0 +1,77 @@
+{
+  "artifact_id": "weekly_research",
+  "bytes": 18470,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "weekly_research",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_inputs": [
+    {
+      "actual_sha": "752fecf367fc31fa",
+      "artifact_id": "current_candidates",
+      "declared_sha": "752fecf367fc31fa",
+      "file": "current_candidates.json",
+      "label": "unversioned",
+      "sha256": "752fecf367fc31fa2e3dbfdd4e2382f8e39a47e8c542e62865aab3a819fb9241",
+      "sha_match": true,
+      "status": "RESOLVED"
+    },
+    {
+      "actual_sha": "02f100aa26eb8a4e",
+      "artifact_id": "event_calendar",
+      "declared_sha": "02f100aa26eb8a4e",
+      "file": "event_calendar_v0_1.json",
+      "label": "v0_1",
+      "sha256": "02f100aa26eb8a4ece72072387fb3322f765fea53f1dcb1bf8902fe0d71d246f",
+      "sha_match": true,
+      "status": "RESOLVED"
+    },
+    {
+      "actual_sha": "fdb0a89a1ae8af0e",
+      "artifact_id": "frontier_board",
+      "declared_sha": "fdb0a89a1ae8af0e",
+      "file": "frontier_board_v0_1.json",
+      "label": "v0_1",
+      "sha256": "fdb0a89a1ae8af0e87134f561d729165d6997f2eeea44a82764598909e90a03f",
+      "sha_match": true,
+      "status": "RESOLVED"
+    },
+    {
+      "actual_sha": "15597ef0b3a87942",
+      "artifact_id": "new_theme_radar_view",
+      "declared_sha": "15597ef0b3a87942",
+      "file": "new_theme_radar_v0_11_view.json",
+      "label": "v0_11",
+      "sha256": "15597ef0b3a87942a3085d80fd9f1f5e429ee360af1f6e68a58e20c2c8921390",
+      "sha_match": true,
+      "status": "RESOLVED"
+    },
+    {
+      "actual_sha": "65c620e2fcbf0a81",
+      "artifact_id": "research_round_2026-12-03",
+      "declared_sha": "65c620e2fcbf0a81",
+      "file": "research_round_2026-12-03_v0_1.json",
+      "label": "v0_1",
+      "sha256": "65c620e2fcbf0a8179a50099540e0a1415aacd16db84253df732a59f18d04489",
+      "sha_match": true,
+      "status": "RESOLVED"
+    }
+  ],
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/weekly_research_v0_1.json",
+  "prev_event_sha256": "17407c5cd466ef3bb5acb8fcb5b818efa1e7661cd9fb9fe7425d5216d344b4ac",
+  "seq": 218,
+  "sha256": "924b4f33d3bab3aa829ed214ff9e7e0316fd6f82c30a0d0a44779237aebc6142",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

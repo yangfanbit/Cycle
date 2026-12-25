@@ -1,0 +1,23 @@
+{
+  "artifact_id": "research_model",
+  "bytes": 11837,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v1_0"
+  },
+  "family": "research_model",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v1_0",
+  "kind": "markdown",
+  "layer": "research/research/methodology",
+  "original_path": "research/research/methodology/research_model_v1_0.md",
+  "prev_event_sha256": "351c165d8388a659f7f86d2f3b4aee1908a3d775e07ad5b15d25abd04e6f1f27",
+  "seq": 227,
+  "sha256": "50050b56188d28f3c5036b6d565eabad771210192d81382e3799ffccf94f4c27",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

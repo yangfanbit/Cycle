@@ -1,0 +1,23 @@
+{
+  "artifact_id": "Seasonal_Observation_Pattern_Discovery",
+  "bytes": 39014,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "Seasonal_Observation_Pattern_Discovery",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_1",
+  "kind": "markdown",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/Seasonal_Observation_Pattern_Discovery_v0_1.md",
+  "prev_event_sha256": "9733d34afab19752e78416dd6ebfffb981592291cc11c0eee9b56b85fe23ff3f",
+  "seq": 246,
+  "sha256": "b2835ea51aa25d9fb8669616e6b871db44456fe8ed1cc8c1b929065256b2efa8",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

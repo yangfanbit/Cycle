@@ -1,0 +1,26 @@
+{
+  "artifact_id": "hfq_basis_audit",
+  "bytes": 9726,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.2"
+  },
+  "family": "hfq_basis_audit",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.2",
+    "supersedes": "research/research/reports/hfq_basis_audit_v0_1.json"
+  },
+  "inferred_label": "v0_2",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/hfq_basis_audit_v0_2.json",
+  "prev_event_sha256": "24e1b82ba80a8ed64146167a4900cde5cbaa4568af4c2809c882c2ca3a4e9e1d",
+  "seq": 281,
+  "sha256": "7cac2ba60bfd82f5e945ccf967183326f0286552a6cb89b3a58d8e2e7a28d39f",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

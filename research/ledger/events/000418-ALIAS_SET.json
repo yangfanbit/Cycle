@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "semiconductor_ai_compute_historical_events",
+  "decided_at": "2026-12-25",
+  "decided_by": "migration:stage_c",
+  "gate_run": "stage_c_seed_equivalence",
+  "label": "v0_6",
+  "prev_event_sha256": "dd09815054f431edc0137642f9f6c678db3ecc1bf6b038f93c0cdacc144cedfb",
+  "previous": null,
+  "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
+  "seq": 418,
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "ALIAS_SET"
+}

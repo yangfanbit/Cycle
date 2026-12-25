@@ -1,0 +1,25 @@
+{
+  "artifact_id": "robotics_historical_events",
+  "bytes": 11856,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "robotics_historical_events",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/robotics_historical_events_v0_1.json",
+  "prev_event_sha256": "e94173c325642a2840efa075c1d2b6ca6da0cf01af1cc21565d2e1cf7a213b70",
+  "seq": 206,
+  "sha256": "7666c80fd2b958e29764b4d74d7691f1e08236f9a711ec990dd19edffd1e127b",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

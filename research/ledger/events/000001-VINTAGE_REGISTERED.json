@@ -1,0 +1,31 @@
+{
+  "availability": "AVAILABLE",
+  "backup_location": null,
+  "content": {
+    "as_of": "20261211",
+    "bytes": 1712701440,
+    "concept_basket_policy": "ABSENT",
+    "db_path": "research/database/history_scan.db",
+    "db_sha256": "bb284af8e5dd60f8df40fe78d758bed6d4957603a1e4c3126916d2b64029c04b",
+    "label": "V2 · 新库口径（2026-12-11 重建）",
+    "manifest_sha256": "d73ce54bd6ca5e4be0b9c8ffd62c481ee8232774f13fcd0b9076c7306972c423",
+    "series_counts": {
+      "concept_basket": 0,
+      "index": 4,
+      "industry_board": 218,
+      "stock": 5582
+    }
+  },
+  "limitations": [
+    "概念篮子 CPT_* 在本轮重建后为 0 条；概念相关历史统计不可在 V2 复现",
+    "行业板块登记数、个股深度与截止日相对 V1 已变化，V1/V2 结论不可直接拼接或相减"
+  ],
+  "prev_event_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "recorded_at": "2026-12-24",
+  "seq": 1,
+  "source": "contracts/data_vintages.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "VINTAGE_REGISTERED",
+  "verified_at": null,
+  "vintage_id": "HS-2026-12-11"
+}

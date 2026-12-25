@@ -1,0 +1,25 @@
+{
+  "artifact_id": "time_observation_anchor_verification",
+  "bytes": 6312,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "time_observation_anchor_verification",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/time_observation_anchor_verification_v0_1.json",
+  "prev_event_sha256": "02dc633fa9fb38e5834721c554872c17c5885681c05a5089031a998f791e8807",
+  "seq": 381,
+  "sha256": "0b866d2b43638ceb25de820d80cfb439328b148c25510c7556d0422086781685",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

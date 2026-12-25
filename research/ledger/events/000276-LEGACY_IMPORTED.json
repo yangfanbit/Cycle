@@ -1,0 +1,23 @@
+{
+  "artifact_id": "flu_multiyear_backfill_report",
+  "bytes": 1879,
+  "embedded_version": {
+    "field": "filename",
+    "value": "v0_1"
+  },
+  "family": "flu_multiyear_backfill_report",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {},
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/flu_multiyear_backfill_report_v0_1.json",
+  "prev_event_sha256": "cb6ef00afcb8d8e04159f1f874994f5bbac56feb5001749826733e9d10b033f4",
+  "seq": 276,
+  "sha256": "f920c90c925fb7f91b4585091e051ab3efa5c0160a09b1c883211fbf1454d7de",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

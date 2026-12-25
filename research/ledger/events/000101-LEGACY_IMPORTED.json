@@ -1,0 +1,26 @@
+{
+  "artifact_id": "historical_replay",
+  "bytes": 31700,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.2"
+  },
+  "family": "historical_replay",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.2",
+    "supersedes": "historical_replay_v0_1.json（逐字节保留，未覆盖）"
+  },
+  "inferred_label": "v0_2",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/historical_replay_v0_2.json",
+  "prev_event_sha256": "91739effd349c552dae332efbf33f467efa78508931230d600406d50b7644b76",
+  "seq": 101,
+  "sha256": "f951ba23dbb531eda1c942730eacae7c53cbf0f5b3f80e8873b9ea67f5071f9c",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": "HS-LEGACY-2026-12-03",
+  "vintage_state": "FROZEN_VINTAGE_LOST"
+}

@@ -1,0 +1,25 @@
+{
+  "artifact_id": "review_overrides",
+  "bytes": 4018,
+  "embedded_version": {
+    "field": "artifact_version",
+    "value": "0.1"
+  },
+  "family": "review_overrides",
+  "inferred_alias": null,
+  "inferred_embedded_fields": {
+    "artifact_version": "0.1"
+  },
+  "inferred_label": "v0_1",
+  "kind": "json",
+  "layer": "research/research/reports",
+  "original_path": "research/research/reports/review_overrides_v0_1.json",
+  "prev_event_sha256": "73671aef9774aaedd78b63581706b668e4ea204ce8ce7933a9d05c7f4f766410",
+  "seq": 333,
+  "sha256": "3a6c4c0d5578b5157738980af277860040bdbc14aaee4e250aa86dfab9dab11a",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}

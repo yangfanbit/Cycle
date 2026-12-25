@@ -1,0 +1,22 @@
+{
+  "artifact_id": "narrative_annotations",
+  "bytes": 4109,
+  "embedded_version": null,
+  "family": "narrative_annotations",
+  "inferred_alias": "current",
+  "inferred_embedded_fields": {
+    "status": "PENDING_HUMAN_REVIEW"
+  },
+  "inferred_label": "unversioned",
+  "kind": "json",
+  "layer": "research/current",
+  "original_path": "research/current/narrative_annotations.json",
+  "prev_event_sha256": "529aaa3d3f3d15d86c25c0ad798f21fd078bb74dc5596b56d9f106615f04ebab",
+  "seq": 156,
+  "sha256": "b77bf0c999951d5721276a448d7ccbdb13dec9431534af6cb2076bc2f45cfd4e",
+  "source_registry": "research/shadow_ledger/ledger_seed_v0_1.json",
+  "ts": "2026-12-25T00:00:00Z",
+  "type": "LEGACY_IMPORTED",
+  "vintage_id": null,
+  "vintage_state": "UNBOUND"
+}
