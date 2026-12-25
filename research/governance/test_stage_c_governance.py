@@ -37,6 +37,7 @@ if GOV_DIR not in sys.path:
 import ledger as L  # noqa: E402
 import build_registry as BR  # noqa: E402
 import publish as PUB  # noqa: E402
+import seed_ledger as S  # noqa: E402
 import check_consumption_boundary as CB  # noqa: E402
 import chain_coverage as CC  # noqa: E402
 
@@ -554,6 +555,54 @@ class MinimalGateTests(unittest.TestCase):
             self.assertTrue(any("legacy 别名已过期" in f for f in fails), fails)
         finally:
             shutil.rmtree(root, ignore_errors=True)
+
+
+class SeedLedgerTests(unittest.TestCase):
+    def test_seed_prefix_byte_identical_after_alias_switch(self):
+        """别名切版只追加 ALIAS_SET，不得让 seed 前缀重算漂移。"""
+        events = S.build_events()
+        self.assertEqual(len(events), 428)
+        self.assertIsNone(S.check_seed_prefix(events, L.event_dir(REPO)))
+        # 种子期裁决冻结：165/166（v0_12）inferred_alias=null，181/182（v0_9）=current
+        self.assertIsNone(events[164][2]["inferred_alias"])
+        self.assertIsNone(events[165][2]["inferred_alias"])
+        self.assertEqual(events[180][2]["inferred_alias"], "current")
+        self.assertEqual(events[181][2]["inferred_alias"], "current")
+        # 种子 ALIAS_SET 固定 v0_9，不随 consumption_map 现行值 v0_12 变化
+        plan = {(a["artifact_id"], a["alias"]): a["label"]
+                for a in S._build_alias_plan()}
+        self.assertEqual(plan[("new_theme_radar_view", "current")], "v0_9")
+        self.assertEqual(plan[("new_theme_radar_evidence", "current")], "v0_9")
+
+    def test_seed_check_rejects_tampered_event_byte(self):
+        """负例：篡改 seed 内任意事件字节必须判红。"""
+        os.makedirs(os.path.join(REPO, ".tmp"), exist_ok=True)
+        sb = tempfile.mkdtemp(prefix="seed_tamper_", dir=os.path.join(REPO, ".tmp"))
+        try:
+            dst = os.path.join(sb, "events")
+            shutil.copytree(L.event_dir(REPO), dst)
+            events = S.build_events()
+            self.assertIsNone(S.check_seed_prefix(events, dst))
+            for name, old, new in (
+                ("000165-LEGACY_IMPORTED.json",
+                 b'"inferred_alias": null', b'"inferred_alias": "current"'),
+                ("000410-ALIAS_SET.json",
+                 b'"label": "v0_9"', b'"label": "v0_12"'),
+            ):
+                path = os.path.join(dst, name)
+                with open(path, "rb") as fh:
+                    orig = fh.read()
+                tampered = orig.replace(old, new, 1)
+                self.assertNotEqual(tampered, orig)
+                with open(path, "wb") as fh:
+                    fh.write(tampered)
+                err = S.check_seed_prefix(events, dst)
+                self.assertIsNotNone(err, "篡改 %s 未被抓到" % name)
+                self.assertIn(name, err)
+                with open(path, "wb") as fh:
+                    fh.write(orig)
+        finally:
+            shutil.rmtree(sb, ignore_errors=True)
 
 
 class BoundaryTests(unittest.TestCase):

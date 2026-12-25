@@ -1,0 +1,245 @@
+{
+  "alias_count": 39,
+  "aliases": [
+    {
+      "alias": "current",
+      "artifact_id": "auto_intelligence_historical_events",
+      "label": "v0_1",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "benchmark_parallel",
+      "label": "v0_1",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "candidate_digest",
+      "label": "v0_20",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "consumer_season_historical_events",
+      "label": "v0_3",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "current_candidates",
+      "label": "unversioned",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "early_observation",
+      "label": "v0_2",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "event_calendar",
+      "label": "v0_1",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "external_claim_verification",
+      "label": "v0_1",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "external_seasonal_calendar",
+      "label": "v0_2",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "example_candidates",
+      "label": "unversioned",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "legacy:flu",
+      "artifact_id": "flu_historical_events",
+      "expires_on": "2027-03-31",
+      "label": "v0_4",
+      "owner": "product",
+      "reason": "FluEventMap 仍消费 v0_4 的事件结构（src/data/timeline/fluHistoricalEvents.ts:17 import fluHistoricalEventsV0_4）；v0_7 只补 FLU-2023-H1N1 的对象关联，不改事件/行情数值。迁移期以 legacy:flu 显式并存，到期前由研究侧裁决是否收敛到 v0_7。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "flu_historical_events",
+      "label": "v0_7",
+      "reason": "historicalEventMaps 消费 v0_7（src/data/timeline/historicalEventMaps.ts:23），且 contracts/consumption_legacy_allowlist.json 登记 current_version=0.7；作为 current 不改变产品行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "forward_observation",
+      "label": "v0_6",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "frontier_board",
+      "label": "v0_2",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "historical_driver_canonicalization",
+      "label": "v0_1",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "historical_event_maps_index",
+      "label": "unversioned",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "historical_market_roles",
+      "label": "v0_13",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "market_snapshot_index",
+      "label": "unversioned",
+      "reason": "市场快照索引（research/current/market_snapshots/index.json）；POINTERS.market_snapshot 指向同一文件，当前 resolved_snapshot=MS-2026-10-23-01（payload DRAFT），Stage C 只显式化 DRAFT_CONSUMED，不改消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "kline_confirmation",
+      "label": "v0_5",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "media_historical_events",
+      "label": "v0_1",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "narrative_annotations",
+      "label": "unversioned",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "new_theme_radar_evidence",
+      "label": "v0_9",
+      "reason": "产品实际按需加载 v0_9 evidence（src/data/artifacts.ts:68-69 loadNewThemeRadarEvidence）；v0_11 / v0_12 evidence 未被产品 import。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "new_theme_radar_view",
+      "label": "v0_9",
+      "reason": "产品实际消费 v0_9 view（src/data/artifacts.ts:34 newThemeRadarView）；v0_11 / v0_12 均未被产品 import。current 指向产品实际消费版本，不擅自升级。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "participant_evidence",
+      "label": "v0_4",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "pattern_discovery_summary",
+      "label": "v0_1",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "phase_declaration_log_view",
+      "label": "v0_1",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "power_historical_events",
+      "label": "v0_5",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "resource_metal_historical_events",
+      "label": "v0_3",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "robotics_historical_events",
+      "label": "v0_1",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "semiconductor_ai_compute_historical_events",
+      "label": "v0_6",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "structural_analogy_explanations",
+      "label": "v0_15",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "theme_discovery",
+      "label": "v0_1",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "time_observation_patterns",
+      "label": "v0_2",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "timeline_export",
+      "label": "v1",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "weekly_research",
+      "label": "v0_1",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "workbench_eval_basis",
+      "label": "v0_1",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "workbench_index",
+      "label": "v0_1",
+      "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "peak_referent",
+      "label": "v0_5",
+      "reason": "POINTERS.peak_referent 指向 peak_referent_v0_5.json（Research-only，产品不 import）；账本显式化现行指针。"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "structural_analogy_rule_set",
+      "label": "v0_3",
+      "reason": "POINTERS.structural_analogy_rule_set 指向 methodology v0_3（.md 方法论文档，产品不 import）；账本显式化现行指针。"
+    }
+  ],
+  "generated_by": "research/governance/seed_ledger.py",
+  "note": "Stage C 种子期（seq 1..428）的别名裁决冻结快照：point-in-time 记录种子生成时的 current / legacy 绑定（与事件 000389..000427 一致）。此后 ALIAS_SET 切版只追加事件（如 435/436 radar v0_12），不得回头改写本文件，也不得让 seed 重算读取可变的 consumption_map。",
+  "schema_version": "v0_1",
+  "source_events": "research/ledger/events/000389-ALIAS_SET.json .. 000427-ALIAS_SET.json"
+}

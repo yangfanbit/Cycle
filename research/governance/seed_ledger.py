@@ -10,6 +10,11 @@
 事件写入 `research/ledger/events/<seq:06d>-<TYPE>.json`（UTF-8 无 BOM、LF、≤8KB、哈希链）。
 `--check` 只读比对磁盘与重算结果，不写任何字节。
 
+种子前缀（seq 1..428）是不可变的历史事实：其别名裁决来自冻结快照
+`research/shadow_ledger/seed_alias_plan_v0_1.json`，**不得**读取可变的
+`consumption_map_v0_1.json`（该表随后续切版更新，只驱动账本投影与访问层；
+切版通过追加 ALIAS_SET 事件表达，不能回头改写 seed 期望值）。
+
 用法：
   python research/governance/seed_ledger.py --write
   python research/governance/seed_ledger.py --check
@@ -29,33 +34,16 @@ import chain_coverage as CC  # noqa: E402
 
 ROOT = L.DEFAULT_ROOT
 SHADOW_REL = "research/shadow_ledger/ledger_seed_v0_1.json"
+SEED_ALIAS_PLAN_REL = "research/shadow_ledger/seed_alias_plan_v0_1.json"
 VINTAGES_REL = "contracts/data_vintages.json"
-CONSUMPTION_MAP_REL = L.CONSUMPTION_MAP_REL
 SEED_TS = "2026-12-25T00:00:00Z"
 DECIDED_AT = "2026-12-25"
 GATE_RUN = "stage_c_seed_equivalence"
-POINTER_ONLY_ALIASES = [
-    {"artifact_id": "peak_referent", "alias": "current", "label": "v0_5",
-     "reason": "POINTERS.peak_referent 指向 peak_referent_v0_5.json（Research-only，产品不 import）；"
-               "账本显式化现行指针。"},
-    {"artifact_id": "structural_analogy_rule_set", "alias": "current", "label": "v0_3",
-     "reason": "POINTERS.structural_analogy_rule_set 指向 methodology v0_3（.md 方法论文档，"
-               "产品不 import）；账本显式化现行指针。"},
-]
 
 
 def _build_alias_plan():
-    cmap = L.load_json(os.path.join(ROOT, CONSUMPTION_MAP_REL))
-    plan = []
-    for row in sorted(cmap["rows"], key=lambda r: r["key"]):
-        rec = {
-            "artifact_id": row["artifact_id"], "alias": row["alias"],
-            "label": row["label"], "reason": row["reason"],
-            "owner": row.get("owner"), "expires_on": row.get("expires_on"),
-        }
-        plan.append(rec)
-    plan.extend(POINTER_ONLY_ALIASES)
-    return plan
+    doc = L.load_json(os.path.join(ROOT, SEED_ALIAS_PLAN_REL))
+    return [dict(a) for a in doc["aliases"]]
 
 
 def build_events():
@@ -63,7 +51,6 @@ def build_events():
     entries = sorted(shadow["entries"], key=lambda e: e["path"])
     by_path = {e["path"]: e for e in entries}
     vintages = L.load_json(os.path.join(ROOT, VINTAGES_REL)).get("vintages") or {}
-    cmap = L.load_json(os.path.join(ROOT, CONSUMPTION_MAP_REL))
     alias_plan = _build_alias_plan()
 
     # (artifact_id, label) → 别名（用于 LEGACY_IMPORTED.inferred_alias）
@@ -174,6 +161,28 @@ def build_events():
     return out
 
 
+def check_seed_prefix(events, event_dir_path):
+    """逐字节比对 seed 前缀；返回失败描述，全部一致返回 None。"""
+    existing = sorted(n for n in os.listdir(event_dir_path) if n.endswith(".json"))
+    expected_names = [n for n, _r, _e in events]
+    if existing[:len(expected_names)] != expected_names:
+        extra = sorted(set(existing) - set(expected_names))
+        missing = sorted(set(expected_names) - set(existing))
+        msg = "账本 seed 前缀与 seed 不一致（extra=%d missing=%d）" % (
+            len(extra), len(missing))
+        if extra:
+            msg += "\n  extra: %s" % extra[:10]
+        if missing:
+            msg += "\n  missing: %s" % missing[:10]
+        return msg
+    for name, raw, _ev in events:
+        with open(os.path.join(event_dir_path, name), "rb") as fh:
+            got = fh.read()
+        if got != raw:
+            return "事件字节与 seed 重算不一致：%s" % name
+    return None
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
@@ -192,25 +201,12 @@ def main(argv=None) -> int:
     if not os.path.isdir(d):
         print("FAIL: 缺少事件目录 %s" % L.EVENT_DIR_REL)
         return 1
-    existing = sorted(n for n in os.listdir(d) if n.endswith(".json"))
-    expected_names = [n for n, _r, _e in events]
-    if existing[:len(expected_names)] != expected_names:
-        extra = sorted(set(existing) - set(expected_names))
-        missing = sorted(set(expected_names) - set(existing))
-        print("FAIL: 账本 seed 前缀与 seed 不一致（extra=%d missing=%d）"
-              % (len(extra), len(missing)))
-        if extra:
-            print("  extra:", extra[:10])
-        if missing:
-            print("  missing:", missing[:10])
+    err = check_seed_prefix(events, d)
+    if err:
+        print("FAIL: %s" % err)
         return 1
-    for name, raw, _ev in events:
-        with open(os.path.join(d, name), "rb") as fh:
-            got = fh.read()
-        if got != raw:
-            print("FAIL: 事件字节与 seed 重算不一致：%s" % name)
-            return 1
-    appended = existing[len(expected_names):]
+    existing = sorted(n for n in os.listdir(d) if n.endswith(".json"))
+    appended = existing[len(events):]
     if appended:
         # 账本是 append-only：seed 之后允许新增事件，但必须通过完整哈希链/字段校验。
         try:
