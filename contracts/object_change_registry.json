@@ -1,0 +1,762 @@
+{
+  "registry_version": "v0_1",
+  "adopted_at": "2026-12-23",
+  "authority": "research/scripts/refresh_downstream.py C0",
+  "note": "对象集合变动登记表。C0 不再要求对象总数恒定（允许增长），改为要求：现行集合（export.campaigns + export.research_candidates）中的每个对象都在本表有一条活跃登记；任何新增/退役/改名/合并/拆分都必须逐条写明原因。未登记的增删 → CI FAIL。本表只追加，不改写既有历史记录或已发布产物。",
+  "change_types": {
+    "BASELINE": "存量补登记：现行集合基线（不是新增事件）",
+    "ADD": "新增：对象进入现行集合",
+    "RETIRE": "退役：对象离开现行集合（历史记录保留）",
+    "RENAME": "改名/升级：object_id 为现名，previous_object_id 为旧 id；旧 id 离开现行集合",
+    "MERGE": "合并：object_id 离开现行集合（被并入的新/存续对象另记 ADD 或 RENAME）",
+    "SPLIT": "拆分：原 object_id 离开现行集合，拆出的新对象各记 ADD"
+  },
+  "policy": {
+    "total_count": "对象总数不再要求恒定，允许增长；不得为凑固定总数而退役对象。",
+    "unregistered_change": "任何未登记的新增/退役/改名/合并/拆分 → C0 FAIL。",
+    "retired_objects": "退役对象不自动恢复；是否恢复由用户另行决定。恢复时追加新条目（ADD）并写明依据，不改写旧条目。",
+    "ordering": "entries 按发生顺序追加；同一 object_id 以最后一条的状态为准。",
+    "required_fields": [
+      "object_id",
+      "change_type",
+      "reason",
+      "basis",
+      "date",
+      "round"
+    ]
+  },
+  "entries": [
+    {
+      "object_id": "C-2017-RES-ALUMINUM",
+      "change_type": "RENAME",
+      "previous_object_id": "RC-2017-RES-ALUMINUM",
+      "reason": "2026-12-13 升级：原 RC-2017-RES-ALUMINUM 由 RESEARCH_ONLY 升级为 canonical Campaign，并改用 C- 前缀 id（补齐 A 股板块与个股行情锚点，strength=medium）。",
+      "basis": "research/scripts/import_promotions_2026_12_13_v0_1.py CAMPAIGNS[C-2017-RES-ALUMINUM]；原 RC 记录见 research/scripts/import_r01_03_canonical_v0_1.py。",
+      "date": "2026-12-13",
+      "round": "2026-12-13-canonical-promotion"
+    },
+    {
+      "object_id": "C-2025-RES-COPPER",
+      "change_type": "RENAME",
+      "previous_object_id": "RC-2025-RES-COPPER",
+      "reason": "2026-12-13 升级：原 RC-2025-RES-COPPER 由 RESEARCH_ONLY 升级为 canonical Campaign，并改用 C- 前缀 id（补齐 A 股板块行情锚点，strength=strong）。",
+      "basis": "research/scripts/import_promotions_2026_12_13_v0_1.py CAMPAIGNS[C-2025-RES-COPPER]；原 RC 记录见 research/scripts/import_r01_03_canonical_v0_1.py。",
+      "date": "2026-12-13",
+      "round": "2026-12-13-canonical-promotion"
+    },
+    {
+      "object_id": "C-2025-MIL-PARADE-80",
+      "change_type": "RENAME",
+      "previous_object_id": "RC-2025-MIL-PARADE-80",
+      "reason": "2026-12-13 升级：原 RC-2025-MIL-PARADE-80 由 RESEARCH_ONLY 升级为 canonical Campaign，并改用 C- 前缀 id（补齐官方事件锚点与代理指数地面兵装 BK884182 峰值，strength=medium）。",
+      "basis": "research/scripts/import_promotions_2026_12_13_v0_1.py CAMPAIGNS[C-2025-MIL-PARADE-80]；原 RC 记录见 research/scripts/import_r01_06_canonical_v0_1.py。",
+      "date": "2026-12-13",
+      "round": "2026-12-13-canonical-promotion"
+    },
+    {
+      "object_id": "C-2024-HIEQ-HUMANOID-MASS",
+      "change_type": "RENAME",
+      "previous_object_id": "RC-2024-HIEQ-HUMANOID-MASS",
+      "reason": "2026-12-13 升级：原 RC-2024-HIEQ-HUMANOID-MASS 由 RESEARCH_ONLY 升级为 canonical Campaign，并改用 C- 前缀 id（补齐代理指数自动化设备 BK881171 峰值，strength=medium）。",
+      "basis": "research/scripts/import_promotions_2026_12_13_v0_1.py CAMPAIGNS[C-2024-HIEQ-HUMANOID-MASS]；原 RC 记录见 research/scripts/import_r01_01_canonical_v0_1.py。",
+      "date": "2026-12-13",
+      "round": "2026-12-13-canonical-promotion"
+    },
+    {
+      "object_id": "C-2017-PHARMA-REVIEW",
+      "change_type": "ADD",
+      "reason": "2026-12-13 新增：原 R02-PHARMA-003（INSUFFICIENT，peak 未界定，不在原 89 对象集合内）补齐 A 股峰值后升级为 canonical Campaign；对象集合净增 1，不再为守 89 而退役其他对象。",
+      "basis": "research/scripts/import_promotions_2026_12_13_v0_1.py CAMPAIGNS[C-2017-PHARMA-REVIEW]；原包 R02-PHARMA-003（INSUFFICIENT）。",
+      "date": "2026-12-13",
+      "round": "2026-12-13-canonical-promotion"
+    },
+    {
+      "object_id": "C-2025-PHARMA-BDOUT",
+      "change_type": "ADD",
+      "reason": "2026-12-13 新增：原 R02-PHARMA-002（INSUFFICIENT/OPEN_ENDED，不在原 89 对象集合内）补齐 A 股峰值与事后回撤锚点后升级为 canonical Campaign；对象集合净增 1，不再为守 89 而退役其他对象。",
+      "basis": "research/scripts/import_promotions_2026_12_13_v0_1.py CAMPAIGNS[C-2025-PHARMA-BDOUT]；原包 R02-PHARMA-002（INSUFFICIENT / OPEN_ENDED）。",
+      "date": "2026-12-13",
+      "round": "2026-12-13-canonical-promotion"
+    },
+    {
+      "object_id": "RC-2019-MIL-PARADE-70",
+      "change_type": "RETIRE",
+      "reason": "2026-12-13 退役：为把对象总数压回 89 而移出现行集合（不是升级为 Campaign）；历史记录保留，不自动恢复，是否恢复由用户另行决定。",
+      "basis": "原判 INSUFFICIENT/RESEARCH_ONLY：全部证据为 2025 年 retrospective 复盘、无同期一手证据、无独立代表标的组（docs/R01_06_CANONICAL_DECISION_v0_1.md）；退役后 export 组成由 62+27 变为 68+21（提交 eb799b2）。",
+      "date": "2026-12-13",
+      "round": "2026-12-13-canonical-promotion"
+    },
+    {
+      "object_id": "RC-2015-MIL-REFORM-BULL",
+      "change_type": "RETIRE",
+      "reason": "2026-12-13 退役：为把对象总数压回 89 而移出现行集合（不是升级为 Campaign）；历史记录保留，不自动恢复，是否恢复由用户另行决定。",
+      "basis": "原判 PROVISIONAL/RESEARCH_ONLY：CF006 Beta 无法排除、start/end 不可考、无独立代表标的组（docs/R01_06_CANONICAL_DECISION_v0_1.md）；退役后 export 组成由 62+27 变为 68+21（提交 eb799b2）。",
+      "date": "2026-12-13",
+      "round": "2026-12-13-canonical-promotion"
+    },
+    {
+      "object_id": "C-2016-CONS-BAIJIU-UPGRADE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2016-HIEQ-CONSTR",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2016-PANEL-CYCLE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2017-COMM-5G-SPECTRUM",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2018-CONS-HOG-AFRICAN",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2018-HIEQ-ROBOT-DOWN",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2018-MEDIA-GAMELICENSE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2019-AD",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2019-COMM-5G",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2019-CONS-AESTHETICS",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2019-CONS-BAIJIU-CORE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2019-CONSUMER-TWS",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2019-MIL-GROUP-RESTRUCTURE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2019-PHARMA-INNOV",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2019-RES-DYE-SHOCK",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2019-SEMI-LOCALIZATION",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2020-CONS-BEAUTY-CN",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2020-CONS-DUTYFREE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2020-CONS-WHITE-GOODS",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2020-FIN-BANK-CREDIT",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2020-HIEQ-AUTOMATION",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2020-MIL-EQUIP-ORDER",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2020-NEV",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2020-PANEL-CYCLE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2020-POWER-NE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2020-RE-DEBT-RISK",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2020-RES-LITHIUM",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2020-RES-NONFERROUS",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2020-RES-RAREEARTH",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2020-SEMI-EQUIPMENT",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2021-CONS-HOG-REVERSAL",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2021-MEDIA-METAVERSE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2021-NEV",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2021-POWER-GREEN",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2021-RES-CHEM-DUALCTRL",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2021-RES-COAL",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2022-CONS-SERVICE-REBOUND",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2022-POLICY",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2022-POWER-GRID",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2022-RE-POLICY-THREE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2022-SEMI-DOWNTURN",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2023-AD",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2023-AI-COMPUTE-SEMI",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2023-COMM-OPTICAL",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2023-CONS-VALUE-RETAIL",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2023-FIN-SOE-VALUATION",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2023-HIEQ-HUMANOID",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2023-HIEQ-ROBOT-PLUS",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2023-MEDIA-AI",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2023-PHARMA-FLU",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2023-PHARMA-GLP1",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2023-POWEROP-THERMAL",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2023-RES-COAL-DIVIDEND",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2024-CONS-TRADE-IN",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2024-FIN-BANK-DIVIDEND",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2024-FIN-BROKER-POLICY",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2024-RES-GOLD-CB",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2024-ROBOTAXI",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2024-SEMI-MEMORY",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2024-V2X",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2025-FIN-INSURANCE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "C-2025-ROBOTAXI",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2015-FIN-LEVERAGE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2015-SEMI-LEVERAGE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2016-RE-SHANTY",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2016-RES-CHEM-ENV",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2017-GPU-MINING",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2017-MIL-MIXED-REFORM",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2019-RE-EASING",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2020-CONS-SMALL-APPLIANCE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2020-FIN-BROKER-VOLUME",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2020-PANDEMIC",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2020-RES-GOLD-RATES",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2021-TCM",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2022-RES-FERTILIZER",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2022-SEMI-CHIPSHORTAGE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2023-HUAWEI",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2024-CONS-PET-FOOD",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2024-HIEQ-EQUIP-UPDATE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2024-MIL-COMMERCIAL-SPACE",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2024-RE-POLICY-517",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2024-SECONDARY",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    },
+    {
+      "object_id": "RC-2024-SEMI-FUND3",
+      "change_type": "BASELINE",
+      "reason": "存量补登记（不是新增事件）：C0 由「对象数恒为 89」改为「对象集合变动逐条登记」时已在现行集合中的对象；本条日期/轮次为本次补登记日期，不代表最初入库日期。",
+      "basis": "exports/timeline_export_v1.json（timeline_export_version=1.2，68 Campaign + 21 Research Candidate）；登记基线为 git 1eb381c 工作树。",
+      "date": "2026-12-23",
+      "round": "C0-BASELINE-2026-12-23"
+    }
+  ]
+}

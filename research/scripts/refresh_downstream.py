@@ -62,6 +62,7 @@ REPORTS = os.path.join(ROOT, "research", "research", "reports")
 SNAPDIR = os.path.join(ROOT, "research", "current", "market_snapshots")
 EXPORT = os.path.join(ROOT, "exports", "timeline_export_v1.json")
 POINTERS = os.path.join(ROOT, "research", "current", "POINTERS.json")
+OBJECT_REGISTRY = os.path.join(ROOT, "contracts", "object_change_registry.json")
 
 OK, FAIL, WARN = "PASS", "FAIL", "WARN"
 _results = []
@@ -145,6 +146,85 @@ def check_pointers():
         rep(FAIL if severity == "error" else WARN, "C11", "指针一致性：%s" % "；".join(bad))
     else:
         rep(OK, "C11", "POINTERS.json 全部 key 解析到存在文件，且与 src/ 实际 import 一致")
+
+
+_REG_REQUIRED_FIELDS = ("object_id", "change_type", "reason", "basis", "date", "round")
+_REG_ACTIVE_TYPES = {"BASELINE", "ADD", "RENAME"}
+_REG_INACTIVE_TYPES = {"RETIRE", "MERGE", "SPLIT"}
+
+
+def check_object_registry(export_ids, registry_path=None):
+    """C0：对象集合变动必须逐条登记（对象总数允许增长，不再要求恒为 89）。
+
+    - 每条登记必须有 object_id / change_type / reason / basis / date / round；
+    - 现行集合（export.campaigns + export.research_candidates）里的每个对象都必须在
+      登记表中处于活跃状态（BASELINE / ADD / RENAME，且未被后续 RETIRE / MERGE / SPLIT）；
+    - 登记为非活跃（退役 / 合并 / 拆分 / RENAME 的 previous_object_id）的对象不得出现在
+      现行集合 —— 恢复须新增 ADD 条目，不得改写旧条目；
+    - 未登记的新增或删除均判 FAIL。entries 按追加顺序生效，同一 object_id 以最后一条为准。
+    """
+    path = registry_path or OBJECT_REGISTRY
+    rel = os.path.relpath(path, ROOT)
+    issues = []
+    stats = {"entries": 0, "active": 0, "inactive": 0}
+    if not os.path.isfile(path):
+        return ["登记表不存在：%s" % rel], stats
+    try:
+        doc = load(path)
+    except Exception as exc:  # noqa: BLE001
+        return ["登记表无法解析：%s（%s）" % (rel, exc)], stats
+    entries = doc.get("entries") if isinstance(doc, dict) else None
+    if not isinstance(entries, list) or not entries:
+        return ["登记表缺少非空 entries 数组：%s" % rel], stats
+
+    state = {}
+    for i, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            issues.append("entries[%d] 不是对象" % i)
+            continue
+        missing = [k for k in _REG_REQUIRED_FIELDS
+                   if not isinstance(entry.get(k), str) or not entry.get(k).strip()]
+        if missing:
+            issues.append("entries[%d] 缺/空字段：%s" % (i, missing))
+            continue
+        ct = entry["change_type"].strip().upper()
+        if ct not in (_REG_ACTIVE_TYPES | _REG_INACTIVE_TYPES):
+            issues.append("entries[%d]（%s）change_type 非法：%r"
+                          % (i, entry["object_id"], entry["change_type"]))
+            continue
+        date_s = entry["date"].strip()
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_s):
+            issues.append("entries[%d]（%s）date 非 YYYY-MM-DD：%r"
+                          % (i, entry["object_id"], entry["date"]))
+            continue
+        oid = entry["object_id"].strip()
+        if ct == "RENAME":
+            prev = entry.get("previous_object_id")
+            if not isinstance(prev, str) or not prev.strip():
+                issues.append("entries[%d]（%s）RENAME 缺 previous_object_id" % (i, oid))
+            elif prev.strip() == oid:
+                issues.append("entries[%d]（%s）previous_object_id 与 object_id 相同" % (i, oid))
+            else:
+                state[prev.strip()] = "inactive"
+        state[oid] = "active" if ct in _REG_ACTIVE_TYPES else "inactive"
+
+    stats["entries"] = len(entries)
+    active = {k for k, v in state.items() if v == "active"}
+    inactive = {k for k, v in state.items() if v == "inactive"}
+    stats["active"] = len(active)
+    stats["inactive"] = len(inactive)
+
+    actual = set(export_ids)
+    unregistered = sorted(actual - set(state))
+    missing_active = sorted(active - actual)
+    resurrected = sorted(actual & inactive)
+    if unregistered:
+        issues.append("现行集合中有 %d 个对象未在登记表登记：%s" % (len(unregistered), unregistered))
+    if missing_active:
+        issues.append("登记为活跃但不在现行集合（疑似未登记退役/改名）：%s" % missing_active)
+    if resurrected:
+        issues.append("登记为退役/合并/拆分但仍出现在现行集合（恢复须新增登记条目）：%s" % resurrected)
+    return issues, stats
 
 
 # ================================================================ 前置自检（只读）
@@ -394,10 +474,21 @@ def preflight():
     #   ★ B-1 后本项默认 ERROR；过渡期可用 `THREEC_C11_SEVERITY=warn` 临时降级。
     check_pointers()
 
+    # ---- C0：对象集合变动逐条登记（替代「对象总数恒为 89」）----
+    #   ★ 2026-12-23：原 C0 只把「对象数 = 89」当基线，2026-12-13 轮为守住 89
+    #     反而退役了 2 个候选。现在总数允许增长，改为要求对象集合的每一次
+    #     新增/退役/改名/合并/拆分都在 contracts/object_change_registry.json 有登记；
+    #     未登记的增删仍判 FAIL。
     # ---- 一致性基线（供跑后比对）----
     print()
-    rep(OK, "C0", "一致性基线：对象数 = **%d**（= export.campaigns + export.research_candidates "
-                  "= SA 每候选解释数 = 快照 historical_candidates / 候选数）" % n_objects)
+    reg_issues, reg_stats = check_object_registry(set(camp) | set(rcs))
+    if reg_issues:
+        rep(FAIL, "C0", "对象集合变动登记不完整（%d 项）：%s"
+            % (len(reg_issues), "；".join(reg_issues)))
+    else:
+        rep(OK, "C0", "对象集合变动登记完整：现行对象 = %d（允许增长；= export.campaigns + "
+                      "export.research_candidates），登记条目 %d（活跃 %d / 非活跃 %d）"
+            % (n_objects, reg_stats["entries"], reg_stats["active"], reg_stats["inactive"]))
     return n_objects, n, sa_path
 
 
