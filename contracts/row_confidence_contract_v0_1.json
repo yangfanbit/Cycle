@@ -2,7 +2,7 @@
   "contract_version": "v0_1",
   "schema": "threec-row-confidence-contract-v0_1",
   "design_ref": "docs/DESIGN_RESEARCH_DELIVERY_REBUILD_v0_2.md §3.7 / Stage B",
-  "scope": "Stage B 行级可信度契约（5 个代表产物提取器样板）；只读派生，不改已发布产物字节，不写正式账本",
+  "scope": "Stage B 行级可信度契约（6 个产物：5 个代表产物 + candidate_digest 当前对象卡）；只读派生，不改已发布产物字节，不写正式账本",
   "row_required_fields": [
     "row_key",
     "artifact_id",
@@ -46,6 +46,7 @@
       "EXPLICIT_IN_PAYLOAD",
       "DERIVED_FROM_PAYLOAD_FIELDS",
       "NOT_APPLICABLE",
+      "NOT_APPLICABLE_NON_SAMPLING",
       "UNKNOWN"
     ],
     "confidence_status": [
@@ -76,7 +77,7 @@
       "n": "该行结论所依据的观察数（行级口径）；提取自 payload 字段或按本契约 row_kinds 的 n_rule 计算。禁止用产物级 n 顶替。",
       "comparable_n": "计入分母的完整可比较观察数；无分母时为 null（同时 denominator_status=NOT_APPLICABLE 或 UNKNOWN）。",
       "denominator_definition": "分母定义（payload 原文/字段或本契约明确规则）；无分母或未知时为 null 并写入 unknown_fields。",
-      "denominator_status": "EXPLICIT_IN_PAYLOAD（payload 直接给出分母定义/字段）/ DERIVED_FROM_PAYLOAD_FIELDS（由 payload 字段按明确规则派生）/ NOT_APPLICABLE（单对象或工具不适用）/ UNKNOWN（无法确定）。",
+      "denominator_status": "EXPLICIT_IN_PAYLOAD（payload 直接给出分母定义/字段）/ DERIVED_FROM_PAYLOAD_FIELDS（由 payload 字段按明确规则派生）/ NOT_APPLICABLE（单对象或工具不适用）/ NOT_APPLICABLE_NON_SAMPLING（当前研究对象：不是统计样本，根本没有分母，n 与 comparable_n 必须为 null，禁止硬套 n 或把证据条数当分母）/ UNKNOWN（无法确定）。",
       "exclusions": "被排除在分母之外的条目 [{id, reason}]；payload 只给计数不给条目时必须为 null 并写入 unknown_fields，不得用 [] 冒充『无排除』；确实无排除时为 []。",
       "uncertainty": "不确定性（如 95% Wilson 区间）；payload 未提供时为 null，若该行是比例/频率口径则必须写入 unknown_fields，不得用点估计冒充精度。",
       "non_denominator_counts": "显式列出容易被误读为分母但**不是分母**的计数：[{field, value, role, note}]；role=NOT_DENOMINATOR 或 DENOMINATOR_OF_OTHER_METRIC。"
@@ -143,6 +144,30 @@
       "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
       "layer_scope": "仅 L1 市场层（基准 SH000300，无选择偏差）；L2 标的层（事后选定，有选择偏差）不得与当前并列，也不是本行分母",
       "verification_source": "NOT_DECLARED_IN_PAYLOAD（payload 无逐行 verification 字段 → UNKNOWN）"
+    },
+    "candidate_digest_card": {
+      "source": "research/current/candidate_digest_v0_20.json#cards[]（kind=CURRENT_OBJECT）",
+      "n_rule": "null（当前研究对象不是统计样本，没有分母；禁止硬套 n，证据条数不是分母）",
+      "comparable_n_rule": "null（非抽样对象，分母不适用）",
+      "denominator_status": "NOT_APPLICABLE_NON_SAMPLING",
+      "verification_source": "verdict.judgement（DESCRIPTIVE → PROVISIONAL；INSUFFICIENT → INSUFFICIENT）；payload 无独立逐卡 verification 字段",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "required_payload_fields": {
+        "evidence_count": "cards[].evidence 数组长度（数组缺失/为 null → null + NULL_IN_PAYLOAD；不得默认为 0）",
+        "strong_evidence_count": "cards[].evidence[] 中 evidence_strength == STRONG 的条数（数组缺失 → null + NULL_IN_PAYLOAD）",
+        "with_url_count": "cards[].evidence[] 中 source_url 非空的条数（数组缺失 → null + NULL_IN_PAYLOAD）",
+        "related_securities_status": "cards[].related_securities.status 原值（缺失/为 null → null + NULL_IN_PAYLOAD）",
+        "sa_status": "cards[].sa_status.status 原值（缺失/为 null → null + NULL_IN_PAYLOAD）",
+        "stage_review_age_days": "payload.as_of 与 cards[].dates.stage_reviewed_at 两个 payload 日期字段的整天差（任一缺失/非法 → null + NULL_IN_PAYLOAD；不推算、不用当前系统时间）",
+        "core_unknown_fields": "cards[].tracking.core_unknown_fields 原值（缺失/为 null → null + NULL_IN_PAYLOAD）",
+        "vintage_state": "行级 vintage 字段继承 contracts/artifact_vintage_mapping_v0_1.json 的 candidate_digest 绑定（payload 未声明 → 沿用映射，不手写）"
+      },
+      "non_denominator_rule": "evidence_count / strong_evidence_count / with_url_count 是证据计数，不是概率分母；必须写入 non_denominator_counts（role=NOT_DENOMINATOR）。",
+      "state_semantics": {
+        "COMPLETE": "verdict.judgement=DESCRIPTIVE（verification=PROVISIONAL）、必填 payload 字段齐全、core_unknown_fields=[]，且 related_securities.status=MAPPED / sa_status=RECORDED / dates.tracking_as_of 非空",
+        "PARTIAL": "必填 payload 字段齐全，但存在关联缺口（core_unknown_fields 非空 / 无标的映射 / SA 非 RECORDED / 无行情跟踪日）或 verification ∈ {CONFLICT, INSUFFICIENT, UNKNOWN}（例如 verdict.judgement=INSUFFICIENT 证据不足，但仍给出明确缺口）；缺什么逐条列在 payload_gaps",
+        "UNKNOWN": "关键 payload 字段缺失/null（CORE_FIELDS_MISSING_IN_PAYLOAD）；缺什么逐条列在 payload_gaps（NULL_IN_PAYLOAD），不填默认值"
+      }
     }
   },
   "missing_reason_codes": {
@@ -152,7 +177,8 @@
     "RESEARCH_STATUS_MISSING": "timeline_export：research_status 缺失或不在已知枚举内",
     "STRUCTURAL_STATUS_INSUFFICIENT_EVIDENCE": "structural_analogy_explanations：structural_status=INSUFFICIENT_EVIDENCE（缺证据维度逐条列在 payload_gaps）",
     "ALL_DIMENSIONS_UNKNOWN": "structural_analogy_explanations：4 个结构维度全部为 UNKNOWN/NOT_AVAILABLE，无可比较维度",
-    "NO_DATA": "early_observation：status=NO_DATA 且无可用检查点"
+    "NO_DATA": "early_observation：status=NO_DATA 且无可用检查点",
+    "CORE_FIELDS_MISSING_IN_PAYLOAD": "candidate_digest：当前对象卡的关键 payload 字段缺失/null（逐条列在 payload_gaps，NULL_IN_PAYLOAD）"
   },
   "confidence_status_rules": {
     "UNKNOWN": "missing_reason 非空（核心数据缺失或结论本身为 INSUFFICIENT）；missing_reason 必填，且 unknown_fields / payload_gaps 逐条写明缺什么。",
@@ -208,6 +234,12 @@
       "artifact_file": "research/research/reports/early_observation_v0_2.json",
       "row_kinds": [
         "early_observation_campaign"
+      ]
+    },
+    "candidate_digest": {
+      "artifact_file": "research/current/candidate_digest_v0_20.json",
+      "row_kinds": [
+        "candidate_digest_card"
       ]
     }
   }

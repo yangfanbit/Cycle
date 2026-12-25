@@ -35,6 +35,7 @@ import json
 import os
 import re
 import sys
+from datetime import date
 
 SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(SCRIPTS_DIR))
@@ -59,6 +60,7 @@ ARTIFACT_ORDER = [
      "research/research/reports/structural_analogy_explanations_v0_15.json"),
     ("pattern_discovery_summary", "research/current/pattern_discovery_summary_v0_1.json"),
     ("early_observation", "research/research/reports/early_observation_v0_2.json"),
+    ("candidate_digest", "research/current/candidate_digest_v0_20.json"),
 ]
 
 REPRO_FROM_STATE = {
@@ -984,7 +986,333 @@ def extract_pattern_discovery_summary(payload, ctx, mapping_row):
     }
 
 
-# ─────────────── 5) early_observation ───────────────
+# ─────────────── 5) candidate_digest（当前对象卡 · 非抽样） ───────────────
+
+def _date_diff_days(later, earlier):
+    """payload 两个 ISO 日期字段的整天差；任一缺失/非法返回 None（不猜、不用系统时间）。"""
+    if not later or not earlier:
+        return None
+    try:
+        d_later = date.fromisoformat(str(later)[:10])
+        d_earlier = date.fromisoformat(str(earlier)[:10])
+    except ValueError:
+        return None
+    return (d_later - d_earlier).days
+
+
+def _evidence_counts(evidence):
+    """从 payload 的 evidence 数组取三项计数；数组缺失 → (None, None, None)。"""
+    if not isinstance(evidence, list):
+        return None, None, None
+    if any((not isinstance(e, dict) or "evidence_strength" not in e) for e in evidence):
+        strong = None
+    else:
+        strong = sum(1 for e in evidence if e.get("evidence_strength") == "STRONG")
+    if any((not isinstance(e, dict) or "source_url" not in e) for e in evidence):
+        with_url = None
+    else:
+        with_url = sum(1 for e in evidence if (e.get("source_url") or "") != "")
+    return len(evidence), strong, with_url
+
+
+def extract_candidate_digest(payload, ctx, mapping_row):
+    """candidate_digest 当前对象卡（kind=CURRENT_OBJECT）→ 行级可信度。
+
+    ★ 当前研究对象不是统计样本：n/comparable_n 恒为 null，
+      denominator_status = NOT_APPLICABLE_NON_SAMPLING，禁止硬套 n。
+    ★ 所有字段逐条从 payload 取；缺失字段 → null + NULL_IN_PAYLOAD，不填默认值。
+    """
+    rows, checks, mismatches, agg = [], [], [], []
+    add_aggregate(agg, mismatches, "embedded_version", "artifact_version",
+                  "0.20", payload.get("artifact_version"))
+    cards = payload.get("cards") or []
+    as_of = payload.get("as_of")
+    for i, item in enumerate(cards):
+        if not isinstance(item, dict) or item.get("kind") != "CURRENT_OBJECT":
+            continue
+        base = "cards[%d]" % i
+        cid = get_path(payload, "%s.id" % base)
+        row_key = {"kind": "candidate_digest_card", "card_id": cid}
+        evidence = get_path(payload, "%s.evidence" % base)
+        ev_count, strong_count, url_count = _evidence_counts(evidence)
+        verdict_judgement = get_path(payload, "%s.verdict.judgement" % base)
+        rel_status = get_path(payload, "%s.related_securities.status" % base)
+        sa_status = get_path(payload, "%s.sa_status.status" % base)
+        stage_reviewed_at = get_path(payload, "%s.dates.stage_reviewed_at" % base)
+        tracking_as_of = get_path(payload, "%s.dates.tracking_as_of" % base)
+        core_unknown = get_path(payload, "%s.tracking.core_unknown_fields" % base)
+        tracking_state = get_path(payload, "%s.tracking.state" % base)
+        tracking_tier = get_path(payload, "%s.tracking.tier" % base)
+        card_title = get_path(payload, "%s.title" % base)
+        age_days = _date_diff_days(as_of, stage_reviewed_at)
+
+        gaps = []
+        if not isinstance(evidence, list):
+            gaps.append({"field": "evidence", "reason": "NULL_IN_PAYLOAD"})
+        else:
+            if strong_count is None:
+                gaps.append({"field": "evidence[].evidence_strength",
+                             "reason": "NULL_IN_PAYLOAD"})
+            if url_count is None:
+                gaps.append({"field": "evidence[].source_url",
+                             "reason": "NULL_IN_PAYLOAD"})
+        if verdict_judgement is None:
+            gaps.append({"field": "verdict.judgement", "reason": "NULL_IN_PAYLOAD"})
+        if rel_status is None:
+            gaps.append({"field": "related_securities.status",
+                         "reason": "NULL_IN_PAYLOAD"})
+        elif rel_status != "MAPPED":
+            gaps.append({"field": "related_securities.status",
+                         "reason": str(rel_status)})
+        if sa_status is None:
+            gaps.append({"field": "sa_status.status", "reason": "NULL_IN_PAYLOAD"})
+        elif sa_status != "RECORDED":
+            gaps.append({"field": "sa_status.status", "reason": str(sa_status)})
+        if stage_reviewed_at is None:
+            gaps.append({"field": "dates.stage_reviewed_at",
+                         "reason": "NULL_IN_PAYLOAD"})
+        if as_of is None:
+            gaps.append({"field": "as_of", "reason": "NULL_IN_PAYLOAD"})
+        if (stage_reviewed_at is not None and as_of is not None
+                and age_days is None):
+            gaps.append({"field": "stage_review_age_days",
+                         "reason": "DATE_FORMAT_INVALID_IN_PAYLOAD"})
+        if core_unknown is None:
+            gaps.append({"field": "tracking.core_unknown_fields",
+                         "reason": "NULL_IN_PAYLOAD"})
+        elif len(core_unknown) > 0:
+            gaps.append({"field": "tracking.core_unknown_fields",
+                         "reason": "NON_EMPTY"})
+        if tracking_as_of is None:
+            gaps.append({"field": "dates.tracking_as_of",
+                         "reason": "NULL_IN_PAYLOAD"})
+
+        if verdict_judgement == "INSUFFICIENT":
+            verification = "INSUFFICIENT"
+        elif verdict_judgement == "DESCRIPTIVE":
+            verification = "PROVISIONAL"
+        else:
+            verification = "UNKNOWN"
+
+        core_fields = ("evidence", "verdict.judgement", "related_securities.status",
+                       "sa_status.status", "dates.stage_reviewed_at", "as_of",
+                       "tracking.core_unknown_fields")
+        core_missing = any(
+            g["field"] in core_fields and g["reason"] == "NULL_IN_PAYLOAD"
+            for g in gaps)
+
+        unknown_fields = []
+        missing_reason = None
+        if verdict_judgement == "INSUFFICIENT":
+            gaps.insert(0, {"field": "verdict.judgement",
+                            "reason": "INSUFFICIENT_EVIDENCE"})
+        if core_missing:
+            conf_status = "UNKNOWN"
+            missing_reason = "CORE_FIELDS_MISSING_IN_PAYLOAD"
+        elif gaps or verification in ("CONFLICT", "INSUFFICIENT", "UNKNOWN"):
+            conf_status = "PARTIAL"
+        else:
+            conf_status = "COMPLETE"
+
+        non_den = [
+            {"field": "evidence_count", "value": ev_count,
+             "role": "NOT_DENOMINATOR",
+             "note": "证据条数，不是概率分母；当前研究对象为非抽样对象（无分母）"},
+            {"field": "strong_evidence_count", "value": strong_count,
+             "role": "NOT_DENOMINATOR",
+             "note": "强证据条数，不是概率分母；仅按 payload evidence_strength=STRONG 计数"},
+            {"field": "with_url_count", "value": url_count,
+             "role": "NOT_DENOMINATOR",
+             "note": "有公开链接的证据条数，不是概率分母"},
+        ]
+        conclusion = {
+            "card_id": cid,
+            "card_kind": get_path(payload, "%s.kind" % base),
+            "title": card_title,
+            "verdict_judgement": verdict_judgement,
+            "evidence_count": ev_count,
+            "strong_evidence_count": strong_count,
+            "with_url_count": url_count,
+            "related_securities_status": rel_status,
+            "sa_status": sa_status,
+            "stage_reviewed_at": stage_reviewed_at,
+            "stage_review_age_days": age_days,
+            "as_of": as_of,
+            "core_unknown_fields": core_unknown,
+            "tracking_state": tracking_state,
+            "tracking_tier": tracking_tier,
+        }
+        row = base_row(
+            ctx, row_key, verification,
+            n=None, comparable_n=None,
+            denominator_definition=("当前研究对象不是统计样本：没有分母，n 与 comparable_n "
+                                    "不适用（denominator_status=NOT_APPLICABLE_NON_SAMPLING）；"
+                                    "证据条数见 non_denominator_counts，不得当分母"),
+            denominator_status="NOT_APPLICABLE_NON_SAMPLING",
+            exclusions=[],
+            confidence_status=conf_status,
+            missing_reason=missing_reason,
+            unknown_fields=unknown_fields,
+            payload_gaps=gaps,
+            conclusion=conclusion,
+            source_ref=base,
+            uncertainty=None,
+            non_denominator_counts=non_den,
+        )
+        rows.append(row)
+
+        # ── 逐字段对账：右侧独立从 payload 重取/重算 ──
+        fmap = [
+            ("row_key.card_id", "id", cid),
+            ("conclusion.card_kind", "kind",
+             get_path(payload, "%s.kind" % base)),
+            ("conclusion.title", "title", card_title),
+            ("conclusion.verdict_judgement", "verdict.judgement",
+             verdict_judgement),
+            ("conclusion.related_securities_status", "related_securities.status",
+             rel_status),
+            ("conclusion.sa_status", "sa_status.status", sa_status),
+            ("conclusion.stage_reviewed_at", "dates.stage_reviewed_at",
+             stage_reviewed_at),
+            ("conclusion.tracking_state", "tracking.state", tracking_state),
+            ("conclusion.tracking_tier", "tracking.tier", tracking_tier),
+            ("conclusion.core_unknown_fields", "tracking.core_unknown_fields",
+             core_unknown),
+        ]
+        for field, sub, expected in fmap:
+            pv = get_path(payload, "%s.%s" % (base, sub))
+            ev = get_path(row, field)
+            add_check(checks, mismatches, row_key, field,
+                      "%s.%s" % (base, sub), pv, ev)
+        add_check(checks, mismatches, row_key, "conclusion.as_of",
+                  "payload.as_of", payload.get("as_of"),
+                  row["conclusion"]["as_of"])
+        # 三项计数独立从 payload 的 evidence 数组重算
+        ev_raw = get_path(payload, "%s.evidence" % base)
+        pv_ev, pv_strong, pv_url = _evidence_counts(ev_raw)
+        add_check(checks, mismatches, row_key, "conclusion.evidence_count",
+                  "%s.evidence.length" % base, pv_ev,
+                  row["conclusion"]["evidence_count"])
+        add_check(checks, mismatches, row_key,
+                  "conclusion.strong_evidence_count",
+                  "%s.evidence[].evidence_strength==STRONG" % base,
+                  pv_strong, row["conclusion"]["strong_evidence_count"])
+        add_check(checks, mismatches, row_key, "conclusion.with_url_count",
+                  "%s.evidence[].source_url!=''" % base, pv_url,
+                  row["conclusion"]["with_url_count"])
+        # 阶段复审距今天数：由 payload 两个日期字段重新做日期差
+        pv_age = _date_diff_days(payload.get("as_of"),
+                                 get_path(payload,
+                                         "%s.dates.stage_reviewed_at" % base))
+        add_check(checks, mismatches, row_key,
+                  "conclusion.stage_review_age_days",
+                  "RULE:date_diff(%s.dates.stage_reviewed_at, payload.as_of)" % base,
+                  pv_age, row["conclusion"]["stage_review_age_days"])
+        # 非抽样语义与 vintage
+        add_check(checks, mismatches, row_key, "n",
+                  "contract.row_kinds.candidate_digest_card.n", None, row["n"])
+        add_check(checks, mismatches, row_key, "comparable_n",
+                  "contract.row_kinds.candidate_digest_card.comparable_n",
+                  None, row["comparable_n"])
+        add_check(checks, mismatches, row_key, "denominator_status",
+                  "contract.row_kinds.candidate_digest_card.denominator_status",
+                  "NOT_APPLICABLE_NON_SAMPLING", row["denominator_status"])
+        add_check(checks, mismatches, row_key, "verification",
+                  "%s.verdict.judgement→verification" % base,
+                  ("INSUFFICIENT" if verdict_judgement == "INSUFFICIENT"
+                   else ("PROVISIONAL" if verdict_judgement == "DESCRIPTIVE"
+                         else "UNKNOWN")),
+                  row["verification"])
+        nd_map = {x["field"]: x["value"] for x in row["non_denominator_counts"]}
+        add_check(checks, mismatches, row_key,
+                  "non_denominator_counts.evidence_count",
+                  "%s.evidence.length" % base, pv_ev,
+                  nd_map.get("evidence_count"))
+        add_check(checks, mismatches, row_key,
+                  "non_denominator_counts.strong_evidence_count",
+                  "%s.evidence[].evidence_strength==STRONG" % base, pv_strong,
+                  nd_map.get("strong_evidence_count"))
+        add_check(checks, mismatches, row_key,
+                  "non_denominator_counts.with_url_count",
+                  "%s.evidence[].source_url!=''" % base, pv_url,
+                  nd_map.get("with_url_count"))
+        # payload_gaps 逐条回到 payload 核对
+        for g in gaps:
+            f = g["field"]
+            reason = g["reason"]
+            if f == "verdict.judgement" and reason == "INSUFFICIENT_EVIDENCE":
+                add_check(checks, mismatches, row_key,
+                          "payload_gaps.verdict.judgement",
+                          "%s.verdict.judgement" % base,
+                          "INSUFFICIENT", verdict_judgement)
+            elif f in ("related_securities.status", "sa_status.status") \
+                    and reason not in ("NULL_IN_PAYLOAD",):
+                path = "%s.%s" % (base, f)
+                add_check(checks, mismatches, row_key,
+                          "payload_gaps.%s" % f, path,
+                          get_path(payload, path), reason)
+            elif f == "tracking.core_unknown_fields" and reason == "NON_EMPTY":
+                add_check(checks, mismatches, row_key,
+                          "payload_gaps.tracking.core_unknown_fields",
+                          "%s.tracking.core_unknown_fields" % base,
+                          True, bool(core_unknown))
+            elif f == "as_of":
+                add_check(checks, mismatches, row_key,
+                          "payload_gaps.as_of", "payload.as_of",
+                          None, payload.get("as_of"))
+            elif reason == "DATE_FORMAT_INVALID_IN_PAYLOAD":
+                add_check(checks, mismatches, row_key,
+                          "payload_gaps.stage_review_age_days",
+                          "RULE:date_diff(%s.dates.stage_reviewed_at, payload.as_of)"
+                          % base, None, pv_age)
+            elif reason == "NULL_IN_PAYLOAD":
+                path = "%s.%s" % (base, f)
+                add_check(checks, mismatches, row_key,
+                          "payload_gaps.%s" % f, path,
+                          None, get_path(payload, path))
+        check_vintage_fields(row, ctx, checks, mismatches, mapping_row)
+
+    # 聚合对账：7 个当前对象 vs sections.current_objects.ids
+    sections_ids = get_path(payload, "sections.current_objects.ids") or []
+    actual_ids = [r["row_key"]["card_id"] for r in rows]
+    add_aggregate(agg, mismatches, "current_object_count",
+                  "cards[kind=CURRENT_OBJECT].length",
+                  len([c for c in cards if isinstance(c, dict)
+                       and c.get("kind") == "CURRENT_OBJECT"]),
+                  len(rows))
+    add_aggregate(agg, mismatches, "current_object_ids",
+                  "sections.current_objects.ids",
+                  list(sections_ids), actual_ids)
+    verdict_counts = count_by(
+        rows, lambda r: r["conclusion"]["verdict_judgement"])
+    payload_verdict_counts = {}
+    for c in cards:
+        if isinstance(c, dict) and c.get("kind") == "CURRENT_OBJECT":
+            j = get_path(c, "verdict.judgement")
+            payload_verdict_counts[j] = payload_verdict_counts.get(j, 0) + 1
+    payload_verdict_counts = dict(sorted(payload_verdict_counts.items()))
+    add_aggregate(agg, mismatches, "verdict_judgement_counts",
+                  "cards[kind=CURRENT_OBJECT].verdict.judgement",
+                  payload_verdict_counts, verdict_counts)
+
+    notes = [
+        "当前研究对象（CC-*）不是统计样本、没有分母：n=null、comparable_n=null、"
+        "denominator_status=NOT_APPLICABLE_NON_SAMPLING；证据条数/强证据/有链接写入 "
+        "non_denominator_counts（role=NOT_DENOMINATOR），禁止硬套 n。",
+        "只提取 candidate_digest 中 kind=CURRENT_OBJECT 的 7 张卡；字段全部逐条取自 payload，"
+        "缺失字段记 null + NULL_IN_PAYLOAD，不填默认值。",
+        "vintage 状态继承契约映射（artifact_vintage_mapping_v0_1）的 candidate_digest 绑定（FROZEN_VINTAGE_LOST_INDIRECT）。",
+    ]
+    return {
+        "rows": rows, "checks": checks, "mismatches": mismatches,
+        "aggregate_checks": agg, "notes": notes,
+        "rows_in_payload": len([c for c in cards if isinstance(c, dict)
+                                and c.get("kind") == "CURRENT_OBJECT"]),
+        "rows_missing_expected": [],
+    }
+
+
+# ───────────────────────────── 6) early_observation ─────────────────────────────
 
 def extract_early_observation(payload, ctx, mapping_row):
     rows, checks, mismatches, agg = [], [], [], []
@@ -1154,6 +1482,7 @@ EXTRACTORS = {
     "structural_analogy_explanations": extract_sa_explanations,
     "pattern_discovery_summary": extract_pattern_discovery_summary,
     "early_observation": extract_early_observation,
+    "candidate_digest": extract_candidate_digest,
 }
 
 
@@ -1206,6 +1535,13 @@ def validate_row_contract(row, contract):
     if row["denominator_status"] == "NOT_APPLICABLE":
         if row["comparable_n"] is not None:
             errs.append("denominator_status=NOT_APPLICABLE 时 comparable_n 必须为 null")
+    if row["denominator_status"] == "NOT_APPLICABLE_NON_SAMPLING":
+        if row["n"] is not None or row["comparable_n"] is not None:
+            errs.append("denominator_status=NOT_APPLICABLE_NON_SAMPLING 时 "
+                        "n / comparable_n 必须为 null（当前研究对象不是统计样本）")
+        if not row["non_denominator_counts"]:
+            errs.append("NOT_APPLICABLE_NON_SAMPLING 行必须在 non_denominator_counts "
+                        "显式声明证据计数不是分母")
     if row["denominator_status"] == "UNKNOWN":
         if not any(u.get("field") == "denominator_definition"
                    for u in row["unknown_fields"]):
@@ -1217,6 +1553,12 @@ def validate_row_contract(row, contract):
                    for nd in row["non_denominator_counts"]):
             errs.append("pattern_window 行必须在 non_denominator_counts 显式声明 "
                         "ThemeAnnualRow.comparableYears 不是分母")
+    if row["artifact_id"] == "candidate_digest":
+        if row["denominator_status"] != "NOT_APPLICABLE_NON_SAMPLING":
+            errs.append("candidate_digest 行必须使用 "
+                        "denominator_status=NOT_APPLICABLE_NON_SAMPLING")
+        if row["n"] is not None or row["comparable_n"] is not None:
+            errs.append("candidate_digest 行不得硬套 n（必须为 null）")
     return errs
 
 

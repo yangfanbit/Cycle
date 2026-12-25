@@ -1,0 +1,15 @@
+{
+  "artifact_id": "row_confidence_candidate_digest",
+  "claims": [
+    {
+      "evidence_refs": [
+        "research/derived/confidence/candidate_digest/fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae.json"
+      ],
+      "id": "row-confidence-candidate-cards-v0_1",
+      "layer": "HISTORICAL_DESCRIPTION"
+    }
+  ],
+  "label": "v0_1",
+  "schema_version": "v0_1",
+  "sha256": "8a283256f46fcd867bfab45aaf931eb3e964b9a6c3bff11c27c57a9ed2c3b034"
+}

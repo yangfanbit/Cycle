@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "row_confidence_candidate_digest",
+  "decided_at": "2026-12-25",
+  "decided_by": "governance:publish",
+  "gate_run": "publish_preflight",
+  "label": "v0_1",
+  "prev_event_sha256": "1d2a205b2b389491b5f01b83383540ae93287720529a0f6c4ad14d006566d040",
+  "previous": null,
+  "reason": "publish 同步设置别名 current",
+  "seq": 448,
+  "ts": "2026-12-25T16:02:02Z",
+  "type": "ALIAS_SET"
+}

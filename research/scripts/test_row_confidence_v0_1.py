@@ -198,6 +198,114 @@ class RowConfidenceStageBTest(unittest.TestCase):
         for rel in mod.expected_files(self.built):
             self.assertTrue(rel.startswith("research/derived/"), rel)
 
+    def test_12_candidate_digest_non_sampling_no_denominator(self):
+        a = self.current["artifacts"]["candidate_digest"]
+        rows = a["rows"]
+        self.assertEqual(len(rows), 7)
+        self.assertEqual(a["coverage"]["by_confidence_status"],
+                         {"COMPLETE": 6, "PARTIAL": 1, "UNKNOWN": 0})
+        self.assertEqual(a["coverage"]["rows_in_payload"], 7)
+        self.assertEqual(a["coverage"]["rows_missing_expected"], [])
+        for row in rows:
+            self.assertEqual(row["row_key"]["kind"], "candidate_digest_card")
+            self.assertIsNone(row["n"])
+            self.assertIsNone(row["comparable_n"])
+            self.assertEqual(row["denominator_status"],
+                             "NOT_APPLICABLE_NON_SAMPLING")
+            self.assertIn("不是统计样本", row["denominator_definition"])
+            self.assertIsNone(row["uncertainty"])
+            self.assertEqual(row["exclusions"], [])
+            nd = {x["field"]: x for x in row["non_denominator_counts"]}
+            for f in ("evidence_count", "strong_evidence_count", "with_url_count"):
+                self.assertIn(f, nd)
+                self.assertEqual(nd[f]["role"], "NOT_DENOMINATOR")
+                self.assertEqual(nd[f]["value"], row["conclusion"][f])
+            c = row["conclusion"]
+            for f in ("evidence_count", "strong_evidence_count", "with_url_count",
+                      "related_securities_status", "sa_status",
+                      "stage_review_age_days", "core_unknown_fields"):
+                self.assertIn(f, c)
+        consumer = [r for r in rows
+                    if r["row_key"]["card_id"] == "CC-2026-CONSUMER-INFRA"][0]
+        # 行级元数据齐全，但证据不足 + 无标的映射 / SA 不适用 / 无行情跟踪日 → PARTIAL（不是 UNKNOWN）
+        self.assertEqual(consumer["confidence_status"], "PARTIAL")
+        self.assertIsNone(consumer["missing_reason"])
+        self.assertEqual(consumer["verification"], "INSUFFICIENT")
+        gap_fields = {g["field"]: g["reason"] for g in consumer["payload_gaps"]}
+        self.assertEqual(gap_fields["verdict.judgement"], "INSUFFICIENT_EVIDENCE")
+        self.assertEqual(gap_fields["related_securities.status"], "NOT_MAPPED")
+        self.assertEqual(gap_fields["sa_status.status"], "NOT_APPLICABLE")
+        self.assertEqual(gap_fields["dates.tracking_as_of"], "NULL_IN_PAYLOAD")
+        # 逐条与 payload 核对（不许推算/默认值）
+        payload = mod.load_json(os.path.join(
+            mod.ROOT, "research/current/candidate_digest_v0_20.json"))
+        cards = {c["id"]: c for c in payload["cards"]
+                 if c.get("kind") == "CURRENT_OBJECT"}
+        for row in rows:
+            c = cards[row["row_key"]["card_id"]]
+            ev = c["evidence"]
+            concl = row["conclusion"]
+            self.assertEqual(concl["evidence_count"], len(ev))
+            self.assertEqual(concl["strong_evidence_count"],
+                             sum(1 for e in ev
+                                 if e.get("evidence_strength") == "STRONG"))
+            self.assertEqual(concl["with_url_count"],
+                             sum(1 for e in ev if (e.get("source_url") or "")))
+            self.assertEqual(concl["related_securities_status"],
+                             c["related_securities"]["status"])
+            self.assertEqual(concl["sa_status"], c["sa_status"]["status"])
+            self.assertEqual(concl["core_unknown_fields"],
+                             c["tracking"]["core_unknown_fields"])
+            self.assertEqual(concl["stage_review_age_days"],
+                             mod._date_diff_days(
+                                 payload["as_of"],
+                                 c["dates"]["stage_reviewed_at"]))
+        self.assertGreater(a["reconciliation"]["fields_checked"], 0)
+
+    def test_13_missing_payload_fields_are_null_in_payload_not_defaults(self):
+        mapping_row = next(
+            r for r in self.mapping["rows"]
+            if r["product_key"] == "candidate_digest")
+        ctx = {
+            "artifact_id": "candidate_digest",
+            "label": "v0_20",
+            "sha256": mapping_row["sha256"],
+            "path": "research/current/candidate_digest_v0_20.json",
+            "vintage_id": mapping_row["vintage_id"],
+            "vintage_state": mapping_row["vintage_state"],
+            "reproducibility": "IRREPRODUCIBLE_FROZEN",
+        }
+        payload = {
+            "artifact_version": "0.20",
+            "as_of": None,
+            "sections": {"current_objects": {"ids": ["CC-TEST"]}},
+            "cards": [{
+                "id": "CC-TEST",
+                "kind": "CURRENT_OBJECT",
+                "title": "测试对象（缺字段）",
+                "verdict": {"judgement": "DESCRIPTIVE"},
+                "tracking": {},
+            }],
+        }
+        res = mod.extract_candidate_digest(payload, ctx, mapping_row)
+        self.assertEqual(res["mismatches"], [])
+        row = res["rows"][0]
+        self.assertEqual(row["confidence_status"], "UNKNOWN")
+        self.assertEqual(row["missing_reason"], "CORE_FIELDS_MISSING_IN_PAYLOAD")
+        for f in ("evidence_count", "strong_evidence_count", "with_url_count",
+                  "related_securities_status", "sa_status",
+                  "stage_review_age_days", "core_unknown_fields"):
+            self.assertIsNone(row["conclusion"][f], f)
+        gaps = {g["field"]: g["reason"] for g in row["payload_gaps"]}
+        for f in ("evidence", "related_securities.status", "sa_status.status",
+                  "dates.stage_reviewed_at", "as_of",
+                  "tracking.core_unknown_fields", "dates.tracking_as_of"):
+            self.assertEqual(gaps.get(f), "NULL_IN_PAYLOAD", f)
+        self.assertIsNone(row["n"])
+        self.assertIsNone(row["comparable_n"])
+        self.assertEqual(row["denominator_status"],
+                         "NOT_APPLICABLE_NON_SAMPLING")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

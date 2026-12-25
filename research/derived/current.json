@@ -1,10 +1,527 @@
 {
   "artifacts": {
+    "candidate_digest": {
+      "artifact_id": "candidate_digest",
+      "contract": {
+        "path": "contracts/row_confidence_contract_v0_1.json",
+        "sha256": "70fa54238b893550f7b0068a16c6d3f04119b8f7185bb88e301a2c8396b5e544"
+      },
+      "coverage": {
+        "by_confidence_status": {
+          "COMPLETE": 6,
+          "PARTIAL": 1,
+          "UNKNOWN": 0
+        },
+        "notes": [
+          "当前研究对象（CC-*）不是统计样本、没有分母：n=null、comparable_n=null、denominator_status=NOT_APPLICABLE_NON_SAMPLING；证据条数/强证据/有链接写入 non_denominator_counts（role=NOT_DENOMINATOR），禁止硬套 n。",
+          "只提取 candidate_digest 中 kind=CURRENT_OBJECT 的 7 张卡；字段全部逐条取自 payload，缺失字段记 null + NULL_IN_PAYLOAD，不填默认值。",
+          "vintage 状态继承契约映射（artifact_vintage_mapping_v0_1）的 candidate_digest 绑定（FROZEN_VINTAGE_LOST_INDIRECT）。"
+        ],
+        "rows_extracted": 7,
+        "rows_in_payload": 7,
+        "rows_missing_expected": [],
+        "unknown_rows": []
+      },
+      "data_vintage": {
+        "binding_rule": "Stage B 派生文件继承源产物在 artifact_vintage_mapping_v0_1.json 中的 vintage 绑定；不新增/改写数据 vintage",
+        "decision_basis": "payload 可检出已绑 V1 冻结产物引用（sha/filename）",
+        "indirect_sources": [
+          "research/current/candidate_ledger_v0_2.json",
+          "research/current/pattern_discovery_v0_15.json"
+        ],
+        "product_key": "candidate_digest",
+        "reads_history_scan_db": "indirect",
+        "reproducibility": "IRREPRODUCIBLE_FROZEN",
+        "sidecar_bound": false,
+        "source_artifact": "research/current/candidate_digest_v0_20.json",
+        "source_sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+        "ui_status": "旧口径冻结（间接派生）· 未重算",
+        "vintage_availability": "LOST_IRREPRODUCIBLE",
+        "vintage_id": "HS-LEGACY-2026-12-03",
+        "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+      },
+      "derived_file": "research/derived/confidence/candidate_digest/fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae.json",
+      "extractor": {
+        "script": "research/scripts/extract_row_confidence_v0_1.py",
+        "sha256": "0be6ea6a854c457e3ed1e5fc383d3279dd8d682c6105d85cd0fffec633f849e9"
+      },
+      "layer": "HISTORICAL_DESCRIPTION",
+      "reconciliation": {
+        "aggregate_mismatch_count": 0,
+        "field_mismatch_count": 0,
+        "fields_checked": 207,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "reconciliation_file": "research/derived/confidence/candidate_digest/fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae.reconciliation.json",
+        "result": "PASS"
+      },
+      "reconciliation_file": "research/derived/confidence/candidate_digest/fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae.reconciliation.json",
+      "row_count": 7,
+      "rows": [
+        {
+          "artifact_id": "candidate_digest",
+          "comparable_n": null,
+          "conclusion": {
+            "as_of": "2026-12-03",
+            "card_id": "CC-2026-BCI-MEDTECH",
+            "card_kind": "CURRENT_OBJECT",
+            "core_unknown_fields": [],
+            "evidence_count": 11,
+            "related_securities_status": "MAPPED",
+            "sa_status": "RECORDED",
+            "stage_review_age_days": 0,
+            "stage_reviewed_at": "2026-12-03",
+            "strong_evidence_count": 5,
+            "title": "脑机接口医疗器械（标准—分类—临床—商业化）",
+            "tracking_state": "ACTIVE",
+            "tracking_tier": "CORE",
+            "verdict_judgement": "DESCRIPTIVE",
+            "with_url_count": 7
+          },
+          "confidence_status": "COMPLETE",
+          "denominator_definition": "当前研究对象不是统计样本：没有分母，n 与 comparable_n 不适用（denominator_status=NOT_APPLICABLE_NON_SAMPLING）；证据条数见 non_denominator_counts，不得当分母",
+          "denominator_status": "NOT_APPLICABLE_NON_SAMPLING",
+          "exclusions": [],
+          "label": "0.20",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "missing_reason": null,
+          "n": null,
+          "non_denominator_counts": [
+            {
+              "field": "evidence_count",
+              "note": "证据条数，不是概率分母；当前研究对象为非抽样对象（无分母）",
+              "role": "NOT_DENOMINATOR",
+              "value": 11
+            },
+            {
+              "field": "strong_evidence_count",
+              "note": "强证据条数，不是概率分母；仅按 payload evidence_strength=STRONG 计数",
+              "role": "NOT_DENOMINATOR",
+              "value": 5
+            },
+            {
+              "field": "with_url_count",
+              "note": "有公开链接的证据条数，不是概率分母",
+              "role": "NOT_DENOMINATOR",
+              "value": 7
+            }
+          ],
+          "payload_gaps": [],
+          "reproducibility": "IRREPRODUCIBLE_FROZEN",
+          "row_key": {
+            "card_id": "CC-2026-BCI-MEDTECH",
+            "kind": "candidate_digest_card"
+          },
+          "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+          "source_ref": "cards[17]",
+          "uncertainty": null,
+          "unknown_fields": [],
+          "verification": "PROVISIONAL",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+        },
+        {
+          "artifact_id": "candidate_digest",
+          "comparable_n": null,
+          "conclusion": {
+            "as_of": "2026-12-03",
+            "card_id": "CC-2026-COMPUTE-POWER",
+            "card_kind": "CURRENT_OBJECT",
+            "core_unknown_fields": [],
+            "evidence_count": 15,
+            "related_securities_status": "MAPPED",
+            "sa_status": "RECORDED",
+            "stage_review_age_days": 0,
+            "stage_reviewed_at": "2026-12-03",
+            "strong_evidence_count": 4,
+            "title": "算电协同（算力网与新型电力系统协同）",
+            "tracking_state": "ACTIVE",
+            "tracking_tier": "CORE",
+            "verdict_judgement": "DESCRIPTIVE",
+            "with_url_count": 11
+          },
+          "confidence_status": "COMPLETE",
+          "denominator_definition": "当前研究对象不是统计样本：没有分母，n 与 comparable_n 不适用（denominator_status=NOT_APPLICABLE_NON_SAMPLING）；证据条数见 non_denominator_counts，不得当分母",
+          "denominator_status": "NOT_APPLICABLE_NON_SAMPLING",
+          "exclusions": [],
+          "label": "0.20",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "missing_reason": null,
+          "n": null,
+          "non_denominator_counts": [
+            {
+              "field": "evidence_count",
+              "note": "证据条数，不是概率分母；当前研究对象为非抽样对象（无分母）",
+              "role": "NOT_DENOMINATOR",
+              "value": 15
+            },
+            {
+              "field": "strong_evidence_count",
+              "note": "强证据条数，不是概率分母；仅按 payload evidence_strength=STRONG 计数",
+              "role": "NOT_DENOMINATOR",
+              "value": 4
+            },
+            {
+              "field": "with_url_count",
+              "note": "有公开链接的证据条数，不是概率分母",
+              "role": "NOT_DENOMINATOR",
+              "value": 11
+            }
+          ],
+          "payload_gaps": [],
+          "reproducibility": "IRREPRODUCIBLE_FROZEN",
+          "row_key": {
+            "card_id": "CC-2026-COMPUTE-POWER",
+            "kind": "candidate_digest_card"
+          },
+          "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+          "source_ref": "cards[18]",
+          "uncertainty": null,
+          "unknown_fields": [],
+          "verification": "PROVISIONAL",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+        },
+        {
+          "artifact_id": "candidate_digest",
+          "comparable_n": null,
+          "conclusion": {
+            "as_of": "2026-12-03",
+            "card_id": "CC-2026-EMBODIED-AI",
+            "card_kind": "CURRENT_OBJECT",
+            "core_unknown_fields": [],
+            "evidence_count": 11,
+            "related_securities_status": "MAPPED",
+            "sa_status": "RECORDED",
+            "stage_review_age_days": 0,
+            "stage_reviewed_at": "2026-12-03",
+            "strong_evidence_count": 3,
+            "title": "具身智能与人形机器人（标准—实训—供应链）",
+            "tracking_state": "ACTIVE",
+            "tracking_tier": "CORE",
+            "verdict_judgement": "DESCRIPTIVE",
+            "with_url_count": 9
+          },
+          "confidence_status": "COMPLETE",
+          "denominator_definition": "当前研究对象不是统计样本：没有分母，n 与 comparable_n 不适用（denominator_status=NOT_APPLICABLE_NON_SAMPLING）；证据条数见 non_denominator_counts，不得当分母",
+          "denominator_status": "NOT_APPLICABLE_NON_SAMPLING",
+          "exclusions": [],
+          "label": "0.20",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "missing_reason": null,
+          "n": null,
+          "non_denominator_counts": [
+            {
+              "field": "evidence_count",
+              "note": "证据条数，不是概率分母；当前研究对象为非抽样对象（无分母）",
+              "role": "NOT_DENOMINATOR",
+              "value": 11
+            },
+            {
+              "field": "strong_evidence_count",
+              "note": "强证据条数，不是概率分母；仅按 payload evidence_strength=STRONG 计数",
+              "role": "NOT_DENOMINATOR",
+              "value": 3
+            },
+            {
+              "field": "with_url_count",
+              "note": "有公开链接的证据条数，不是概率分母",
+              "role": "NOT_DENOMINATOR",
+              "value": 9
+            }
+          ],
+          "payload_gaps": [],
+          "reproducibility": "IRREPRODUCIBLE_FROZEN",
+          "row_key": {
+            "card_id": "CC-2026-EMBODIED-AI",
+            "kind": "candidate_digest_card"
+          },
+          "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+          "source_ref": "cards[19]",
+          "uncertainty": null,
+          "unknown_fields": [],
+          "verification": "PROVISIONAL",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+        },
+        {
+          "artifact_id": "candidate_digest",
+          "comparable_n": null,
+          "conclusion": {
+            "as_of": "2026-12-03",
+            "card_id": "CC-2026-OPTICAL-LINK",
+            "card_kind": "CURRENT_OBJECT",
+            "core_unknown_fields": [],
+            "evidence_count": 10,
+            "related_securities_status": "MAPPED",
+            "sa_status": "RECORDED",
+            "stage_review_age_days": 0,
+            "stage_reviewed_at": "2026-12-03",
+            "strong_evidence_count": 2,
+            "title": "高速光互联（1.6T / NPO / CPO 结构迁移）",
+            "tracking_state": "RETIRED",
+            "tracking_tier": null,
+            "verdict_judgement": "DESCRIPTIVE",
+            "with_url_count": 8
+          },
+          "confidence_status": "COMPLETE",
+          "denominator_definition": "当前研究对象不是统计样本：没有分母，n 与 comparable_n 不适用（denominator_status=NOT_APPLICABLE_NON_SAMPLING）；证据条数见 non_denominator_counts，不得当分母",
+          "denominator_status": "NOT_APPLICABLE_NON_SAMPLING",
+          "exclusions": [],
+          "label": "0.20",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "missing_reason": null,
+          "n": null,
+          "non_denominator_counts": [
+            {
+              "field": "evidence_count",
+              "note": "证据条数，不是概率分母；当前研究对象为非抽样对象（无分母）",
+              "role": "NOT_DENOMINATOR",
+              "value": 10
+            },
+            {
+              "field": "strong_evidence_count",
+              "note": "强证据条数，不是概率分母；仅按 payload evidence_strength=STRONG 计数",
+              "role": "NOT_DENOMINATOR",
+              "value": 2
+            },
+            {
+              "field": "with_url_count",
+              "note": "有公开链接的证据条数，不是概率分母",
+              "role": "NOT_DENOMINATOR",
+              "value": 8
+            }
+          ],
+          "payload_gaps": [],
+          "reproducibility": "IRREPRODUCIBLE_FROZEN",
+          "row_key": {
+            "card_id": "CC-2026-OPTICAL-LINK",
+            "kind": "candidate_digest_card"
+          },
+          "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+          "source_ref": "cards[20]",
+          "uncertainty": null,
+          "unknown_fields": [],
+          "verification": "PROVISIONAL",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+        },
+        {
+          "artifact_id": "candidate_digest",
+          "comparable_n": null,
+          "conclusion": {
+            "as_of": "2026-12-03",
+            "card_id": "CC-2026-OFFSHORE-WIND",
+            "card_kind": "CURRENT_OBJECT",
+            "core_unknown_fields": [],
+            "evidence_count": 10,
+            "related_securities_status": "MAPPED",
+            "sa_status": "RECORDED",
+            "stage_review_age_days": 0,
+            "stage_reviewed_at": "2026-12-03",
+            "strong_evidence_count": 1,
+            "title": "海上风电与整机价格修复（『十五五』规模化 + 出海）",
+            "tracking_state": "ACTIVE",
+            "tracking_tier": "OBSERVE",
+            "verdict_judgement": "DESCRIPTIVE",
+            "with_url_count": 8
+          },
+          "confidence_status": "COMPLETE",
+          "denominator_definition": "当前研究对象不是统计样本：没有分母，n 与 comparable_n 不适用（denominator_status=NOT_APPLICABLE_NON_SAMPLING）；证据条数见 non_denominator_counts，不得当分母",
+          "denominator_status": "NOT_APPLICABLE_NON_SAMPLING",
+          "exclusions": [],
+          "label": "0.20",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "missing_reason": null,
+          "n": null,
+          "non_denominator_counts": [
+            {
+              "field": "evidence_count",
+              "note": "证据条数，不是概率分母；当前研究对象为非抽样对象（无分母）",
+              "role": "NOT_DENOMINATOR",
+              "value": 10
+            },
+            {
+              "field": "strong_evidence_count",
+              "note": "强证据条数，不是概率分母；仅按 payload evidence_strength=STRONG 计数",
+              "role": "NOT_DENOMINATOR",
+              "value": 1
+            },
+            {
+              "field": "with_url_count",
+              "note": "有公开链接的证据条数，不是概率分母",
+              "role": "NOT_DENOMINATOR",
+              "value": 8
+            }
+          ],
+          "payload_gaps": [],
+          "reproducibility": "IRREPRODUCIBLE_FROZEN",
+          "row_key": {
+            "card_id": "CC-2026-OFFSHORE-WIND",
+            "kind": "candidate_digest_card"
+          },
+          "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+          "source_ref": "cards[21]",
+          "uncertainty": null,
+          "unknown_fields": [],
+          "verification": "PROVISIONAL",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+        },
+        {
+          "artifact_id": "candidate_digest",
+          "comparable_n": null,
+          "conclusion": {
+            "as_of": "2026-12-03",
+            "card_id": "CC-2026-AUTO-SMARTDRIVE",
+            "card_kind": "CURRENT_OBJECT",
+            "core_unknown_fields": [],
+            "evidence_count": 7,
+            "related_securities_status": "MAPPED",
+            "sa_status": "RECORDED",
+            "stage_review_age_days": 0,
+            "stage_reviewed_at": "2026-12-03",
+            "strong_evidence_count": 4,
+            "title": "智能驾驶合规化（L3/L4 强制国标—责任划分—量产准入）",
+            "tracking_state": "ACTIVE",
+            "tracking_tier": "CORE",
+            "verdict_judgement": "DESCRIPTIVE",
+            "with_url_count": 3
+          },
+          "confidence_status": "COMPLETE",
+          "denominator_definition": "当前研究对象不是统计样本：没有分母，n 与 comparable_n 不适用（denominator_status=NOT_APPLICABLE_NON_SAMPLING）；证据条数见 non_denominator_counts，不得当分母",
+          "denominator_status": "NOT_APPLICABLE_NON_SAMPLING",
+          "exclusions": [],
+          "label": "0.20",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "missing_reason": null,
+          "n": null,
+          "non_denominator_counts": [
+            {
+              "field": "evidence_count",
+              "note": "证据条数，不是概率分母；当前研究对象为非抽样对象（无分母）",
+              "role": "NOT_DENOMINATOR",
+              "value": 7
+            },
+            {
+              "field": "strong_evidence_count",
+              "note": "强证据条数，不是概率分母；仅按 payload evidence_strength=STRONG 计数",
+              "role": "NOT_DENOMINATOR",
+              "value": 4
+            },
+            {
+              "field": "with_url_count",
+              "note": "有公开链接的证据条数，不是概率分母",
+              "role": "NOT_DENOMINATOR",
+              "value": 3
+            }
+          ],
+          "payload_gaps": [],
+          "reproducibility": "IRREPRODUCIBLE_FROZEN",
+          "row_key": {
+            "card_id": "CC-2026-AUTO-SMARTDRIVE",
+            "kind": "candidate_digest_card"
+          },
+          "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+          "source_ref": "cards[22]",
+          "uncertainty": null,
+          "unknown_fields": [],
+          "verification": "PROVISIONAL",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+        },
+        {
+          "artifact_id": "candidate_digest",
+          "comparable_n": null,
+          "conclusion": {
+            "as_of": "2026-12-03",
+            "card_id": "CC-2026-CONSUMER-INFRA",
+            "card_kind": "CURRENT_OBJECT",
+            "core_unknown_fields": [],
+            "evidence_count": 1,
+            "related_securities_status": "NOT_MAPPED",
+            "sa_status": "NOT_APPLICABLE",
+            "stage_review_age_days": 0,
+            "stage_reviewed_at": "2026-12-03",
+            "strong_evidence_count": 1,
+            "title": "消费基础设施补短板（检验检测设施与数字化消费设施）",
+            "tracking_state": "ACTIVE",
+            "tracking_tier": "OBSERVE",
+            "verdict_judgement": "INSUFFICIENT",
+            "with_url_count": 1
+          },
+          "confidence_status": "PARTIAL",
+          "denominator_definition": "当前研究对象不是统计样本：没有分母，n 与 comparable_n 不适用（denominator_status=NOT_APPLICABLE_NON_SAMPLING）；证据条数见 non_denominator_counts，不得当分母",
+          "denominator_status": "NOT_APPLICABLE_NON_SAMPLING",
+          "exclusions": [],
+          "label": "0.20",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "missing_reason": null,
+          "n": null,
+          "non_denominator_counts": [
+            {
+              "field": "evidence_count",
+              "note": "证据条数，不是概率分母；当前研究对象为非抽样对象（无分母）",
+              "role": "NOT_DENOMINATOR",
+              "value": 1
+            },
+            {
+              "field": "strong_evidence_count",
+              "note": "强证据条数，不是概率分母；仅按 payload evidence_strength=STRONG 计数",
+              "role": "NOT_DENOMINATOR",
+              "value": 1
+            },
+            {
+              "field": "with_url_count",
+              "note": "有公开链接的证据条数，不是概率分母",
+              "role": "NOT_DENOMINATOR",
+              "value": 1
+            }
+          ],
+          "payload_gaps": [
+            {
+              "field": "verdict.judgement",
+              "reason": "INSUFFICIENT_EVIDENCE"
+            },
+            {
+              "field": "related_securities.status",
+              "reason": "NOT_MAPPED"
+            },
+            {
+              "field": "sa_status.status",
+              "reason": "NOT_APPLICABLE"
+            },
+            {
+              "field": "dates.tracking_as_of",
+              "reason": "NULL_IN_PAYLOAD"
+            }
+          ],
+          "reproducibility": "IRREPRODUCIBLE_FROZEN",
+          "row_key": {
+            "card_id": "CC-2026-CONSUMER-INFRA",
+            "kind": "candidate_digest_card"
+          },
+          "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+          "source_ref": "cards[23]",
+          "uncertainty": null,
+          "unknown_fields": [],
+          "verification": "INSUFFICIENT",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+        }
+      ],
+      "source_artifact": {
+        "bytes": 150401,
+        "label": "0.20",
+        "path": "research/current/candidate_digest_v0_20.json",
+        "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae"
+      }
+    },
     "early_observation": {
       "artifact_id": "early_observation",
       "contract": {
         "path": "contracts/row_confidence_contract_v0_1.json",
-        "sha256": "01cea3c95250c51d67a9394317554dda4220c54a48b92ebb8a8f233df98b1cdc"
+        "sha256": "70fa54238b893550f7b0068a16c6d3f04119b8f7185bb88e301a2c8396b5e544"
       },
       "coverage": {
         "by_confidence_status": {
@@ -57,7 +574,7 @@
       "derived_file": "research/derived/confidence/early_observation/a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671.json",
       "extractor": {
         "script": "research/scripts/extract_row_confidence_v0_1.py",
-        "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+        "sha256": "0be6ea6a854c457e3ed1e5fc383d3279dd8d682c6105d85cd0fffec633f849e9"
       },
       "layer": "HISTORICAL_DESCRIPTION",
       "reconciliation": {
@@ -3823,7 +4340,7 @@
       "artifact_id": "kline_confirmation",
       "contract": {
         "path": "contracts/row_confidence_contract_v0_1.json",
-        "sha256": "01cea3c95250c51d67a9394317554dda4220c54a48b92ebb8a8f233df98b1cdc"
+        "sha256": "70fa54238b893550f7b0068a16c6d3f04119b8f7185bb88e301a2c8396b5e544"
       },
       "coverage": {
         "by_confidence_status": {
@@ -4115,7 +4632,7 @@
       "derived_file": "research/derived/confidence/kline_confirmation/b5e66004025622ca841f9c59b61912860171eacb350962de85b3e65b1079959e.json",
       "extractor": {
         "script": "research/scripts/extract_row_confidence_v0_1.py",
-        "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+        "sha256": "0be6ea6a854c457e3ed1e5fc383d3279dd8d682c6105d85cd0fffec633f849e9"
       },
       "layer": "HISTORICAL_DESCRIPTION",
       "reconciliation": {
@@ -7242,7 +7759,7 @@
       "artifact_id": "pattern_discovery_summary",
       "contract": {
         "path": "contracts/row_confidence_contract_v0_1.json",
-        "sha256": "01cea3c95250c51d67a9394317554dda4220c54a48b92ebb8a8f233df98b1cdc"
+        "sha256": "70fa54238b893550f7b0068a16c6d3f04119b8f7185bb88e301a2c8396b5e544"
       },
       "coverage": {
         "by_confidence_status": {
@@ -7292,7 +7809,7 @@
       "derived_file": "research/derived/confidence/pattern_discovery_summary/14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841.json",
       "extractor": {
         "script": "research/scripts/extract_row_confidence_v0_1.py",
-        "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+        "sha256": "0be6ea6a854c457e3ed1e5fc383d3279dd8d682c6105d85cd0fffec633f849e9"
       },
       "layer": "HISTORICAL_DESCRIPTION",
       "reconciliation": {
@@ -7891,7 +8408,7 @@
       "artifact_id": "structural_analogy_explanations",
       "contract": {
         "path": "contracts/row_confidence_contract_v0_1.json",
-        "sha256": "01cea3c95250c51d67a9394317554dda4220c54a48b92ebb8a8f233df98b1cdc"
+        "sha256": "70fa54238b893550f7b0068a16c6d3f04119b8f7185bb88e301a2c8396b5e544"
       },
       "coverage": {
         "by_confidence_status": {
@@ -14699,7 +15216,7 @@
       "derived_file": "research/derived/confidence/structural_analogy_explanations/999787be71cad28625a68d8b94c7145e25dc157f2fddbb1d47739ecb0c4427ff.json",
       "extractor": {
         "script": "research/scripts/extract_row_confidence_v0_1.py",
-        "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+        "sha256": "0be6ea6a854c457e3ed1e5fc383d3279dd8d682c6105d85cd0fffec633f849e9"
       },
       "layer": "HISTORICAL_DESCRIPTION",
       "reconciliation": {
@@ -54644,7 +55161,7 @@
       "artifact_id": "timeline_export",
       "contract": {
         "path": "contracts/row_confidence_contract_v0_1.json",
-        "sha256": "01cea3c95250c51d67a9394317554dda4220c54a48b92ebb8a8f233df98b1cdc"
+        "sha256": "70fa54238b893550f7b0068a16c6d3f04119b8f7185bb88e301a2c8396b5e544"
       },
       "coverage": {
         "by_confidence_status": {
@@ -54970,7 +55487,7 @@
       "derived_file": "research/derived/confidence/timeline_export/ea5caba878792f60ea9e94abcffe3a57666e7491d6a374ea5984fb63c76c1748.json",
       "extractor": {
         "script": "research/scripts/extract_row_confidence_v0_1.py",
-        "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+        "sha256": "0be6ea6a854c457e3ed1e5fc383d3279dd8d682c6105d85cd0fffec633f849e9"
       },
       "layer": "HISTORICAL_DESCRIPTION",
       "reconciliation": {
@@ -59476,7 +59993,7 @@
   },
   "contract": {
     "path": "contracts/row_confidence_contract_v0_1.json",
-    "sha256": "01cea3c95250c51d67a9394317554dda4220c54a48b92ebb8a8f233df98b1cdc"
+    "sha256": "70fa54238b893550f7b0068a16c6d3f04119b8f7185bb88e301a2c8396b5e544"
   },
   "cross_artifact_coverage": {
     "gaps": [
@@ -59522,7 +60039,7 @@
   "design_ref": "docs/DESIGN_RESEARCH_DELIVERY_REBUILD_v0_2.md#stage-b",
   "generated_by": {
     "script": "research/scripts/extract_row_confidence_v0_1.py",
-    "sha256": "169ffc6d8a1b45e870a6aa5712675043ec2298d8191e7a6cbacd34d2d287b919"
+    "sha256": "0be6ea6a854c457e3ed1e5fc383d3279dd8d682c6105d85cd0fffec633f849e9"
   },
   "notes": [
     "Stage B 只读派生：不改已发布产物字节、不改产品消费路径（src/data/artifacts.ts 未动）、不写 research/ledger/（Stage C）。",
@@ -59532,15 +60049,15 @@
   "schema": "threec-row-confidence-current-v0_1",
   "stage": "B",
   "summary": {
-    "artifact_count": 5,
+    "artifact_count": 6,
     "by_confidence_status": {
-      "COMPLETE": 111,
-      "PARTIAL": 477,
+      "COMPLETE": 117,
+      "PARTIAL": 478,
       "UNKNOWN": 260
     },
     "reconciliation_mismatches_total": 0,
     "reconciliation_result": "PASS",
-    "rows_total": 848,
+    "rows_total": 855,
     "unknown_rows_total": 260
   },
   "vintage_contracts": {

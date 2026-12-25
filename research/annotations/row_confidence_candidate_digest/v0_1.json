@@ -1,0 +1,43 @@
+{
+  "annotation_version": "v0_1",
+  "artifact_id": "row_confidence_candidate_digest",
+  "label": "v0_1",
+  "owner": "research-owner",
+  "family": "row_confidence_candidate_digest",
+  "kind": "DERIVED_ROW_CONFIDENCE",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "inputs_declared": [
+    {
+      "artifact_id": "candidate_digest",
+      "label": "v0_20",
+      "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "role": "source"
+    }
+  ],
+  "reproducibility": "IRREPRODUCIBLE_FROZEN",
+  "verification": "PROVISIONAL",
+  "data_vintage": "HS-LEGACY-2026-12-03",
+  "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT",
+  "embedded_version": null,
+  "confidence": {
+    "layer": "HISTORICAL_DESCRIPTION",
+    "rows": 7,
+    "COMPLETE": 6,
+    "PARTIAL": 0,
+    "UNKNOWN": 1
+  },
+  "builder": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py"
+  },
+  "claims": [
+    {
+      "id": "row-confidence-candidate-cards-v0_1",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "evidence_refs": [
+        "research/derived/confidence/candidate_digest/fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae.json"
+      ]
+    }
+  ],
+  "actor": "product-integration:row-confidence",
+  "notes": "行级可信度扩展到 candidate_digest 的 7 个当前研究对象（kind=CURRENT_OBJECT）：当前对象不是统计样本，denominator_status=NOT_APPLICABLE_NON_SAMPLING、n/comparable_n=null；证据条数/强证据/有链接只计入 non_denominator_counts。6 COMPLETE / 0 PARTIAL / 1 UNKNOWN（VERDICT_INSUFFICIENT_EVIDENCE）。只读派生，不改源产物字节；发布以便产品按需懒加载。"
+}

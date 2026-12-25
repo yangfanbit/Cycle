@@ -1,0 +1,43 @@
+{
+  "annotation_version": "v0_2",
+  "artifact_id": "row_confidence_candidate_digest",
+  "label": "v0_2",
+  "owner": "research-owner",
+  "family": "row_confidence_candidate_digest",
+  "kind": "DERIVED_ROW_CONFIDENCE",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "inputs_declared": [
+    {
+      "artifact_id": "candidate_digest",
+      "label": "v0_20",
+      "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "role": "source"
+    }
+  ],
+  "reproducibility": "IRREPRODUCIBLE_FROZEN",
+  "verification": "PROVISIONAL",
+  "data_vintage": "HS-LEGACY-2026-12-03",
+  "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT",
+  "embedded_version": null,
+  "confidence": {
+    "layer": "HISTORICAL_DESCRIPTION",
+    "rows": 7,
+    "COMPLETE": 6,
+    "PARTIAL": 1,
+    "UNKNOWN": 0
+  },
+  "builder": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py"
+  },
+  "claims": [
+    {
+      "id": "row-confidence-candidate-cards-v0_2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "evidence_refs": [
+        "research/derived/confidence/candidate_digest/fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae.json"
+      ]
+    }
+  ],
+  "actor": "product-integration:row-confidence",
+  "notes": "修订 v0_1 的卡级状态口径：行级可信度衡量行级口径完整性，不把 verdict.judgement=INSUFFICIENT（证据不足）误报为行级数据 UNKNOWN。7 个当前对象（kind=CURRENT_OBJECT）均无分母：denominator_status=NOT_APPLICABLE_NON_SAMPLING、n/comparable_n=null；证据计数只进 non_denominator_counts。6 COMPLETE / 1 PARTIAL（CC-2026-CONSUMER-INFRA：verdict=INSUFFICIENT、无标的映射、SA NOT_APPLICABLE、无行情跟踪日）/ 0 UNKNOWN。v0_1 逐字节保留。"
+}

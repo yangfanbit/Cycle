@@ -30,6 +30,17 @@ import {
   type StructuralAnalogyDataset,
 } from './structuralAnalogy';
 import { klineConfirmationOf } from './klineConfirmation';
+import {
+  CANDIDATE_DIGEST_ARTIFACT_VINTAGE,
+  CONFIDENCE_STATUS_LABEL,
+  DENOMINATOR_STATUS_LABEL,
+  candidateDigestRowOf,
+  frozenVintageMessage,
+  missingFieldsOf,
+  vintageStateLabel,
+  type RowConfidenceDoc,
+  type RowConfidenceRow,
+} from './rowConfidence';
 import type { ThemeAnnualRow, AnnualWindow } from './themeAnnualWindow';
 import type { TimelineCampaign } from './timelineTypes';
 import { daysInYear } from '../../utils';
@@ -120,6 +131,28 @@ export interface ChainStep {
   anchor?: { href: string; label: string };
 }
 
+/** 当前对象卡的行级可信度（当前研究对象不是统计样本：n / 分母恒不适用）。 */
+export interface CardRowLevel {
+  status: 'COMPLETE' | 'PARTIAL' | 'UNKNOWN';
+  label: string;
+  missingReason: string | null;
+  /** payload_gaps / unknown_fields 逐条（缺什么） */
+  missing: string[];
+  denominatorStatus: string;
+  denominatorLabel: string;
+  vintageState: string | null;
+  sourceRef: string | null;
+  fields: {
+    evidenceCount: number | null;
+    strongCount: number | null;
+    withUrlCount: number | null;
+    relatedSecuritiesStatus: string | null;
+    saStatus: string | null;
+    stageReviewAgeDays: number | null;
+    coreUnknownFields: string[] | null;
+  } | null;
+}
+
 export interface ConclusionCard {
   id: string;
   title: string;
@@ -130,6 +163,24 @@ export interface ConclusionCard {
   /** Research 侧跟踪档位（CORE / OBSERVE）；null = 未落库 */
   tier: string | null;
   stageLabel: string;
+  /** 证据是否充分（直接来自 Research verdict.judgement，不做措辞掩饰） */
+  sufficiency: {
+    status: 'SUFFICIENT' | 'INSUFFICIENT';
+    label: string;
+  };
+  /**
+   * 结论卡所属产物 candidate_digest 的**产物级** vintage 绑定
+   * （来源 contracts/artifact_vintage_mapping_v0_1.json；不代表行级可信度）。
+   */
+  vintage: {
+    artifactId: 'candidate_digest';
+    vintageId: string;
+    vintageState: string;
+    label: string;
+    frozenMessage: string | null;
+  };
+  /** 行级可信度（Research 行级派生；未加载/缺行时如实 UNKNOWN，不回退产物级 n） */
+  rowLevel: CardRowLevel;
   confidence: {
     evidenceCount: number;
     strongCount: number;
@@ -394,6 +445,56 @@ export interface ConclusionCardsOptions {
   limit?: number;
   /** 历史对象索引（用于「当时后续」的生命周期） */
   campaignsById?: Map<string, TimelineCampaign>;
+  /** candidate_digest 的行级可信度派生（懒加载；缺省时如实 UNKNOWN） */
+  rowConfidenceDoc?: RowConfidenceDoc | null;
+}
+
+const FALLBACK_ROW_LEVEL: CardRowLevel = {
+  status: 'UNKNOWN',
+  label: CONFIDENCE_STATUS_LABEL.UNKNOWN,
+  missingReason: 'candidate_digest 行级可信度尚未加载（懒加载中；不回退产物级 n）',
+  missing: [],
+  denominatorStatus: 'UNKNOWN',
+  denominatorLabel: DENOMINATOR_STATUS_LABEL.UNKNOWN,
+  vintageState: null,
+  sourceRef: null,
+  fields: null,
+};
+
+function numOrNull(v: unknown): number | null {
+  return typeof v === 'number' ? v : null;
+}
+
+function strOrNull(v: unknown): string | null {
+  return typeof v === 'string' ? v : null;
+}
+
+function rowLevelOf(row: RowConfidenceRow | null): CardRowLevel {
+  if (!row) return FALLBACK_ROW_LEVEL;
+  const c = (row.conclusion ?? {}) as Record<string, unknown>;
+  const coreUnknown = Array.isArray(c.core_unknown_fields)
+    ? (c.core_unknown_fields as unknown[]).map((x) => String(x))
+    : null;
+  return {
+    status: row.confidence_status,
+    label: CONFIDENCE_STATUS_LABEL[row.confidence_status] ?? row.confidence_status,
+    missingReason: row.missing_reason,
+    missing: missingFieldsOf(row),
+    denominatorStatus: row.denominator_status,
+    denominatorLabel:
+      DENOMINATOR_STATUS_LABEL[row.denominator_status] ?? row.denominator_status,
+    vintageState: row.vintage_state ?? null,
+    sourceRef: row.source_ref ?? null,
+    fields: {
+      evidenceCount: numOrNull(c.evidence_count),
+      strongCount: numOrNull(c.strong_evidence_count),
+      withUrlCount: numOrNull(c.with_url_count),
+      relatedSecuritiesStatus: strOrNull(c.related_securities_status),
+      saStatus: strOrNull(c.sa_status),
+      stageReviewAgeDays: numOrNull(c.stage_review_age_days),
+      coreUnknownFields: coreUnknown,
+    },
+  };
 }
 
 /**
@@ -417,18 +518,35 @@ export function conclusionCardsOf(opts: ConclusionCardsOptions = {}): Conclusion
   return oriented.map((c) => {
     const ev = c.evidence ?? [];
     const verdict = c.verdict ?? {};
+    const judgement: VerdictJudgement = verdict.judgement === 'INSUFFICIENT' ? 'INSUFFICIENT' : 'DESCRIPTIVE';
+    const vintageState = CANDIDATE_DIGEST_ARTIFACT_VINTAGE.vintageState;
+    const row = candidateDigestRowOf(opts.rowConfidenceDoc, c.id);
+    const rowLevel = rowLevelOf(row);
+    const rf = rowLevel.fields;
     return {
       id: c.id,
       title: c.title,
       subtitle: c.subtitle ?? null,
       verdict: verdict.text ?? '证据不足，暂不判断。',
-      judgement: (verdict.judgement === 'INSUFFICIENT' ? 'INSUFFICIENT' : 'DESCRIPTIVE'),
+      judgement,
       tier: c.tracking?.tier ?? null,
       stageLabel: stageLabelOf(c),
+      sufficiency: {
+        status: judgement === 'INSUFFICIENT' ? 'INSUFFICIENT' : 'SUFFICIENT',
+        label: judgement === 'INSUFFICIENT' ? '证据不足 · 暂不判断' : '证据充分（描述性）',
+      },
+      vintage: {
+        artifactId: 'candidate_digest',
+        vintageId: CANDIDATE_DIGEST_ARTIFACT_VINTAGE.vintageId,
+        vintageState,
+        label: vintageStateLabel(vintageState),
+        frozenMessage: frozenVintageMessage(vintageState),
+      },
+      rowLevel,
       confidence: {
-        evidenceCount: ev.length,
-        strongCount: ev.filter((e) => e.evidence_strength === 'STRONG').length,
-        withUrlCount: ev.filter((e) => (e.source_url ?? '').length > 0).length,
+        evidenceCount: rf?.evidenceCount ?? ev.length,
+        strongCount: rf?.strongCount ?? ev.filter((e) => e.evidence_strength === 'STRONG').length,
+        withUrlCount: rf?.withUrlCount ?? ev.filter((e) => (e.source_url ?? '').length > 0).length,
         dates: {
           evidenceAsOf: c.dates.evidence_as_of ?? null,
           stageReviewedAt: c.dates.stage_reviewed_at ?? null,

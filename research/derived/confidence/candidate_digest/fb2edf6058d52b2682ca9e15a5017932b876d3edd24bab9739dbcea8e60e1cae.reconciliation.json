@@ -1,0 +1,2352 @@
+{
+  "aggregate_checks": [
+    {
+      "extracted_value": "0.20",
+      "match": true,
+      "name": "embedded_version",
+      "payload_value": "0.20",
+      "source_path": "artifact_version"
+    },
+    {
+      "extracted_value": 7,
+      "match": true,
+      "name": "current_object_count",
+      "payload_value": 7,
+      "source_path": "cards[kind=CURRENT_OBJECT].length"
+    },
+    {
+      "extracted_value": [
+        "CC-2026-BCI-MEDTECH",
+        "CC-2026-COMPUTE-POWER",
+        "CC-2026-EMBODIED-AI",
+        "CC-2026-OPTICAL-LINK",
+        "CC-2026-OFFSHORE-WIND",
+        "CC-2026-AUTO-SMARTDRIVE",
+        "CC-2026-CONSUMER-INFRA"
+      ],
+      "match": true,
+      "name": "current_object_ids",
+      "payload_value": [
+        "CC-2026-BCI-MEDTECH",
+        "CC-2026-COMPUTE-POWER",
+        "CC-2026-EMBODIED-AI",
+        "CC-2026-OPTICAL-LINK",
+        "CC-2026-OFFSHORE-WIND",
+        "CC-2026-AUTO-SMARTDRIVE",
+        "CC-2026-CONSUMER-INFRA"
+      ],
+      "source_path": "sections.current_objects.ids"
+    },
+    {
+      "extracted_value": {
+        "DESCRIPTIVE": 6,
+        "INSUFFICIENT": 1
+      },
+      "match": true,
+      "name": "verdict_judgement_counts",
+      "payload_value": {
+        "DESCRIPTIVE": 6,
+        "INSUFFICIENT": 1
+      },
+      "source_path": "cards[kind=CURRENT_OBJECT].verdict.judgement"
+    }
+  ],
+  "aggregate_mismatch_count": 0,
+  "artifact_id": "candidate_digest",
+  "artifact_level_mismatches": [],
+  "contract_errors": [],
+  "extractor": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py",
+    "sha256": "0be6ea6a854c457e3ed1e5fc383d3279dd8d682c6105d85cd0fffec633f849e9"
+  },
+  "field_checks": [
+    {
+      "extracted_value": "CC-2026-BCI-MEDTECH",
+      "field": "row_key.card_id",
+      "match": true,
+      "payload_value": "CC-2026-BCI-MEDTECH",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].id"
+    },
+    {
+      "extracted_value": "CURRENT_OBJECT",
+      "field": "conclusion.card_kind",
+      "match": true,
+      "payload_value": "CURRENT_OBJECT",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].kind"
+    },
+    {
+      "extracted_value": "脑机接口医疗器械（标准—分类—临床—商业化）",
+      "field": "conclusion.title",
+      "match": true,
+      "payload_value": "脑机接口医疗器械（标准—分类—临床—商业化）",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].title"
+    },
+    {
+      "extracted_value": "DESCRIPTIVE",
+      "field": "conclusion.verdict_judgement",
+      "match": true,
+      "payload_value": "DESCRIPTIVE",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].verdict.judgement"
+    },
+    {
+      "extracted_value": "MAPPED",
+      "field": "conclusion.related_securities_status",
+      "match": true,
+      "payload_value": "MAPPED",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].related_securities.status"
+    },
+    {
+      "extracted_value": "RECORDED",
+      "field": "conclusion.sa_status",
+      "match": true,
+      "payload_value": "RECORDED",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].sa_status.status"
+    },
+    {
+      "extracted_value": "2026-12-03",
+      "field": "conclusion.stage_reviewed_at",
+      "match": true,
+      "payload_value": "2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].dates.stage_reviewed_at"
+    },
+    {
+      "extracted_value": "ACTIVE",
+      "field": "conclusion.tracking_state",
+      "match": true,
+      "payload_value": "ACTIVE",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].tracking.state"
+    },
+    {
+      "extracted_value": "CORE",
+      "field": "conclusion.tracking_tier",
+      "match": true,
+      "payload_value": "CORE",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].tracking.tier"
+    },
+    {
+      "extracted_value": [],
+      "field": "conclusion.core_unknown_fields",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].tracking.core_unknown_fields"
+    },
+    {
+      "extracted_value": "2026-12-03",
+      "field": "conclusion.as_of",
+      "match": true,
+      "payload_value": "2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "payload.as_of"
+    },
+    {
+      "extracted_value": 11,
+      "field": "conclusion.evidence_count",
+      "match": true,
+      "payload_value": 11,
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].evidence.length"
+    },
+    {
+      "extracted_value": 5,
+      "field": "conclusion.strong_evidence_count",
+      "match": true,
+      "payload_value": 5,
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].evidence[].evidence_strength==STRONG"
+    },
+    {
+      "extracted_value": 7,
+      "field": "conclusion.with_url_count",
+      "match": true,
+      "payload_value": 7,
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].evidence[].source_url!=''"
+    },
+    {
+      "extracted_value": 0,
+      "field": "conclusion.stage_review_age_days",
+      "match": true,
+      "payload_value": 0,
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "RULE:date_diff(cards[17].dates.stage_reviewed_at, payload.as_of)"
+    },
+    {
+      "extracted_value": null,
+      "field": "n",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.n"
+    },
+    {
+      "extracted_value": null,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.comparable_n"
+    },
+    {
+      "extracted_value": "NOT_APPLICABLE_NON_SAMPLING",
+      "field": "denominator_status",
+      "match": true,
+      "payload_value": "NOT_APPLICABLE_NON_SAMPLING",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.denominator_status"
+    },
+    {
+      "extracted_value": "PROVISIONAL",
+      "field": "verification",
+      "match": true,
+      "payload_value": "PROVISIONAL",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].verdict.judgement→verification"
+    },
+    {
+      "extracted_value": 11,
+      "field": "non_denominator_counts.evidence_count",
+      "match": true,
+      "payload_value": 11,
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].evidence.length"
+    },
+    {
+      "extracted_value": 5,
+      "field": "non_denominator_counts.strong_evidence_count",
+      "match": true,
+      "payload_value": 5,
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].evidence[].evidence_strength==STRONG"
+    },
+    {
+      "extracted_value": 7,
+      "field": "non_denominator_counts.with_url_count",
+      "match": true,
+      "payload_value": 7,
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[17].evidence[].source_url!=''"
+    },
+    {
+      "extracted_value": "candidate_digest",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "candidate_digest",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.20",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.20",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "HS-LEGACY-2026-12-03",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "HS-LEGACY-2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "IRREPRODUCIBLE_FROZEN",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "card_id": "CC-2026-BCI-MEDTECH",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "CC-2026-COMPUTE-POWER",
+      "field": "row_key.card_id",
+      "match": true,
+      "payload_value": "CC-2026-COMPUTE-POWER",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].id"
+    },
+    {
+      "extracted_value": "CURRENT_OBJECT",
+      "field": "conclusion.card_kind",
+      "match": true,
+      "payload_value": "CURRENT_OBJECT",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].kind"
+    },
+    {
+      "extracted_value": "算电协同（算力网与新型电力系统协同）",
+      "field": "conclusion.title",
+      "match": true,
+      "payload_value": "算电协同（算力网与新型电力系统协同）",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].title"
+    },
+    {
+      "extracted_value": "DESCRIPTIVE",
+      "field": "conclusion.verdict_judgement",
+      "match": true,
+      "payload_value": "DESCRIPTIVE",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].verdict.judgement"
+    },
+    {
+      "extracted_value": "MAPPED",
+      "field": "conclusion.related_securities_status",
+      "match": true,
+      "payload_value": "MAPPED",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].related_securities.status"
+    },
+    {
+      "extracted_value": "RECORDED",
+      "field": "conclusion.sa_status",
+      "match": true,
+      "payload_value": "RECORDED",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].sa_status.status"
+    },
+    {
+      "extracted_value": "2026-12-03",
+      "field": "conclusion.stage_reviewed_at",
+      "match": true,
+      "payload_value": "2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].dates.stage_reviewed_at"
+    },
+    {
+      "extracted_value": "ACTIVE",
+      "field": "conclusion.tracking_state",
+      "match": true,
+      "payload_value": "ACTIVE",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].tracking.state"
+    },
+    {
+      "extracted_value": "CORE",
+      "field": "conclusion.tracking_tier",
+      "match": true,
+      "payload_value": "CORE",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].tracking.tier"
+    },
+    {
+      "extracted_value": [],
+      "field": "conclusion.core_unknown_fields",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].tracking.core_unknown_fields"
+    },
+    {
+      "extracted_value": "2026-12-03",
+      "field": "conclusion.as_of",
+      "match": true,
+      "payload_value": "2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "payload.as_of"
+    },
+    {
+      "extracted_value": 15,
+      "field": "conclusion.evidence_count",
+      "match": true,
+      "payload_value": 15,
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].evidence.length"
+    },
+    {
+      "extracted_value": 4,
+      "field": "conclusion.strong_evidence_count",
+      "match": true,
+      "payload_value": 4,
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].evidence[].evidence_strength==STRONG"
+    },
+    {
+      "extracted_value": 11,
+      "field": "conclusion.with_url_count",
+      "match": true,
+      "payload_value": 11,
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].evidence[].source_url!=''"
+    },
+    {
+      "extracted_value": 0,
+      "field": "conclusion.stage_review_age_days",
+      "match": true,
+      "payload_value": 0,
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "RULE:date_diff(cards[18].dates.stage_reviewed_at, payload.as_of)"
+    },
+    {
+      "extracted_value": null,
+      "field": "n",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.n"
+    },
+    {
+      "extracted_value": null,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.comparable_n"
+    },
+    {
+      "extracted_value": "NOT_APPLICABLE_NON_SAMPLING",
+      "field": "denominator_status",
+      "match": true,
+      "payload_value": "NOT_APPLICABLE_NON_SAMPLING",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.denominator_status"
+    },
+    {
+      "extracted_value": "PROVISIONAL",
+      "field": "verification",
+      "match": true,
+      "payload_value": "PROVISIONAL",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].verdict.judgement→verification"
+    },
+    {
+      "extracted_value": 15,
+      "field": "non_denominator_counts.evidence_count",
+      "match": true,
+      "payload_value": 15,
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].evidence.length"
+    },
+    {
+      "extracted_value": 4,
+      "field": "non_denominator_counts.strong_evidence_count",
+      "match": true,
+      "payload_value": 4,
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].evidence[].evidence_strength==STRONG"
+    },
+    {
+      "extracted_value": 11,
+      "field": "non_denominator_counts.with_url_count",
+      "match": true,
+      "payload_value": 11,
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[18].evidence[].source_url!=''"
+    },
+    {
+      "extracted_value": "candidate_digest",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "candidate_digest",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.20",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.20",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "HS-LEGACY-2026-12-03",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "HS-LEGACY-2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "IRREPRODUCIBLE_FROZEN",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "card_id": "CC-2026-COMPUTE-POWER",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "CC-2026-EMBODIED-AI",
+      "field": "row_key.card_id",
+      "match": true,
+      "payload_value": "CC-2026-EMBODIED-AI",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].id"
+    },
+    {
+      "extracted_value": "CURRENT_OBJECT",
+      "field": "conclusion.card_kind",
+      "match": true,
+      "payload_value": "CURRENT_OBJECT",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].kind"
+    },
+    {
+      "extracted_value": "具身智能与人形机器人（标准—实训—供应链）",
+      "field": "conclusion.title",
+      "match": true,
+      "payload_value": "具身智能与人形机器人（标准—实训—供应链）",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].title"
+    },
+    {
+      "extracted_value": "DESCRIPTIVE",
+      "field": "conclusion.verdict_judgement",
+      "match": true,
+      "payload_value": "DESCRIPTIVE",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].verdict.judgement"
+    },
+    {
+      "extracted_value": "MAPPED",
+      "field": "conclusion.related_securities_status",
+      "match": true,
+      "payload_value": "MAPPED",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].related_securities.status"
+    },
+    {
+      "extracted_value": "RECORDED",
+      "field": "conclusion.sa_status",
+      "match": true,
+      "payload_value": "RECORDED",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].sa_status.status"
+    },
+    {
+      "extracted_value": "2026-12-03",
+      "field": "conclusion.stage_reviewed_at",
+      "match": true,
+      "payload_value": "2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].dates.stage_reviewed_at"
+    },
+    {
+      "extracted_value": "ACTIVE",
+      "field": "conclusion.tracking_state",
+      "match": true,
+      "payload_value": "ACTIVE",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].tracking.state"
+    },
+    {
+      "extracted_value": "CORE",
+      "field": "conclusion.tracking_tier",
+      "match": true,
+      "payload_value": "CORE",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].tracking.tier"
+    },
+    {
+      "extracted_value": [],
+      "field": "conclusion.core_unknown_fields",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].tracking.core_unknown_fields"
+    },
+    {
+      "extracted_value": "2026-12-03",
+      "field": "conclusion.as_of",
+      "match": true,
+      "payload_value": "2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "payload.as_of"
+    },
+    {
+      "extracted_value": 11,
+      "field": "conclusion.evidence_count",
+      "match": true,
+      "payload_value": 11,
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].evidence.length"
+    },
+    {
+      "extracted_value": 3,
+      "field": "conclusion.strong_evidence_count",
+      "match": true,
+      "payload_value": 3,
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].evidence[].evidence_strength==STRONG"
+    },
+    {
+      "extracted_value": 9,
+      "field": "conclusion.with_url_count",
+      "match": true,
+      "payload_value": 9,
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].evidence[].source_url!=''"
+    },
+    {
+      "extracted_value": 0,
+      "field": "conclusion.stage_review_age_days",
+      "match": true,
+      "payload_value": 0,
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "RULE:date_diff(cards[19].dates.stage_reviewed_at, payload.as_of)"
+    },
+    {
+      "extracted_value": null,
+      "field": "n",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.n"
+    },
+    {
+      "extracted_value": null,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.comparable_n"
+    },
+    {
+      "extracted_value": "NOT_APPLICABLE_NON_SAMPLING",
+      "field": "denominator_status",
+      "match": true,
+      "payload_value": "NOT_APPLICABLE_NON_SAMPLING",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.denominator_status"
+    },
+    {
+      "extracted_value": "PROVISIONAL",
+      "field": "verification",
+      "match": true,
+      "payload_value": "PROVISIONAL",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].verdict.judgement→verification"
+    },
+    {
+      "extracted_value": 11,
+      "field": "non_denominator_counts.evidence_count",
+      "match": true,
+      "payload_value": 11,
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].evidence.length"
+    },
+    {
+      "extracted_value": 3,
+      "field": "non_denominator_counts.strong_evidence_count",
+      "match": true,
+      "payload_value": 3,
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].evidence[].evidence_strength==STRONG"
+    },
+    {
+      "extracted_value": 9,
+      "field": "non_denominator_counts.with_url_count",
+      "match": true,
+      "payload_value": 9,
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[19].evidence[].source_url!=''"
+    },
+    {
+      "extracted_value": "candidate_digest",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "candidate_digest",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.20",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.20",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "HS-LEGACY-2026-12-03",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "HS-LEGACY-2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "IRREPRODUCIBLE_FROZEN",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "card_id": "CC-2026-EMBODIED-AI",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "CC-2026-OPTICAL-LINK",
+      "field": "row_key.card_id",
+      "match": true,
+      "payload_value": "CC-2026-OPTICAL-LINK",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].id"
+    },
+    {
+      "extracted_value": "CURRENT_OBJECT",
+      "field": "conclusion.card_kind",
+      "match": true,
+      "payload_value": "CURRENT_OBJECT",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].kind"
+    },
+    {
+      "extracted_value": "高速光互联（1.6T / NPO / CPO 结构迁移）",
+      "field": "conclusion.title",
+      "match": true,
+      "payload_value": "高速光互联（1.6T / NPO / CPO 结构迁移）",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].title"
+    },
+    {
+      "extracted_value": "DESCRIPTIVE",
+      "field": "conclusion.verdict_judgement",
+      "match": true,
+      "payload_value": "DESCRIPTIVE",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].verdict.judgement"
+    },
+    {
+      "extracted_value": "MAPPED",
+      "field": "conclusion.related_securities_status",
+      "match": true,
+      "payload_value": "MAPPED",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].related_securities.status"
+    },
+    {
+      "extracted_value": "RECORDED",
+      "field": "conclusion.sa_status",
+      "match": true,
+      "payload_value": "RECORDED",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].sa_status.status"
+    },
+    {
+      "extracted_value": "2026-12-03",
+      "field": "conclusion.stage_reviewed_at",
+      "match": true,
+      "payload_value": "2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].dates.stage_reviewed_at"
+    },
+    {
+      "extracted_value": "RETIRED",
+      "field": "conclusion.tracking_state",
+      "match": true,
+      "payload_value": "RETIRED",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].tracking.state"
+    },
+    {
+      "extracted_value": null,
+      "field": "conclusion.tracking_tier",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].tracking.tier"
+    },
+    {
+      "extracted_value": [],
+      "field": "conclusion.core_unknown_fields",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].tracking.core_unknown_fields"
+    },
+    {
+      "extracted_value": "2026-12-03",
+      "field": "conclusion.as_of",
+      "match": true,
+      "payload_value": "2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "payload.as_of"
+    },
+    {
+      "extracted_value": 10,
+      "field": "conclusion.evidence_count",
+      "match": true,
+      "payload_value": 10,
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].evidence.length"
+    },
+    {
+      "extracted_value": 2,
+      "field": "conclusion.strong_evidence_count",
+      "match": true,
+      "payload_value": 2,
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].evidence[].evidence_strength==STRONG"
+    },
+    {
+      "extracted_value": 8,
+      "field": "conclusion.with_url_count",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].evidence[].source_url!=''"
+    },
+    {
+      "extracted_value": 0,
+      "field": "conclusion.stage_review_age_days",
+      "match": true,
+      "payload_value": 0,
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "RULE:date_diff(cards[20].dates.stage_reviewed_at, payload.as_of)"
+    },
+    {
+      "extracted_value": null,
+      "field": "n",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.n"
+    },
+    {
+      "extracted_value": null,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.comparable_n"
+    },
+    {
+      "extracted_value": "NOT_APPLICABLE_NON_SAMPLING",
+      "field": "denominator_status",
+      "match": true,
+      "payload_value": "NOT_APPLICABLE_NON_SAMPLING",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.denominator_status"
+    },
+    {
+      "extracted_value": "PROVISIONAL",
+      "field": "verification",
+      "match": true,
+      "payload_value": "PROVISIONAL",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].verdict.judgement→verification"
+    },
+    {
+      "extracted_value": 10,
+      "field": "non_denominator_counts.evidence_count",
+      "match": true,
+      "payload_value": 10,
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].evidence.length"
+    },
+    {
+      "extracted_value": 2,
+      "field": "non_denominator_counts.strong_evidence_count",
+      "match": true,
+      "payload_value": 2,
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].evidence[].evidence_strength==STRONG"
+    },
+    {
+      "extracted_value": 8,
+      "field": "non_denominator_counts.with_url_count",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[20].evidence[].source_url!=''"
+    },
+    {
+      "extracted_value": "candidate_digest",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "candidate_digest",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.20",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.20",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "HS-LEGACY-2026-12-03",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "HS-LEGACY-2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "IRREPRODUCIBLE_FROZEN",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "card_id": "CC-2026-OPTICAL-LINK",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "CC-2026-OFFSHORE-WIND",
+      "field": "row_key.card_id",
+      "match": true,
+      "payload_value": "CC-2026-OFFSHORE-WIND",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].id"
+    },
+    {
+      "extracted_value": "CURRENT_OBJECT",
+      "field": "conclusion.card_kind",
+      "match": true,
+      "payload_value": "CURRENT_OBJECT",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].kind"
+    },
+    {
+      "extracted_value": "海上风电与整机价格修复（『十五五』规模化 + 出海）",
+      "field": "conclusion.title",
+      "match": true,
+      "payload_value": "海上风电与整机价格修复（『十五五』规模化 + 出海）",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].title"
+    },
+    {
+      "extracted_value": "DESCRIPTIVE",
+      "field": "conclusion.verdict_judgement",
+      "match": true,
+      "payload_value": "DESCRIPTIVE",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].verdict.judgement"
+    },
+    {
+      "extracted_value": "MAPPED",
+      "field": "conclusion.related_securities_status",
+      "match": true,
+      "payload_value": "MAPPED",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].related_securities.status"
+    },
+    {
+      "extracted_value": "RECORDED",
+      "field": "conclusion.sa_status",
+      "match": true,
+      "payload_value": "RECORDED",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].sa_status.status"
+    },
+    {
+      "extracted_value": "2026-12-03",
+      "field": "conclusion.stage_reviewed_at",
+      "match": true,
+      "payload_value": "2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].dates.stage_reviewed_at"
+    },
+    {
+      "extracted_value": "ACTIVE",
+      "field": "conclusion.tracking_state",
+      "match": true,
+      "payload_value": "ACTIVE",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].tracking.state"
+    },
+    {
+      "extracted_value": "OBSERVE",
+      "field": "conclusion.tracking_tier",
+      "match": true,
+      "payload_value": "OBSERVE",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].tracking.tier"
+    },
+    {
+      "extracted_value": [],
+      "field": "conclusion.core_unknown_fields",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].tracking.core_unknown_fields"
+    },
+    {
+      "extracted_value": "2026-12-03",
+      "field": "conclusion.as_of",
+      "match": true,
+      "payload_value": "2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "payload.as_of"
+    },
+    {
+      "extracted_value": 10,
+      "field": "conclusion.evidence_count",
+      "match": true,
+      "payload_value": 10,
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].evidence.length"
+    },
+    {
+      "extracted_value": 1,
+      "field": "conclusion.strong_evidence_count",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].evidence[].evidence_strength==STRONG"
+    },
+    {
+      "extracted_value": 8,
+      "field": "conclusion.with_url_count",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].evidence[].source_url!=''"
+    },
+    {
+      "extracted_value": 0,
+      "field": "conclusion.stage_review_age_days",
+      "match": true,
+      "payload_value": 0,
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "RULE:date_diff(cards[21].dates.stage_reviewed_at, payload.as_of)"
+    },
+    {
+      "extracted_value": null,
+      "field": "n",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.n"
+    },
+    {
+      "extracted_value": null,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.comparable_n"
+    },
+    {
+      "extracted_value": "NOT_APPLICABLE_NON_SAMPLING",
+      "field": "denominator_status",
+      "match": true,
+      "payload_value": "NOT_APPLICABLE_NON_SAMPLING",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.denominator_status"
+    },
+    {
+      "extracted_value": "PROVISIONAL",
+      "field": "verification",
+      "match": true,
+      "payload_value": "PROVISIONAL",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].verdict.judgement→verification"
+    },
+    {
+      "extracted_value": 10,
+      "field": "non_denominator_counts.evidence_count",
+      "match": true,
+      "payload_value": 10,
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].evidence.length"
+    },
+    {
+      "extracted_value": 1,
+      "field": "non_denominator_counts.strong_evidence_count",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].evidence[].evidence_strength==STRONG"
+    },
+    {
+      "extracted_value": 8,
+      "field": "non_denominator_counts.with_url_count",
+      "match": true,
+      "payload_value": 8,
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[21].evidence[].source_url!=''"
+    },
+    {
+      "extracted_value": "candidate_digest",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "candidate_digest",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.20",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.20",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "HS-LEGACY-2026-12-03",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "HS-LEGACY-2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "IRREPRODUCIBLE_FROZEN",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "card_id": "CC-2026-OFFSHORE-WIND",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "CC-2026-AUTO-SMARTDRIVE",
+      "field": "row_key.card_id",
+      "match": true,
+      "payload_value": "CC-2026-AUTO-SMARTDRIVE",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].id"
+    },
+    {
+      "extracted_value": "CURRENT_OBJECT",
+      "field": "conclusion.card_kind",
+      "match": true,
+      "payload_value": "CURRENT_OBJECT",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].kind"
+    },
+    {
+      "extracted_value": "智能驾驶合规化（L3/L4 强制国标—责任划分—量产准入）",
+      "field": "conclusion.title",
+      "match": true,
+      "payload_value": "智能驾驶合规化（L3/L4 强制国标—责任划分—量产准入）",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].title"
+    },
+    {
+      "extracted_value": "DESCRIPTIVE",
+      "field": "conclusion.verdict_judgement",
+      "match": true,
+      "payload_value": "DESCRIPTIVE",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].verdict.judgement"
+    },
+    {
+      "extracted_value": "MAPPED",
+      "field": "conclusion.related_securities_status",
+      "match": true,
+      "payload_value": "MAPPED",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].related_securities.status"
+    },
+    {
+      "extracted_value": "RECORDED",
+      "field": "conclusion.sa_status",
+      "match": true,
+      "payload_value": "RECORDED",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].sa_status.status"
+    },
+    {
+      "extracted_value": "2026-12-03",
+      "field": "conclusion.stage_reviewed_at",
+      "match": true,
+      "payload_value": "2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].dates.stage_reviewed_at"
+    },
+    {
+      "extracted_value": "ACTIVE",
+      "field": "conclusion.tracking_state",
+      "match": true,
+      "payload_value": "ACTIVE",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].tracking.state"
+    },
+    {
+      "extracted_value": "CORE",
+      "field": "conclusion.tracking_tier",
+      "match": true,
+      "payload_value": "CORE",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].tracking.tier"
+    },
+    {
+      "extracted_value": [],
+      "field": "conclusion.core_unknown_fields",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].tracking.core_unknown_fields"
+    },
+    {
+      "extracted_value": "2026-12-03",
+      "field": "conclusion.as_of",
+      "match": true,
+      "payload_value": "2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "payload.as_of"
+    },
+    {
+      "extracted_value": 7,
+      "field": "conclusion.evidence_count",
+      "match": true,
+      "payload_value": 7,
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].evidence.length"
+    },
+    {
+      "extracted_value": 4,
+      "field": "conclusion.strong_evidence_count",
+      "match": true,
+      "payload_value": 4,
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].evidence[].evidence_strength==STRONG"
+    },
+    {
+      "extracted_value": 3,
+      "field": "conclusion.with_url_count",
+      "match": true,
+      "payload_value": 3,
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].evidence[].source_url!=''"
+    },
+    {
+      "extracted_value": 0,
+      "field": "conclusion.stage_review_age_days",
+      "match": true,
+      "payload_value": 0,
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "RULE:date_diff(cards[22].dates.stage_reviewed_at, payload.as_of)"
+    },
+    {
+      "extracted_value": null,
+      "field": "n",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.n"
+    },
+    {
+      "extracted_value": null,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.comparable_n"
+    },
+    {
+      "extracted_value": "NOT_APPLICABLE_NON_SAMPLING",
+      "field": "denominator_status",
+      "match": true,
+      "payload_value": "NOT_APPLICABLE_NON_SAMPLING",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.denominator_status"
+    },
+    {
+      "extracted_value": "PROVISIONAL",
+      "field": "verification",
+      "match": true,
+      "payload_value": "PROVISIONAL",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].verdict.judgement→verification"
+    },
+    {
+      "extracted_value": 7,
+      "field": "non_denominator_counts.evidence_count",
+      "match": true,
+      "payload_value": 7,
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].evidence.length"
+    },
+    {
+      "extracted_value": 4,
+      "field": "non_denominator_counts.strong_evidence_count",
+      "match": true,
+      "payload_value": 4,
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].evidence[].evidence_strength==STRONG"
+    },
+    {
+      "extracted_value": 3,
+      "field": "non_denominator_counts.with_url_count",
+      "match": true,
+      "payload_value": 3,
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[22].evidence[].source_url!=''"
+    },
+    {
+      "extracted_value": "candidate_digest",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "candidate_digest",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.20",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.20",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "HS-LEGACY-2026-12-03",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "HS-LEGACY-2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "IRREPRODUCIBLE_FROZEN",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "card_id": "CC-2026-AUTO-SMARTDRIVE",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "CC-2026-CONSUMER-INFRA",
+      "field": "row_key.card_id",
+      "match": true,
+      "payload_value": "CC-2026-CONSUMER-INFRA",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].id"
+    },
+    {
+      "extracted_value": "CURRENT_OBJECT",
+      "field": "conclusion.card_kind",
+      "match": true,
+      "payload_value": "CURRENT_OBJECT",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].kind"
+    },
+    {
+      "extracted_value": "消费基础设施补短板（检验检测设施与数字化消费设施）",
+      "field": "conclusion.title",
+      "match": true,
+      "payload_value": "消费基础设施补短板（检验检测设施与数字化消费设施）",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].title"
+    },
+    {
+      "extracted_value": "INSUFFICIENT",
+      "field": "conclusion.verdict_judgement",
+      "match": true,
+      "payload_value": "INSUFFICIENT",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].verdict.judgement"
+    },
+    {
+      "extracted_value": "NOT_MAPPED",
+      "field": "conclusion.related_securities_status",
+      "match": true,
+      "payload_value": "NOT_MAPPED",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].related_securities.status"
+    },
+    {
+      "extracted_value": "NOT_APPLICABLE",
+      "field": "conclusion.sa_status",
+      "match": true,
+      "payload_value": "NOT_APPLICABLE",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].sa_status.status"
+    },
+    {
+      "extracted_value": "2026-12-03",
+      "field": "conclusion.stage_reviewed_at",
+      "match": true,
+      "payload_value": "2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].dates.stage_reviewed_at"
+    },
+    {
+      "extracted_value": "ACTIVE",
+      "field": "conclusion.tracking_state",
+      "match": true,
+      "payload_value": "ACTIVE",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].tracking.state"
+    },
+    {
+      "extracted_value": "OBSERVE",
+      "field": "conclusion.tracking_tier",
+      "match": true,
+      "payload_value": "OBSERVE",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].tracking.tier"
+    },
+    {
+      "extracted_value": [],
+      "field": "conclusion.core_unknown_fields",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].tracking.core_unknown_fields"
+    },
+    {
+      "extracted_value": "2026-12-03",
+      "field": "conclusion.as_of",
+      "match": true,
+      "payload_value": "2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "payload.as_of"
+    },
+    {
+      "extracted_value": 1,
+      "field": "conclusion.evidence_count",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].evidence.length"
+    },
+    {
+      "extracted_value": 1,
+      "field": "conclusion.strong_evidence_count",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].evidence[].evidence_strength==STRONG"
+    },
+    {
+      "extracted_value": 1,
+      "field": "conclusion.with_url_count",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].evidence[].source_url!=''"
+    },
+    {
+      "extracted_value": 0,
+      "field": "conclusion.stage_review_age_days",
+      "match": true,
+      "payload_value": 0,
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "RULE:date_diff(cards[23].dates.stage_reviewed_at, payload.as_of)"
+    },
+    {
+      "extracted_value": null,
+      "field": "n",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.n"
+    },
+    {
+      "extracted_value": null,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.comparable_n"
+    },
+    {
+      "extracted_value": "NOT_APPLICABLE_NON_SAMPLING",
+      "field": "denominator_status",
+      "match": true,
+      "payload_value": "NOT_APPLICABLE_NON_SAMPLING",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.row_kinds.candidate_digest_card.denominator_status"
+    },
+    {
+      "extracted_value": "INSUFFICIENT",
+      "field": "verification",
+      "match": true,
+      "payload_value": "INSUFFICIENT",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].verdict.judgement→verification"
+    },
+    {
+      "extracted_value": 1,
+      "field": "non_denominator_counts.evidence_count",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].evidence.length"
+    },
+    {
+      "extracted_value": 1,
+      "field": "non_denominator_counts.strong_evidence_count",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].evidence[].evidence_strength==STRONG"
+    },
+    {
+      "extracted_value": 1,
+      "field": "non_denominator_counts.with_url_count",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].evidence[].source_url!=''"
+    },
+    {
+      "extracted_value": "INSUFFICIENT",
+      "field": "payload_gaps.verdict.judgement",
+      "match": true,
+      "payload_value": "INSUFFICIENT",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].verdict.judgement"
+    },
+    {
+      "extracted_value": "NOT_MAPPED",
+      "field": "payload_gaps.related_securities.status",
+      "match": true,
+      "payload_value": "NOT_MAPPED",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].related_securities.status"
+    },
+    {
+      "extracted_value": "NOT_APPLICABLE",
+      "field": "payload_gaps.sa_status.status",
+      "match": true,
+      "payload_value": "NOT_APPLICABLE",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].sa_status.status"
+    },
+    {
+      "extracted_value": null,
+      "field": "payload_gaps.dates.tracking_as_of",
+      "match": true,
+      "payload_value": null,
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "cards[23].dates.tracking_as_of"
+    },
+    {
+      "extracted_value": "candidate_digest",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "candidate_digest",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.20",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.20",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "HS-LEGACY-2026-12-03",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "HS-LEGACY-2026-12-03",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "FROZEN_VINTAGE_LOST_INDIRECT",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "IRREPRODUCIBLE_FROZEN",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "IRREPRODUCIBLE_FROZEN",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "card_id": "CC-2026-CONSUMER-INFRA",
+        "kind": "candidate_digest_card"
+      },
+      "source_path": "contract.layer_rules"
+    }
+  ],
+  "field_mismatch_count": 0,
+  "fields_checked": 207,
+  "mismatches": [],
+  "result": "PASS",
+  "schema": "threec-row-confidence-reconciliation-v0_1",
+  "source_artifact": {
+    "bytes": 150401,
+    "label": "0.20",
+    "path": "research/current/candidate_digest_v0_20.json",
+    "sha256": "fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae"
+  }
+}

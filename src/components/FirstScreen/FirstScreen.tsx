@@ -23,9 +23,11 @@ import {
   type ConclusionCard,
   type PositionBand,
 } from '../../data/timeline/firstScreen';
+import { useRowConfidenceDoc } from '../../data/timeline/rowConfidence';
 import { RichText } from '../RichText';
 
 const dated = (v: string | null) => (v ? v : '—');
+const numText = (v: number | null) => (v === null ? 'UNKNOWN' : String(v));
 
 function ChainRow({ step }: { step: ChainStep }) {
   return (
@@ -50,14 +52,26 @@ function Card({ card }: { card: ConclusionCard }) {
       data-conclusion-card={card.id}
       data-judgement={card.judgement}
       data-tier={card.tier ?? 'NONE'}
+      data-sufficiency={card.sufficiency.status}
+      data-vintage-state={card.vintage.vintageState}
+      data-card-row-confidence={card.rowLevel.status}
     >
       <div className="fs-card-head">
         <strong className="fs-card-title">{card.title}</strong>
         <span className="fs-chip">{card.stageLabel}</span>
         <span className="fs-chip">{card.tier ?? '档位未落库'}</span>
-        {card.judgement === 'INSUFFICIENT' && (
-          <span className="fs-chip fs-chip-warn">证据不足 · 暂不判断</span>
-        )}
+        <span
+          className={`fs-chip${card.sufficiency.status === 'INSUFFICIENT' ? ' fs-chip-warn' : ''}`}
+          data-sufficiency-chip={card.sufficiency.status}
+        >
+          {card.sufficiency.label}
+        </span>
+        <span
+          className={`fs-chip${card.rowLevel.status === 'COMPLETE' ? ' fs-chip-ok' : ' fs-chip-warn'}`}
+          data-row-confidence-chip={card.rowLevel.status}
+        >
+          行级 {card.rowLevel.label}
+        </span>
       </div>
 
       {/* ① 结论（Research 产物原文，不改写） */}
@@ -74,6 +88,51 @@ function Card({ card }: { card: ConclusionCard }) {
         {c.gaps.length > 0
           ? <> · 缺口：<strong>{c.gaps.join('、')}</strong></>
           : ' · 无缺口'}
+        {' · '}vintage 状态：<strong data-card-vintage-label="1">{card.vintage.label}</strong>
+        （<code>{card.vintage.vintageId}</code>，产物级绑定）
+      </p>
+      {card.vintage.frozenMessage ? (
+        <p className="fs-frozen-vintage" data-card-frozen-vintage="1">
+          ★ {card.vintage.frozenMessage}
+        </p>
+      ) : null}
+      <p
+        className="fs-rowconf"
+        data-card-row-confidence-line="1"
+        data-row-confidence-status={card.rowLevel.status}
+        data-denominator-status={card.rowLevel.denominatorStatus}
+      >
+        行级可信度：<strong>{card.rowLevel.label}</strong>
+        {' · '}分母口径：<code>{card.rowLevel.denominatorStatus}</code>（{card.rowLevel.denominatorLabel}）
+        {card.rowLevel.fields ? (
+          <>
+            {' · '}证据 <strong>{numText(card.rowLevel.fields.evidenceCount)}</strong> 条
+            {' · '}强证据 <strong>{numText(card.rowLevel.fields.strongCount)}</strong>
+            {' · '}有链接 <strong>{numText(card.rowLevel.fields.withUrlCount)}</strong>
+            {' · '}标的映射 <code>{card.rowLevel.fields.relatedSecuritiesStatus ?? 'UNKNOWN'}</code>
+            {' · '}SA <code>{card.rowLevel.fields.saStatus ?? 'UNKNOWN'}</code>
+            {' · '}阶段复审距今天数{' '}
+            <code>{numText(card.rowLevel.fields.stageReviewAgeDays)}</code>
+            {' · '}core_unknown_fields{' '}
+            <code>
+              {card.rowLevel.fields.coreUnknownFields === null
+                ? 'UNKNOWN'
+                : card.rowLevel.fields.coreUnknownFields.length
+                  ? card.rowLevel.fields.coreUnknownFields.join(' / ')
+                  : '[]'}
+            </code>
+          </>
+        ) : null}
+        {card.rowLevel.missing.length > 0 ? (
+          <>
+            {' · '}缺：<strong data-row-confidence-missing="1">{card.rowLevel.missing.join('、')}</strong>
+          </>
+        ) : null}
+        {card.rowLevel.missingReason ? (
+          <>
+            {' · '}missing_reason：<code>{card.rowLevel.missingReason}</code>
+          </>
+        ) : null}
       </p>
 
       {/* ③ 推导链（默认折叠；每环带出处） */}
@@ -100,7 +159,8 @@ export interface FirstScreenProps {
 }
 
 export function FirstScreen({ band, campaignsById }: FirstScreenProps) {
-  const cards = conclusionCardsOf({ campaignsById });
+  const { doc: rowConfidenceDoc } = useRowConfidenceDoc('candidate_digest');
+  const cards = conclusionCardsOf({ campaignsById, rowConfidenceDoc });
 
   return (
     <section className="fs" id="first-screen" aria-label="首屏：位置带与结论卡">
