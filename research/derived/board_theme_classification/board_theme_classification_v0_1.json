@@ -1,0 +1,6799 @@
+{
+  "artifact_id": "board_theme_classification",
+  "counts": {
+    "EXACT": 15,
+    "EXCLUDE": 141,
+    "NEEDS_REVIEW": 184,
+    "boards_total_in_patterns": 353,
+    "classified_total": 340,
+    "resolved_by_cmtr_v1": 13,
+    "unresolved_by_cmtr_v1": 340
+  },
+  "decision_vocabulary": [
+    "EXACT",
+    "NEEDS_REVIEW",
+    "EXCLUDE"
+  ],
+  "entries": [
+    {
+      "basis": "增材制造/3D打印属高端装备与专用设备方向；主题词表无「3D打印/增材制造」节点，需研究判断。",
+      "board": "3D打印",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_3Ddy",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        6,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-HIEQ",
+      "target_macro_theme_name": "高端装备",
+      "years_union_count": 13
+    },
+    {
+      "basis": "主题词表已有『5G网络建设/通信设备』(TH-COMM-5G)；板块全名『5G概念』直接对应其 5G 网络建设概念篮子。",
+      "board": "5G概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_5Ggn",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-COMM-5G",
+      "matched_theme_node_name": "5G网络建设/通信设备",
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-COMM",
+      "target_macro_theme_name": "信息通信",
+      "years_union_count": 13
+    },
+    {
+      "basis": "BC 电池为光伏电池技术路线；主题词表只有『光伏/新能源发电设备』(TH-POWER-PV)，无电池技术路线节点。",
+      "board": "BC电池",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_BCdc",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        6,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 13
+    },
+    {
+      "basis": "主题词表已有『CXO(研发外包)』(TH-PHARMA-CXO)；CRO 是其子集，是否等同需研究判断。",
+      "board": "CRO概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_CROgn",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 12
+    },
+    {
+      "basis": "主题词表已有『CXO(研发外包)』(TH-PHARMA-CXO)；板块全名『CXO概念』直接对应。",
+      "board": "CXO概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_CXOgn",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-PHARMA-CXO",
+      "matched_theme_node_name": "CXO(研发外包)",
+      "months": [
+        2,
+        3,
+        5
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 12
+    },
+    {
+      "basis": "异质结(HJT)光伏电池技术路线；主题词表只有『光伏/新能源发电设备』(TH-POWER-PV)。",
+      "board": "HIT电池",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_HITdc",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        9
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有 13 个宏观主题无「计算机/软件/IT 服务」方向；硬套信息通信会混淆通信设备与软件服务机制。",
+      "board": "IT服务",
+      "board_kind": "industry_board",
+      "board_series": "BK881271",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "机构持仓属性概念篮子，不是行业/产业机制。",
+      "board": "QFII重仓",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_QFIIzc",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "交易风险警示板块，不是行业/产业机制。",
+      "board": "ST板块",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_stbk",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "TOPCon 光伏电池技术路线；主题词表只有『光伏/新能源发电设备』(TH-POWER-PV)。",
+      "board": "TOPCon",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_TOPCon",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        9
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 13
+    },
+    {
+      "basis": "新三板精选层交易板块，已停用/非行业板块。",
+      "board": "三板精选",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_sbjx",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "地域概念，不是行业/产业机制。",
+      "board": "三沙概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_ssgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        9,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "地域概念，不是行业/产业机制。",
+      "board": "上海本地",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_shbd",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "区域自贸政策概念，不是行业/产业机制。",
+      "board": "上海自贸",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_shzm",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        10
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "名称过泛：建筑专业工程横跨多个下游，不是单一产业机制。",
+      "board": "专业工程",
+      "board_kind": "industry_board",
+      "board_series": "BK884068",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        12
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 9
+    },
+    {
+      "basis": "商贸零售/专业连锁属消费零售方向；主题词表无对应节点。",
+      "board": "专业连锁",
+      "board_kind": "industry_board",
+      "board_series": "BK884161",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        7,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 8
+    },
+    {
+      "basis": "名称过泛：专用设备覆盖多个彼此无关的下游，不是单一产业机制。",
+      "board": "专用设备",
+      "board_kind": "industry_board",
+      "board_series": "BK881118",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "资质/政策标签概念，跨行业。",
+      "board": "专精特新",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_zjtx",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        10
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "业绩预告事件概念，不是行业/产业机制。",
+      "board": "业绩预升",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_yjys",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        9,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "业绩预告事件概念，不是行业/产业机制。",
+      "board": "业绩预降",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_yjyj",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域自贸政策概念，不是行业/产业机制。",
+      "board": "东亚自贸",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_dyzm",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "主题词表已有『中医药』(TH-PHARMA-TCM)；板块全名『中药』与主题词用词不同（中药 vs 中医药），是否等同需研究确认。",
+      "board": "中药",
+      "board_kind": "industry_board",
+      "board_series": "BK881141",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 13
+    },
+    {
+      "basis": "政策主题概念，跨行业。",
+      "board": "乡村振兴",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_xczx",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "电商零售属消费方向；主题词表无对应节点。",
+      "board": "互联网电商",
+      "board_kind": "industry_board",
+      "board_series": "BK881177",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8,
+        9
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "互联网金融跨金融与信息技术；需研究判断是否纳入金融主题。",
+      "board": "互联金融",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hljr",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-FIN",
+      "target_macro_theme_name": "金融",
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域概念，不是行业/产业机制。",
+      "board": "京津冀",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_jjj",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "旅游/社会服务子行业；主题词表『社会服务』(TH-CONSUMER-SERVICE) 未直接命名。",
+      "board": "人工景点",
+      "board_kind": "industry_board",
+      "board_series": "BK884163",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 8
+    },
+    {
+      "basis": "仪器仪表属高端装备/专用设备方向；主题词表无对应节点。",
+      "board": "仪器仪表",
+      "board_kind": "industry_board",
+      "board_series": "BK884192",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-HIEQ",
+      "target_macro_theme_name": "高端装备",
+      "years_union_count": 13
+    },
+    {
+      "basis": "化学制药/仿制药属医药健康；主题词表无对应节点。",
+      "board": "仿制药",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_fzy",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        7,
+        9,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 13
+    },
+    {
+      "basis": "跨行业政策概念，不是单一产业机制。",
+      "board": "低碳经济",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_dtjj",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "体育产业属消费/社会服务方向；主题词表无对应节点。",
+      "board": "体育概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_tygn",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "保险为『非银金融』(TH-FIN-NONBANK) 子行业；主题词表未单列保险，粒度需研究确认。",
+      "board": "保险",
+      "board_kind": "industry_board",
+      "board_series": "BK881156",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        11
+      ],
+      "pattern_count": 1,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-FIN",
+      "target_macro_theme_name": "金融",
+      "years_union_count": 13
+    },
+    {
+      "basis": "机构持仓概念，不是行业/产业机制。",
+      "board": "保险重仓",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_bxzc",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        11
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有宏观主题无计算机/网络安全方向；硬套信息通信会混淆机制。",
+      "board": "信息安全",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_xxaq",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "机构持仓概念，不是行业/产业机制。",
+      "board": "信托重仓",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_xtzc",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "元件属电子行业子板块（被动元件）；主题词表无「元件」节点。",
+      "board": "元件",
+      "board_kind": "industry_board",
+      "board_series": "BK881270",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        6,
+        8,
+        12
+      ],
+      "pattern_count": 6,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-ELEC",
+      "target_macro_theme_name": "电子",
+      "years_union_count": 13
+    },
+    {
+      "basis": "充电桩为新能源汽车产业链配套；主题词表无节点，且跨汽车与电力设备。",
+      "board": "充电桩",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_cdz",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-AUTO",
+      "target_macro_theme_name": "汽车",
+      "years_union_count": 13
+    },
+    {
+      "basis": "主题词表『光伏/新能源发电设备』(TH-POWER-PV) 含「光伏」；板块全名『光伏』直接对应。",
+      "board": "光伏",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_gf",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-POWER-PV",
+      "matched_theme_node_name": "光伏/新能源发电设备",
+      "months": [
+        2,
+        3,
+        9
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 13
+    },
+    {
+      "basis": "主题词表『光伏/新能源发电设备』(TH-POWER-PV) 含「光伏」；『光伏概念』为其概念篮子（「概念」为通用后缀）。",
+      "board": "光伏概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_gfgn",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-POWER-PV",
+      "matched_theme_node_name": "光伏/新能源发电设备",
+      "months": [
+        2,
+        3,
+        9,
+        12
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 13
+    },
+    {
+      "basis": "主题词表『光伏/新能源发电设备』(TH-POWER-PV)；行业板块『光伏设备』直接对应其光伏设备方向。",
+      "board": "光伏设备",
+      "board_kind": "industry_board",
+      "board_series": "BK881279",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-POWER-PV",
+      "matched_theme_node_name": "光伏/新能源发电设备",
+      "months": [
+        2,
+        9
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 13
+    },
+    {
+      "basis": "电子行业子板块（面板/显示、光学）；主题词『面板/显示』(TH-ELEC-PANEL) 不等于整个光学光电子，需判断。",
+      "board": "光学光电子",
+      "board_kind": "industry_board",
+      "board_series": "BK881122",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-ELEC",
+      "target_macro_theme_name": "电子",
+      "years_union_count": 13
+    },
+    {
+      "basis": "生物医药治疗概念；主题词表无对应节点。",
+      "board": "免疫治疗",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_myzl",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 12
+    },
+    {
+      "basis": "现有 13 个宏观主题无「交通运输」方向。",
+      "board": "公交",
+      "board_kind": "industry_board",
+      "board_series": "BK884200",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有 13 个宏观主题无「交通运输」方向。",
+      "board": "公路铁路运输",
+      "board_kind": "industry_board",
+      "board_series": "BK881149",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        7,
+        10
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "名称含「其他」兜底桶（research/current/board_semantics_v0_1.json 规则），不是单一产业机制。",
+      "board": "其他农产品加工",
+      "board_kind": "industry_board",
+      "board_series": "BK884011",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "名称含「其他」兜底桶，不是单一产业机制。",
+      "board": "其他化学制品",
+      "board_kind": "industry_board",
+      "board_series": "BK884034",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "名称含「其他」兜底桶，不是单一产业机制。",
+      "board": "其他化学原料",
+      "board_kind": "industry_board",
+      "board_series": "BK884025",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "名称含「其他」兜底桶，不是单一产业机制。",
+      "board": "其他塑料制品",
+      "board_kind": "industry_board",
+      "board_series": "BK884046",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "名称含「其他」兜底桶，不是单一产业机制。",
+      "board": "其他小金属",
+      "board_kind": "industry_board",
+      "board_series": "BK884186",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        6,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "名称含「其他」兜底桶，不是单一产业机制。",
+      "board": "其他建材",
+      "board_kind": "industry_board",
+      "board_series": "BK884062",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        8,
+        10
+      ],
+      "pattern_count": 6,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "名称含「其他」兜底桶，不是单一产业机制。",
+      "board": "其他橡胶制品",
+      "board_kind": "industry_board",
+      "board_series": "BK884050",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        8,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "名称含「其他」兜底桶，不是单一产业机制。",
+      "board": "其他电子",
+      "board_kind": "industry_board",
+      "board_series": "BK881123",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        6,
+        8,
+        10
+      ],
+      "pattern_count": 6,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "名称含「其他」兜底桶，不是单一产业机制。",
+      "board": "其他电源设备",
+      "board_kind": "industry_board",
+      "board_series": "BK881282",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "名称含「其他」兜底桶，不是单一产业机制。",
+      "board": "其他社会服务",
+      "board_kind": "industry_board",
+      "board_series": "BK881179",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "名称含「其他」兜底桶，不是单一产业机制。",
+      "board": "其他种植业",
+      "board_kind": "industry_board",
+      "board_series": "BK884003",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "名称含「其他」兜底桶，不是单一产业机制。",
+      "board": "其他纤维",
+      "board_kind": "industry_board",
+      "board_series": "BK884044",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "名称含「其他」兜底桶，不是单一产业机制。",
+      "board": "其他通用设备",
+      "board_kind": "industry_board",
+      "board_series": "BK884074",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        7,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "名称含「其他」兜底桶，不是单一产业机制。",
+      "board": "其他金属新材料",
+      "board_kind": "industry_board",
+      "board_series": "BK884056",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        6,
+        10,
+        12
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 9
+    },
+    {
+      "basis": "养殖业属农林牧渔(TH-CONSUMER-AGRI) 子行业；主题词未直接命名该板块。",
+      "board": "养殖业",
+      "board_kind": "industry_board",
+      "board_series": "BK881102",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "政策规划概念，不是行业/产业机制。",
+      "board": "内贸规划",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_nmgh",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        12
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "军工航天概念篮子横跨航天装备/航空装备/军工电子；主题词未直接对应这个概念篮子。",
+      "board": "军工航天",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_jght",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-DEFENSE",
+      "target_macro_theme_name": "国防军工",
+      "years_union_count": 13
+    },
+    {
+      "basis": "军工装备指向国防军工方向；主题词『国防军工』(TH-DEFENSE) 用词不同，需确认粒度。",
+      "board": "军工装备",
+      "board_kind": "industry_board",
+      "board_series": "BK881166",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        7,
+        8,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-DEFENSE",
+      "target_macro_theme_name": "国防军工",
+      "years_union_count": 12
+    },
+    {
+      "basis": "政策/资质概念，跨行业。",
+      "board": "军民融合",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_jmrh",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "名称含「综合」兜底桶（board_semantics 规则）。",
+      "board": "农业综合",
+      "board_kind": "industry_board",
+      "board_series": "BK884012",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "农产品加工属农林牧渔/食品加工方向；主题词表无对应节点。",
+      "board": "农产品加工",
+      "board_kind": "industry_board",
+      "board_series": "BK881103",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "主题词表已有『农化』(TH-RES-AGRI)；行业板块『农化制品』直接对应农化制品行业。",
+      "board": "农化制品",
+      "board_kind": "industry_board",
+      "board_series": "BK881263",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-RES-AGRI",
+      "matched_theme_node_name": "农化",
+      "months": [
+        2,
+        3,
+        7,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "农药属『农化』(TH-RES-AGRI) 子行业；主题词未直接等于板块名。",
+      "board": "农药",
+      "board_kind": "industry_board",
+      "board_series": "BK884028",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "风险警示/交易属性概念，不是行业/产业机制。",
+      "board": "准ST股",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_zSTg",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "政策/税务概念，不是行业/产业机制。",
+      "board": "出口退税",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_ckts",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "出版属文化传媒方向；主题词『文化传媒』(TH-MEDIA) 未直接命名。",
+      "board": "出版",
+      "board_kind": "industry_board",
+      "board_series": "BK884176",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-MEDIA",
+      "target_macro_theme_name": "文化传媒",
+      "years_union_count": 8
+    },
+    {
+      "basis": "资本事件概念，不是行业/产业机制。",
+      "board": "分拆上市",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_fcss",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "制冷空调设备属通用机械/专用设备方向；主题词表无节点，也可能属家用电器，需判断。",
+      "board": "制冷空调设备",
+      "board_kind": "industry_board",
+      "board_series": "BK884073",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        6,
+        7,
+        8,
+        9,
+        12
+      ],
+      "pattern_count": 6,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-HIEQ",
+      "target_macro_theme_name": "高端装备",
+      "years_union_count": 9
+    },
+    {
+      "basis": "机构持仓概念，不是行业/产业机制。",
+      "board": "券商重仓",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_qszc",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "地域概念，不是行业/产业机制。",
+      "board": "前海概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_qhgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        6,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "动物保健属农林牧渔（兽药/动物疫苗）；主题词表无节点。",
+      "board": "动物保健",
+      "board_kind": "industry_board",
+      "board_series": "BK884013",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        10
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 8
+    },
+    {
+      "basis": "现有 13 个宏观主题无「轻工制造/包装印刷」方向。",
+      "board": "包装印刷",
+      "board_kind": "industry_board",
+      "board_series": "BK881138",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        10
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "基础化工(TH-RES-CHEM) 子行业（化学制品）；主题词未直接命名该板块。",
+      "board": "化学制品",
+      "board_kind": "industry_board",
+      "board_series": "BK881109",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "化学制药属医药健康；主题词表无对应节点。",
+      "board": "化学制药",
+      "board_kind": "industry_board",
+      "board_series": "BK881140",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 13
+    },
+    {
+      "basis": "基础化工(TH-RES-CHEM) 子行业（化学原料）；主题词未直接命名该板块。",
+      "board": "化学原料",
+      "board_kind": "industry_board",
+      "board_series": "BK881108",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "基础化工/化纤子行业；主题词表无对应节点。",
+      "board": "化学纤维",
+      "board_kind": "industry_board",
+      "board_series": "BK881264",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        8,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "医疗器械属医药健康；主题词表无对应节点。",
+      "board": "医疗器械",
+      "board_kind": "industry_board",
+      "board_series": "BK881144",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        9
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 13
+    },
+    {
+      "basis": "医疗服务属医药健康；主题词表无对应节点。",
+      "board": "医疗服务",
+      "board_kind": "industry_board",
+      "board_series": "BK881175",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8,
+        9
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 13
+    },
+    {
+      "basis": "医疗设备属医药健康；主题词表无对应节点。",
+      "board": "医疗设备",
+      "board_kind": "industry_board",
+      "board_series": "BK884145",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        9,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 8
+    },
+    {
+      "basis": "医药商业属医药健康；主题词表无对应节点。",
+      "board": "医药商业",
+      "board_kind": "industry_board",
+      "board_series": "BK881143",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 12
+    },
+    {
+      "basis": "医药流通属医药健康；主题词表无对应节点。",
+      "board": "医药流通",
+      "board_kind": "industry_board",
+      "board_series": "BK884199",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        11
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 13
+    },
+    {
+      "basis": "单一公司跨行业产业链概念篮子（通信/电子/计算机/汽车），无单一宏观主题。",
+      "board": "华为概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hwgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "华为汽车概念篮子；F7 已知 taxonomy 缺口（RC-2023-HUAWEI 题材「华为汽车」不在 DB themes）。",
+      "board": "华为汽车",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hwqc",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        6,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-AUTO",
+      "target_macro_theme_name": "汽车",
+      "years_union_count": 13
+    },
+    {
+      "basis": "华为海思芯片产业链概念，跨半导体/通信；单一公司产业链需研究判断。",
+      "board": "华为海思",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hwhs",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-ELEC",
+      "target_macro_theme_name": "电子",
+      "years_union_count": 13
+    },
+    {
+      "basis": "单一生态概念，跨软件/电子且无计算机宏观主题。",
+      "board": "华为鸿蒙",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hwhm",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "跨行业/政策概念，不是行业/产业机制。",
+      "board": "博彩概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_bcgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "卫星导航（北斗）跨国防军工与信息通信；主题词表无对应节点。",
+      "board": "卫星导航",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_wxdh",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-DEFENSE",
+      "target_macro_theme_name": "国防军工",
+      "years_union_count": 13
+    },
+    {
+      "basis": "厨卫电器属家用电器(TH-CONSUMER-APPLIANCE) 子行业；主题词未直接命名该板块。",
+      "board": "厨卫电器",
+      "board_kind": "industry_board",
+      "board_series": "BK881174",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3
+      ],
+      "pattern_count": 1,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 12
+    },
+    {
+      "basis": "属性概念（参股金融），不是行业/产业机制。",
+      "board": "参股金融",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_cgjr",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "交易属性概念，不是行业/产业机制。",
+      "board": "含B股",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hBg",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "交易属性概念，不是行业/产业机制。",
+      "board": "含H股",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hHg",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        11
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "商业地产/物业经营属房地产方向；主题词表无对应节点。",
+      "board": "商业物业经营",
+      "board_kind": "industry_board",
+      "board_series": "BK884162",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-REALESTATE",
+      "target_macro_theme_name": "房地产",
+      "years_union_count": 8
+    },
+    {
+      "basis": "啤酒属食品饮料(TH-CONSUMER-FOOD) 子行业；主题词未直接命名该板块。",
+      "board": "啤酒",
+      "board_kind": "industry_board",
+      "board_series": "BK884189",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        5,
+        10,
+        12
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 9
+    },
+    {
+      "basis": "现有 13 个宏观主题无「环保」方向。",
+      "board": "固废处理",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_gfcl",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "固态电池为电池技术路线；主题词『新能源汽车/电池』(TH-NEV) 未直接命名该技术路线。",
+      "board": "固态电池",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_gtdc",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        6,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-AUTO",
+      "target_macro_theme_name": "汽车",
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有宏观主题无计算机/软件方向。",
+      "board": "国产软件",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_gcrj",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "政策/改革概念，跨行业。",
+      "board": "国企改革",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_sgqgg",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "区域概念，不是行业/产业机制。",
+      "board": "图们江",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_tmj",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        9,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "政策概念，不是行业/产业机制。",
+      "board": "土地流转",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_tdlz",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "地热发电属新能源发电方向；主题词表无地热节点。",
+      "board": "地热能",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_drn",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        6,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 13
+    },
+    {
+      "basis": "地面兵装属国防军工子行业；主题词『国防军工』(TH-DEFENSE) 未直接命名该板块。",
+      "board": "地面兵装",
+      "board_kind": "industry_board",
+      "board_series": "BK884182",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        7,
+        8,
+        10
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-DEFENSE",
+      "target_macro_theme_name": "国防军工",
+      "years_union_count": 8
+    },
+    {
+      "basis": "政策/环保概念，不是行业/产业机制。",
+      "board": "垃圾分类",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_ljfl",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "基因/生物医药概念；主题词表无节点。",
+      "board": "基因概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_jygn",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 13
+    },
+    {
+      "basis": "基因测序属医药健康方向；主题词表无节点。",
+      "board": "基因测序",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_jycx",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有宏观主题无「建筑/基建」方向（房地产宏观只含房地产开发与建筑材料）。",
+      "board": "基础建设",
+      "board_kind": "industry_board",
+      "board_series": "BK884067",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "机构持仓概念，不是行业/产业机制。",
+      "board": "基金重仓",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_jjzc",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        11
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "基础化工(TH-RES-CHEM) 子行业（塑料制品）；主题词未直接命名该板块。",
+      "board": "塑料制品",
+      "board_kind": "industry_board",
+      "board_series": "BK881265",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "复合肥属农化(TH-RES-AGRI) 子行业；主题词未直接命名该板块。",
+      "board": "复合肥",
+      "board_kind": "industry_board",
+      "board_series": "BK884035",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "股东背景属性概念，不是行业/产业机制。",
+      "board": "外资背景",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_wzbj",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8,
+        9,
+        11
+      ],
+      "pattern_count": 6,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "多元金融属金融方向；主题词『非银金融』(TH-FIN-NONBANK) 相近但不等同。",
+      "board": "多元金融",
+      "board_kind": "industry_board",
+      "board_series": "BK881283",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        7
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-FIN",
+      "target_macro_theme_name": "金融",
+      "years_union_count": 8
+    },
+    {
+      "basis": "大飞机概念横跨航空装备/军工/民航产业链；主题词『航空装备』(TH-DEFENSE-AIR) 不等同。",
+      "board": "大飞机",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_dfj",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-DEFENSE",
+      "target_macro_theme_name": "国防军工",
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域自贸政策概念，不是行业/产业机制。",
+      "board": "天津自贸",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_mtjzm",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "指数成份概念（央企50），不是行业/产业机制。",
+      "board": "央企50",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_yq50",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3
+      ],
+      "pattern_count": 1,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "奢侈品消费概念；主题词表无对应节点。",
+      "board": "奢侈品",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_scp",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        12
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "婴童消费概念；主题词表无对应节点。",
+      "board": "婴童概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_ytgn",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 12
+    },
+    {
+      "basis": "跨电子与软件，现有宏观主题无对应方向。",
+      "board": "安防服务",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_affw",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "家居用品属轻工/家居消费；主题词表无对应节点。",
+      "board": "家居用品",
+      "board_kind": "industry_board",
+      "board_series": "BK881139",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "宽带网络建设与通信服务概念；主题词『5G网络建设/通信设备』不等同。",
+      "board": "宽带提速",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_kdts",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-COMM",
+      "target_macro_theme_name": "信息通信",
+      "years_union_count": 12
+    },
+    {
+      "basis": "小家电属家用电器(TH-CONSUMER-APPLIANCE) 子行业；主题词未直接命名该板块。",
+      "board": "小家电",
+      "board_kind": "industry_board",
+      "board_series": "BK881173",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        9,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "单一公司跨行业产业链概念篮子（消费电子/智能硬件/汽车），无单一宏观主题。",
+      "board": "小米概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_xmgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        6,
+        8,
+        9,
+        11
+      ],
+      "pattern_count": 6,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "小金属属有色金属(TH-RES-METAL) 子行业；主题词未直接命名该板块。",
+      "board": "小金属",
+      "board_kind": "industry_board",
+      "board_series": "BK881170",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "工业金属属有色金属(TH-RES-METAL) 子行业；主题词未直接命名该板块。",
+      "board": "工业金属",
+      "board_kind": "industry_board",
+      "board_series": "BK881168",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "广告营销属文化传媒方向；主题词未直接命名该板块。",
+      "board": "广告营销",
+      "board_kind": "industry_board",
+      "board_series": "BK884178",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-MEDIA",
+      "target_macro_theme_name": "文化传媒",
+      "years_union_count": 8
+    },
+    {
+      "basis": "跨行业政策/技术概念（建筑/材料/环保），无单一宏观主题。",
+      "board": "建筑节能",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_jzjn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有宏观主题无「建筑/装饰」方向（房地产宏观只含房地产开发与建筑材料）。",
+      "board": "建筑装饰",
+      "board_kind": "industry_board",
+      "board_series": "BK881116",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "影视院线属文化传媒(TH-MEDIA) 子行业；主题词未直接命名该板块。",
+      "board": "影视院线",
+      "board_kind": "industry_board",
+      "board_series": "BK881274",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        8,
+        10,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-MEDIA",
+      "target_macro_theme_name": "文化传媒",
+      "years_union_count": 8
+    },
+    {
+      "basis": "跨行业政策概念，不是单一产业机制。",
+      "board": "循环经济",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_xhjj",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "单一公司/事件概念，不是行业/产业机制。",
+      "board": "恒大概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hdgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域概念，不是行业/产业机制。",
+      "board": "成渝特区",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_cytq",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        9,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有宏观主题无「建筑」方向。",
+      "board": "房屋建设",
+      "board_kind": "industry_board",
+      "board_series": "BK884066",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "抗癌药/肿瘤治疗概念；主题词表无对应节点。",
+      "board": "抗癌",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_ka",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        8
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域概念，不是行业/产业机制。",
+      "board": "振兴沈阳",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_zxsy",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        10,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "交易状态事件概念，不是行业/产业机制。",
+      "board": "摘帽概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_zmgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        9,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "基础化工(TH-RES-CHEM) 子行业（改性塑料）；主题词未直接命名该板块。",
+      "board": "改性塑料",
+      "board_kind": "industry_board",
+      "board_series": "BK884048",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        7,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "教育属社会服务/消费方向；主题词表无对应节点。",
+      "board": "教育",
+      "board_kind": "industry_board",
+      "board_series": "BK881178",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "资本事件概念，不是行业/产业机制。",
+      "board": "整体上市",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_ztss",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "文化产业政策规划概念；与主题词『文化传媒』(TH-MEDIA) 相关但非行业板块。",
+      "board": "文化振兴",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_whzx",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-MEDIA",
+      "target_macro_theme_name": "文化传媒",
+      "years_union_count": 12
+    },
+    {
+      "basis": "跨行业综合概念篮子（覆盖光伏、风电、电池、新能源车多个宏观主题），无法归单一宏观主题。",
+      "board": "新能源",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_xny",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        11,
+        12
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "新能源发电（运营端）与『绿电 / 新能源运营商』(TH-POWER-OP-GREEN) 相近；主题词未直接命名该板块。",
+      "board": "新能源发电",
+      "board_kind": "industry_board",
+      "board_series": "BK884150",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        5
+      ],
+      "pattern_count": 1,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-POWER-OP",
+      "target_macro_theme_name": "电力（运营端）",
+      "years_union_count": 8
+    },
+    {
+      "basis": "旅游及酒店属社会服务方向；主题词表无对应节点。",
+      "board": "旅游及酒店",
+      "board_kind": "industry_board",
+      "board_series": "BK881160",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "旅游综合属社会服务方向；主题词表无对应节点。",
+      "board": "旅游综合",
+      "board_kind": "industry_board",
+      "board_series": "BK884165",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 8
+    },
+    {
+      "basis": "基础化工(TH-RES-CHEM) 子行业（无机盐）；主题词未直接命名该板块。",
+      "board": "无机盐",
+      "board_kind": "industry_board",
+      "board_series": "BK884024",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "无线耳机属消费电子概念；主题词表无对应节点。",
+      "board": "无线耳机",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_wxej",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-ELEC",
+      "target_macro_theme_name": "电子",
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域/贸易政策概念，不是行业/产业机制。",
+      "board": "日韩贸易",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_rhmy",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "普钢属钢铁子行业；现有宏观主题无钢铁节点，最接近资源需研究判断。",
+      "board": "普钢",
+      "board_kind": "industry_board",
+      "board_series": "BK884052",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        7
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "智能家居属消费/家电智能化概念；主题词表无对应节点。",
+      "board": "智能家居",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_znjj",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "智能机器（机器人）概念；主题词『机器人』(TH-HIEQ-ROBOT) 用词不同，需判断是否等同。",
+      "board": "智能机器",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_znjq",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-HIEQ",
+      "target_macro_theme_name": "高端装备",
+      "years_union_count": 12
+    },
+    {
+      "basis": "智能电网属电网/输变电设备方向；主题词『电网/输变电设备』(TH-POWER-GRID) 不等同于智能化概念。",
+      "board": "智能电网",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_zndw",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        9
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 13
+    },
+    {
+      "basis": "智能穿戴属消费电子概念；主题词表无对应节点。",
+      "board": "智能穿戴",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_zncd",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-ELEC",
+      "target_macro_theme_name": "电子",
+      "years_union_count": 13
+    },
+    {
+      "basis": "服装家纺属消费方向；主题词表无对应节点。",
+      "board": "服装家纺",
+      "board_kind": "industry_board",
+      "board_series": "BK881136",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域/政策概念，不是行业/产业机制。",
+      "board": "朝鲜改革",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_cxgg",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "股权分置改革历史状态概念（已停用），不是行业/产业机制。",
+      "board": "未股改",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_wgg",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "限售解禁事件概念，不是行业/产业机制。",
+      "board": "本月解禁",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_byjj",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "主题词表已有『机器人』(TH-HIEQ-ROBOT)；板块全名『机器人概念』即其概念篮子（「概念」为通用后缀）。",
+      "board": "机器人概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_zjqrgn",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-HIEQ-ROBOT",
+      "matched_theme_node_name": "机器人",
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-HIEQ",
+      "target_macro_theme_name": "高端装备",
+      "years_union_count": 12
+    },
+    {
+      "basis": "现有 13 个宏观主题无「交通运输」方向。",
+      "board": "机场",
+      "board_kind": "industry_board",
+      "board_series": "BK884156",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        4,
+        10
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "现有 13 个宏观主题无「交通运输」方向。",
+      "board": "机场航运",
+      "board_kind": "industry_board",
+      "board_series": "BK881151",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        5,
+        10
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "机床工具属高端装备/通用设备方向；主题词表无对应节点。",
+      "board": "机床工具",
+      "board_kind": "industry_board",
+      "board_series": "BK884069",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        8
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-HIEQ",
+      "target_macro_theme_name": "高端装备",
+      "years_union_count": 8
+    },
+    {
+      "basis": "林业属农林牧渔(TH-CONSUMER-AGRI) 子行业；主题词未直接命名该板块。",
+      "board": "林业",
+      "board_kind": "industry_board",
+      "board_series": "BK884004",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 8
+    },
+    {
+      "basis": "果蔬加工属农林牧渔/食品加工方向；主题词表无对应节点。",
+      "board": "果蔬加工",
+      "board_kind": "industry_board",
+      "board_series": "BK884009",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        8,
+        10,
+        12
+      ],
+      "pattern_count": 7,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 9
+    },
+    {
+      "basis": "事件/环保概念，不是行业/产业机制。",
+      "board": "核污防治",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hwfz",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "核电跨电力设备与电力运营端；主题词表无核电节点，需判断归属。",
+      "board": "核电核能",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hdhn",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 12
+    },
+    {
+      "basis": "基础化工(TH-RES-CHEM) 子行业（橡胶制品）；主题词未直接命名该板块。",
+      "board": "橡胶制品",
+      "board_kind": "industry_board",
+      "board_series": "BK881266",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        6,
+        9
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域概念，不是行业/产业机制。",
+      "board": "武汉规划",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_whgh",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        9,
+        12
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "民爆用品属基础化工子行业；主题词表无对应节点。",
+      "board": "民爆用品",
+      "board_kind": "industry_board",
+      "board_series": "BK884032",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "民营医院属医疗服务；主题词表无对应节点。",
+      "board": "民营医院",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_myyy",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 12
+    },
+    {
+      "basis": "民营银行属银行(TH-FIN-BANK) 子行业；主题词未直接命名该板块。",
+      "board": "民营银行",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_myyx",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-FIN",
+      "target_macro_theme_name": "金融",
+      "years_union_count": 13
+    },
+    {
+      "basis": "氟化工属基础化工(TH-RES-CHEM) 子行业；主题词未直接命名该板块。",
+      "board": "氟化工",
+      "board_kind": "industry_board",
+      "board_series": "BK884036",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2
+      ],
+      "pattern_count": 1,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "跨行业综合概念（化工/电力设备/汽车），无单一宏观主题。",
+      "board": "氢能源",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_qny",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "氨纶属化学纤维子行业；主题词表无对应节点。",
+      "board": "氨纶",
+      "board_kind": "industry_board",
+      "board_series": "BK884045",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        1,
+        2,
+        4,
+        5,
+        8
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "氮肥属农化(TH-RES-AGRI) 子行业；主题词未直接命名该板块。",
+      "board": "氮肥",
+      "board_kind": "industry_board",
+      "board_series": "BK884026",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "氯碱属基础化工(TH-RES-CHEM) 子行业；主题词未直接命名该板块。",
+      "board": "氯碱",
+      "board_kind": "industry_board",
+      "board_series": "BK884023",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        7
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "水产养殖属农林牧渔(TH-CONSUMER-AGRI) 子行业；主题词未直接命名该板块。",
+      "board": "水产养殖",
+      "board_kind": "industry_board",
+      "board_series": "BK884006",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        7,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 8
+    },
+    {
+      "basis": "水产品属农林牧渔/食品方向；主题词表无对应节点。",
+      "board": "水产品",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_scp1",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        5,
+        8,
+        10,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有宏观主题无「建筑/水利」方向。",
+      "board": "水利建设",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_sljs",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "政策概念，不是行业/产业机制。",
+      "board": "水域改革",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_sygg",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        5,
+        8,
+        10,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "水泥属建筑材料(TH-REALESTATE-MATERIAL) 子行业；主题词未直接命名该板块。",
+      "board": "水泥",
+      "board_kind": "industry_board",
+      "board_series": "BK884060",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        7
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-REALESTATE",
+      "target_macro_theme_name": "房地产",
+      "years_union_count": 8
+    },
+    {
+      "basis": "现有 13 个宏观主题无「环保」方向。",
+      "board": "污水处理",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_wscl",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "主题词表已有『汽车』(TH-AUTO)；行业板块『汽车整车』为汽车行业核心整车板块，直接对应主题词「汽车」。",
+      "board": "汽车整车",
+      "board_kind": "industry_board",
+      "board_series": "BK881125",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-AUTO",
+      "matched_theme_node_name": "汽车",
+      "months": [
+        2,
+        3,
+        5,
+        6,
+        10,
+        11
+      ],
+      "pattern_count": 6,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-AUTO",
+      "target_macro_theme_name": "汽车",
+      "years_union_count": 13
+    },
+    {
+      "basis": "汽车服务/经销商属汽车产业链服务端；主题词『汽车』(TH-AUTO) 未直接命名，粒度需判断。",
+      "board": "汽车服务",
+      "board_kind": "industry_board",
+      "board_series": "BK884107",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-AUTO",
+      "target_macro_theme_name": "汽车",
+      "years_union_count": 10
+    },
+    {
+      "basis": "名称含「及其他」兜底桶（board_semantics 规则）。",
+      "board": "汽车服务及其他",
+      "board_kind": "industry_board",
+      "board_series": "BK881128",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "汽车电子跨汽车与电子；主题词表无对应节点，归属需研究判断。",
+      "board": "汽车电子",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_qcdz",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-AUTO",
+      "target_macro_theme_name": "汽车",
+      "years_union_count": 13
+    },
+    {
+      "basis": "汽车零部件属汽车产业链子行业；主题词『汽车』(TH-AUTO) 未直接命名，粒度需判断。",
+      "board": "汽车零部件",
+      "board_kind": "industry_board",
+      "board_series": "BK881126",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        9,
+        10
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-AUTO",
+      "target_macro_theme_name": "汽车",
+      "years_union_count": 13
+    },
+    {
+      "basis": "石油石化贸易属能源资源方向；现有宏观主题『资源』(TH-RES) 未单列石油石化，需判断。",
+      "board": "油品石化贸易",
+      "board_kind": "industry_board",
+      "board_series": "BK884021",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "油服工程属油气产业链；现有宏观主题无石油天然气节点，最接近资源需判断。",
+      "board": "油服工程",
+      "board_kind": "industry_board",
+      "board_series": "BK884018",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        8
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "油气开采属能源资源方向；主题词『资源』(TH-RES) 含煤炭等资源但未单列石油天然气。",
+      "board": "油气开采",
+      "board_kind": "industry_board",
+      "board_series": "BK884016",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "油气开采及服务属能源资源方向；主题词表无石油天然气节点。",
+      "board": "油气开采及服务",
+      "board_kind": "industry_board",
+      "board_series": "BK881107",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        5,
+        8,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "政策/改革概念，不是行业/产业机制。",
+      "board": "油气改革",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_yqgg",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域概念，不是行业/产业机制。",
+      "board": "沿海发展",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_yhfz",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "区域/政策概念，不是行业/产业机制。",
+      "board": "海上丝路",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hssl",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域自贸政策概念，不是行业/产业机制。",
+      "board": "海南自贸",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hnzm",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域概念，不是行业/产业机制。",
+      "board": "海峡西岸",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hxxa",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "海洋工程装备属高端装备/船舶方向；主题词『船舶制造』(TH-DEFENSE-SHIP) 不等同。",
+      "board": "海工装备",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hgzb",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-HIEQ",
+      "target_macro_theme_name": "高端装备",
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有宏观主题无「环保/水务」方向。",
+      "board": "海水淡化",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hsdh",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "海洋捕捞属农林牧渔（渔业）子行业；主题词未直接命名该板块。",
+      "board": "海洋捕捞",
+      "board_kind": "industry_board",
+      "board_series": "BK884005",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        8,
+        10
+      ],
+      "pattern_count": 6,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 8
+    },
+    {
+      "basis": "涂料油墨属基础化工(TH-RES-CHEM) 子行业；主题词未直接命名该板块。",
+      "board": "涂料油墨",
+      "board_kind": "industry_board",
+      "board_series": "BK884030",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "消费电子属电子行业子板块；主题词表无对应节点。",
+      "board": "消费电子",
+      "board_kind": "industry_board",
+      "board_series": "BK881124",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-ELEC",
+      "target_macro_theme_name": "电子",
+      "years_union_count": 13
+    },
+    {
+      "basis": "属性概念（涉矿），不是行业/产业机制。",
+      "board": "涉矿概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_skgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "涤纶属化学纤维子行业；主题词表无对应节点。",
+      "board": "涤纶",
+      "board_kind": "industry_board",
+      "board_series": "BK884041",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        1,
+        2,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "地域概念，不是行业/产业机制。",
+      "board": "深圳本地",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_szbd",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有 13 个宏观主题无「交通运输」方向。",
+      "board": "港口",
+      "board_kind": "industry_board",
+      "board_series": "BK884153",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "现有 13 个宏观主题无「交通运输」方向。",
+      "board": "港口航运",
+      "board_kind": "industry_board",
+      "board_series": "BK881148",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "游戏属文化传媒(TH-MEDIA) 方向；主题词未直接命名该板块。",
+      "board": "游戏",
+      "board_kind": "industry_board",
+      "board_series": "BK881275",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-MEDIA",
+      "target_macro_theme_name": "文化传媒",
+      "years_union_count": 13
+    },
+    {
+      "basis": "炭黑属基础化工(TH-RES-CHEM) 子行业；主题词未直接命名该板块。",
+      "board": "炭黑",
+      "board_kind": "industry_board",
+      "board_series": "BK884051",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "热力属电力/公用事业运营端；主题词『电力（运营端）』(TH-POWER-OP) 不等同于热力。",
+      "board": "热力",
+      "board_kind": "industry_board",
+      "board_series": "BK884149",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-POWER-OP",
+      "target_macro_theme_name": "电力（运营端）",
+      "years_union_count": 8
+    },
+    {
+      "basis": "焦炭加工属煤炭(TH-RES-COAL) 子行业；主题词未直接命名该板块。",
+      "board": "焦炭加工",
+      "board_kind": "industry_board",
+      "board_series": "BK884015",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        7
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "主题词表已有『煤炭』(TH-RES-COAL)；行业板块『煤炭开采』直接对应煤炭开采环节。",
+      "board": "煤炭开采",
+      "board_kind": "industry_board",
+      "board_series": "BK884014",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-RES-COAL",
+      "matched_theme_node_name": "煤炭",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "pattern_count": 6,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "主题词表已有『煤炭』(TH-RES-COAL)；行业板块『煤炭开采加工』直接对应煤炭行业。",
+      "board": "煤炭开采加工",
+      "board_kind": "industry_board",
+      "board_series": "BK881105",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-RES-COAL",
+      "matched_theme_node_name": "煤炭",
+      "months": [
+        2,
+        3,
+        6,
+        7,
+        8
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有宏观主题无燃气/公用事业方向（『电力（运营端）』机制限定为电力）。",
+      "board": "燃气",
+      "board_kind": "industry_board",
+      "board_series": "BK881146",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有 13 个宏观主题无「交通运输/物流」方向。",
+      "board": "物流",
+      "board_kind": "industry_board",
+      "board_series": "BK881152",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "跨行业概念（通信/电子/计算机），无单一宏观主题。",
+      "board": "物联网",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_wlw",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "主题词表已有『特斯拉产业链』(TH-TESLA-CHAIN，隶属 TH-NEV→TH-AUTO)；板块全名『特斯拉』即特斯拉产业链概念篮子。",
+      "board": "特斯拉",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_tsl",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-TESLA-CHAIN",
+      "matched_theme_node_name": "特斯拉产业链",
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-AUTO",
+      "target_macro_theme_name": "汽车",
+      "years_union_count": 12
+    },
+    {
+      "basis": "特钢属钢铁子行业；现有宏观主题无钢铁节点，最接近资源需研究判断。",
+      "board": "特钢",
+      "board_kind": "industry_board",
+      "board_series": "BK884184",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "猪肉属农林牧渔/养殖概念；主题词表无对应节点。",
+      "board": "猪肉",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_zr",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 12
+    },
+    {
+      "basis": "现有 13 个宏观主题无「环保」方向。",
+      "board": "环保设备",
+      "board_kind": "industry_board",
+      "board_series": "BK881284",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "现有 13 个宏观主题无「环保」方向。",
+      "board": "环境治理",
+      "board_kind": "industry_board",
+      "board_series": "BK881181",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "玻璃玻纤属建筑材料(TH-REALESTATE-MATERIAL) 子行业；主题词未直接命名该板块。",
+      "board": "玻璃玻纤",
+      "board_kind": "industry_board",
+      "board_series": "BK884059",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-REALESTATE",
+      "target_macro_theme_name": "房地产",
+      "years_union_count": 8
+    },
+    {
+      "basis": "生态农业属农林牧渔概念；主题词表无对应节点。",
+      "board": "生态农业",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_stny",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "生物制品属医药健康；主题词表无对应节点。",
+      "board": "生物制品",
+      "board_kind": "industry_board",
+      "board_series": "BK881142",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 13
+    },
+    {
+      "basis": "跨行业概念（化工/农业/能源），无单一宏观主题。",
+      "board": "生物燃料",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_swrl",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "疫苗属医药健康方向；主题词『流感疫苗』(TH-PHARMA-FLU) 仅为细分。",
+      "board": "生物疫苗",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_swym",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        8
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 13
+    },
+    {
+      "basis": "生物育种属农林牧渔（种业）方向；主题词表无对应节点。",
+      "board": "生物育种",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_swyz",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        8,
+        11
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "甲型流感防治概念与主题词『流感疫苗』(TH-PHARMA-FLU) 相近但不等同（疾病/防治 vs 疫苗）。",
+      "board": "甲型流感",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_jxlg",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3
+      ],
+      "pattern_count": 1,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 12
+    },
+    {
+      "basis": "主题词表已有『电力（运营端）』(TH-POWER-OP)；同花顺行业板块『电力』为发电运营企业（非电力设备制造），直接对应运营端。",
+      "board": "电力",
+      "board_kind": "industry_board",
+      "board_series": "BK881145",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-POWER-OP",
+      "matched_theme_node_name": "电力（运营端）",
+      "months": [
+        2,
+        3,
+        5
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-POWER-OP",
+      "target_macro_theme_name": "电力（运营端）",
+      "years_union_count": 12
+    },
+    {
+      "basis": "电商消费概念属消费方向；主题词表无对应节点。",
+      "board": "电商概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_dsgn",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "电子化学品跨电子材料/基础化工；主题词表仅有『半导体材料』(TH-ELEC-SEMI-MAT) 等更窄节点。",
+      "board": "电子化学品",
+      "board_kind": "industry_board",
+      "board_series": "BK881172",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        9
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-ELEC",
+      "target_macro_theme_name": "电子",
+      "years_union_count": 13
+    },
+    {
+      "basis": "电子支付跨金融与信息技术；主题词表无对应节点，需判断是否纳入金融主题。",
+      "board": "电子支付",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_dzzf",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-FIN",
+      "target_macro_theme_name": "金融",
+      "years_union_count": 12
+    },
+    {
+      "basis": "电机属电力设备(TH-POWER) 子行业；主题词未直接命名该板块。",
+      "board": "电机",
+      "board_kind": "industry_board",
+      "board_series": "BK881277",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        6,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 8
+    },
+    {
+      "basis": "主题词表『新能源汽车/电池』(TH-NEV，隶属 TH-AUTO) 含斜杠词「电池」；板块全名『电池』直接对应。",
+      "board": "电池",
+      "board_kind": "industry_board",
+      "board_series": "BK881281",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-NEV",
+      "matched_theme_node_name": "新能源汽车/电池",
+      "months": [
+        2,
+        3,
+        5,
+        6,
+        9,
+        10
+      ],
+      "pattern_count": 6,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-AUTO",
+      "target_macro_theme_name": "汽车",
+      "years_union_count": 13
+    },
+    {
+      "basis": "主题词表『电网/输变电设备』(TH-POWER-GRID)；行业板块『电网设备』直接对应该电网/输变电设备方向。",
+      "board": "电网设备",
+      "board_kind": "industry_board",
+      "board_series": "BK881278",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-POWER-GRID",
+      "matched_theme_node_name": "电网/输变电设备",
+      "months": [
+        2,
+        3,
+        5,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 13
+    },
+    {
+      "basis": "电视广播属文化传媒(TH-MEDIA) 子行业；主题词未直接命名该板块。",
+      "board": "电视广播",
+      "board_kind": "industry_board",
+      "board_series": "BK884172",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-MEDIA",
+      "target_macro_theme_name": "文化传媒",
+      "years_union_count": 8
+    },
+    {
+      "basis": "电解液属电池材料（新能源汽车/电池产业链）；主题词表无对应节点。",
+      "board": "电解液",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_djy",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        6,
+        9,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-AUTO",
+      "target_macro_theme_name": "汽车",
+      "years_union_count": 13
+    },
+    {
+      "basis": "白色家电属家用电器(TH-CONSUMER-APPLIANCE) 子行业；主题词未直接命名该板块。",
+      "board": "白色家电",
+      "board_kind": "industry_board",
+      "board_series": "BK881131",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        9
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "白酒属食品饮料(TH-CONSUMER-FOOD) 子行业；主题词未直接命名该板块。",
+      "board": "白酒",
+      "board_kind": "industry_board",
+      "board_series": "BK881273",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        8,
+        9,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 8
+    },
+    {
+      "basis": "白酒概念属食品饮料(TH-CONSUMER-FOOD) 方向；主题词未直接命名该板块。",
+      "board": "白酒概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_bjgn",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        11
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "单一公司跨行业产业链概念（AI/自动驾驶等），无单一宏观主题。",
+      "board": "百度概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_bdgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        6,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "百货零售属商贸零售/消费方向；主题词表无对应节点。",
+      "board": "百货零售",
+      "board_kind": "industry_board",
+      "board_series": "BK884160",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        10,
+        12
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 9
+    },
+    {
+      "basis": "区域概念，不是行业/产业机制。",
+      "board": "皖江区域",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_wjqy",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "盐湖提锂属锂资源提取，跨资源与电池产业链；主题词表无对应节点。",
+      "board": "盐湖提锂",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_yhtl",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "跨行业新材料概念（化工/电子/能源），无单一宏观主题。",
+      "board": "石墨烯",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_smx",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        9
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "石油加工属能源资源方向；现有宏观主题『资源』(TH-RES) 未单列石油炼化。",
+      "board": "石油加工",
+      "board_kind": "industry_board",
+      "board_series": "BK884020",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "石油加工贸易属能源资源方向；主题词表无石油石化节点。",
+      "board": "石油加工贸易",
+      "board_kind": "industry_board",
+      "board_series": "BK881180",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        9,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "跨行业政策概念，不是行业/产业机制。",
+      "board": "碳中和",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_tzh",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "政策/交易机制概念，不是行业/产业机制。",
+      "board": "碳交易",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_tjy",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        9,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "碳纤维属新材料/化工方向；现有宏观主题无对应节点，最接近资源需研究判断。",
+      "board": "碳纤维",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_txw",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        6,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "磁性材料跨金属新材料与电子；主题词表无对应节点。",
+      "board": "磁性材料",
+      "board_kind": "industry_board",
+      "board_series": "BK884057",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        6
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "磨具磨料属通用/专用设备方向；主题词表无对应节点。",
+      "board": "磨具磨料",
+      "board_kind": "industry_board",
+      "board_series": "BK884071",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        6,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-HIEQ",
+      "target_macro_theme_name": "高端装备",
+      "years_union_count": 8
+    },
+    {
+      "basis": "磷肥及磷化工属农化/基础化工方向；主题词『农化』(TH-RES-AGRI) 相近但不等同。",
+      "board": "磷肥及磷化工",
+      "board_kind": "industry_board",
+      "board_series": "BK884027",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        1,
+        2,
+        5,
+        7,
+        10
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "机构持仓概念，不是行业/产业机制。",
+      "board": "社保重仓",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_sbzc",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "种子生产属农林牧渔（种业）方向；主题词表无对应节点。",
+      "board": "种子生产",
+      "board_kind": "industry_board",
+      "board_series": "BK884001",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        8,
+        12
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 9
+    },
+    {
+      "basis": "种植业与林业属农林牧渔(TH-CONSUMER-AGRI) 子行业；主题词未直接命名该板块。",
+      "board": "种植业与林业",
+      "board_kind": "industry_board",
+      "board_series": "BK881101",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "稀缺资源是跨资源子行业概念篮子；需研究判断是否可代表『资源』(TH-RES) 宏观主题。",
+      "board": "稀缺资源",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_xqzy",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有 13 个宏观主题无「环保」方向。",
+      "board": "空气治理",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_kqzl",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "管材属建筑材料(TH-REALESTATE-MATERIAL) 子行业；主题词未直接命名该板块。",
+      "board": "管材",
+      "board_kind": "industry_board",
+      "board_series": "BK884064",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        7
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-REALESTATE",
+      "target_macro_theme_name": "房地产",
+      "years_union_count": 8
+    },
+    {
+      "basis": "粘胶属化学纤维子行业；主题词表无对应节点。",
+      "board": "粘胶",
+      "board_kind": "industry_board",
+      "board_series": "BK884043",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "粮油加工属农林牧渔/食品加工方向；主题词表无对应节点。",
+      "board": "粮油加工",
+      "board_kind": "industry_board",
+      "board_series": "BK884010",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        7,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 8
+    },
+    {
+      "basis": "粮食种植属农林牧渔（种植业）方向；主题词表无对应节点。",
+      "board": "粮食种植",
+      "board_kind": "industry_board",
+      "board_series": "BK884002",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 8
+    },
+    {
+      "basis": "纯碱属基础化工(TH-RES-CHEM) 子行业；主题词未直接命名该板块。",
+      "board": "纯碱",
+      "board_kind": "industry_board",
+      "board_series": "BK884022",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        7
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "纺织制造属纺织服装/消费方向；主题词表无对应节点。",
+      "board": "纺织制造",
+      "board_kind": "industry_board",
+      "board_series": "BK881135",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "纺织化学用品属基础化工子行业；主题词表无对应节点。",
+      "board": "纺织化学用品",
+      "board_kind": "industry_board",
+      "board_series": "BK884033",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        8,
+        10
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "纺织服装设备属专用设备/高端装备方向；主题词表无对应节点。",
+      "board": "纺织服装设备",
+      "board_kind": "industry_board",
+      "board_series": "BK884076",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-HIEQ",
+      "target_macro_theme_name": "高端装备",
+      "years_union_count": 8
+    },
+    {
+      "basis": "维生素跨医药与化工（原料药/饲料添加剂）；主题词表无对应节点，归属需判断。",
+      "board": "维生素",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_wss",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8,
+        9
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 13
+    },
+    {
+      "basis": "名称「综合」兜底桶（board_semantics 规则），不是单一产业机制。",
+      "board": "综合",
+      "board_kind": "industry_board",
+      "board_series": "BK881165",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "绿色照明（LED 照明）属电子/光电子方向；主题词表无对应节点。",
+      "board": "绿色照明",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_lszm",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-ELEC",
+      "target_macro_theme_name": "电子",
+      "years_union_count": 12
+    },
+    {
+      "basis": "网络游戏属文化传媒(TH-MEDIA) 方向；主题词未直接命名该板块。",
+      "board": "网络游戏",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_wlyx",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-MEDIA",
+      "target_macro_theme_name": "文化传媒",
+      "years_union_count": 13
+    },
+    {
+      "basis": "美容护理属消费方向；主题词表无对应节点。",
+      "board": "美容护理",
+      "board_kind": "industry_board",
+      "board_series": "BK881182",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 12
+    },
+    {
+      "basis": "耐火材料属建筑材料(TH-REALESTATE-MATERIAL) 子行业；主题词未直接命名该板块。",
+      "board": "耐火材料",
+      "board_kind": "industry_board",
+      "board_series": "BK884063",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        7,
+        10
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-REALESTATE",
+      "target_macro_theme_name": "房地产",
+      "years_union_count": 8
+    },
+    {
+      "basis": "聚氨酯属基础化工(TH-RES-CHEM) 子行业；主题词未直接命名该板块。",
+      "board": "聚氨酯",
+      "board_kind": "industry_board",
+      "board_series": "BK884039",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        8,
+        10
+      ],
+      "pattern_count": 8,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "股指期货相关交易属性概念，不是行业/产业机制。",
+      "board": "股期概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_gqgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "公司事件概念，不是行业/产业机制。",
+      "board": "股权激励",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_gqjl",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "能源金属属有色金属子行业（锂钴稀土等）；主题词『有色金属』/『稀有金属/稀土』相近但不等同。",
+      "board": "能源金属",
+      "board_kind": "industry_board",
+      "board_series": "BK881267",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        7
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "自动化设备属高端装备方向；主题词『工业自动化』(TH-HIEQ-AUTOMATION) 用词不同，需判断。",
+      "board": "自动化设备",
+      "board_kind": "industry_board",
+      "board_series": "BK881171",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        6,
+        9
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-HIEQ",
+      "target_macro_theme_name": "高端装备",
+      "years_union_count": 13
+    },
+    {
+      "basis": "自然景点属社会服务/旅游方向；主题词表无对应节点。",
+      "board": "自然景点",
+      "board_kind": "industry_board",
+      "board_series": "BK884164",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8,
+        10
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 8
+    },
+    {
+      "basis": "区域自贸政策概念，不是行业/产业机制。",
+      "board": "自贸区",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_zmq",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "航海装备（船舶/海工）属国防军工船舶方向；主题词『船舶制造』(TH-DEFENSE-SHIP) 用词不同。",
+      "board": "航海装备",
+      "board_kind": "industry_board",
+      "board_series": "BK884183",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "pattern_count": 6,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-DEFENSE",
+      "target_macro_theme_name": "国防军工",
+      "years_union_count": 8
+    },
+    {
+      "basis": "现有 13 个宏观主题无「交通运输」方向。",
+      "board": "航空运输",
+      "board_kind": "industry_board",
+      "board_series": "BK884157",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        9,
+        10
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "现有 13 个宏观主题无「交通运输」方向。",
+      "board": "航运",
+      "board_kind": "industry_board",
+      "board_series": "BK884191",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        9,
+        10
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "跨行业/环保政策概念，现有宏观主题无环保方向。",
+      "board": "节能环保",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_jnhb",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "单一公司产业链概念（跨电子/消费电子），无单一宏观主题。",
+      "board": "苹果概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_pggn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        6,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "草甘膦属农药/农化(TH-RES-AGRI) 子行业；主题词未直接命名该板块。",
+      "board": "草甘膦",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_cgl",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 12
+    },
+    {
+      "basis": "交易机制/属性概念，不是行业/产业机制。",
+      "board": "融资融券",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_rzrq",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        10,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有宏观主题无「建筑/装饰」方向。",
+      "board": "装饰园林",
+      "board_kind": "industry_board",
+      "board_series": "BK884065",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "触摸屏属消费电子/面板概念；主题词『面板/显示』(TH-ELEC-PANEL) 不等同。",
+      "board": "触摸屏",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_cmp",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        6,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-ELEC",
+      "target_macro_theme_name": "电子",
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有宏观主题无计算机方向。",
+      "board": "计算机设备",
+      "board_kind": "industry_board",
+      "board_series": "BK881130",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "证券属『非银金融』(TH-FIN-NONBANK) 子行业；主题词未单列证券，粒度需研究确认。",
+      "board": "证券",
+      "board_kind": "industry_board",
+      "board_series": "BK881157",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        7,
+        11
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-FIN",
+      "target_macro_theme_name": "金融",
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有宏观主题无进出口/商贸方向（不硬套消费）。",
+      "board": "贸易",
+      "board_kind": "industry_board",
+      "board_series": "BK881159",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "资本事件概念，不是行业/产业机制。",
+      "board": "资产注入",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_zczr",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "主题/区域概念（赛马），跨行业。",
+      "board": "赛马概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_smgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "市值风格/指数概念，不是行业/产业机制。",
+      "board": "超大盘",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_cdp",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        4,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "跨行业概念（材料/电力/医疗），无单一宏观主题。",
+      "board": "超导概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_cdgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "超级细菌/抗生素概念属医药健康方向；主题词表无对应节点。",
+      "board": "超级细菌",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_cjxj",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        7,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-PHARMA",
+      "target_macro_theme_name": "医药健康",
+      "years_union_count": 13
+    },
+    {
+      "basis": "轨交设备与主题词『轨道交通装备』(TH-HIEQ-RAIL) 用词不同（简称/装备 vs 设备），需确认是否等同。",
+      "board": "轨交设备",
+      "board_kind": "industry_board",
+      "board_series": "BK881269",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-HIEQ",
+      "target_macro_theme_name": "高端装备",
+      "years_union_count": 8
+    },
+    {
+      "basis": "现有宏观主题无计算机/软件方向。",
+      "board": "软件开发",
+      "board_kind": "industry_board",
+      "board_series": "BK881272",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        7
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "单一公司/主题概念，不是行业/产业机制。",
+      "board": "迪士尼",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_dsn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        10
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "财务事件概念，不是行业/产业机制。",
+      "board": "送转潜力",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_szql",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "通信服务属信息通信(TH-COMM) 子行业；主题词未直接命名该板块（服务 vs 设备）。",
+      "board": "通信服务",
+      "board_kind": "industry_board",
+      "board_series": "BK881162",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-COMM",
+      "target_macro_theme_name": "信息通信",
+      "years_union_count": 13
+    },
+    {
+      "basis": "主题词表『5G网络建设/通信设备』(TH-COMM-5G) 含斜杠词「通信设备」；行业板块『通信设备』直接对应。",
+      "board": "通信设备",
+      "board_kind": "industry_board",
+      "board_series": "BK881129",
+      "decision": "EXACT",
+      "matched_theme_node_id": "TH-COMM-5G",
+      "matched_theme_node_name": "5G网络建设/通信设备",
+      "months": [
+        2,
+        3,
+        5,
+        8,
+        9
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXACT_TERM_MATCH",
+      "target_macro_theme_id": "TH-COMM",
+      "target_macro_theme_name": "信息通信",
+      "years_union_count": 13
+    },
+    {
+      "basis": "名称过泛：通用设备覆盖多个彼此无关的下游，不是单一产业机制。",
+      "board": "通用设备",
+      "board_kind": "industry_board",
+      "board_series": "BK881117",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "现有 13 个宏观主题无「轻工制造/造纸」方向。",
+      "board": "造纸",
+      "board_kind": "industry_board",
+      "board_series": "BK881137",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "酒店属社会服务/旅游方向；主题词表无对应节点。",
+      "board": "酒店",
+      "board_kind": "industry_board",
+      "board_series": "BK884167",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 8
+    },
+    {
+      "basis": "资本事件概念，不是行业/产业机制。",
+      "board": "重组概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_zzgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "金属制品属机械/金属制品方向；主题词表无对应节点。",
+      "board": "金属制品",
+      "board_kind": "industry_board",
+      "board_series": "BK884075",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        8,
+        9
+      ],
+      "pattern_count": 6,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-HIEQ",
+      "target_macro_theme_name": "高端装备",
+      "years_union_count": 8
+    },
+    {
+      "basis": "金属新材料属有色金属子行业；主题词『有色金属』相近但不等同。",
+      "board": "金属新材料",
+      "board_kind": "industry_board",
+      "board_series": "BK881114",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        6
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "属性概念（参股金融），不是行业/产业机制。",
+      "board": "金融参股",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_jrcg",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "政策/改革概念，不是行业/产业机制。",
+      "board": "金融改革",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_jrgg",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "钒电池主要面向储能；主题词『新能源汽车/电池』(TH-NEV) 机制为车用电池，需判断是否纳入。",
+      "board": "钒电池",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_fdc",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2
+      ],
+      "pattern_count": 1,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-AUTO",
+      "target_macro_theme_name": "汽车",
+      "years_union_count": 12
+    },
+    {
+      "basis": "钙钛矿为光伏电池技术路线；主题词表只有『光伏/新能源发电设备』(TH-POWER-PV)。",
+      "board": "钙钛矿",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_gtk",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        6
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 13
+    },
+    {
+      "basis": "钠电池为电池技术路线；主题词『新能源汽车/电池』(TH-NEV) 未直接命名该技术路线。",
+      "board": "钠电池",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_ndc",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-AUTO",
+      "target_macro_theme_name": "汽车",
+      "years_union_count": 12
+    },
+    {
+      "basis": "钢铁属资源/材料方向；现有宏观主题无钢铁节点，最接近『资源』(TH-RES) 需研究判断。",
+      "board": "钢铁",
+      "board_kind": "industry_board",
+      "board_series": "BK881112",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        7
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "钾肥属农化(TH-RES-AGRI) 子行业；主题词未直接命名该板块。",
+      "board": "钾肥",
+      "board_kind": "industry_board",
+      "board_series": "BK884031",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "现有 13 个宏观主题无「交通运输」方向。",
+      "board": "铁路运输",
+      "board_kind": "industry_board",
+      "board_series": "BK884155",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3
+      ],
+      "pattern_count": 1,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 8
+    },
+    {
+      "basis": "铅锌属有色金属(TH-RES-METAL) 子行业；主题词未直接命名该板块。",
+      "board": "铅锌",
+      "board_kind": "industry_board",
+      "board_series": "BK884055",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2
+      ],
+      "pattern_count": 1,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "铜属有色金属(TH-RES-METAL) 子行业；主题词未直接命名该板块。",
+      "board": "铜",
+      "board_kind": "industry_board",
+      "board_series": "BK884054",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        7
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "铝属有色金属(TH-RES-METAL) 子行业；主题词未直接命名该板块。",
+      "board": "铝",
+      "board_kind": "industry_board",
+      "board_series": "BK884053",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        5,
+        7
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 8
+    },
+    {
+      "basis": "锂电池属电池产业链；主题词『新能源汽车/电池』(TH-NEV) 未直接命名该技术路线。",
+      "board": "锂电池",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_ldc",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        10,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-AUTO",
+      "target_macro_theme_name": "汽车",
+      "years_union_count": 13
+    },
+    {
+      "basis": "锂矿属有色金属/稀有金属资源方向；主题词『稀有金属/稀土』相近但不等同。",
+      "board": "锂矿",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_lk",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        10
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域概念，不是行业/产业机制。",
+      "board": "长株潭",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_czt",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域概念，不是行业/产业机制。",
+      "board": "陕甘宁",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_sgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        9,
+        11
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域概念，不是行业/产业机制。",
+      "board": "雄安新区",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_xaxq",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7,
+        11
+      ],
+      "pattern_count": 4,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "零售属商贸零售/消费方向；主题词表无对应节点。",
+      "board": "零售",
+      "board_kind": "industry_board",
+      "board_series": "BK881158",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "非金属材料属建筑材料(TH-REALESTATE-MATERIAL) 子行业；主题词未直接命名该板块。",
+      "board": "非金属材料",
+      "board_kind": "industry_board",
+      "board_series": "BK881167",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        10,
+        11
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-REALESTATE",
+      "target_macro_theme_name": "房地产",
+      "years_union_count": 13
+    },
+    {
+      "basis": "页岩气属油气资源；现有宏观主题『资源』(TH-RES) 未单列石油天然气。",
+      "board": "页岩气",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_yyq",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "风电概念篮子（含设备与运营）与主题词『风电设备』(TH-POWER-WIND) 范围不完全一致，需判断。",
+      "board": "风电",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_fd",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 12
+    },
+    {
+      "basis": "风能与主题词『风电设备』(TH-POWER-WIND) 用词不同（同义表述），需确认。",
+      "board": "风能",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_fn",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 12
+    },
+    {
+      "basis": "风能概念与主题词『风电设备』(TH-POWER-WIND) 用词不同，需确认。",
+      "board": "风能概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_fngn",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-POWER",
+      "target_macro_theme_name": "电力设备",
+      "years_union_count": 12
+    },
+    {
+      "basis": "食品加工制造属食品饮料(TH-CONSUMER-FOOD) 子行业；主题词未直接命名该板块。",
+      "board": "食品加工制造",
+      "board_kind": "industry_board",
+      "board_series": "BK881134",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        5,
+        10
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "食品安全属食品饮料/消费概念；主题词表无对应节点。",
+      "board": "食品安全",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_spaq",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "餐饮属社会服务方向；主题词表无对应节点。",
+      "board": "餐饮",
+      "board_kind": "industry_board",
+      "board_series": "BK884168",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3
+      ],
+      "pattern_count": 1,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 8
+    },
+    {
+      "basis": "饮料制造属食品饮料(TH-CONSUMER-FOOD) 子行业；主题词未直接命名该板块。",
+      "board": "饮料制造",
+      "board_kind": "industry_board",
+      "board_series": "BK881133",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        5,
+        6,
+        9,
+        11,
+        12
+      ],
+      "pattern_count": 6,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "高压快充属新能源汽车充电技术概念；主题词表无对应节点。",
+      "board": "高压快充",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_gykc",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "pattern_count": 4,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-AUTO",
+      "target_macro_theme_name": "汽车",
+      "years_union_count": 13
+    },
+    {
+      "basis": "股东背景属性概念，不是行业/产业机制。",
+      "board": "高校背景",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_gxbj",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5
+      ],
+      "pattern_count": 3,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "现有 13 个宏观主题无「交通运输」方向。",
+      "board": "高速公路",
+      "board_kind": "industry_board",
+      "board_series": "BK884154",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        3,
+        5,
+        7,
+        10,
+        12
+      ],
+      "pattern_count": 5,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 9
+    },
+    {
+      "basis": "鸡肉属农林牧渔/养殖概念；主题词表无对应节点。",
+      "board": "鸡肉",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_jr",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        7
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    },
+    {
+      "basis": "单一生态概念，跨软件/电子且无计算机宏观主题。",
+      "board": "鸿蒙概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hmgn",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        11
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 13
+    },
+    {
+      "basis": "区域概念，不是行业/产业机制。",
+      "board": "黄河三角",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hhsj",
+      "decision": "EXCLUDE",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3
+      ],
+      "pattern_count": 2,
+      "reason_code": "EXCLUDE",
+      "target_macro_theme_id": null,
+      "target_macro_theme_name": null,
+      "years_union_count": 12
+    },
+    {
+      "basis": "黄金概念与主题词『贵金属』(TH-RES-PRECIOUS) 不完全等同（黄金是贵金属子集），需判断。",
+      "board": "黄金概念",
+      "board_kind": "concept_basket",
+      "board_series": "CPT_hjgn",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "pattern_count": 5,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-RES",
+      "target_macro_theme_name": "资源",
+      "years_union_count": 13
+    },
+    {
+      "basis": "黑色家电属家用电器(TH-CONSUMER-APPLIANCE) 子行业；主题词未直接命名该板块。",
+      "board": "黑色家电",
+      "board_kind": "industry_board",
+      "board_series": "BK881132",
+      "decision": "NEEDS_REVIEW",
+      "matched_theme_node_id": null,
+      "matched_theme_node_name": null,
+      "months": [
+        2,
+        3,
+        8
+      ],
+      "pattern_count": 3,
+      "reason_code": "NEEDS_REVIEW",
+      "target_macro_theme_id": "TH-CONSUMER",
+      "target_macro_theme_name": "消费",
+      "years_union_count": 13
+    }
+  ],
+  "exact_board_map": {
+    "5G概念": {
+      "basis": "主题词表已有『5G网络建设/通信设备』(TH-COMM-5G)；板块全名『5G概念』直接对应其 5G 网络建设概念篮子。",
+      "matched_theme_node_id": "TH-COMM-5G",
+      "matched_theme_node_name": "5G网络建设/通信设备",
+      "theme_id": "TH-COMM",
+      "theme_name": "信息通信"
+    },
+    "CXO概念": {
+      "basis": "主题词表已有『CXO(研发外包)』(TH-PHARMA-CXO)；板块全名『CXO概念』直接对应。",
+      "matched_theme_node_id": "TH-PHARMA-CXO",
+      "matched_theme_node_name": "CXO(研发外包)",
+      "theme_id": "TH-PHARMA",
+      "theme_name": "医药健康"
+    },
+    "光伏": {
+      "basis": "主题词表『光伏/新能源发电设备』(TH-POWER-PV) 含「光伏」；板块全名『光伏』直接对应。",
+      "matched_theme_node_id": "TH-POWER-PV",
+      "matched_theme_node_name": "光伏/新能源发电设备",
+      "theme_id": "TH-POWER",
+      "theme_name": "电力设备"
+    },
+    "光伏概念": {
+      "basis": "主题词表『光伏/新能源发电设备』(TH-POWER-PV) 含「光伏」；『光伏概念』为其概念篮子（「概念」为通用后缀）。",
+      "matched_theme_node_id": "TH-POWER-PV",
+      "matched_theme_node_name": "光伏/新能源发电设备",
+      "theme_id": "TH-POWER",
+      "theme_name": "电力设备"
+    },
+    "光伏设备": {
+      "basis": "主题词表『光伏/新能源发电设备』(TH-POWER-PV)；行业板块『光伏设备』直接对应其光伏设备方向。",
+      "matched_theme_node_id": "TH-POWER-PV",
+      "matched_theme_node_name": "光伏/新能源发电设备",
+      "theme_id": "TH-POWER",
+      "theme_name": "电力设备"
+    },
+    "农化制品": {
+      "basis": "主题词表已有『农化』(TH-RES-AGRI)；行业板块『农化制品』直接对应农化制品行业。",
+      "matched_theme_node_id": "TH-RES-AGRI",
+      "matched_theme_node_name": "农化",
+      "theme_id": "TH-RES",
+      "theme_name": "资源"
+    },
+    "机器人概念": {
+      "basis": "主题词表已有『机器人』(TH-HIEQ-ROBOT)；板块全名『机器人概念』即其概念篮子（「概念」为通用后缀）。",
+      "matched_theme_node_id": "TH-HIEQ-ROBOT",
+      "matched_theme_node_name": "机器人",
+      "theme_id": "TH-HIEQ",
+      "theme_name": "高端装备"
+    },
+    "汽车整车": {
+      "basis": "主题词表已有『汽车』(TH-AUTO)；行业板块『汽车整车』为汽车行业核心整车板块，直接对应主题词「汽车」。",
+      "matched_theme_node_id": "TH-AUTO",
+      "matched_theme_node_name": "汽车",
+      "theme_id": "TH-AUTO",
+      "theme_name": "汽车"
+    },
+    "煤炭开采": {
+      "basis": "主题词表已有『煤炭』(TH-RES-COAL)；行业板块『煤炭开采』直接对应煤炭开采环节。",
+      "matched_theme_node_id": "TH-RES-COAL",
+      "matched_theme_node_name": "煤炭",
+      "theme_id": "TH-RES",
+      "theme_name": "资源"
+    },
+    "煤炭开采加工": {
+      "basis": "主题词表已有『煤炭』(TH-RES-COAL)；行业板块『煤炭开采加工』直接对应煤炭行业。",
+      "matched_theme_node_id": "TH-RES-COAL",
+      "matched_theme_node_name": "煤炭",
+      "theme_id": "TH-RES",
+      "theme_name": "资源"
+    },
+    "特斯拉": {
+      "basis": "主题词表已有『特斯拉产业链』(TH-TESLA-CHAIN，隶属 TH-NEV→TH-AUTO)；板块全名『特斯拉』即特斯拉产业链概念篮子。",
+      "matched_theme_node_id": "TH-TESLA-CHAIN",
+      "matched_theme_node_name": "特斯拉产业链",
+      "theme_id": "TH-AUTO",
+      "theme_name": "汽车"
+    },
+    "电力": {
+      "basis": "主题词表已有『电力（运营端）』(TH-POWER-OP)；同花顺行业板块『电力』为发电运营企业（非电力设备制造），直接对应运营端。",
+      "matched_theme_node_id": "TH-POWER-OP",
+      "matched_theme_node_name": "电力（运营端）",
+      "theme_id": "TH-POWER-OP",
+      "theme_name": "电力（运营端）"
+    },
+    "电池": {
+      "basis": "主题词表『新能源汽车/电池』(TH-NEV，隶属 TH-AUTO) 含斜杠词「电池」；板块全名『电池』直接对应。",
+      "matched_theme_node_id": "TH-NEV",
+      "matched_theme_node_name": "新能源汽车/电池",
+      "theme_id": "TH-AUTO",
+      "theme_name": "汽车"
+    },
+    "电网设备": {
+      "basis": "主题词表『电网/输变电设备』(TH-POWER-GRID)；行业板块『电网设备』直接对应该电网/输变电设备方向。",
+      "matched_theme_node_id": "TH-POWER-GRID",
+      "matched_theme_node_name": "电网/输变电设备",
+      "theme_id": "TH-POWER",
+      "theme_name": "电力设备"
+    },
+    "通信设备": {
+      "basis": "主题词表『5G网络建设/通信设备』(TH-COMM-5G) 含斜杠词「通信设备」；行业板块『通信设备』直接对应。",
+      "matched_theme_node_id": "TH-COMM-5G",
+      "matched_theme_node_name": "5G网络建设/通信设备",
+      "theme_id": "TH-COMM",
+      "theme_name": "信息通信"
+    }
+  },
+  "generated_by": "research/scripts/build_board_theme_classification_v0_1.py",
+  "label": "v0_1",
+  "layer": "RESEARCH_JUDGMENT",
+  "prohibitions": [
+    "禁止按名称模糊匹配（编辑距离 / 包含关系算法 / 同义词 / 拼音 / LLM 猜配）；本清单是逐条人工判断，不是字符串相似度函数。",
+    "禁止把宏观主题硬套板块指数：现有 13 个宏观主题没有对应方向的板块一律 EXCLUDE。",
+    "禁止把 NEEDS_REVIEW 当成已确认：NEEDS_REVIEW / EXCLUDE 都不进入 CMTR v2 映射表。",
+    "禁止为了覆盖率把 EXCLUDE 也映射上。",
+    "禁止把宏观主题硬套某个板块指数、用板块行情替代主题机制结果。",
+    "禁止事后追认映射破坏 Point-in-Time / Temporal Firewall。",
+    "禁止用代表股 / 成分股涨幅或板块指数收益替代映射证据。"
+  ],
+  "rules": {
+    "EXACT": "名称可直接对应现有 DB 主题词、无歧义；仅 EXACT 进入 CMTR v2 映射表。basis 必须写明主题词表里的已有词与板块全名。",
+    "EXCLUDE": "不该归：已停用、非行业板块、事件/属性概念篮子、跨行业综合、名称过泛，或现有 13 个宏观主题无对应方向；一律不映射，保持 UNKNOWN 并带原因码 EXCLUDE。",
+    "NEEDS_REVIEW": "语义上可能属于某主题，但需要研究判断（粒度/范围/同义表述等）；一律不映射，保持 UNKNOWN 并带原因码 NEEDS_REVIEW。",
+    "no_fuzzy_name_matching": true,
+    "no_theme_board_mapping_from_similarity": true
+  },
+  "schema": "threec-board-theme-classification-v0_1",
+  "scope": "仅覆盖 pattern_discovery_v0_15.json#patterns[] 中去重后经 CMTR v1 精确名称解析未成功的 340 个板块名；已由 CMTR v1 解析的 13 个板块不在本清单内。",
+  "source": {
+    "cmtr_v1_implementation": "research/scripts/theme_taxonomy.py",
+    "cmtr_v1_implementation_sha256": "3ce61564156db9c9ecd99a671e2044a8c05c9edab9285ff0174f23839570c720",
+    "cmtr_v1_ruleset": "canonical-macro-theme-resolution-1",
+    "patterns_artifact": "research/current/pattern_discovery_v0_15.json",
+    "patterns_sha256": "b2560b8a1172a880608360896753d91336ec3ec5725599e509ef196a9b822c88",
+    "patterns_version": "0.8",
+    "taxonomy_snapshot_sha256": "eb5cc3fad652e0661d081e0e5d632c86950e3c0cafdfcf3bb69f7b1a5d4aa828",
+    "themes_db": "research/database/cycle_research.db"
+  },
+  "v1_resolved_boards": [
+    "军工电子",
+    "创新药",
+    "半导体",
+    "国防军工",
+    "工程机械",
+    "建筑材料",
+    "房地产",
+    "文化传媒",
+    "航天装备",
+    "航空装备",
+    "贵金属",
+    "银行",
+    "风电设备"
+  ],
+  "verification": "PROVISIONAL"
+}

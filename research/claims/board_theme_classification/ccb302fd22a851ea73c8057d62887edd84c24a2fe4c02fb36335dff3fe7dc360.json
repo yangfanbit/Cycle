@@ -1,0 +1,15 @@
+{
+  "artifact_id": "board_theme_classification",
+  "claims": [
+    {
+      "evidence_refs": [
+        "research/derived/board_theme_classification/board_theme_classification_v0_1.json"
+      ],
+      "id": "board-theme-classification-v0_1",
+      "layer": "RESEARCH_JUDGMENT"
+    }
+  ],
+  "label": "v0_1",
+  "schema_version": "v0_1",
+  "sha256": "ccb302fd22a851ea73c8057d62887edd84c24a2fe4c02fb36335dff3fe7dc360"
+}

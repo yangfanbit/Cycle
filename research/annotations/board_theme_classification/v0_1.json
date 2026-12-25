@@ -1,0 +1,31 @@
+{
+  "annotation_version": "v0_1",
+  "artifact_id": "board_theme_classification",
+  "label": "v0_1",
+  "owner": "research-owner",
+  "family": "board_theme_classification",
+  "kind": "RESEARCH_JUDGMENT",
+  "layer": "RESEARCH_JUDGMENT",
+  "inputs_declared": [
+    {
+      "artifact_id": "pattern_discovery",
+      "label": "v0_15",
+      "sha256": "b2560b8a1172a880608360896753d91336ec3ec5725599e509ef196a9b822c88",
+      "role": "unresolved_board_names_source"
+    }
+  ],
+  "reproducibility": "STRUCTURE_ONLY",
+  "verification": "PROVISIONAL",
+  "embedded_version": null,
+  "claims": [
+    {
+      "id": "board-theme-classification-v0_1",
+      "layer": "RESEARCH_JUDGMENT",
+      "evidence_refs": [
+        "research/derived/board_theme_classification/board_theme_classification_v0_1.json"
+      ]
+    }
+  ],
+  "actor": "research:cmtr-v2-board-coverage",
+  "notes": "CMTR 板块名全量分类清单 v0_1：对 pattern_discovery_v0_15 中经 CMTR v1 未能解析的 340 个板块名逐条给出 EXACT / NEEDS_REVIEW / EXCLUDE 判断与依据。仅 EXACT 可作为 CMTR v2 显式映射表；NEEDS_REVIEW / EXCLUDE 一律不映射。逐条研究判断，非名称模糊匹配；PROVISIONAL 待复核。"
+}

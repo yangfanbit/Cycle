@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "board_theme_classification",
+  "decided_at": "2026-12-25",
+  "decided_by": "governance:publish",
+  "gate_run": "publish_preflight",
+  "label": "v0_1",
+  "prev_event_sha256": "c1b3a94e48fd08b0bf995ecccac2b0fe4d0c4ce615ca5508839fdbf7a6d605c3",
+  "previous": null,
+  "reason": "CMTR v2 显式 EXACT 映射表 v0_1",
+  "seq": 454,
+  "ts": "2026-12-25T18:05:07Z",
+  "type": "ALIAS_SET"
+}

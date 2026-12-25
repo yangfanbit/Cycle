@@ -8,7 +8,7 @@
 
 | status | 数量 |
 |---|---|
-| current | 7 |
+| current | 8 |
 | frozen | 0 |
 | audit | 8 |
 | deprecated | 0 |
@@ -18,6 +18,7 @@
 
 | 文件 | status | owner | date | supersedes | superseded_by | 标题 |
 |---|---|---|---|---|---|---|
+| [BOARD_THEME_CLASSIFICATION_v0_1.md](BOARD_THEME_CLASSIFICATION_v0_1.md) | current | research | 2026-12-26 |  |  | CMTR 板块名全量分类清单 v0_1（340 个未解析板块） |
 | [DESIGN_DATA_VINTAGE_AND_REPRODUCIBILITY_v0_1.md](DESIGN_DATA_VINTAGE_AND_REPRODUCIBILITY_v0_1.md) | current | AI-analysis | 2026-12-23 |  |  | 数据 vintage 与可复现性方案 v0.1 |
 | [DESIGN_LONG_CYCLE_ONSET_CHANNEL_v0_1.md](DESIGN_LONG_CYCLE_ONSET_CHANNEL_v0_1.md) | current | AI-analysis | 2026-12-23 |  |  | DESIGN_LONG_CYCLE_ONSET_CHANNEL_v0_1.md |
 | [DESIGN_RESEARCH_DELIVERY_REBUILD_v0_1.md](DESIGN_RESEARCH_DELIVERY_REBUILD_v0_1.md) | current | AI-analysis | 2026-12-23 |  | DESIGN_RESEARCH_DELIVERY_REBUILD_v0_2.md | ThreeC 研究/交付治理体系重构方案 v0.1 |
