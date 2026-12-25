@@ -38,7 +38,7 @@
  * 不新增信号 / 评分 / 排名 / 概率 / 预测 / AI / Market Snapshot。
  */
 
-import type { TimelineCampaign, TimelineDataSource } from './timelineTypes';
+import type { ExportTaxonomyNodeV1, TimelineCampaign, TimelineDataSource } from './timelineTypes';
 import { macroThemeOf } from './researchAttention';
 import { allResearchObjects } from './researchAttention';
 import { dayOfYearISO, daysInYear } from '../../utils';
@@ -80,6 +80,12 @@ export interface AnnualWindow {
 export interface ThemeAnnualRow {
   /** Macro Theme 名；`null` = 研究未标注所属行业（不编造行业名） */
   theme: string | null;
+  /**
+   * 宏观粒度下，由 export taxonomy 的根节点按**精确名称**对齐的 theme_id（仅用于
+   * 与 Research 派生的主题窗口行级数据做稳定键匹配）；未归属 / 非宏观粒度 / 无法唯一对齐 = null。
+   * 不据此做模糊匹配或重新实现 CMTR。
+   */
+  themeId: string | null;
   /** 展示名（未归属时给出明确说明） */
   label: string;
   /** 首页主地图上的窗口（已按规则投影） */
@@ -237,11 +243,22 @@ function groupingKeyOf(c: TimelineCampaign, g: ThemeGranularity): string | null 
   return main ? main.name : null;
 }
 
+/** 只在宏观粒度、且 taxonomy 中存在**唯一同名根节点**时对齐 theme_id（不推断、不模糊匹配） */
+function macroThemeIdOf(
+  taxonomy: readonly ExportTaxonomyNodeV1[],
+  themeName: string | null,
+): string | null {
+  if (!themeName) return null;
+  const hits = taxonomy.filter((n) => n.parent_theme_id === null && n.name === themeName);
+  return hits.length === 1 ? hits[0].theme_id : null;
+}
+
 export function themeAnnualRowsOf(
   source: TimelineDataSource,
   granularity: ThemeGranularity = 'macro',
 ): ThemeAnnualRow[] {
   const objects = allResearchObjects(source);
+  const taxonomy = source.taxonomy?.() ?? [];
   const groups = new Map<string | null, TimelineCampaign[]>();
   for (const c of objects) {
     const t = groupingKeyOf(c, granularity);
@@ -273,6 +290,7 @@ export function themeAnnualRowsOf(
 
     rows.push({
       theme,
+      themeId: granularity === 'macro' ? macroThemeIdOf(taxonomy, theme) : null,
       // 未归属时**不编造行业名**：只给中性标签，完整解释在附页给出
       label: theme ?? (granularity === 'macro' ? '未标注大主题' : '未标注主题材'),
       windows,

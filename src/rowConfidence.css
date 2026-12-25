@@ -75,6 +75,24 @@
 .sm-wd-rc-line { margin: 0 0 3px; font-size: 11px; line-height: 1.65; color: var(--ink-2); }
 .sm-wd-rc-note { margin: 3px 0 0; font-size: 10.5px; line-height: 1.65; color: var(--ink-3); }
 .sm-wd-rc .rc-block { margin: 4px 0; }
+.sm-wd-agg {
+  margin: 4px 0 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.sm-wd-agg-years { margin-top: 3px; font-size: 10.5px; }
+.sm-wd-agg-years summary { cursor: pointer; color: var(--ink-2); }
+.sm-wd-agg-years ul {
+  margin: 3px 0 0;
+  padding-left: 16px;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+.sm-wd-agg-years li { font-size: 10px; color: var(--ink-3); overflow-wrap: anywhere; }
 
 /* Research 季节窗口行级可信度（6 条 top_windows） */
 .sm-rc-patterns {
@@ -133,6 +151,7 @@
   }
   .sm-cluster-detail .sm-wd-head { flex-wrap: wrap; gap: 4px 8px; }
   .sm-wd-rc { padding: 8px; }
+  .sm-wd-agg { padding: 6px; }
   .sm-rc-pattern-summary { font-size: 11px; }
   .rc-kv { grid-template-columns: 78px minmax(0, 1fr); }
 }

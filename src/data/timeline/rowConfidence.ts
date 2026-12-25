@@ -22,6 +22,7 @@ import {
   loadRowConfidenceKlineConfirmation,
   loadRowConfidencePatternDiscovery,
   loadRowConfidenceStructuralAnalogy,
+  loadRowConfidenceThemeWindow,
   loadRowConfidenceTimelineExport,
 } from '../artifacts';
 
@@ -31,7 +32,8 @@ export type RowConfidenceArtifactId =
   | 'structural_analogy_explanations'
   | 'pattern_discovery_summary'
   | 'early_observation'
-  | 'candidate_digest';
+  | 'candidate_digest'
+  | 'theme_window';
 
 export type ConfidenceStatus = 'COMPLETE' | 'PARTIAL' | 'UNKNOWN';
 
@@ -181,6 +183,7 @@ const LOADERS: Record<RowConfidenceArtifactId, Loader> = {
   pattern_discovery_summary: loadRowConfidencePatternDiscovery,
   early_observation: loadRowConfidenceEarlyObservation,
   candidate_digest: loadRowConfidenceCandidateDigest,
+  theme_window: loadRowConfidenceThemeWindow,
 };
 
 const cache: Partial<Record<RowConfidenceArtifactId, Promise<RowConfidenceDoc>>> = {};
@@ -333,6 +336,95 @@ export function patternRowOf(
         r.row_key?.month === month,
     ) ?? null
   );
+}
+
+/**
+ * 月份轴主题窗口 → Research 主题窗口聚合行级口径查找（CMTR v1 派生产物）。
+ * 只有稳定键 theme_id 与起始月 month 同时相等才算命中；无 theme_id（未归属 / 非宏观粒度）→ null。
+ * **不得**按主题显示名或板块名做相似匹配。
+ */
+export function themeWindowRowOf(
+  doc: RowConfidenceDoc | null | undefined,
+  themeId: string | null | undefined,
+  month: number | null,
+): RowConfidenceRow | null {
+  if (!doc || !themeId || month === null) return null;
+  return (
+    doc.rows.find(
+      (r) =>
+        r.row_key?.kind === 'theme_window' &&
+        r.row_key?.theme_id === themeId &&
+        r.row_key?.month === month,
+    ) ?? null
+  );
+}
+
+/**
+ * 主题窗口没有聚合行时的可复核原因码（Product 侧展示；不回退任何猜测值）。
+ * - themeId=null → THEME_NOT_A_MACRO_THEME
+ * - 该主题完全没有 CMTR 映射行 → NO_CMTR_MAPPED_BOARD_FOR_THEME
+ * - 该主题有映射行但不覆盖该起始月 → NO_CMTR_MAPPED_BOARD_FOR_THIS_THEME_MONTH
+ */
+export function themeWindowMissingReason(
+  doc: RowConfidenceDoc | null | undefined,
+  themeId: string | null | undefined,
+  month: number | null,
+): string | null {
+  if (!themeId || month === null) return 'THEME_NOT_A_MACRO_THEME';
+  const rows = (doc?.rows ?? []).filter(
+    (r) => r.row_key?.kind === 'theme_window' && r.row_key?.theme_id === themeId,
+  );
+  if (rows.length === 0) return 'NO_CMTR_MAPPED_BOARD_FOR_THEME';
+  if (!rows.some((r) => r.row_key?.month === month)) {
+    return 'NO_CMTR_MAPPED_BOARD_FOR_THIS_THEME_MONTH';
+  }
+  return null;
+}
+
+export interface ThemeWindowAggregation {
+  participatingBoards: string[];
+  participatingBoardCount: number;
+  nYearsAfterDedup: number | null;
+  sumBoardNYearsBeforeDedup: number | null;
+  duplicateYearOccurrencesRemoved: number | null;
+  yearContributors: { year: string; boards: string[] }[];
+  dedupRule: string | null;
+  cmtrRuleset: string | null;
+}
+
+/** 只读解码 theme_window 行 conclusion 中的聚合口径字段；缺失时如实返回 null / 空数组。 */
+export function themeWindowAggregationOf(row: RowConfidenceRow): ThemeWindowAggregation | null {
+  if (row.row_key?.kind !== 'theme_window') return null;
+  const c = (row.conclusion ?? {}) as Record<string, unknown>;
+  const boards = Array.isArray(c.participating_board_names)
+    ? c.participating_board_names.filter((x): x is string => typeof x === 'string')
+    : [];
+  const contributors = Array.isArray(c.year_contributors)
+    ? c.year_contributors
+        .map((x) => {
+          if (!x || typeof x !== 'object') return null;
+          const o = x as Record<string, unknown>;
+          const year = typeof o.year === 'string' ? o.year : null;
+          const bs = Array.isArray(o.boards)
+            ? o.boards.filter((b): b is string => typeof b === 'string')
+            : [];
+          return year ? { year, boards: bs } : null;
+        })
+        .filter((x): x is { year: string; boards: string[] } => x !== null)
+    : [];
+  const num = (v: unknown): number | null => (typeof v === 'number' ? v : null);
+  return {
+    participatingBoards: boards,
+    participatingBoardCount:
+      num(c.participating_board_count) ??
+      (boards.length > 0 ? boards.length : 0),
+    nYearsAfterDedup: num(c.n_years_after_dedup) ?? row.n,
+    sumBoardNYearsBeforeDedup: num(c.sum_board_n_years_before_dedup),
+    duplicateYearOccurrencesRemoved: num(c.duplicate_year_occurrences_removed),
+    yearContributors: contributors,
+    dedupRule: typeof c.dedup_rule === 'string' ? c.dedup_rule : null,
+    cmtrRuleset: typeof c.cmtr_ruleset === 'string' ? c.cmtr_ruleset : null,
+  };
 }
 
 /** 某候选在 SA 派生中的行级可信度计数（计数事实，不是分数）。 */

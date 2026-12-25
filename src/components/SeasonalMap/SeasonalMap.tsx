@@ -29,10 +29,13 @@ import {
   CONFIDENCE_STATUS_LABEL,
   exclusionsLabel,
   nonComparableCount,
-  patternRowOf,
+  themeWindowAggregationOf,
+  themeWindowMissingReason,
+  themeWindowRowOf,
   useRowConfidenceDoc,
   vintageStateLabel,
   type RowConfidenceRow,
+  type ThemeWindowAggregation,
 } from '../../data/timeline/rowConfidence';
 import { RowConfidenceBlock } from '../RowConfidence/RowConfidenceBlock';
 import { themeColorOf, themeOnsetColorOf } from './themeColors';
@@ -146,12 +149,28 @@ function clusterObjects(cluster: MonthlyWindowCluster): {
 const SEASONAL_DENOMINATOR_NOTE =
   '全样本历史年份：n = n_years = years 列表长度；仅完整已结束月份；序列两端都要有收盘（完整原文见 source_ref）。';
 
+/** 主题窗口没有聚合行时的可读原因（只解释缺失，不猜测数值） */
+function themeWindowMissingNote(code: string, themeLabel: string, startMonth: number): string {
+  if (code === 'THEME_NOT_A_MACRO_THEME') {
+    return `该行（${themeLabel}）未归属宏观主题或当前不是宏观粒度，因此不参与 CMTR v1 主题窗口聚合。`;
+  }
+  if (code === 'NO_CMTR_MAPPED_BOARD_FOR_THEME') {
+    return `该宏观主题（${themeLabel}）下没有经 CMTR v1 精确解析到本主题的板块窗口；未解析 / 冲突 / 歧义板块保持不映射，不按名称模糊匹配，也不把宏观主题硬套到板块指数。`;
+  }
+  if (code === 'NO_CMTR_MAPPED_BOARD_FOR_THIS_THEME_MONTH') {
+    return `该宏观主题（${themeLabel}）存在经 CMTR v1 解析的板块窗口，但不覆盖本窗口的起始 ${startMonth} 月；不借用其它月份的板块窗口凑数。`;
+  }
+  return `主题窗口聚合产物中没有「${themeLabel} · 起始 ${startMonth} 月」这一行。`;
+}
+
 /**
  * 窗口展开层的「行级可信度」。
- * ★ 无行级数据时如实 UNKNOWN + missing_reason；**不得**把 comparableYears 当作分母 / n。
+ * ★ 有 CMTR 聚合行 → 显示聚合 n / 参与板块数 / 去重说明 / vintage 状态；
+ *   无行级数据 → 如实 UNKNOWN + missing_reason；**不得**把 comparableYears 当作分母 / n。
  */
 function WindowRowConfidence({
   row,
+  missingReasonCode,
   loading,
   failed,
   themeLabel,
@@ -160,6 +179,7 @@ function WindowRowConfidence({
   occurrences,
 }: {
   row: RowConfidenceRow | null;
+  missingReasonCode: string | null;
   loading: boolean;
   failed: boolean;
   themeLabel: string;
@@ -167,14 +187,17 @@ function WindowRowConfidence({
   comparableYears: number;
   occurrences: number;
 }) {
+  const agg: ThemeWindowAggregation | null = row ? themeWindowAggregationOf(row) : null;
+  const reasonCode = missingReasonCode ?? 'NO_ROW_DATA_FOR_THIS_THEME_WINDOW';
   return (
     <div
       className="sm-wd-rc"
       data-window-row-confidence={row ? row.confidence_status : 'UNKNOWN'}
       data-window-row-confidence-loading={loading ? '1' : undefined}
+      data-window-row-missing-reason={row ? undefined : reasonCode}
     >
       <p className="sm-wd-rc-title">
-        <strong>行级可信度（Research Stage B）</strong>
+        <strong>行级可信度（Research Stage B · 主题窗口 CMTR 聚合）</strong>
       </p>
       {loading ? (
         <p className="sm-wd-rc-note">正在加载行级可信度…</p>
@@ -183,12 +206,45 @@ function WindowRowConfidence({
           行级可信度加载失败 —— 这不代表没有数据；刷新后重试。这里不显示猜测值。
         </p>
       ) : row ? (
-        <RowConfidenceBlock row={row} denominatorNote={SEASONAL_DENOMINATOR_NOTE} />
+        <>
+          {agg ? (
+            <div className="sm-wd-agg" data-theme-window-aggregation="1">
+              <p className="sm-wd-rc-line">
+                聚合口径：CMTR v1 <code>{agg.cmtrRuleset ?? 'UNKNOWN'}</code>
+                {' · '}参与板块 <strong>{agg.participatingBoardCount}</strong> 个：
+                {agg.participatingBoards.length > 0
+                  ? agg.participatingBoards.join('、')
+                  : 'UNKNOWN'}
+              </p>
+              <p className="sm-wd-rc-line">
+                去重说明：{agg.dedupRule ?? 'UNKNOWN'}
+                {' '}去重前各板块 n 之和 = <strong>{agg.sumBoardNYearsBeforeDedup ?? 'UNKNOWN'}</strong>
+                {' → '}去重后行级 n = <strong>{agg.nYearsAfterDedup ?? 'UNKNOWN'}</strong>
+                {'（'}合并重复年份计数 {agg.duplicateYearOccurrencesRemoved ?? 'UNKNOWN'}{'）'}
+              </p>
+              {agg.yearContributors.length > 0 ? (
+                <details className="sm-wd-agg-years">
+                  <summary>
+                    年份 → 贡献板块（{agg.yearContributors.length} 年）
+                  </summary>
+                  <ul>
+                    {agg.yearContributors.map((yc) => (
+                      <li key={yc.year}>
+                        <strong>{yc.year}</strong>：{yc.boards.join('、') || 'UNKNOWN'}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : null}
+            </div>
+          ) : null}
+          <RowConfidenceBlock row={row} />
+        </>
       ) : (
         <>
           <p className="sm-wd-rc-line">
             行级可信度：<strong>UNKNOWN（不知道）</strong>
-            {' · '}missing_reason：<code>NO_ROW_DATA_FOR_THIS_THEME_WINDOW</code>
+            {' · '}missing_reason：<code>{reasonCode}</code>
           </p>
           <p className="sm-wd-rc-line">
             行级 n：<strong>UNKNOWN</strong>
@@ -197,10 +253,9 @@ function WindowRowConfidence({
             {' · '}不可比较观察数：<strong>UNKNOWN</strong>
           </p>
           <p className="sm-wd-rc-note">
-            该主题窗口（{themeLabel} · 起始 {startMonth} 月）没有 Research 逐窗口行级口径：
-            Stage B 仅对 <code>pattern_discovery_summary</code> 的 6 个 <code>top_windows</code>
-            （5 个行业板块 + 1 个概念篮子）产出逐窗口行级数据，本主题窗口不在其中。
-            本窗口的 comparableYears = {comparableYears}（覆盖年份数）与 occurrences = {occurrences}
+            该主题窗口（{themeLabel} · 起始 {startMonth} 月）没有 CMTR v1 聚合行级口径：
+            {themeWindowMissingNote(reasonCode, themeLabel, startMonth)}
+            {' '}本窗口的 comparableYears = {comparableYears}（覆盖年份数）与 occurrences = {occurrences}
             （历史记录数）只是 Product 侧计数事实，<strong>不是分母，也不得当作行级 n</strong>。
           </p>
         </>
@@ -227,8 +282,10 @@ export function SeasonalMap({
 }: SeasonalMapProps) {
   // ★ 年内时间集中度（**纯计数**派生；不新增研究结论、不给强度）
   const seasonality = useMemo(() => seasonalityByTheme(rows), [rows]);
-  // ★ 行级可信度：图案窗口派生（24 KB）按需懒加载，不进首屏静态 bundle
+  // ★ 行级可信度：图案窗口派生（24 KB）与原 6 条 top_windows 展示，按需懒加载
   const { doc: patternDoc, state: patternState } = useRowConfidenceDoc('pattern_discovery_summary');
+  // ★ 月份轴主题窗口的 CMTR v1 聚合行级派生（按需懒加载；不进首屏静态 bundle）
+  const { doc: themeWindowDoc, state: themeWindowState } = useRowConfidenceDoc('theme_window');
   // ★ 窗口聚类（按起始月；n = 年份数）
   const clustersByTheme = useMemo(() => {
     const m = new Map<string, MonthlyWindowCluster[]>();
@@ -537,15 +594,32 @@ export function SeasonalMap({
                         收起
                       </button>
                     </div>
-                    <WindowRowConfidence
-                      row={patternRowOf(patternDoc, row.label, activeCluster.startMonth)}
-                      loading={patternState === 'loading'}
-                      failed={patternState === 'failed'}
-                      themeLabel={row.label}
-                      startMonth={activeCluster.startMonth}
-                      comparableYears={row.comparableYears}
-                      occurrences={activeCluster.occurrences}
-                    />
+                    {(() => {
+                      const themeRow = themeWindowRowOf(
+                        themeWindowDoc,
+                        row.themeId,
+                        activeCluster.startMonth,
+                      );
+                      const missingReasonCode = themeRow
+                        ? null
+                        : themeWindowMissingReason(
+                            themeWindowDoc,
+                            row.themeId,
+                            activeCluster.startMonth,
+                          ) ?? 'NO_ROW_DATA_FOR_THIS_THEME_WINDOW';
+                      return (
+                        <WindowRowConfidence
+                          row={themeRow}
+                          missingReasonCode={missingReasonCode}
+                          loading={themeWindowState === 'loading'}
+                          failed={themeWindowState === 'failed'}
+                          themeLabel={row.label}
+                          startMonth={activeCluster.startMonth}
+                          comparableYears={row.comparableYears}
+                          occurrences={activeCluster.occurrences}
+                        />
+                      );
+                    })()}
                     <ul className="sm-wd-list">
                       {clusterObjects(activeCluster).map(({ key: ok, year, object, window }) => (
                         <li key={ok} className="sm-wd-item">
@@ -596,8 +670,9 @@ export function SeasonalMap({
           Research 行级可信度 · 季节窗口（<code>pattern_discovery_summary</code> · 6 条 top_windows）
         </h3>
         <p className="sm-rc-patterns-note">
-          Research 本轮只对这 6 个<strong>板块 / 概念</strong>窗口（5 个行业板块 + 1 个概念篮子）给出逐窗口行级口径；
-          上方月份轴的<strong>主题行窗口</strong>不在这 6 条里 → 展开时行级可信度如实显示 UNKNOWN
+          本区保留原 6 个<strong>板块 / 概念</strong>窗口（5 个行业板块 + 1 个概念篮子）的逐窗口行级口径。
+          上方月份轴的<strong>主题行窗口</strong>另读 CMTR v1 聚合派生 <code>row_confidence_theme_window</code>：
+          只聚合经 CMTR v1 精确解析到宏观主题的板块窗口并按年份去重；没有映射的窗口仍如实显示 UNKNOWN
           （不拿产物级计数或 comparableYears 顶替）。本区只展示行级可信度字段
           （n / 分母 / 排除项 / 不可比较观察数 / vintage），不渲染任何绩效数值。
         </p>
