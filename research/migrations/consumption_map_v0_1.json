@@ -177,8 +177,8 @@
     }
   },
   "generated_by": "research/governance/build_consumption_map.py",
-  "note": "Stage C 一次性迁移裁决输入：43 个被消费 key（37 个基线 + 6 个行级可信度派生） → (artifact_id, alias, label)。旧表（consumption_manifest.json / POINTERS.json / consumption_legacy_allowlist.json）不删除、不降级；本文件只驱动账本别名与生成访问层。",
-  "row_count": 43,
+  "note": "Stage C 一次性迁移裁决输入：44 个被消费 key（37 个基线 + 7 个行级可信度派生） → (artifact_id, alias, label)。旧表（consumption_manifest.json / POINTERS.json / consumption_legacy_allowlist.json）不删除、不降级；本文件只驱动账本别名与生成访问层。",
+  "row_count": 44,
   "rows": [
     {
       "alias": "current",
@@ -809,6 +809,22 @@
       "reason": "Stage B 行级可信度派生（research/derived/confidence 正式登记）：产品通过访问层按需动态 import，不拖慢首屏；只读、不改源产物字节。",
       "sha256": "e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd",
       "source_file": "research/artifacts/row_confidence_structural_analogy_explanations/e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "row_confidence_theme_window",
+      "embedded_version": null,
+      "export_name": null,
+      "extra_export_names": [],
+      "family": "row_confidence_theme_window",
+      "key": "row_confidence_theme_window",
+      "label": "v0_1",
+      "lazy_export_name": "loadRowConfidenceThemeWindow",
+      "legacy": false,
+      "owner": "product",
+      "reason": "Stage B 行级可信度派生（research/derived/confidence 正式登记）：产品通过访问层按需动态 import，不拖慢首屏；只读、不改源产物字节。",
+      "sha256": "27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc",
+      "source_file": "research/artifacts/row_confidence_theme_window/27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json"
     },
     {
       "alias": "current",

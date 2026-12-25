@@ -89,6 +89,7 @@ EXPORTS = {
     "row_confidence_pattern_discovery_summary": {"lazy": "loadRowConfidencePatternDiscovery"},
     "row_confidence_early_observation": {"lazy": "loadRowConfidenceEarlyObservation"},
     "row_confidence_candidate_digest": {"lazy": "loadRowConfidenceCandidateDigest"},
+    "row_confidence_theme_window": {"lazy": "loadRowConfidenceThemeWindow"},
 }
 
 # 2026-12-25 新增：由 publish.py 写入 research/artifacts/ 的派生产物（不在影子账本中）。
@@ -100,6 +101,7 @@ DERIVED_CONFIDENCE_KEYS = frozenset({
     "row_confidence_pattern_discovery_summary",
     "row_confidence_early_observation",
     "row_confidence_candidate_digest",
+    "row_confidence_theme_window",
 })
 
 # 显式别名覆盖（默认 current）

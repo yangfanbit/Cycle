@@ -16,25 +16,25 @@
       "files": 223
     },
     "consumption_manifest": {
-      "covered": 43,
-      "files": 43
+      "covered": 44,
+      "files": 44
     },
     "uncovered": [],
-    "union_covered": 257,
-    "union_files": 257
+    "union_covered": 258,
+    "union_files": 258
   },
   "report_version": "v0_1",
   "seed_summary": {
     "coverage_by_layer": {
       "exports": 1,
       "research/archive": 18,
-      "research/artifacts": 9,
+      "research/artifacts": 10,
       "research/current": 199,
       "research/research/methodology": 15,
       "research/research/reports": 153
     },
-    "distinct_families": 190,
-    "entry_count": 395
+    "distinct_families": 191,
+    "entry_count": 396
   },
   "vs_archive_manifest": {
     "difference_count": 162,
@@ -1343,7 +1343,7 @@
   },
   "vs_artifact_family_baseline": {
     "baseline_additions": 14,
-    "difference_count": 143,
+    "difference_count": 144,
     "differences": [
       {
         "field": "added_at",
@@ -1673,6 +1673,16 @@
         "registry": "artifact_family_baseline",
         "shadow": [
           "e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/artifacts/row_confidence_theme_window::27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json"
         ]
       },
       {
@@ -2748,11 +2758,11 @@
       }
     ],
     "legacy_record_count": 78,
-    "shadow_family_count": 193,
+    "shadow_family_count": 194,
     "shadow_matched_records": 78
   },
   "vs_consumption_manifest": {
-    "difference_count": 189,
+    "difference_count": 195,
     "differences": [
       {
         "field": "alias",
@@ -3047,6 +3057,58 @@
           "@artifacts/row_confidence_structural_analogy_explanations/e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd.json"
         ],
         "record": "row_confidence_structural_analogy_explanations",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "family",
+        "kind": "mismatch",
+        "legacy": "row_confidence_theme_window",
+        "record": "row_confidence_theme_window",
+        "registry": "consumption_manifest",
+        "shadow": "27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc"
+      },
+      {
+        "field": "key",
+        "kind": "representation_difference",
+        "legacy": "row_confidence_theme_window",
+        "record": "row_confidence_theme_window",
+        "registry": "consumption_manifest",
+        "shadow": "27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc (label=unversioned)"
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@artifacts",
+        "record": "row_confidence_theme_window",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "row_confidence_theme_window",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "row_confidence_theme_window",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@artifacts/row_confidence_theme_window/27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json"
+        ],
+        "record": "row_confidence_theme_window",
         "registry": "consumption_manifest",
         "shadow": null
       },
@@ -4475,11 +4537,11 @@
         "shadow": null
       }
     ],
-    "legacy_record_count": 43,
+    "legacy_record_count": 44,
     "manifest_summary": {
-      "artifact_files": 43,
+      "artifact_files": 44,
       "consumer_files": 21,
-      "import_lines": 43,
+      "import_lines": 44,
       "outside_declared_allowlist": [
         "research/current/auto_intelligence_historical_events_v0_1.json",
         "research/current/benchmark_parallel_v0_1.json",
@@ -4512,7 +4574,7 @@
         "research/current/workbench_index_v0_1.json"
       ]
     },
-    "shadow_matched_records": 43
+    "shadow_matched_records": 44
   },
   "vs_pointers": {
     "difference_count": 19,

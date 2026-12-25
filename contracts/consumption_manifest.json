@@ -15,8 +15,8 @@
     "includes_tests": true
   },
   "summary": {
-    "artifact_files": 43,
-    "import_lines": 43,
+    "artifact_files": 44,
+    "import_lines": 44,
     "consumer_files": 21,
     "outside_declared_allowlist": [
       "research/current/auto_intelligence_historical_events_v0_1.json",
@@ -144,6 +144,21 @@
       ],
       "imports": [
         "@artifacts/row_confidence_structural_analogy_explanations/e9f056e7cd0a9c1299de48a99e70fafe07a7ee5c935ff4b8f290fc557e8950bd.json"
+      ]
+    },
+    {
+      "key": "row_confidence_theme_window",
+      "alias": "@artifacts",
+      "file": "research/artifacts/row_confidence_theme_window/27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json",
+      "family": "row_confidence_theme_window",
+      "version": null,
+      "declared_allowlisted": true,
+      "sha256": "27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc",
+      "consumers": [
+        "src/data/artifacts.generated.ts"
+      ],
+      "imports": [
+        "@artifacts/row_confidence_theme_window/27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json"
       ]
     },
     {

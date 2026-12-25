@@ -11887,6 +11887,90 @@
         }
       }
     },
+    "row_confidence_theme_window": {
+      "aliases": {
+        "current": {
+          "alias": "current",
+          "decided_at": "2026-12-25",
+          "decided_by": "governance:publish",
+          "expires_on": null,
+          "label": "v0_1",
+          "legacy": false,
+          "owner": null,
+          "path": "research/artifacts/row_confidence_theme_window/27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json",
+          "reason": "月份轴主题窗口行级可信度：CMTR v1 聚合派生首次发布，current 指向 v0_1",
+          "seq": 452,
+          "sha256": "27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc"
+        }
+      },
+      "artifact_id": "row_confidence_theme_window",
+      "candidate": null,
+      "current": {
+        "alias": "current",
+        "decided_at": "2026-12-25",
+        "decided_by": "governance:publish",
+        "expires_on": null,
+        "label": "v0_1",
+        "legacy": false,
+        "owner": null,
+        "path": "research/artifacts/row_confidence_theme_window/27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json",
+        "reason": "月份轴主题窗口行级可信度：CMTR v1 聚合派生首次发布，current 指向 v0_1",
+        "seq": 452,
+        "sha256": "27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc"
+      },
+      "family": "row_confidence_theme_window",
+      "frozen": null,
+      "legacy": [],
+      "resolution": {
+        "state": "OK"
+      },
+      "retracted": [],
+      "versions": {
+        "v0_1": {
+          "bytes": 337502,
+          "claims_ref": "research/claims/row_confidence_theme_window/27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json",
+          "confidence_summary": {
+            "COMPLETE": 0,
+            "PARTIAL": 38,
+            "UNKNOWN": 0,
+            "layer": "HISTORICAL_DESCRIPTION",
+            "rows": 38
+          },
+          "data_vintage": "HS-LEGACY-2026-12-03",
+          "embedded_version": null,
+          "family": "row_confidence_theme_window",
+          "inputs_declared": [
+            {
+              "artifact_id": "pattern_discovery",
+              "label": "v0_15",
+              "role": "window_rows_source",
+              "sha256": "b2560b8a1172a880608360896753d91336ec3ec5725599e509ef196a9b822c88"
+            },
+            {
+              "artifact_id": "pattern_discovery_summary",
+              "label": "v0_1",
+              "role": "vintage_binding_parent",
+              "sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841"
+            }
+          ],
+          "inputs_observed_ref": null,
+          "kind": "DERIVED_ROW_CONFIDENCE",
+          "label": "v0_1",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "observed_status": "NOT_COLLECTED",
+          "path": "research/artifacts/row_confidence_theme_window/27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json",
+          "reproducibility": "IRREPRODUCIBLE_FROZEN",
+          "retracted": null,
+          "sha256": "27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc",
+          "source_event_seq": 451,
+          "status": "PUBLISHED",
+          "verification": "PROVISIONAL",
+          "version_id": "sha256:27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc",
+          "vintage_id": "HS-LEGACY-2026-12-03",
+          "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+        }
+      }
+    },
     "row_confidence_timeline_export": {
       "aliases": {
         "current": {
@@ -14851,9 +14935,9 @@
     }
   },
   "generated_by": "research/governance/build_registry.py",
-  "head_sha256": "5ca84deb64f9648747e737e62a86246f9f26bf9de4fa74762edb482e05a3bbf2",
+  "head_sha256": "f17eff62b8d19fd4702901baef942de037767ec02161104edca44d1a0330e85b",
   "schema_version": "v0_1",
-  "through_seq": 450,
+  "through_seq": 452,
   "vintages": {
     "HS-2026-12-11": {
       "availability": "AVAILABLE",

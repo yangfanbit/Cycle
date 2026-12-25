@@ -312,6 +312,11 @@
       "file": "research/artifacts/row_confidence_candidate_digest/09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5.json",
       "consumer": "src/data/artifacts.generated.ts",
       "reason": "行级可信度扩展到 candidate_digest（7 个当前对象，非抽样无分母）：v0_2 经账本发布并由访问层按需懒加载（loadRowConfidenceCandidateDigest）；组件不得直连，产品只读。"
+    },
+    {
+      "file": "research/artifacts/row_confidence_theme_window/27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "月份轴主题窗口行级可信度：CMTR v1 聚合派生（38 个 theme_month 行）经账本发布并由访问层按需懒加载（loadRowConfidenceThemeWindow）；组件不得直连，产品只读。"
     }
   ]
 }

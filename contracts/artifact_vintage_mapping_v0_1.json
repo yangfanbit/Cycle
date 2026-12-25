@@ -1,6 +1,6 @@
 {
   "generated_by": "research/scripts/build_vintage_mapping_v0_1.py",
-  "row_count": 43,
+  "row_count": 44,
   "rows": [
     {
       "artifact_file": "research/current/auto_intelligence_historical_events_v0_1.json",
@@ -591,6 +591,31 @@
       "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
     },
     {
+      "artifact_file": "research/artifacts/row_confidence_theme_window/27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc.json",
+      "decision_basis": "payload 可检出已绑 V1 冻结产物引用（sha/filename）",
+      "evidence": {
+        "binding_rule": "继承 pattern_discovery_summary 的 V1 冻结绑定（FROZEN_VINTAGE_LOST_INDIRECT）；窗口来源为 pattern_discovery_v0_15.json（V1 冻结，vintage 已丢失、不可复现）。",
+        "derivation": "embedded_data_vintage_inherited",
+        "reproducibility": "IRREPRODUCIBLE_FROZEN",
+        "source_artifact": "research/current/pattern_discovery_summary_v0_1.json",
+        "source_sha256": "14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841",
+        "vintage_availability": "LOST_IRREPRODUCIBLE"
+      },
+      "family": "row_confidence_theme_window",
+      "indirect_sources": [
+        "research/current/candidate_formation_log_v0_1.json",
+        "research/current/candidate_ledger_v0_2.json",
+        "research/current/pattern_discovery_v0_15.json"
+      ],
+      "product_key": "row_confidence_theme_window",
+      "reads_history_scan_db": "indirect",
+      "sha256": "27e87d395d75aca96daac6aa660e069ac6bfa862be02e24b48f103889a0e84dc",
+      "sidecar_bound": false,
+      "ui_status": "旧口径冻结（间接派生）· 未重算",
+      "vintage_id": "HS-LEGACY-2026-12-03",
+      "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
+    },
+    {
       "artifact_file": "research/artifacts/row_confidence_timeline_export/5599437ca8aaba0de89dd0c6a5b8f054d60f708234c33722eec9cb84b52a377e.json",
       "decision_basis": "payload 无 history_scan 引用、无可检出的 V1 冻结产物引用",
       "evidence": {
@@ -726,12 +751,12 @@
   "rule": "未判定默认 UNKNOWN；禁止未登记产物默认为 AVAILABLE；本表不改变任何门禁",
   "schema_version": "v0_1",
   "source_manifest": "contracts/consumption_manifest.json",
-  "source_manifest_artifact_count": 43,
+  "source_manifest_artifact_count": 44,
   "summary_by_state": {
     "EMBEDDED_DATA_VINTAGE": 2,
     "FROZEN_VINTAGE_LOST": 1,
     "FROZEN_VINTAGE_LOST_EVIDENCED": 1,
-    "FROZEN_VINTAGE_LOST_INDIRECT": 9,
+    "FROZEN_VINTAGE_LOST_INDIRECT": 10,
     "NO_MARKET_DATA_DEPENDENCY": 28,
     "REPRODUCIBLE_MARKET_DATA_SNAPSHOT": 2
   }
