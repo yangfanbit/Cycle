@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "new_theme_radar_view",
+  "decided_at": "2026-12-25",
+  "decided_by": "user:radar_v0_12_upgrade",
+  "gate_run": "radar_v0_12_switch",
+  "label": "v0_12",
+  "prev_event_sha256": "beda18fe2d7071fd2a66f9011f89505626f74b871daf600a44d14676c862ce06",
+  "previous": "v0_9",
+  "reason": "v0_9 绑定 HS-LEGACY-2026-12-03（FROZEN_VINTAGE_LOST）；v0_12 在 HS-2026-12-11（EMBEDDED）上可复现重算，缺失概念篮子观察标 NOT_AVAILABLE_IN_VINTAGE；产品同步适配后切换 current。",
+  "seq": 435,
+  "ts": "2026-12-25T14:44:37Z",
+  "type": "ALIAS_SET"
+}

@@ -287,10 +287,11 @@ class EquivalenceTests(unittest.TestCase):
         self.assertEqual(leg["owner"], "product")
         self.assertEqual(leg["expires_on"], "2027-03-31")
         self.assertTrue(leg["reason"])
-        # new_theme_radar：current=v0_9；v0_11 / v0_12 存在但未别名
+        # new_theme_radar：current=v0_12（2026-12-25 用户裁决切版；v0_9 字节保留）
         for aid in ("new_theme_radar_view", "new_theme_radar_evidence"):
             a = self.proj["artifacts"][aid]
-            self.assertEqual(a["aliases"]["current"]["label"], "v0_9")
+            self.assertEqual(a["aliases"]["current"]["label"], "v0_12")
+            self.assertIn("v0_9", a["versions"])
             self.assertIn("v0_11", a["versions"])
             self.assertIn("v0_12", a["versions"])
             self.assertEqual(set(a["aliases"]), {"current"})

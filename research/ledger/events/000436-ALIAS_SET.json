@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "new_theme_radar_evidence",
+  "decided_at": "2026-12-25",
+  "decided_by": "user:radar_v0_12_upgrade",
+  "gate_run": "radar_v0_12_switch",
+  "label": "v0_12",
+  "prev_event_sha256": "e57f1358c343f719f8b92527f756d18bf29acefb017de7334183677fe2aaba48",
+  "previous": "v0_9",
+  "reason": "v0_9 evidence 绑定 HS-LEGACY-2026-12-03（FROZEN_VINTAGE_LOST）；v0_12 evidence 绑定 HS-2026-12-11（EMBEDDED）并内嵌 data_vintage；与 view 同步切 current。",
+  "seq": 436,
+  "ts": "2026-12-25T14:44:50Z",
+  "type": "ALIAS_SET"
+}

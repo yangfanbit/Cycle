@@ -1,5 +1,10 @@
 /**
- * 自动发现的新题材线索（v0.76 · 展示包 `new_theme_radar_v0_9_view`）。
+ * 自动发现的新题材线索（v0.76 · 展示包 `new_theme_radar_v0_12_view`）。
+ *
+ * ## v0_12 数据版本（HS-2026-12-11）
+ * 数据 vintage HS-2026-12-11 不含概念篮子序列（concept_basket=0，成员快照已永久丢失）：
+ * `markets[].status = NOT_AVAILABLE_IN_VINTAGE` 的观察必须显式显示「当前数据版本不可得」，
+ * 不得用 0 / 空白 / 旧值兜底；界面同时显示数据版本与概念篮子不可得说明。
  *
  * ## 本轮三件事
  *
@@ -36,6 +41,11 @@ interface MarketRow {
   drift?: { window: [string, string]; excess_pp: number; note?: string } | null;
   assessment?: { relative_positive: boolean; absolute_positive: boolean; note: string } | null;
   status: string; gaps?: string[];
+  /** v0_12 / HS-2026-12-11：概念篮子不可得时的逐条标注 */
+  vintage_observation_status?: string | null;
+  vintage_id?: string | null;
+  concept_basket_policy?: string | null;
+  missing_reason?: string | null;
 }
 interface Evidence {
   kind: 'BODY_TEXT' | 'ATTACHMENT_ONLY' | 'NONE';
@@ -82,8 +92,19 @@ interface RadarEvent {
   status: string;
   gaps?: string[];
 }
+interface DataVintage {
+  vintage_id?: string; concept_basket_policy?: string; scope?: string;
+  as_of?: string; reproducibility?: string;
+}
+interface VintageObservations {
+  vintage_id?: string; concept_basket_policy?: string; note?: string;
+  observations_missing?: { event_id?: string; board_series?: string;
+    board_name?: string; status?: string; reason?: string }[];
+}
 interface Doc {
   as_of: string; generated_at: string; artifact_version?: string;
+  data_vintage?: DataVintage | null;
+  vintage_observations?: VintageObservations | null;
   coverage: { publisher?: string; publishers?: string[]; sources?: { id: string; name: string; category?: string }[];
     date_range?: [string, string] | null; events: number;
     pages_fetched?: { source: string; url: string; items: number }[];
@@ -176,6 +197,37 @@ export const relationLabel = (relation?: string): string =>
 const num = (v: number | null | undefined, suffix = '', digits = 2) =>
   typeof v === 'number' && Number.isFinite(v)
     ? `${v > 0 ? '+' : ''}${v.toFixed(digits)}${suffix}` : '—';
+
+/** v0_12：观察在当前数据版本不可得（不得伪装成 0 / 空白 / 旧值） */
+export const VINTAGE_UNAVAILABLE_LABEL = '当前数据版本不可得';
+export function isVintageMissing(m: MarketRow): boolean {
+  return m.status === 'NOT_AVAILABLE_IN_VINTAGE'
+    || m.vintage_observation_status === 'NOT_AVAILABLE_IN_VINTAGE';
+}
+interface VintageDocLike {
+  data_vintage?: { vintage_id?: string } | null;
+  vintage_observations?: { vintage_id?: string; observations_missing?: unknown[] } | null;
+  events: { markets?: MarketRow[] }[];
+}
+/** 数据版本 ID：优先顶层 data_vintage / vintage_observations，其次逐条行情观察自带的 vintage_id */
+export function vintageIdOf(doc: VintageDocLike): string | null {
+  if (doc.data_vintage?.vintage_id) return doc.data_vintage.vintage_id;
+  if (doc.vintage_observations?.vintage_id) return doc.vintage_observations.vintage_id;
+  for (const e of doc.events) {
+    for (const m of e.markets ?? []) if (m.vintage_id) return m.vintage_id;
+  }
+  return null;
+}
+/** 当前数据版本不可得的观察条数：优先产物声明，其次按 markets 状态统计 */
+export function vintageMissingObservations(doc: VintageDocLike): number {
+  const declared = doc.vintage_observations?.observations_missing;
+  if (Array.isArray(declared)) return declared.length;
+  let n = 0;
+  for (const e of doc.events) {
+    for (const m of e.markets ?? []) if (isVintageMissing(m)) n += 1;
+  }
+  return n;
+}
 
 const RECENT_LIMIT = 12;
 
@@ -349,6 +401,13 @@ function EventRow({ e }: { e: RadarEvent }) {
                     </span>
                   ) : null}
                 </>
+              ) : isVintageMissing(m) ? (
+                <span className="ntr-unavail" data-market-unavailable="NOT_AVAILABLE_IN_VINTAGE">
+                  {' '}{VINTAGE_UNAVAILABLE_LABEL}：概念篮子数据在当前数据版本不可得
+                  {m.vintage_id ? <>（数据版本 <code>{m.vintage_id}</code>，未用代理或今日成分补造）</> : null}
+                  {m.missing_reason
+                    ? <> · <span className="ntr-note">{m.missing_reason}</span></> : null}
+                </span>
               ) : (
                 <> 行情不可核验（{m.gaps?.[0] ?? '原因未记录'}）</>
               )}
@@ -444,6 +503,8 @@ function EventRow({ e }: { e: RadarEvent }) {
 
 export function NewThemeRadarSection() {
   const c = doc.coverage;
+  const vintageId = vintageIdOf(doc);
+  const missingVintage = vintageMissingObservations(doc);
   const srcNames = (c.sources ?? []).map((s) => s.name).join(' / ') || c.publisher || '—';
   const cats = [...new Set((c.sources ?? []).map((s) => s.category).filter(Boolean))].join(' / ');
 
@@ -493,12 +554,14 @@ export function NewThemeRadarSection() {
   return (
     <section className="ntr" aria-label="自动发现的新题材线索" data-radar-as-of={doc.as_of}
              data-radar-events={doc.summary.events} data-radar-version={doc.artifact_version ?? ''}
+             data-data-vintage={vintageId ?? ''}
              data-candidates={candidates.length}>
       <div className="ntr-head">
         <h2 className="ntr-h2">自动发现的新题材线索</h2>
         <span className="ntr-badge">第一版 · 覆盖有限</span>
         <span className="ntr-meta">
-          行情截至 <code>{doc.as_of}</code> · 采集 <code>{doc.generated_at}</code>
+          行情截至 <code>{doc.as_of}</code> · 采集 <code>{doc.generated_at ?? '未记录'}</code>
+          {vintageId ? <> · 数据版本 <code>{vintageId}</code></> : null}
         </span>
       </div>
 
@@ -513,6 +576,17 @@ export function NewThemeRadarSection() {
         才用盘前/盘后规则；否则退回<strong>保守规则</strong>（事件日涨跌不计入反应），
         并在原文区写明<strong>为什么没用精确时间</strong>。
       </p>
+
+      {vintageId ? (
+        <p className="ntr-note" data-vintage-note="1" data-vintage-missing={missingVintage}>
+          数据版本 <code>{vintageId}</code>
+          {missingVintage > 0 ? (
+            <>：<strong>概念篮子数据在当前数据版本不可得</strong>（{missingVintage} 条概念篮子观察缺行情）。
+            这些观察逐条显示为「{VINTAGE_UNAVAILABLE_LABEL}」，<strong>不用代理板块或今日成分补造</strong>，
+            也不按 0 计入核验。</>
+          ) : null}
+        </p>
+      ) : null}
 
       <p className="ntr-coverage" data-coverage="1">
         {c.publishers && c.publishers.length > 0
@@ -628,7 +702,7 @@ export function NewThemeRadarSection() {
         {archived.length > 0
           ? <>；<strong>低信号文档（行政答复）已移出本区</strong>，见下方归档。</> : null}
         展示包只带这 {full.length} 条的完整字段，其余 {doc.events.length - full.length} 条
-        以<strong>索引行</strong>保留在产物 <code>{doc.source_artifact ?? 'new_theme_radar_v0_9.json'}</code> 内。
+        以<strong>索引行</strong>保留在产物 <code>{doc.source_artifact ?? 'new_theme_radar_v0_12.json'}</code> 内。
       </p>
       <ol className="ntr-list" data-rows="recent">
         {recent.map((e) => <EventRow key={e.event_id} e={e} />)}

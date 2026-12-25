@@ -1,5 +1,7 @@
 /**
- * ★★ v0.76：自动发现的新题材线索（展示包 `new_theme_radar_v0_9_view`）。
+ * ★★ v0.76：自动发现的新题材线索（展示包 `new_theme_radar_v0_12_view`）。
+ * v0.12：数据版本 HS-2026-12-11 不含概念篮子（concept_basket=0）→
+ * `markets[].status = NOT_AVAILABLE_IN_VINTAGE` 必须显示「当前数据版本不可得」。
  *
  * 本轮回归的三类缺陷：
  *  A. **时点口径不成立**：`published_date != event_date` 时仍用文章元数据的时分判断
@@ -14,9 +16,10 @@
 import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { NewThemeRadarSection, relationLabel, natureCaveat, timeExplain }
+import { NewThemeRadarSection, relationLabel, natureCaveat, timeExplain,
+  isVintageMissing, vintageIdOf, vintageMissingObservations, VINTAGE_UNAVAILABLE_LABEL }
   from '../NewThemeRadarSection';
-import raw from '@current/new_theme_radar_v0_9_view.json';
+import raw from '@current/new_theme_radar_v0_12_view.json';
 
 interface D {
   as_of: string; artifact_version?: string; source_artifact?: string;
@@ -49,7 +52,8 @@ interface D {
     markets?: { board_series: string; board_name?: string; window?: [string, string] | null;
       excess_pp?: number | null; board_ret_pct?: number | null; observation_trading_days?: number | null;
       assessment?: { relative_positive: boolean; absolute_positive: boolean; note: string } | null;
-      status: string }[];
+      status: string; vintage_id?: string | null; vintage_observation_status?: string | null;
+      missing_reason?: string | null }[];
     assessment?: unknown;
     time?: { event_date_source?: string; basis_day?: string | null;
       observe_from?: string | null; reaction_basis?: string;
@@ -761,5 +765,74 @@ describe('v0.72 证据加载状态（P2）', () => {
     const withSha = doc.events.filter((e) => (e as { evidence?: { quote_sha256_16?: string } })
       .evidence?.quote_sha256_16);
     expect(withSha.length, '原文哈希必须保留在展示包里').toBeGreaterThan(0);
+  });
+});
+
+describe('v0.12 数据版本与不可得观察（HS-2026-12-11）', () => {
+  const missing = doc.events.flatMap((e) =>
+    (e.markets ?? []).filter((m) => isVintageMissing(m)).map((m) => ({ e, m })));
+
+  it('★★ 显示数据版本 HS-2026-12-11 与概念篮子不可得说明', () => {
+    expect(vintageIdOf(doc)).toBe('HS-2026-12-11');
+    expect(vintageMissingObservations(doc)).toBe(2);
+    expect(html).toContain('data-data-vintage="HS-2026-12-11"');
+    expect(text).toContain('HS-2026-12-11');
+    expect(html).toContain('data-vintage-note="1"');
+    expect(html).toContain('data-vintage-missing="2"');
+    expect(text).toContain('概念篮子数据在当前数据版本不可得');
+    expect(text).toContain('2 条概念篮子观察缺行情');
+  });
+
+  it('★★ NOT_AVAILABLE_IN_VINTAGE 必须显示「当前数据版本不可得」，不得用 0/空白/旧值兜底', () => {
+    expect(missing.length, 'v0_12 应有 2 条概念篮子不可得观察').toBe(2);
+    for (const { e, m } of missing) {
+      expect(m.status).toBe('NOT_AVAILABLE_IN_VINTAGE');
+      const start = html.indexOf(`data-event="${e.event_id}"`);
+      expect(start, `${e.event_id} 必须渲染`).toBeGreaterThanOrEqual(0);
+      const after = html.slice(start);
+      const next = after.indexOf('data-event="', 10);
+      const row = next > 0 ? after.slice(0, next) : after;
+      expect(row).toContain('data-market-status="NOT_AVAILABLE_IN_VINTAGE"');
+      expect(row).toContain('data-market-unavailable="NOT_AVAILABLE_IN_VINTAGE"');
+      expect(row).toContain(VINTAGE_UNAVAILABLE_LABEL);
+      expect(row).toContain('概念篮子数据在当前数据版本不可得');
+      // 数值位（交易日数/收益/超额/窗口）不得出现 0、空白或占位符兜底
+      expect(row).not.toContain('个交易日）');
+      expect(row).not.toContain('窗口 <code>');
+      expect(row).not.toContain('超额 <strong>');
+      expect(row).not.toContain('板块 <strong>');
+    }
+  });
+
+  it('★★ 两条受影响事件（人形机器人 / AEB）状态为 INSUFFICIENT 且逐条说明', () => {
+    for (const eid of ['EVT-MIIT_KJS-33087bf6df99', 'EVT-MIIT_KJS-eb49da20088b']) {
+      const e = doc.events.find((x) => x.event_id === eid);
+      expect(e, `${eid} 应在产物中`).toBeTruthy();
+      expect(e!.status).toBe('INSUFFICIENT');
+      expect(e!.markets?.[0]?.status).toBe('NOT_AVAILABLE_IN_VINTAGE');
+      const start = html.indexOf(`data-event="${eid}"`);
+      const after = html.slice(start);
+      const next = after.indexOf('data-event="', 10);
+      const row = next > 0 ? after.slice(0, next) : after;
+      expect(row).toContain('data-status="INSUFFICIENT"');
+      expect(row).toContain('data-market-status="NOT_AVAILABLE_IN_VINTAGE"');
+      expect(row).toContain('当前数据版本不可得');
+    }
+  });
+
+  it('★ 数据版本说明措辞不得出现概率 / 推荐 / 买卖', () => {
+    const i = html.indexOf('data-vintage-note="1"');
+    expect(i).toBeGreaterThanOrEqual(0);
+    const end = html.indexOf('</p>', i);
+    const note = (end > 0 ? html.slice(i, end) : html.slice(i, i + 800))
+      .replace(/<[^>]+>/g, ' ');
+    for (const bad of ['概率', '推荐', '买卖']) {
+      expect(note, `数据版本说明不得出现「${bad}」`).not.toContain(bad);
+    }
+  });
+
+  it('★ 纯函数：缺少不可得观察时不虚报', () => {
+    expect(vintageMissingObservations({ events: [], vintage_observations: null })).toBe(0);
+    expect(vintageIdOf({ events: [], data_vintage: null, vintage_observations: null })).toBeNull();
   });
 });
