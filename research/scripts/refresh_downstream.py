@@ -10,8 +10,9 @@ canonical DB 变更后，下游是一条**多层嵌入投影**的链：
 DB（canonical）
   → ① lifecycle / drivers   build_lifecycle_from_intake_v0_2.py
   → ② canonical export      batch_auto_research.py
-  → ③ SA research           build_structural_analogy_research_v0_N.py
-  → ④ SA explanations       build_structural_analogy_explanation_v0_N.py（产品消费）
+  → ③④ SA research/explanations —— **人工升版**（v0_14 起改为单脚本
+      build_structural_analogy_v0_N.py；旧 research/explanation 双脚本命名已废弃，
+      不再由 --apply 自动执行，C12 在 --check 中明确提示）
   → ⑤ 快照 candidates 投影    project_sa_to_candidates_v0_N.py
   → ⑥ 快照 objects 投影       project_cc_to_objects_v0_1.py
   → ⑦ Market Snapshot       build_market_snapshot_v0_1.py
@@ -38,6 +39,8 @@ R02-03 那一轮我在**三处**各踩一次：
 
 ★ `--check` 是**只读**的，应作为每次 DB 变更后的**第一件事**。
 ★ 版本号**自动发现**（扫 reports 目录取最大 N），不硬编码 —— 从根上避免坑 2/3。
+★ C12：`--apply` 会执行的每一步（含跑后校验器）所引用的脚本必须真实存在且语法可解析，
+  缺失/不可解析即 FAIL —— 避免「`--check` 绿、`--apply` 却因脚本不存在而失败」。
 
 ## 边界
 
@@ -474,6 +477,13 @@ def preflight():
     #   ★ B-1 后本项默认 ERROR；过渡期可用 `THREEC_C11_SEVERITY=warn` 临时降级。
     check_pointers()
 
+    # ---- 已废弃步骤（③④ SA 自动升版）明确提示，不参与校验 ----
+    rep(WARN, "D1", "③④ SA research/explanations 自动升版步骤已废弃（v0_14 起改为单脚本 "
+                    "build_structural_analogy_v0_N.py 人工升版），已从 --apply 移除，不参与校验")
+
+    # ---- C12：--apply 每一步引用的脚本必须存在且可解析 ----
+    check_apply_resolvable()
+
     # ---- C0：对象集合变动逐条登记（替代「对象总数恒为 89」）----
     #   ★ 2026-12-23：原 C0 只把「对象数 = 89」当基线，2026-12-13 轮为守住 89
     #     反而退役了 2 个候选。现在总数允许增长，改为要求对象集合的每一次
@@ -523,13 +533,11 @@ def postflight(n_objects, sa_n):
         rep(FAIL, "P3", "快照 %s：historical_candidates=%d / %d 候选 ≠ %d"
             % (latest["snapshot_id"], len(hc), n_cand, n_objects))
 
-    # 校验器
-    for label, cmd in (
-        ("validate_timeline_export", [sys.executable, "research/scripts/validate_timeline_export.py"]),
-        ("validate_market_snapshot", [sys.executable,
-                                      "research/current/market_snapshots/scripts/validate_market_snapshot_v0_1.py",
-                                      os.path.join(SNAPDIR, "snapshots", latest["file"])]),
-    ):
+    # 校验器（与 C12 共用 POSTFLIGHT_VALIDATORS，避免清单漂移）
+    for label, rel in POSTFLIGHT_VALIDATORS:
+        cmd = [sys.executable, rel]
+        if label == "validate_market_snapshot":
+            cmd.append(os.path.join(SNAPDIR, "snapshots", latest["file"]))
         try:
             r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
             (rep(OK, "P4", "%s PASS" % label) if r.returncode == 0
@@ -544,6 +552,37 @@ PIPELINE = [
     ("① lifecycle / drivers", ["research/scripts/build_lifecycle_from_intake_v0_2.py"]),
     ("② canonical export", ["research/scripts/batch_auto_research.py"]),
 ]
+
+# 跑后校验器（postflight P4 会执行；C12 也检查它们存在且可解析）
+POSTFLIGHT_VALIDATORS = [
+    ("validate_timeline_export", "research/scripts/validate_timeline_export.py"),
+    ("validate_market_snapshot", "research/current/market_snapshots/scripts/validate_market_snapshot_v0_1.py"),
+]
+
+
+def apply_steps():
+    """--apply 实际执行的步骤（单一来源，--check 的 C12 与 --apply 共用）。"""
+    return list(PIPELINE)
+
+
+def check_apply_resolvable():
+    """C12：--apply 每一步引用的脚本必须真实存在且可解析（Python 语法可编译）。"""
+    targets = [(label, cmd[0]) for label, cmd in apply_steps()]
+    targets += [("P4 " + label, rel) for label, rel in POSTFLIGHT_VALIDATORS]
+    bad = []
+    for label, rel in targets:
+        path = os.path.join(ROOT, rel)
+        if not os.path.isfile(path):
+            bad.append("%s：脚本不存在 %s" % (label, rel))
+            continue
+        try:
+            compile(read(path), path, "exec")
+        except Exception as exc:  # noqa: BLE001
+            bad.append("%s：脚本无法解析 %s（%s）" % (label, rel, exc))
+    if bad:
+        rep(FAIL, "C12", "--apply 步骤不可执行：%s" % "；".join(bad))
+    else:
+        rep(OK, "C12", "--apply 将执行的 %d 个步骤脚本均存在且可解析" % len(targets))
 
 
 def main(argv):
@@ -570,13 +609,7 @@ def main(argv):
     print("=" * 78)
     print("② 按序刷新下游（版本自动发现）")
     print("=" * 78)
-    sa_n_new = sa_n + 1
-    steps = list(PIPELINE) + [
-        ("③ SA research v0_%d" % sa_n_new,
-         ["research/scripts/build_structural_analogy_research_v0_%d.py" % sa_n_new]),
-        ("④ SA explanations v0_%d" % sa_n_new,
-         ["research/scripts/build_structural_analogy_explanation_v0_%d.py" % sa_n_new]),
-    ]
+    steps = apply_steps()
     for label, cmd in steps:
         path = os.path.join(ROOT, cmd[0])
         if not os.path.isfile(path):
@@ -593,10 +626,11 @@ def main(argv):
     rep(WARN, "R", "⑤⑥⑦ 快照链**未自动执行** —— 它需要 --regime / --observations 两个输入，"
                    "且新快照应以 **DRAFT** 生成、由人工签发。请见 "
                    "`docs/` 或 memory 中记录的四步命令。")
-    rep(WARN, "R", "⑧ 产品侧：若 SA 升版，需全局替换 `explanations_v0_N` 引用（含测试）"
-                   "并更新计数断言 —— 本脚本已用 C2 检查该一致性。")
+    rep(WARN, "R", "⑧ 产品侧：SA 升版已不自动执行（③④ 废弃）；若对象/事件变化，需人工新建 "
+                   "build_structural_analogy_v0_<N+1>.py 并全局替换 `explanations_v0_N` 引用（含测试）"
+                   "与计数断言 —— 本脚本已用 C2 检查该一致性。")
 
-    postflight(n_objects, sa_n_new)
+    postflight(n_objects, sa_n)
     print()
     print("结论：%s" % ("PASS" if not any(l == FAIL for l, _, _ in _results) else "FAIL"))
     return 0 if not any(l == FAIL for l, _, _ in _results) else 1
