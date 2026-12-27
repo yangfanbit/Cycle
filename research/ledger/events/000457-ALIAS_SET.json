@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "early_observation",
+  "decided_at": "2026-12-26",
+  "decided_by": "research:early-observation-switch",
+  "gate_run": "early_observation_v0_3_verification",
+  "label": "v0_3",
+  "prev_event_sha256": "9b7d1ed97a3ce0261426fcfcccfdc23d3f0541b2ee3013d53ad6861852588b92",
+  "previous": "v0_2",
+  "reason": "产品消费过期提前观察产物：v0_3（as_of 2026-12-03，覆盖 68/68 Campaign，62 个共享 Campaign 与 v0_2 逐字段一致，仅新增 6 个）为 v0_2 的合法取代版本；current 别名 v0_2→v0_3，v0_2 字节保留。",
+  "seq": 457,
+  "ts": "2026-12-26T15:15:38Z",
+  "type": "ALIAS_SET"
+}

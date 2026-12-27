@@ -156,7 +156,7 @@
       ]
     },
     "early_observation_campaign": {
-      "source": "research/research/reports/early_observation_v0_2.json#by_campaign.<campaign_id>",
+      "source": "research/research/reports/early_observation_v0_3.json#by_campaign.<campaign_id>",
       "n_rule": "market_layer.checkpoints 实际存在的检查点数（预期 = len(rules.checkpoints_t_minus) = 6）",
       "comparable_n_rule": "检查点存在且观测量（vol_pct60 / ret_20_pct / vol_ratio / above_ma20 / above_ma60）全部非空的检查点数",
       "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
@@ -252,7 +252,7 @@
       ]
     },
     "early_observation": {
-      "artifact_file": "research/research/reports/early_observation_v0_2.json",
+      "artifact_file": "research/research/reports/early_observation_v0_3.json",
       "row_kinds": [
         "early_observation_campaign"
       ]

@@ -35,7 +35,7 @@ const DERIVED = {
   pattern_discovery_summary:
     'research/derived/confidence/pattern_discovery_summary/14dd0617895a893274a8f25e65d49ebe236672ae0752c4be22f2c877f82ef841.json',
   early_observation:
-    'research/derived/confidence/early_observation/a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671.json',
+    'research/derived/confidence/early_observation/2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc.json',
   candidate_digest:
     'research/derived/confidence/candidate_digest/fb2edf6058d52b2682ca9e15a5017932b876d3edd24bab9739dbcea8e60e1cae.json',
 } as const;
@@ -44,13 +44,13 @@ const docs = Object.fromEntries(
   Object.entries(DERIVED).map(([k, p]) => [k, readJson<RowConfidenceDoc>(p)]),
 ) as Record<keyof typeof DERIVED, RowConfidenceDoc>;
 
-describe('行级可信度数据完整性（855 行 · 260 UNKNOWN 如实保留）', () => {
-  it('6 个派生合计 855 行，且 UNKNOWN 恰好 260 行（不过滤）', () => {
+describe('行级可信度数据完整性（861 行 · 260 UNKNOWN 如实保留）', () => {
+  it('6 个派生合计 861 行，且 UNKNOWN 恰好 260 行（不过滤）', () => {
     const rows = Object.values(docs).flatMap((d) => d.rows);
-    expect(rows).toHaveLength(855);
+    expect(rows).toHaveLength(861);
     const counts = { COMPLETE: 0, PARTIAL: 0, UNKNOWN: 0 };
     for (const r of rows) counts[r.confidence_status] += 1;
-    expect(counts).toEqual({ COMPLETE: 117, PARTIAL: 478, UNKNOWN: 260 });
+    expect(counts).toEqual({ COMPLETE: 117, PARTIAL: 484, UNKNOWN: 260 });
     const unknownByArtifact: Record<string, number> = {};
     for (const [k, d] of Object.entries(docs)) {
       unknownByArtifact[k] = d.rows.filter((r) => r.confidence_status === 'UNKNOWN').length;

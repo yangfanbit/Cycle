@@ -101,13 +101,13 @@
       "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
     },
     {
-      "artifact_file": "research/research/reports/early_observation_v0_2.json",
+      "artifact_file": "research/research/reports/early_observation_v0_3.json",
       "decision_basis": "payload 无 history_scan 引用、无可检出的 V1 冻结产物引用",
       "family": "early_observation",
       "indirect_sources": [],
       "product_key": "early_observation",
       "reads_history_scan_db": "no",
-      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "sha256": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "sidecar_bound": false,
       "ui_status": "无行情数据 vintage 依赖（基于可见字段保守判定）",
       "vintage_id": "NO_MARKET_DATA",
@@ -194,13 +194,13 @@
       "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
     },
     {
-      "artifact_file": "research/current/forward_observation_v0_6.json",
+      "artifact_file": "research/current/forward_observation_v0_7.json",
       "decision_basis": "payload 无 history_scan 引用、无可检出的 V1 冻结产物引用",
       "family": "forward_observation",
       "indirect_sources": [],
       "product_key": "forward_observation",
       "reads_history_scan_db": "no",
-      "sha256": "333d1cbe758c371a5fbdc8149fc1023fc023529af9b6b95ee0cd9d18ade989be",
+      "sha256": "cffaef53b6c56445b33e0f41c0b52e59559e63f85c1aa9345f309e2db7a85b00",
       "sidecar_bound": false,
       "ui_status": "无行情数据 vintage 依赖（基于可见字段保守判定）",
       "vintage_id": "NO_MARKET_DATA",
@@ -503,21 +503,21 @@
       "vintage_state": "FROZEN_VINTAGE_LOST_INDIRECT"
     },
     {
-      "artifact_file": "research/artifacts/row_confidence_early_observation/d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912.json",
+      "artifact_file": "research/artifacts/row_confidence_early_observation/bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264.json",
       "decision_basis": "payload 无 history_scan 引用、无可检出的 V1 冻结产物引用",
       "evidence": {
         "binding_rule": "Stage B 派生文件继承源产物在 artifact_vintage_mapping_v0_1.json 中的 vintage 绑定；不新增/改写数据 vintage",
         "derivation": "embedded_data_vintage_inherited",
         "reproducibility": "NOT_MARKET_DATA_DEPENDENT",
-        "source_artifact": "research/research/reports/early_observation_v0_2.json",
-        "source_sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+        "source_artifact": "research/research/reports/early_observation_v0_3.json",
+        "source_sha256": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
         "vintage_availability": null
       },
       "family": "row_confidence_early_observation",
       "indirect_sources": [],
       "product_key": "row_confidence_early_observation",
       "reads_history_scan_db": "no",
-      "sha256": "d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912",
+      "sha256": "bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264",
       "sidecar_bound": false,
       "ui_status": "无行情数据 vintage 依赖（基于可见字段保守判定）",
       "vintage_id": "NO_MARKET_DATA",

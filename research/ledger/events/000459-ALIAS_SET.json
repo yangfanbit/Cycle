@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "row_confidence_early_observation",
+  "decided_at": "2026-12-26",
+  "decided_by": "governance:publish",
+  "gate_run": "publish_preflight",
+  "label": "v0_2",
+  "prev_event_sha256": "72551bc6646a5a9c5a90a7672334426d9d4d6bb4076b67b841b0453e3918f33d",
+  "previous": "v0_1",
+  "reason": "early_observation 切到 v0_3 后同步行级可信度派生（68 行，覆盖缺口消失）",
+  "seq": 459,
+  "ts": "2026-12-26T15:16:43Z",
+  "type": "ALIAS_SET"
+}

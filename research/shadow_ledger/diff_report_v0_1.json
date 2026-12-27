@@ -28,13 +28,13 @@
     "coverage_by_layer": {
       "exports": 1,
       "research/archive": 18,
-      "research/artifacts": 12,
+      "research/artifacts": 13,
       "research/current": 199,
       "research/research/methodology": 15,
       "research/research/reports": 153
     },
-    "distinct_families": 193,
-    "entry_count": 398
+    "distinct_families": 194,
+    "entry_count": 399
   },
   "vs_archive_manifest": {
     "difference_count": 162,
@@ -1343,7 +1343,7 @@
   },
   "vs_artifact_family_baseline": {
     "baseline_additions": 14,
-    "difference_count": 146,
+    "difference_count": 147,
     "differences": [
       {
         "field": "added_at",
@@ -1643,6 +1643,16 @@
         "registry": "artifact_family_baseline",
         "shadow": [
           "8a283256f46fcd867bfab45aaf931eb3e964b9a6c3bff11c27c57a9ed2c3b034.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/artifacts/row_confidence_early_observation::bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264.json"
         ]
       },
       {
@@ -2778,7 +2788,7 @@
       }
     ],
     "legacy_record_count": 78,
-    "shadow_family_count": 196,
+    "shadow_family_count": 197,
     "shadow_matched_records": 78
   },
   "vs_consumption_manifest": {
@@ -2878,7 +2888,7 @@
         "legacy": "row_confidence_early_observation",
         "record": "row_confidence_early_observation",
         "registry": "consumption_manifest",
-        "shadow": "d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912"
+        "shadow": "bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264"
       },
       {
         "field": "key",
@@ -2886,7 +2896,7 @@
         "legacy": "row_confidence_early_observation",
         "record": "row_confidence_early_observation",
         "registry": "consumption_manifest",
-        "shadow": "d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912 (label=unversioned)"
+        "shadow": "bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264 (label=unversioned)"
       },
       {
         "field": "alias",
@@ -2918,7 +2928,7 @@
         "field": "imports",
         "kind": "missing_in_shadow",
         "legacy": [
-          "@artifacts/row_confidence_early_observation/d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912.json"
+          "@artifacts/row_confidence_early_observation/bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264.json"
         ],
         "record": "row_confidence_early_observation",
         "registry": "consumption_manifest",
@@ -3669,7 +3679,7 @@
         "field": "imports",
         "kind": "missing_in_shadow",
         "legacy": [
-          "@current/forward_observation_v0_6.json"
+          "@current/forward_observation_v0_7.json"
         ],
         "record": "forward_observation",
         "registry": "consumption_manifest",
@@ -4399,7 +4409,7 @@
         "field": "imports",
         "kind": "missing_in_shadow",
         "legacy": [
-          "@observation/early_observation_v0_2.json"
+          "@observation/early_observation_v0_3.json"
         ],
         "record": "early_observation",
         "registry": "consumption_manifest",
@@ -4573,7 +4583,7 @@
         "research/current/fixtures/example_candidates.json",
         "research/current/flu_historical_events_v0_4.json",
         "research/current/flu_historical_events_v0_7.json",
-        "research/current/forward_observation_v0_6.json",
+        "research/current/forward_observation_v0_7.json",
         "research/current/frontier_board_v0_2.json",
         "research/current/historical_event_maps_index.json",
         "research/current/historical_market_roles_v0_13.json",

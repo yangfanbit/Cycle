@@ -1,10 +1,10 @@
 {
   "aggregate_checks": [
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "match": true,
       "name": "embedded_version",
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "source_path": "artifact_version"
     },
     {
@@ -29,17 +29,17 @@
       "source_path": "rules.checkpoints_t_minus"
     },
     {
-      "extracted_value": 54,
+      "extracted_value": 57,
       "match": true,
       "name": "summary.OK",
-      "payload_value": 54,
+      "payload_value": 57,
       "source_path": "summary.OK"
     },
     {
-      "extracted_value": 8,
+      "extracted_value": 11,
       "match": true,
       "name": "summary.PARTIAL",
-      "payload_value": 8,
+      "payload_value": 11,
       "source_path": "summary.PARTIAL"
     },
     {
@@ -50,10 +50,10 @@
       "source_path": "summary.NO_DATA"
     },
     {
-      "extracted_value": 62,
+      "extracted_value": 68,
       "match": true,
       "name": "row_count",
-      "payload_value": 62,
+      "payload_value": 68,
       "source_path": "by_campaign.length"
     },
     {
@@ -77,7 +77,7 @@
   "contract_errors": [],
   "extractor": {
     "script": "research/scripts/extract_row_confidence_v0_1.py",
-    "sha256": "0be6ea6a854c457e3ed1e5fc383d3279dd8d682c6105d85cd0fffec633f849e9"
+    "sha256": "884afca8f3c67eab76fe5c8222c2326beb1ac1ef051f38889673d17cc43f28fd"
   },
   "field_checks": [
     {
@@ -271,10 +271,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2016-CONS-BAIJIU-UPGRADE",
         "kind": "early_observation_campaign"
@@ -282,10 +282,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2016-CONS-BAIJIU-UPGRADE",
         "kind": "early_observation_campaign"
@@ -527,10 +527,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2016-HIEQ-CONSTR",
         "kind": "early_observation_campaign"
@@ -538,10 +538,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2016-HIEQ-CONSTR",
         "kind": "early_observation_campaign"
@@ -783,10 +783,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2016-PANEL-CYCLE",
         "kind": "early_observation_campaign"
@@ -794,10 +794,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2016-PANEL-CYCLE",
         "kind": "early_observation_campaign"
@@ -1054,10 +1054,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2017-COMM-5G-SPECTRUM",
         "kind": "early_observation_campaign"
@@ -1065,10 +1065,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2017-COMM-5G-SPECTRUM",
         "kind": "early_observation_campaign"
@@ -1115,6 +1115,518 @@
       "payload_value": "HISTORICAL_DESCRIPTION",
       "row_key": {
         "campaign_id": "C-2017-COMM-5G-SPECTRUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "C-2017-PHARMA-REVIEW",
+      "field": "row_key.campaign_id",
+      "match": true,
+      "payload_value": "C-2017-PHARMA-REVIEW",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-PHARMA-REVIEW.campaign_id"
+    },
+    {
+      "extracted_value": "PARTIAL",
+      "field": "conclusion.observation_status",
+      "match": true,
+      "payload_value": "PARTIAL",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-PHARMA-REVIEW.status"
+    },
+    {
+      "extracted_value": 2017,
+      "field": "conclusion.campaign_year",
+      "match": true,
+      "payload_value": 2017,
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-PHARMA-REVIEW.campaign_year"
+    },
+    {
+      "extracted_value": "2017-10-08",
+      "field": "conclusion.start",
+      "match": true,
+      "payload_value": "2017-10-08",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-PHARMA-REVIEW.start"
+    },
+    {
+      "extracted_value": "2018-05-28",
+      "field": "conclusion.peak",
+      "match": true,
+      "payload_value": "2018-05-28",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-PHARMA-REVIEW.peak"
+    },
+    {
+      "extracted_value": "2018-07-23",
+      "field": "conclusion.end",
+      "match": true,
+      "payload_value": "2018-07-23",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-PHARMA-REVIEW.end"
+    },
+    {
+      "extracted_value": "SH000300",
+      "field": "conclusion.market_layer_series_id",
+      "match": true,
+      "payload_value": "SH000300",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-PHARMA-REVIEW.market_layer.series_id"
+    },
+    {
+      "extracted_value": "2017-09-29",
+      "field": "conclusion.at_last_day_date",
+      "match": true,
+      "payload_value": "2017-09-29",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-PHARMA-REVIEW.market_layer.at_last_day.date"
+    },
+    {
+      "extracted_value": 6,
+      "field": "n",
+      "match": true,
+      "payload_value": 6,
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-PHARMA-REVIEW.market_layer.checkpoints.length"
+    },
+    {
+      "extracted_value": 6,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": 6,
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "RULE:checkpoints_with_all_observables_non_null"
+    },
+    {
+      "extracted_value": [
+        1,
+        5,
+        10,
+        20,
+        40,
+        60
+      ],
+      "field": "conclusion.t_minus_present",
+      "match": true,
+      "payload_value": [
+        1,
+        5,
+        10,
+        20,
+        40,
+        60
+      ],
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-PHARMA-REVIEW.market_layer.checkpoints[].t_minus"
+    },
+    {
+      "extracted_value": 0,
+      "field": "conclusion.security_layer_total",
+      "match": true,
+      "payload_value": 0,
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-PHARMA-REVIEW.security_layer.per_security.length"
+    },
+    {
+      "extracted_value": 0,
+      "field": "conclusion.security_layer_ok",
+      "match": true,
+      "payload_value": 0,
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-PHARMA-REVIEW.security_layer.per_security[].status"
+    },
+    {
+      "extracted_value": [],
+      "field": "conclusion.security_layer_no_data",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-PHARMA-REVIEW.security_layer.per_security[status=NO_DATA]"
+    },
+    {
+      "extracted_value": [],
+      "field": "exclusions",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "RULE:missing_or_null_checkpoints"
+    },
+    {
+      "extracted_value": "early_observation",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "early_observation",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.3",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.3",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "NO_MARKET_DATA",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "NO_MARKET_DATA",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "NO_MARKET_DATA_DEPENDENCY",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "NO_MARKET_DATA_DEPENDENCY",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "NOT_MARKET_DATA_DEPENDENT",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "campaign_id": "C-2017-PHARMA-REVIEW",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "C-2017-RES-ALUMINUM",
+      "field": "row_key.campaign_id",
+      "match": true,
+      "payload_value": "C-2017-RES-ALUMINUM",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-RES-ALUMINUM.campaign_id"
+    },
+    {
+      "extracted_value": "PARTIAL",
+      "field": "conclusion.observation_status",
+      "match": true,
+      "payload_value": "PARTIAL",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-RES-ALUMINUM.status"
+    },
+    {
+      "extracted_value": 2017,
+      "field": "conclusion.campaign_year",
+      "match": true,
+      "payload_value": 2017,
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-RES-ALUMINUM.campaign_year"
+    },
+    {
+      "extracted_value": "2017-04-12",
+      "field": "conclusion.start",
+      "match": true,
+      "payload_value": "2017-04-12",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-RES-ALUMINUM.start"
+    },
+    {
+      "extracted_value": "2017-09-20",
+      "field": "conclusion.peak",
+      "match": true,
+      "payload_value": "2017-09-20",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-RES-ALUMINUM.peak"
+    },
+    {
+      "extracted_value": "2017-12-31",
+      "field": "conclusion.end",
+      "match": true,
+      "payload_value": "2017-12-31",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-RES-ALUMINUM.end"
+    },
+    {
+      "extracted_value": "SH000300",
+      "field": "conclusion.market_layer_series_id",
+      "match": true,
+      "payload_value": "SH000300",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-RES-ALUMINUM.market_layer.series_id"
+    },
+    {
+      "extracted_value": "2017-04-11",
+      "field": "conclusion.at_last_day_date",
+      "match": true,
+      "payload_value": "2017-04-11",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-RES-ALUMINUM.market_layer.at_last_day.date"
+    },
+    {
+      "extracted_value": 6,
+      "field": "n",
+      "match": true,
+      "payload_value": 6,
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-RES-ALUMINUM.market_layer.checkpoints.length"
+    },
+    {
+      "extracted_value": 6,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": 6,
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "RULE:checkpoints_with_all_observables_non_null"
+    },
+    {
+      "extracted_value": [
+        1,
+        5,
+        10,
+        20,
+        40,
+        60
+      ],
+      "field": "conclusion.t_minus_present",
+      "match": true,
+      "payload_value": [
+        1,
+        5,
+        10,
+        20,
+        40,
+        60
+      ],
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-RES-ALUMINUM.market_layer.checkpoints[].t_minus"
+    },
+    {
+      "extracted_value": 0,
+      "field": "conclusion.security_layer_total",
+      "match": true,
+      "payload_value": 0,
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-RES-ALUMINUM.security_layer.per_security.length"
+    },
+    {
+      "extracted_value": 0,
+      "field": "conclusion.security_layer_ok",
+      "match": true,
+      "payload_value": 0,
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-RES-ALUMINUM.security_layer.per_security[].status"
+    },
+    {
+      "extracted_value": [],
+      "field": "conclusion.security_layer_no_data",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2017-RES-ALUMINUM.security_layer.per_security[status=NO_DATA]"
+    },
+    {
+      "extracted_value": [],
+      "field": "exclusions",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "RULE:missing_or_null_checkpoints"
+    },
+    {
+      "extracted_value": "early_observation",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "early_observation",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.3",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.3",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "NO_MARKET_DATA",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "NO_MARKET_DATA",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "NO_MARKET_DATA_DEPENDENCY",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "NO_MARKET_DATA_DEPENDENCY",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "NOT_MARKET_DATA_DEPENDENT",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "campaign_id": "C-2017-RES-ALUMINUM",
         "kind": "early_observation_campaign"
       },
       "source_path": "contract.layer_rules"
@@ -1310,10 +1822,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2018-CONS-HOG-AFRICAN",
         "kind": "early_observation_campaign"
@@ -1321,10 +1833,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2018-CONS-HOG-AFRICAN",
         "kind": "early_observation_campaign"
@@ -1566,10 +2078,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2018-HIEQ-ROBOT-DOWN",
         "kind": "early_observation_campaign"
@@ -1577,10 +2089,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2018-HIEQ-ROBOT-DOWN",
         "kind": "early_observation_campaign"
@@ -1822,10 +2334,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2018-MEDIA-GAMELICENSE",
         "kind": "early_observation_campaign"
@@ -1833,10 +2345,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2018-MEDIA-GAMELICENSE",
         "kind": "early_observation_campaign"
@@ -2078,10 +2590,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2019-AD",
         "kind": "early_observation_campaign"
@@ -2089,10 +2601,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2019-AD",
         "kind": "early_observation_campaign"
@@ -2334,10 +2846,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2019-COMM-5G",
         "kind": "early_observation_campaign"
@@ -2345,10 +2857,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2019-COMM-5G",
         "kind": "early_observation_campaign"
@@ -2618,10 +3130,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2019-CONS-AESTHETICS",
         "kind": "early_observation_campaign"
@@ -2629,10 +3141,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2019-CONS-AESTHETICS",
         "kind": "early_observation_campaign"
@@ -2874,10 +3386,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2019-CONS-BAIJIU-CORE",
         "kind": "early_observation_campaign"
@@ -2885,10 +3397,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2019-CONS-BAIJIU-CORE",
         "kind": "early_observation_campaign"
@@ -3130,10 +3642,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2019-CONSUMER-TWS",
         "kind": "early_observation_campaign"
@@ -3141,10 +3653,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2019-CONSUMER-TWS",
         "kind": "early_observation_campaign"
@@ -3386,10 +3898,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2019-MIL-GROUP-RESTRUCTURE",
         "kind": "early_observation_campaign"
@@ -3397,10 +3909,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2019-MIL-GROUP-RESTRUCTURE",
         "kind": "early_observation_campaign"
@@ -3642,10 +4154,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2019-PHARMA-INNOV",
         "kind": "early_observation_campaign"
@@ -3653,10 +4165,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2019-PHARMA-INNOV",
         "kind": "early_observation_campaign"
@@ -3898,10 +4410,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2019-RES-DYE-SHOCK",
         "kind": "early_observation_campaign"
@@ -3909,10 +4421,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2019-RES-DYE-SHOCK",
         "kind": "early_observation_campaign"
@@ -4182,10 +4694,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2019-SEMI-LOCALIZATION",
         "kind": "early_observation_campaign"
@@ -4193,10 +4705,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2019-SEMI-LOCALIZATION",
         "kind": "early_observation_campaign"
@@ -4453,10 +4965,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2020-CONS-BEAUTY-CN",
         "kind": "early_observation_campaign"
@@ -4464,10 +4976,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2020-CONS-BEAUTY-CN",
         "kind": "early_observation_campaign"
@@ -4709,10 +5221,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2020-CONS-DUTYFREE",
         "kind": "early_observation_campaign"
@@ -4720,10 +5232,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2020-CONS-DUTYFREE",
         "kind": "early_observation_campaign"
@@ -4965,10 +5477,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2020-CONS-WHITE-GOODS",
         "kind": "early_observation_campaign"
@@ -4976,10 +5488,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2020-CONS-WHITE-GOODS",
         "kind": "early_observation_campaign"
@@ -5221,10 +5733,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2020-FIN-BANK-CREDIT",
         "kind": "early_observation_campaign"
@@ -5232,10 +5744,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2020-FIN-BANK-CREDIT",
         "kind": "early_observation_campaign"
@@ -5505,10 +6017,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2020-HIEQ-AUTOMATION",
         "kind": "early_observation_campaign"
@@ -5516,10 +6028,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2020-HIEQ-AUTOMATION",
         "kind": "early_observation_campaign"
@@ -5776,10 +6288,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2020-MIL-EQUIP-ORDER",
         "kind": "early_observation_campaign"
@@ -5787,10 +6299,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2020-MIL-EQUIP-ORDER",
         "kind": "early_observation_campaign"
@@ -6032,10 +6544,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2020-NEV",
         "kind": "early_observation_campaign"
@@ -6043,10 +6555,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2020-NEV",
         "kind": "early_observation_campaign"
@@ -6288,10 +6800,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2020-PANEL-CYCLE",
         "kind": "early_observation_campaign"
@@ -6299,10 +6811,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2020-PANEL-CYCLE",
         "kind": "early_observation_campaign"
@@ -6544,10 +7056,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2020-POWER-NE",
         "kind": "early_observation_campaign"
@@ -6555,10 +7067,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2020-POWER-NE",
         "kind": "early_observation_campaign"
@@ -6800,10 +7312,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2020-RE-DEBT-RISK",
         "kind": "early_observation_campaign"
@@ -6811,10 +7323,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2020-RE-DEBT-RISK",
         "kind": "early_observation_campaign"
@@ -7056,10 +7568,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2020-RES-LITHIUM",
         "kind": "early_observation_campaign"
@@ -7067,10 +7579,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2020-RES-LITHIUM",
         "kind": "early_observation_campaign"
@@ -7312,10 +7824,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2020-RES-NONFERROUS",
         "kind": "early_observation_campaign"
@@ -7323,10 +7835,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2020-RES-NONFERROUS",
         "kind": "early_observation_campaign"
@@ -7568,10 +8080,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2020-RES-RAREEARTH",
         "kind": "early_observation_campaign"
@@ -7579,10 +8091,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2020-RES-RAREEARTH",
         "kind": "early_observation_campaign"
@@ -7865,10 +8377,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2020-SEMI-EQUIPMENT",
         "kind": "early_observation_campaign"
@@ -7876,10 +8388,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2020-SEMI-EQUIPMENT",
         "kind": "early_observation_campaign"
@@ -8121,10 +8633,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2021-CONS-HOG-REVERSAL",
         "kind": "early_observation_campaign"
@@ -8132,10 +8644,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2021-CONS-HOG-REVERSAL",
         "kind": "early_observation_campaign"
@@ -8377,10 +8889,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2021-MEDIA-METAVERSE",
         "kind": "early_observation_campaign"
@@ -8388,10 +8900,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2021-MEDIA-METAVERSE",
         "kind": "early_observation_campaign"
@@ -8633,10 +9145,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2021-NEV",
         "kind": "early_observation_campaign"
@@ -8644,10 +9156,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2021-NEV",
         "kind": "early_observation_campaign"
@@ -8889,10 +9401,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2021-POWER-GREEN",
         "kind": "early_observation_campaign"
@@ -8900,10 +9412,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2021-POWER-GREEN",
         "kind": "early_observation_campaign"
@@ -9145,10 +9657,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2021-RES-CHEM-DUALCTRL",
         "kind": "early_observation_campaign"
@@ -9156,10 +9668,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2021-RES-CHEM-DUALCTRL",
         "kind": "early_observation_campaign"
@@ -9401,10 +9913,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2021-RES-COAL",
         "kind": "early_observation_campaign"
@@ -9412,10 +9924,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2021-RES-COAL",
         "kind": "early_observation_campaign"
@@ -9657,10 +10169,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2022-CONS-SERVICE-REBOUND",
         "kind": "early_observation_campaign"
@@ -9668,10 +10180,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2022-CONS-SERVICE-REBOUND",
         "kind": "early_observation_campaign"
@@ -9913,10 +10425,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2022-POLICY",
         "kind": "early_observation_campaign"
@@ -9924,10 +10436,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2022-POLICY",
         "kind": "early_observation_campaign"
@@ -10169,10 +10681,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2022-POWER-GRID",
         "kind": "early_observation_campaign"
@@ -10180,10 +10692,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2022-POWER-GRID",
         "kind": "early_observation_campaign"
@@ -10425,10 +10937,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2022-RE-POLICY-THREE",
         "kind": "early_observation_campaign"
@@ -10436,10 +10948,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2022-RE-POLICY-THREE",
         "kind": "early_observation_campaign"
@@ -10696,10 +11208,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2022-SEMI-DOWNTURN",
         "kind": "early_observation_campaign"
@@ -10707,10 +11219,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2022-SEMI-DOWNTURN",
         "kind": "early_observation_campaign"
@@ -10952,10 +11464,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2023-AD",
         "kind": "early_observation_campaign"
@@ -10963,10 +11475,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2023-AD",
         "kind": "early_observation_campaign"
@@ -11208,10 +11720,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2023-AI-COMPUTE-SEMI",
         "kind": "early_observation_campaign"
@@ -11219,10 +11731,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2023-AI-COMPUTE-SEMI",
         "kind": "early_observation_campaign"
@@ -11464,10 +11976,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2023-COMM-OPTICAL",
         "kind": "early_observation_campaign"
@@ -11475,10 +11987,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2023-COMM-OPTICAL",
         "kind": "early_observation_campaign"
@@ -11720,10 +12232,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2023-CONS-VALUE-RETAIL",
         "kind": "early_observation_campaign"
@@ -11731,10 +12243,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2023-CONS-VALUE-RETAIL",
         "kind": "early_observation_campaign"
@@ -11976,10 +12488,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2023-FIN-SOE-VALUATION",
         "kind": "early_observation_campaign"
@@ -11987,10 +12499,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2023-FIN-SOE-VALUATION",
         "kind": "early_observation_campaign"
@@ -12232,10 +12744,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2023-HIEQ-HUMANOID",
         "kind": "early_observation_campaign"
@@ -12243,10 +12755,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2023-HIEQ-HUMANOID",
         "kind": "early_observation_campaign"
@@ -12488,10 +13000,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2023-HIEQ-ROBOT-PLUS",
         "kind": "early_observation_campaign"
@@ -12499,10 +13011,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2023-HIEQ-ROBOT-PLUS",
         "kind": "early_observation_campaign"
@@ -12744,10 +13256,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2023-MEDIA-AI",
         "kind": "early_observation_campaign"
@@ -12755,10 +13267,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2023-MEDIA-AI",
         "kind": "early_observation_campaign"
@@ -13000,10 +13512,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2023-PHARMA-FLU",
         "kind": "early_observation_campaign"
@@ -13011,10 +13523,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2023-PHARMA-FLU",
         "kind": "early_observation_campaign"
@@ -13256,10 +13768,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2023-PHARMA-GLP1",
         "kind": "early_observation_campaign"
@@ -13267,10 +13779,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2023-PHARMA-GLP1",
         "kind": "early_observation_campaign"
@@ -13512,10 +14024,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2023-POWEROP-THERMAL",
         "kind": "early_observation_campaign"
@@ -13523,10 +14035,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2023-POWEROP-THERMAL",
         "kind": "early_observation_campaign"
@@ -13768,10 +14280,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2023-RES-COAL-DIVIDEND",
         "kind": "early_observation_campaign"
@@ -13779,10 +14291,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2023-RES-COAL-DIVIDEND",
         "kind": "early_observation_campaign"
@@ -14024,10 +14536,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2024-CONS-TRADE-IN",
         "kind": "early_observation_campaign"
@@ -14035,10 +14547,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2024-CONS-TRADE-IN",
         "kind": "early_observation_campaign"
@@ -14280,10 +14792,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2024-FIN-BANK-DIVIDEND",
         "kind": "early_observation_campaign"
@@ -14291,10 +14803,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2024-FIN-BANK-DIVIDEND",
         "kind": "early_observation_campaign"
@@ -14536,10 +15048,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2024-FIN-BROKER-POLICY",
         "kind": "early_observation_campaign"
@@ -14547,10 +15059,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2024-FIN-BROKER-POLICY",
         "kind": "early_observation_campaign"
@@ -14597,6 +15109,262 @@
       "payload_value": "HISTORICAL_DESCRIPTION",
       "row_key": {
         "campaign_id": "C-2024-FIN-BROKER-POLICY",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "C-2024-HIEQ-HUMANOID-MASS",
+      "field": "row_key.campaign_id",
+      "match": true,
+      "payload_value": "C-2024-HIEQ-HUMANOID-MASS",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2024-HIEQ-HUMANOID-MASS.campaign_id"
+    },
+    {
+      "extracted_value": "OK",
+      "field": "conclusion.observation_status",
+      "match": true,
+      "payload_value": "OK",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2024-HIEQ-HUMANOID-MASS.status"
+    },
+    {
+      "extracted_value": 2024,
+      "field": "conclusion.campaign_year",
+      "match": true,
+      "payload_value": 2024,
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2024-HIEQ-HUMANOID-MASS.campaign_year"
+    },
+    {
+      "extracted_value": "2024-09-01",
+      "field": "conclusion.start",
+      "match": true,
+      "payload_value": "2024-09-01",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2024-HIEQ-HUMANOID-MASS.start"
+    },
+    {
+      "extracted_value": "2026-06-18",
+      "field": "conclusion.peak",
+      "match": true,
+      "payload_value": "2026-06-18",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2024-HIEQ-HUMANOID-MASS.peak"
+    },
+    {
+      "extracted_value": "2026-11-26",
+      "field": "conclusion.end",
+      "match": true,
+      "payload_value": "2026-11-26",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2024-HIEQ-HUMANOID-MASS.end"
+    },
+    {
+      "extracted_value": "SH000300",
+      "field": "conclusion.market_layer_series_id",
+      "match": true,
+      "payload_value": "SH000300",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2024-HIEQ-HUMANOID-MASS.market_layer.series_id"
+    },
+    {
+      "extracted_value": "2024-08-30",
+      "field": "conclusion.at_last_day_date",
+      "match": true,
+      "payload_value": "2024-08-30",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2024-HIEQ-HUMANOID-MASS.market_layer.at_last_day.date"
+    },
+    {
+      "extracted_value": 6,
+      "field": "n",
+      "match": true,
+      "payload_value": 6,
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2024-HIEQ-HUMANOID-MASS.market_layer.checkpoints.length"
+    },
+    {
+      "extracted_value": 6,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": 6,
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "RULE:checkpoints_with_all_observables_non_null"
+    },
+    {
+      "extracted_value": [
+        1,
+        5,
+        10,
+        20,
+        40,
+        60
+      ],
+      "field": "conclusion.t_minus_present",
+      "match": true,
+      "payload_value": [
+        1,
+        5,
+        10,
+        20,
+        40,
+        60
+      ],
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2024-HIEQ-HUMANOID-MASS.market_layer.checkpoints[].t_minus"
+    },
+    {
+      "extracted_value": 4,
+      "field": "conclusion.security_layer_total",
+      "match": true,
+      "payload_value": 4,
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2024-HIEQ-HUMANOID-MASS.security_layer.per_security.length"
+    },
+    {
+      "extracted_value": 4,
+      "field": "conclusion.security_layer_ok",
+      "match": true,
+      "payload_value": 4,
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2024-HIEQ-HUMANOID-MASS.security_layer.per_security[].status"
+    },
+    {
+      "extracted_value": [],
+      "field": "conclusion.security_layer_no_data",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2024-HIEQ-HUMANOID-MASS.security_layer.per_security[status=NO_DATA]"
+    },
+    {
+      "extracted_value": [],
+      "field": "exclusions",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "RULE:missing_or_null_checkpoints"
+    },
+    {
+      "extracted_value": "early_observation",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "early_observation",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.3",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.3",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "NO_MARKET_DATA",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "NO_MARKET_DATA",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "NO_MARKET_DATA_DEPENDENCY",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "NO_MARKET_DATA_DEPENDENCY",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "NOT_MARKET_DATA_DEPENDENT",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "campaign_id": "C-2024-HIEQ-HUMANOID-MASS",
         "kind": "early_observation_campaign"
       },
       "source_path": "contract.layer_rules"
@@ -14792,10 +15560,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2024-RES-GOLD-CB",
         "kind": "early_observation_campaign"
@@ -14803,10 +15571,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2024-RES-GOLD-CB",
         "kind": "early_observation_campaign"
@@ -15048,10 +15816,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2024-ROBOTAXI",
         "kind": "early_observation_campaign"
@@ -15059,10 +15827,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2024-ROBOTAXI",
         "kind": "early_observation_campaign"
@@ -15304,10 +16072,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2024-SEMI-MEMORY",
         "kind": "early_observation_campaign"
@@ -15315,10 +16083,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2024-SEMI-MEMORY",
         "kind": "early_observation_campaign"
@@ -15560,10 +16328,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2024-V2X",
         "kind": "early_observation_campaign"
@@ -15571,10 +16339,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2024-V2X",
         "kind": "early_observation_campaign"
@@ -15816,10 +16584,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2025-FIN-INSURANCE",
         "kind": "early_observation_campaign"
@@ -15827,10 +16595,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2025-FIN-INSURANCE",
         "kind": "early_observation_campaign"
@@ -15877,6 +16645,789 @@
       "payload_value": "HISTORICAL_DESCRIPTION",
       "row_key": {
         "campaign_id": "C-2025-FIN-INSURANCE",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "C-2025-MIL-PARADE-80",
+      "field": "row_key.campaign_id",
+      "match": true,
+      "payload_value": "C-2025-MIL-PARADE-80",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-MIL-PARADE-80.campaign_id"
+    },
+    {
+      "extracted_value": "OK",
+      "field": "conclusion.observation_status",
+      "match": true,
+      "payload_value": "OK",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-MIL-PARADE-80.status"
+    },
+    {
+      "extracted_value": 2025,
+      "field": "conclusion.campaign_year",
+      "match": true,
+      "payload_value": 2025,
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-MIL-PARADE-80.campaign_year"
+    },
+    {
+      "extracted_value": "2025-06-24",
+      "field": "conclusion.start",
+      "match": true,
+      "payload_value": "2025-06-24",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-MIL-PARADE-80.start"
+    },
+    {
+      "extracted_value": "2025-08-13",
+      "field": "conclusion.peak",
+      "match": true,
+      "payload_value": "2025-08-13",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-MIL-PARADE-80.peak"
+    },
+    {
+      "extracted_value": "2025-09-30",
+      "field": "conclusion.end",
+      "match": true,
+      "payload_value": "2025-09-30",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-MIL-PARADE-80.end"
+    },
+    {
+      "extracted_value": "SH000300",
+      "field": "conclusion.market_layer_series_id",
+      "match": true,
+      "payload_value": "SH000300",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-MIL-PARADE-80.market_layer.series_id"
+    },
+    {
+      "extracted_value": "2025-06-23",
+      "field": "conclusion.at_last_day_date",
+      "match": true,
+      "payload_value": "2025-06-23",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-MIL-PARADE-80.market_layer.at_last_day.date"
+    },
+    {
+      "extracted_value": 6,
+      "field": "n",
+      "match": true,
+      "payload_value": 6,
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-MIL-PARADE-80.market_layer.checkpoints.length"
+    },
+    {
+      "extracted_value": 6,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": 6,
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "RULE:checkpoints_with_all_observables_non_null"
+    },
+    {
+      "extracted_value": [
+        1,
+        5,
+        10,
+        20,
+        40,
+        60
+      ],
+      "field": "conclusion.t_minus_present",
+      "match": true,
+      "payload_value": [
+        1,
+        5,
+        10,
+        20,
+        40,
+        60
+      ],
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-MIL-PARADE-80.market_layer.checkpoints[].t_minus"
+    },
+    {
+      "extracted_value": 1,
+      "field": "conclusion.security_layer_total",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-MIL-PARADE-80.security_layer.per_security.length"
+    },
+    {
+      "extracted_value": 1,
+      "field": "conclusion.security_layer_ok",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-MIL-PARADE-80.security_layer.per_security[].status"
+    },
+    {
+      "extracted_value": [],
+      "field": "conclusion.security_layer_no_data",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-MIL-PARADE-80.security_layer.per_security[status=NO_DATA]"
+    },
+    {
+      "extracted_value": [],
+      "field": "exclusions",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "RULE:missing_or_null_checkpoints"
+    },
+    {
+      "extracted_value": "early_observation",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "early_observation",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.3",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.3",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "NO_MARKET_DATA",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "NO_MARKET_DATA",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "NO_MARKET_DATA_DEPENDENCY",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "NO_MARKET_DATA_DEPENDENCY",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "NOT_MARKET_DATA_DEPENDENT",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "campaign_id": "C-2025-MIL-PARADE-80",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "C-2025-PHARMA-BDOUT",
+      "field": "row_key.campaign_id",
+      "match": true,
+      "payload_value": "C-2025-PHARMA-BDOUT",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-PHARMA-BDOUT.campaign_id"
+    },
+    {
+      "extracted_value": "OK",
+      "field": "conclusion.observation_status",
+      "match": true,
+      "payload_value": "OK",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-PHARMA-BDOUT.status"
+    },
+    {
+      "extracted_value": 2025,
+      "field": "conclusion.campaign_year",
+      "match": true,
+      "payload_value": 2025,
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-PHARMA-BDOUT.campaign_year"
+    },
+    {
+      "extracted_value": "2025-01-01",
+      "field": "conclusion.start",
+      "match": true,
+      "payload_value": "2025-01-01",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-PHARMA-BDOUT.start"
+    },
+    {
+      "extracted_value": "2025-08-25",
+      "field": "conclusion.peak",
+      "match": true,
+      "payload_value": "2025-08-25",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-PHARMA-BDOUT.peak"
+    },
+    {
+      "extracted_value": "2026-11-26",
+      "field": "conclusion.end",
+      "match": true,
+      "payload_value": "2026-11-26",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-PHARMA-BDOUT.end"
+    },
+    {
+      "extracted_value": "SH000300",
+      "field": "conclusion.market_layer_series_id",
+      "match": true,
+      "payload_value": "SH000300",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-PHARMA-BDOUT.market_layer.series_id"
+    },
+    {
+      "extracted_value": "2024-12-31",
+      "field": "conclusion.at_last_day_date",
+      "match": true,
+      "payload_value": "2024-12-31",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-PHARMA-BDOUT.market_layer.at_last_day.date"
+    },
+    {
+      "extracted_value": 6,
+      "field": "n",
+      "match": true,
+      "payload_value": 6,
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-PHARMA-BDOUT.market_layer.checkpoints.length"
+    },
+    {
+      "extracted_value": 6,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": 6,
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "RULE:checkpoints_with_all_observables_non_null"
+    },
+    {
+      "extracted_value": [
+        1,
+        5,
+        10,
+        20,
+        40,
+        60
+      ],
+      "field": "conclusion.t_minus_present",
+      "match": true,
+      "payload_value": [
+        1,
+        5,
+        10,
+        20,
+        40,
+        60
+      ],
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-PHARMA-BDOUT.market_layer.checkpoints[].t_minus"
+    },
+    {
+      "extracted_value": 1,
+      "field": "conclusion.security_layer_total",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-PHARMA-BDOUT.security_layer.per_security.length"
+    },
+    {
+      "extracted_value": 1,
+      "field": "conclusion.security_layer_ok",
+      "match": true,
+      "payload_value": 1,
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-PHARMA-BDOUT.security_layer.per_security[].status"
+    },
+    {
+      "extracted_value": [],
+      "field": "conclusion.security_layer_no_data",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-PHARMA-BDOUT.security_layer.per_security[status=NO_DATA]"
+    },
+    {
+      "extracted_value": [],
+      "field": "exclusions",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "RULE:missing_or_null_checkpoints"
+    },
+    {
+      "extracted_value": "early_observation",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "early_observation",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.3",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.3",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "NO_MARKET_DATA",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "NO_MARKET_DATA",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "NO_MARKET_DATA_DEPENDENCY",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "NO_MARKET_DATA_DEPENDENCY",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "NOT_MARKET_DATA_DEPENDENT",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "campaign_id": "C-2025-PHARMA-BDOUT",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "contract.layer_rules"
+    },
+    {
+      "extracted_value": "C-2025-RES-COPPER",
+      "field": "row_key.campaign_id",
+      "match": true,
+      "payload_value": "C-2025-RES-COPPER",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-RES-COPPER.campaign_id"
+    },
+    {
+      "extracted_value": "PARTIAL",
+      "field": "conclusion.observation_status",
+      "match": true,
+      "payload_value": "PARTIAL",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-RES-COPPER.status"
+    },
+    {
+      "extracted_value": 2025,
+      "field": "conclusion.campaign_year",
+      "match": true,
+      "payload_value": 2025,
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-RES-COPPER.campaign_year"
+    },
+    {
+      "extracted_value": "2025-06-01",
+      "field": "conclusion.start",
+      "match": true,
+      "payload_value": "2025-06-01",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-RES-COPPER.start"
+    },
+    {
+      "extracted_value": "2026-01-29",
+      "field": "conclusion.peak",
+      "match": true,
+      "payload_value": "2026-01-29",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-RES-COPPER.peak"
+    },
+    {
+      "extracted_value": "2026-11-25",
+      "field": "conclusion.end",
+      "match": true,
+      "payload_value": "2026-11-25",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-RES-COPPER.end"
+    },
+    {
+      "extracted_value": "SH000300",
+      "field": "conclusion.market_layer_series_id",
+      "match": true,
+      "payload_value": "SH000300",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-RES-COPPER.market_layer.series_id"
+    },
+    {
+      "extracted_value": "2025-05-30",
+      "field": "conclusion.at_last_day_date",
+      "match": true,
+      "payload_value": "2025-05-30",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-RES-COPPER.market_layer.at_last_day.date"
+    },
+    {
+      "extracted_value": 6,
+      "field": "n",
+      "match": true,
+      "payload_value": 6,
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-RES-COPPER.market_layer.checkpoints.length"
+    },
+    {
+      "extracted_value": 6,
+      "field": "comparable_n",
+      "match": true,
+      "payload_value": 6,
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "RULE:checkpoints_with_all_observables_non_null"
+    },
+    {
+      "extracted_value": [
+        1,
+        5,
+        10,
+        20,
+        40,
+        60
+      ],
+      "field": "conclusion.t_minus_present",
+      "match": true,
+      "payload_value": [
+        1,
+        5,
+        10,
+        20,
+        40,
+        60
+      ],
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-RES-COPPER.market_layer.checkpoints[].t_minus"
+    },
+    {
+      "extracted_value": 3,
+      "field": "conclusion.security_layer_total",
+      "match": true,
+      "payload_value": 3,
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-RES-COPPER.security_layer.per_security.length"
+    },
+    {
+      "extracted_value": 2,
+      "field": "conclusion.security_layer_ok",
+      "match": true,
+      "payload_value": 2,
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-RES-COPPER.security_layer.per_security[].status"
+    },
+    {
+      "extracted_value": [
+        "CMOC"
+      ],
+      "field": "conclusion.security_layer_no_data",
+      "match": true,
+      "payload_value": [
+        "CMOC"
+      ],
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "by_campaign.C-2025-RES-COPPER.security_layer.per_security[status=NO_DATA]"
+    },
+    {
+      "extracted_value": [],
+      "field": "exclusions",
+      "match": true,
+      "payload_value": [],
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "RULE:missing_or_null_checkpoints"
+    },
+    {
+      "extracted_value": "NO_DATA",
+      "field": "payload_gaps.security_layer.per_security[CMOC].status",
+      "match": true,
+      "payload_value": "NO_DATA",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "security_layer.per_security[CMOC].status"
+    },
+    {
+      "extracted_value": "early_observation",
+      "field": "artifact_id",
+      "match": true,
+      "payload_value": "early_observation",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.product_key"
+    },
+    {
+      "extracted_value": "0.3",
+      "field": "label",
+      "match": true,
+      "payload_value": "0.3",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "payload.embedded_version"
+    },
+    {
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
+      "field": "sha256",
+      "match": true,
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.sha256"
+    },
+    {
+      "extracted_value": "NO_MARKET_DATA",
+      "field": "vintage_id",
+      "match": true,
+      "payload_value": "NO_MARKET_DATA",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.vintage_id"
+    },
+    {
+      "extracted_value": "NO_MARKET_DATA_DEPENDENCY",
+      "field": "vintage_state",
+      "match": true,
+      "payload_value": "NO_MARKET_DATA_DEPENDENCY",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "mapping.vintage_state"
+    },
+    {
+      "extracted_value": "NOT_MARKET_DATA_DEPENDENT",
+      "field": "reproducibility",
+      "match": true,
+      "payload_value": "NOT_MARKET_DATA_DEPENDENT",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
+        "kind": "early_observation_campaign"
+      },
+      "source_path": "contract.display_mapping.reproducibility_from_vintage_state"
+    },
+    {
+      "extracted_value": "HISTORICAL_DESCRIPTION",
+      "field": "layer",
+      "match": true,
+      "payload_value": "HISTORICAL_DESCRIPTION",
+      "row_key": {
+        "campaign_id": "C-2025-RES-COPPER",
         "kind": "early_observation_campaign"
       },
       "source_path": "contract.layer_rules"
@@ -16072,10 +17623,10 @@
       "source_path": "mapping.product_key"
     },
     {
-      "extracted_value": "0.2",
+      "extracted_value": "0.3",
       "field": "label",
       "match": true,
-      "payload_value": "0.2",
+      "payload_value": "0.3",
       "row_key": {
         "campaign_id": "C-2025-ROBOTAXI",
         "kind": "early_observation_campaign"
@@ -16083,10 +17634,10 @@
       "source_path": "payload.embedded_version"
     },
     {
-      "extracted_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "extracted_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "field": "sha256",
       "match": true,
-      "payload_value": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
+      "payload_value": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
       "row_key": {
         "campaign_id": "C-2025-ROBOTAXI",
         "kind": "early_observation_campaign"
@@ -16139,14 +17690,14 @@
     }
   ],
   "field_mismatch_count": 0,
-  "fields_checked": 1377,
+  "fields_checked": 1510,
   "mismatches": [],
   "result": "PASS",
   "schema": "threec-row-confidence-reconciliation-v0_1",
   "source_artifact": {
-    "bytes": 1682862,
-    "label": "0.2",
-    "path": "research/research/reports/early_observation_v0_2.json",
-    "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671"
+    "bytes": 1774547,
+    "label": "0.3",
+    "path": "research/research/reports/early_observation_v0_3.json",
+    "sha256": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc"
   }
 }

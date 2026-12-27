@@ -280,19 +280,19 @@
       "artifact_id": "early_observation",
       "embedded_version": {
         "field": "artifact_version",
-        "value": "0.2"
+        "value": "0.3"
       },
       "export_name": "earlyObservation",
       "extra_export_names": [],
       "family": "early_observation",
       "key": "early_observation",
-      "label": "v0_2",
+      "label": "v0_3",
       "lazy_export_name": null,
       "legacy": false,
       "owner": "product",
       "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
-      "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671",
-      "source_file": "research/research/reports/early_observation_v0_2.json"
+      "sha256": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
+      "source_file": "research/research/reports/early_observation_v0_3.json"
     },
     {
       "alias": "current",
@@ -418,19 +418,19 @@
       "artifact_id": "forward_observation",
       "embedded_version": {
         "field": "artifact_version",
-        "value": "0.6"
+        "value": "0.7"
       },
       "export_name": "forwardObservation",
       "extra_export_names": [],
       "family": "forward_observation",
       "key": "forward_observation",
-      "label": "v0_6",
+      "label": "v0_7",
       "lazy_export_name": null,
       "legacy": false,
       "owner": "product",
       "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
-      "sha256": "333d1cbe758c371a5fbdc8149fc1023fc023529af9b6b95ee0cd9d18ade989be",
-      "source_file": "research/current/forward_observation_v0_6.json"
+      "sha256": "cffaef53b6c56445b33e0f41c0b52e59559e63f85c1aa9345f309e2db7a85b00",
+      "source_file": "research/current/forward_observation_v0_7.json"
     },
     {
       "alias": "current",
@@ -754,13 +754,13 @@
       "extra_export_names": [],
       "family": "row_confidence_early_observation",
       "key": "row_confidence_early_observation",
-      "label": "v0_1",
+      "label": "v0_2",
       "lazy_export_name": "loadRowConfidenceEarlyObservation",
       "legacy": false,
       "owner": "product",
       "reason": "Stage B 行级可信度派生（research/derived/confidence 正式登记）：产品通过访问层按需动态 import，不拖慢首屏；只读、不改源产物字节。",
-      "sha256": "d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912",
-      "source_file": "research/artifacts/row_confidence_early_observation/d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912.json"
+      "sha256": "bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264",
+      "source_file": "research/artifacts/row_confidence_early_observation/bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264.json"
     },
     {
       "alias": "current",

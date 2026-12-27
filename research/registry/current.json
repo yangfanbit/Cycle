@@ -3239,32 +3239,32 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-25",
-          "decided_by": "migration:stage_c",
+          "decided_at": "2026-12-26",
+          "decided_by": "research:early-observation-switch",
           "expires_on": null,
-          "label": "v0_2",
+          "label": "v0_3",
           "legacy": false,
           "owner": null,
-          "path": "research/research/reports/early_observation_v0_2.json",
-          "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
-          "seq": 394,
-          "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671"
+          "path": "research/research/reports/early_observation_v0_3.json",
+          "reason": "产品消费过期提前观察产物：v0_3（as_of 2026-12-03，覆盖 68/68 Campaign，62 个共享 Campaign 与 v0_2 逐字段一致，仅新增 6 个）为 v0_2 的合法取代版本；current 别名 v0_2→v0_3，v0_2 字节保留。",
+          "seq": 457,
+          "sha256": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc"
         }
       },
       "artifact_id": "early_observation",
       "candidate": null,
       "current": {
         "alias": "current",
-        "decided_at": "2026-12-25",
-        "decided_by": "migration:stage_c",
+        "decided_at": "2026-12-26",
+        "decided_by": "research:early-observation-switch",
         "expires_on": null,
-        "label": "v0_2",
+        "label": "v0_3",
         "legacy": false,
         "owner": null,
-        "path": "research/research/reports/early_observation_v0_2.json",
-        "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
-        "seq": 394,
-        "sha256": "a27c1120b42e169900db7f9423a9571005e6614b99bf43166f6846b2b1d2f671"
+        "path": "research/research/reports/early_observation_v0_3.json",
+        "reason": "产品消费过期提前观察产物：v0_3（as_of 2026-12-03，覆盖 68/68 Campaign，62 个共享 Campaign 与 v0_2 逐字段一致，仅新增 6 个）为 v0_2 的合法取代版本；current 别名 v0_2→v0_3，v0_2 字节保留。",
+        "seq": 457,
+        "sha256": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc"
       },
       "family": "early_observation",
       "frozen": null,
@@ -4124,32 +4124,32 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-25",
-          "decided_by": "migration:stage_c",
+          "decided_at": "2026-12-26",
+          "decided_by": "research:forward-observation-switch",
           "expires_on": null,
-          "label": "v0_6",
+          "label": "v0_7",
           "legacy": false,
           "owner": null,
-          "path": "research/current/forward_observation_v0_6.json",
-          "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
-          "seq": 401,
-          "sha256": "333d1cbe758c371a5fbdc8149fc1023fc023529af9b6b95ee0cd9d18ade989be"
+          "path": "research/current/forward_observation_v0_7.json",
+          "reason": "产品消费过期前瞻观察产物：v0_7（as_of 2026-12-03，结构/模式/候选与 v0_6 完全同构，supersedes=v0_6，builder --check PASS，文件与已登记快照 FO-2026-12-03-v0_3 逐字节一致）为 v0_6 的合法取代版本；current 别名 v0_6→v0_7，v0_6 字节保留。",
+          "seq": 460,
+          "sha256": "cffaef53b6c56445b33e0f41c0b52e59559e63f85c1aa9345f309e2db7a85b00"
         }
       },
       "artifact_id": "forward_observation",
       "candidate": null,
       "current": {
         "alias": "current",
-        "decided_at": "2026-12-25",
-        "decided_by": "migration:stage_c",
+        "decided_at": "2026-12-26",
+        "decided_by": "research:forward-observation-switch",
         "expires_on": null,
-        "label": "v0_6",
+        "label": "v0_7",
         "legacy": false,
         "owner": null,
-        "path": "research/current/forward_observation_v0_6.json",
-        "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
-        "seq": 401,
-        "sha256": "333d1cbe758c371a5fbdc8149fc1023fc023529af9b6b95ee0cd9d18ade989be"
+        "path": "research/current/forward_observation_v0_7.json",
+        "reason": "产品消费过期前瞻观察产物：v0_7（as_of 2026-12-03，结构/模式/候选与 v0_6 完全同构，supersedes=v0_6，builder --check PASS，文件与已登记快照 FO-2026-12-03-v0_3 逐字节一致）为 v0_6 的合法取代版本；current 别名 v0_6→v0_7，v0_6 字节保留。",
+        "seq": 460,
+        "sha256": "cffaef53b6c56445b33e0f41c0b52e59559e63f85c1aa9345f309e2db7a85b00"
       },
       "family": "forward_observation",
       "frozen": null,
@@ -11650,32 +11650,32 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-25",
-          "decided_by": "product-integration:row-confidence",
+          "decided_at": "2026-12-26",
+          "decided_by": "governance:publish",
           "expires_on": null,
-          "label": "v0_1",
+          "label": "v0_2",
           "legacy": false,
           "owner": null,
-          "path": "research/artifacts/row_confidence_early_observation/d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912.json",
-          "reason": "行级可信度派生：产品按需懒加载；登记到账本以便消费边界可审计",
-          "seq": 446,
-          "sha256": "d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912"
+          "path": "research/artifacts/row_confidence_early_observation/bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264.json",
+          "reason": "early_observation 切到 v0_3 后同步行级可信度派生（68 行，覆盖缺口消失）",
+          "seq": 459,
+          "sha256": "bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264"
         }
       },
       "artifact_id": "row_confidence_early_observation",
       "candidate": null,
       "current": {
         "alias": "current",
-        "decided_at": "2026-12-25",
-        "decided_by": "product-integration:row-confidence",
+        "decided_at": "2026-12-26",
+        "decided_by": "governance:publish",
         "expires_on": null,
-        "label": "v0_1",
+        "label": "v0_2",
         "legacy": false,
         "owner": null,
-        "path": "research/artifacts/row_confidence_early_observation/d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912.json",
-        "reason": "行级可信度派生：产品按需懒加载；登记到账本以便消费边界可审计",
-        "seq": 446,
-        "sha256": "d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912"
+        "path": "research/artifacts/row_confidence_early_observation/bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264.json",
+        "reason": "early_observation 切到 v0_3 后同步行级可信度派生（68 行，覆盖缺口消失）",
+        "seq": 459,
+        "sha256": "bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264"
       },
       "family": "row_confidence_early_observation",
       "frozen": null,
@@ -11720,6 +11720,43 @@
           "status": "PUBLISHED",
           "verification": "PROVISIONAL",
           "version_id": "sha256:d18ba219788711a7dc9f7b21a4141112e6a6fcceca68ef708af7692380f36912",
+          "vintage_id": "NO_MARKET_DATA",
+          "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+        },
+        "v0_2": {
+          "bytes": 146891,
+          "claims_ref": "research/claims/row_confidence_early_observation/bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264.json",
+          "confidence_summary": {
+            "COMPLETE": 0,
+            "PARTIAL": 68,
+            "UNKNOWN": 0,
+            "layer": "HISTORICAL_DESCRIPTION",
+            "rows": 68
+          },
+          "data_vintage": "NO_MARKET_DATA",
+          "embedded_version": null,
+          "family": "row_confidence_early_observation",
+          "inputs_declared": [
+            {
+              "artifact_id": "early_observation",
+              "label": "v0_3",
+              "role": "source",
+              "sha256": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc"
+            }
+          ],
+          "inputs_observed_ref": null,
+          "kind": "DERIVED_ROW_CONFIDENCE",
+          "label": "v0_2",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "observed_status": "NOT_COLLECTED",
+          "path": "research/artifacts/row_confidence_early_observation/bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264.json",
+          "reproducibility": "STRUCTURE_ONLY",
+          "retracted": null,
+          "sha256": "bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264",
+          "source_event_seq": 458,
+          "status": "PUBLISHED",
+          "verification": "PROVISIONAL",
+          "version_id": "sha256:bdf83a1da6e31a77e828db0ccda08668cbb136012572c16040a9458ec3f11264",
           "vintage_id": "NO_MARKET_DATA",
           "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
         }
@@ -15097,9 +15134,9 @@
     }
   },
   "generated_by": "research/governance/build_registry.py",
-  "head_sha256": "9b7d1ed97a3ce0261426fcfcccfdc23d3f0541b2ee3013d53ad6861852588b92",
+  "head_sha256": "f40739860bf49d1d2b0350617b84a5f7aa4ec70edad9225a920dac158b213b62",
   "schema_version": "v0_1",
-  "through_seq": 456,
+  "through_seq": 460,
   "vintages": {
     "HS-2026-12-11": {
       "availability": "AVAILABLE",

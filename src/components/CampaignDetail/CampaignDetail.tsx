@@ -449,7 +449,7 @@ export function CampaignDetail({
                 missingReason={
                   m.kind === 'candidate'
                     ? 'early_observation 只覆盖 Campaign；Research Candidate 没有启动前观察行。'
-                    : 'early_observation 覆盖缺口（6 个 Campaign 未在源 payload 中）或该对象不在其中 —— 这里我们不知道。'
+                    : 'early_observation 行级派生中未找到该对象 —— 这里我们不知道。'
                 }
               />
             </>

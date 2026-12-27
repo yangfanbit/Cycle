@@ -59,7 +59,7 @@ ARTIFACT_ORDER = [
     ("structural_analogy_explanations",
      "research/research/reports/structural_analogy_explanations_v0_15.json"),
     ("pattern_discovery_summary", "research/current/pattern_discovery_summary_v0_1.json"),
-    ("early_observation", "research/research/reports/early_observation_v0_2.json"),
+    ("early_observation", "research/research/reports/early_observation_v0_3.json"),
     ("candidate_digest", "research/current/candidate_digest_v0_20.json"),
 ]
 
@@ -1317,7 +1317,7 @@ def extract_candidate_digest(payload, ctx, mapping_row):
 def extract_early_observation(payload, ctx, mapping_row):
     rows, checks, mismatches, agg = [], [], [], []
     add_aggregate(agg, mismatches, "embedded_version", "artifact_version",
-                  "0.2", payload.get("artifact_version"))
+                  "0.3", payload.get("artifact_version"))
     by = payload.get("by_campaign") or {}
     expected_t = list((payload.get("rules") or {}).get("checkpoints_t_minus") or [])
     add_aggregate(agg, mismatches, "checkpoints_t_minus", "rules.checkpoints_t_minus",
@@ -1822,7 +1822,7 @@ def build_all():
                 "reason": "ALL_OBJECTS_COVERED" if not missing and not extra
                 else "MISSING_OR_EXTRA_FROM_PAYLOAD",
             })
-    # early_observation 缺失的 6 个 campaign 也挂到该产物 coverage.rows_missing_expected
+    # early_observation 若有缺失 campaign 也挂到该产物 coverage.rows_missing_expected
     if "early_observation" in artifacts:
         for g in cross["gaps"]:
             if g["artifact_id"] == "early_observation" and g["missing_count"] > 0:

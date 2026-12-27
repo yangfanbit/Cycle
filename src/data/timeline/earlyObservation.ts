@@ -3,7 +3,7 @@
  *
  * ## 来源与规范
  *
- * - 数据：`research/research/reports/early_observation_v0_2.json`（Research-only 只读产物）
+ * - 数据：`research/research/reports/early_observation_v0_3.json`（Research-only 只读产物）
  * - 设计：`docs/DESIGN_EARLY_OBSERVATION_v0_2.md`
  * - 规范：`AGENTS.md` §5.1「Product 允许消费」清单中**正式指定**的 Product-facing artifact
  *

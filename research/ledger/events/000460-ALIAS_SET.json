@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "forward_observation",
+  "decided_at": "2026-12-26",
+  "decided_by": "research:forward-observation-switch",
+  "gate_run": "forward_observation_v0_7_verification",
+  "label": "v0_7",
+  "prev_event_sha256": "f815ef7b9cf44b8103e7ce12f30e14639c238ef21e679326b0551ad8c762ca06",
+  "previous": "v0_6",
+  "reason": "产品消费过期前瞻观察产物：v0_7（as_of 2026-12-03，结构/模式/候选与 v0_6 完全同构，supersedes=v0_6，builder --check PASS，文件与已登记快照 FO-2026-12-03-v0_3 逐字节一致）为 v0_6 的合法取代版本；current 别名 v0_6→v0_7，v0_6 字节保留。",
+  "seq": 460,
+  "ts": "2026-12-26T15:39:42Z",
+  "type": "ALIAS_SET"
+}

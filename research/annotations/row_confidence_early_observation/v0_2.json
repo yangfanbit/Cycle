@@ -1,0 +1,43 @@
+{
+  "annotation_version": "v0_2",
+  "artifact_id": "row_confidence_early_observation",
+  "label": "v0_2",
+  "owner": "research-owner",
+  "family": "row_confidence_early_observation",
+  "kind": "DERIVED_ROW_CONFIDENCE",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "inputs_declared": [
+    {
+      "artifact_id": "early_observation",
+      "label": "v0_3",
+      "sha256": "2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc",
+      "role": "source"
+    }
+  ],
+  "reproducibility": "STRUCTURE_ONLY",
+  "verification": "PROVISIONAL",
+  "data_vintage": "NO_MARKET_DATA",
+  "vintage_state": "NO_MARKET_DATA_DEPENDENCY",
+  "embedded_version": null,
+  "confidence": {
+    "layer": "HISTORICAL_DESCRIPTION",
+    "rows": 68,
+    "COMPLETE": 0,
+    "PARTIAL": 68,
+    "UNKNOWN": 0
+  },
+  "builder": {
+    "script": "research/scripts/extract_row_confidence_v0_1.py"
+  },
+  "claims": [
+    {
+      "id": "row-confidence-early-observation-v0_2",
+      "layer": "HISTORICAL_DESCRIPTION",
+      "evidence_refs": [
+        "research/derived/confidence/early_observation/2c9744c0484b12526a69e8db2c3375017a2fd3526f87d29497eaea50009ebebc.json"
+      ]
+    }
+  ],
+  "actor": "product-integration:row-confidence",
+  "notes": "源产物切到 early_observation v0_3（as_of 2026-12-03，覆盖 68/68 Campaign）；行级派生由 62 行扩到 68 行（PARTIAL 68 / UNKNOWN 0），原「6 个 Campaign 覆盖缺口」消失。口径与 v0_1 一致：仅 L1 市场层检查点为分母，L2 标的层不进分母。v0_1 逐字节保留。"
+}

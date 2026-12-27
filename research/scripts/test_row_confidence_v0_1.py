@@ -173,8 +173,8 @@ class RowConfidenceStageBTest(unittest.TestCase):
     def test_09_early_observation_l1_denominator_and_l2_gaps(self):
         a = self.current["artifacts"]["early_observation"]
         rows = a["rows"]
-        self.assertEqual(len(rows), 62,
-                         "early_observation 业务不变量：应覆盖 62 个 Campaign 对象")
+        self.assertEqual(len(rows), 68,
+                         "early_observation 业务不变量：应覆盖 68 个 Campaign 对象")
         self.assertEqual(a["coverage"]["by_confidence_status"]["UNKNOWN"], 0)
         for row in rows:
             self.assertEqual(row["n"], 6)
@@ -183,16 +183,10 @@ class RowConfidenceStageBTest(unittest.TestCase):
             self.assertIn("不含 L2", row["denominator_definition"])
         partial_rows = [r for r in rows
                         if r["conclusion"]["observation_status"] == "PARTIAL"]
-        self.assertEqual(len(partial_rows), 8,
-                         "early_observation 业务不变量：PARTIAL 应为 8 行")
-        self.assertEqual(sum(len(r["payload_gaps"]) for r in rows), 13)
-        missing = a["coverage"]["rows_missing_expected"][0]
-        self.assertEqual(missing["missing_count"], 6)
-        self.assertEqual(sorted(missing["ids"]), [
-            "C-2017-PHARMA-REVIEW", "C-2017-RES-ALUMINUM",
-            "C-2024-HIEQ-HUMANOID-MASS", "C-2025-MIL-PARADE-80",
-            "C-2025-PHARMA-BDOUT", "C-2025-RES-COPPER",
-        ])
+        self.assertEqual(len(partial_rows), 11,
+                         "early_observation 业务不变量：PARTIAL 应为 11 行")
+        self.assertEqual(sum(len(r["payload_gaps"]) for r in rows), 14)
+        self.assertEqual(a["coverage"]["rows_missing_expected"], [])
 
     def test_10_deterministic_and_check_mode(self):
         built2 = mod.build_all()
