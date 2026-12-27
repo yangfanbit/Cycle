@@ -10,7 +10,7 @@
 |---|---|
 | current | 8 |
 | frozen | 0 |
-| audit | 8 |
+| audit | 9 |
 | deprecated | 0 |
 | unclassified | 136 |
 
@@ -27,6 +27,7 @@
 | [REAL_USE_DECISION_RULE_v0_2.md](REAL_USE_DECISION_RULE_v0_2.md) | current | AI-analysis | 2026-12-11 | REAL_USE_DECISION_RULE_v0_1.md |  | 真实使用验证 · 事前判定规则 v0.2（2026-12-11） |
 | [REVIEW_2026-12-25_RADAR_V0_12_ALIAS_SWITCH_VERIFIED.md](REVIEW_2026-12-25_RADAR_V0_12_ALIAS_SWITCH_VERIFIED.md) | current | AI-analysis | 2026-12-25 |  |  | 独立复核：`new_theme_radar` current 别名 v0_9 → v0_12 切换 |
 | [REFERENCE_BACKED_REVISION_2026-12-10.md](REFERENCE_BACKED_REVISION_2026-12-10.md) | audit | AI-analysis | 2026-12-10 |  |  | ThreeC 外部参考与规则修订方案（2026-12-10） |
+| [RESEARCH_NOTE_THREEC_LAB_2026-12-27.md](RESEARCH_NOTE_THREEC_LAB_2026-12-27.md) | audit | research | 2026-12-27 |  |  | THREEC-LAB 负结论页（2026-12-27） |
 | [REVIEW_2026-12-10_WORKING_TREE.md](REVIEW_2026-12-10_WORKING_TREE.md) | audit | AI-analysis | 2026-12-10 |  |  | 工作区未提交改动 · 整体 Review（2026-12-10） |
 | [REVIEW_2026-12-11_B_CLASS_VALIDATION.md](REVIEW_2026-12-11_B_CLASS_VALIDATION.md) | audit | AI-analysis | 2026-12-11 |  |  | B 类修订后的遗留校验与整体验收（2026-12-11） |
 | [REVIEW_2026-12-24_DESIGN_RESEARCH_DELIVERY_REBUILD_v0_1.md](REVIEW_2026-12-24_DESIGN_RESEARCH_DELIVERY_REBUILD_v0_1.md) | audit | AI-analysis | 2026-12-24 |  |  | 独立评审：《ThreeC 研究/交付治理体系重构方案 v0.1》 |
