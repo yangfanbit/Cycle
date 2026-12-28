@@ -119,6 +119,11 @@ ThreeC **可以**研究：历史频率 · 条件概率 · 阶段变化概率 · 
 | candidate_digest | 0.20 | CURRENT |
 | kline_confirmation | 0.5 | CURRENT |
 | peak_referent | 0.5 | CURRENT |
+| month_theme_gantt | v0.1 | CURRENT |
+
+★ `month_theme_gantt` 为 2026-12-28 从 THREEC-LAB 迁入的 A 参考口径月份×主题历史分布
+（676 波 / 336 段 / 218 板块 / 22 主题，**不含春节轴**）；产物在 `research/artifacts/`，
+经账本发布并按 sha256 固定；生成脚本需 `history_scan.db`（1.7 GB，gitignored），CI 不复算。
 
 指针指向的文件不存在、或产品实际 import 与指针不一致时，CI 失败。
 
@@ -157,12 +162,19 @@ Canonical Macro Theme Resolution = **CMTR v1**，唯一实现：
 
 当前产品的核心视角必须保持区分：
 
-- **月份轴机会地图**：第一视觉。横轴 1–12 月；同一主题历史上在几月反复出现、
-  每个窗口覆盖哪几年、有几年样本（n）必须摊开显示；`n ≤ 2` 只能说「仅出现过」，
-  不得用热力色阶或任何强度暗示把薄样本包装成规律。点击窗口 → 那几年的历史对象 → Campaign 详情。
+- **月份 × 主题历史分布甘特图**：第一视觉（2026-12-28 迁自 THREEC-LAB 的 A 参考口径：
+  676 波 / 336 段主题波段 / 218 行业板块 / 22 主题；**不含春节轴**）。
+  保留交互：单主题「年份 × 月份」网格（列宽按该年该月实际交易日数成比例）、
+  22 主题总览、时长分档（全部 676 / 主升 ≥5 日 384 / >15 日 80 / 仅有效走出 22，
+  且必须注明有效走出是 **A 参考口径**而非簇口径的 75）、覆盖分摊副视图（单位「波段-月」）、
+  点击任一条或格子看明细（年份 / 起止 / 高潮日 / 主升持续天数 / 最高板 / 主升涨幅 /
+  C1C2C3 / PIT 快照日期与相关度 / 代表个股）。
+  页面固定声明：**历史分布，不是概率也不是规律；板块与主题归属为 PIT 收益相关性近似 +
+  人工归并，非官方分类。** 行级可信度如实为 `UNKNOWN`（不生成概率 / 胜率 / 预测）。
+  旧的 37 窗口 `SeasonalMap` 已移除（36/37 窗口 n≤2，本质上没有分母），**不得并存**。
 - **Timeline（按年档案层）**：历史机会的档案层，保留、可访问、内容不删；
   不在第一屏、不占第一视觉。打开方式为页面内的档案折叠块，不是默认展开的主视图。
-- **Calendar Lens**：「本月同期」已并入月份轴机会地图（本月在窗主题 + 主题名 + 日期位置），
+- **Calendar Lens**：「本月在窗主题 + 主题名」已并入月份 × 主题甘特图页头，
   不再单列一个大区块。
 - **Lifecycle Lens**：历史上处于类似生命周期位置的案例。
 - **Structural Analogy**：当前结构与历史结构有哪些可解释的对应与不对应。
@@ -188,6 +200,8 @@ CI 规则：
 - `research/current/` 下的 Product-facing artifact（`current_candidates.json` · `market_snapshots/`）
 - `research/research/reports/` 下被正式指定的 Product-facing artifact
   （SA · TO · Driver canonicalization · K-Line Confirmation · Early Observation）
+- `research/artifacts/` 下经 `publish.py` 账本发布的版本化产物（含 `month_theme_gantt`；
+  按需动态 import，大 JSON 不进首屏主包）
 
 禁止消费：`research/scripts` · `research/database` · `research/intake` · 任何中间结果。
 同一 artifact 的两个版本同时被消费 → 失败，除非在

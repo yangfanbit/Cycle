@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "month_theme_gantt",
+  "decided_at": "2026-12-28",
+  "decided_by": "research:month-theme-gantt-migration",
+  "gate_run": "publish_preflight",
+  "label": "v0_1",
+  "prev_event_sha256": "dde986c855c98dc5874e23e9a20140b86534c87816a4a6515f4d868214bd0541",
+  "previous": null,
+  "reason": "从 THREEC-LAB 迁入月份×主题历史分布甘特图（A 参考口径，不含春节轴）；按版本化研究产物搬入并以 sha256 固定，作为主项目第一视觉数据源。",
+  "seq": 462,
+  "ts": "2026-12-28T15:32:34Z",
+  "type": "ALIAS_SET"
+}

@@ -2,12 +2,12 @@
   "coverage_by_layer": {
     "exports": 1,
     "research/archive": 18,
-    "research/artifacts": 13,
+    "research/artifacts": 14,
     "research/current": 199,
     "research/research/methodology": 15,
     "research/research/reports": 153
   },
-  "distinct_families": 194,
+  "distinct_families": 195,
   "entries": [
     {
       "artifact_id": "timeline_export",
@@ -443,6 +443,23 @@
       "version_id": "sha256:ccb302fd22a851ea73c8057d62887edd84c24a2fe4c02fb36335dff3fe7dc360",
       "vintage_id": null,
       "vintage_state": "UNBOUND"
+    },
+    {
+      "artifact_id": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+      "bytes": 453857,
+      "embedded_governance_fields": {},
+      "embedded_version": null,
+      "family": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+      "filename_version": null,
+      "in_historical_baseline": false,
+      "kind": "json",
+      "label": "unversioned",
+      "layer": "research/artifacts",
+      "path": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json",
+      "sha256": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+      "version_id": "sha256:77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+      "vintage_id": "HS-2026-12-11",
+      "vintage_state": "EMBEDDED"
     },
     {
       "artifact_id": "09e69172eb8fe18327487ccc50a778e40c08e308bbff2c32db3e1eaf369d5fb5",
@@ -8441,7 +8458,7 @@
       "vintage_state": "UNBOUND"
     }
   ],
-  "entry_count": 399,
+  "entry_count": 400,
   "generated_by": "research/scripts/build_shadow_ledger_v0_1.py",
   "mode": "SHADOW",
   "note": "Stage A 影子账本种子：并行生成、不切换/不删除旧表；条目只来自文件系统 / sidecar 绑定 / 产物内嵌治理字段。",

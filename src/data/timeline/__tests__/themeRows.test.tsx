@@ -255,8 +255,8 @@ describe('8. 与 samePeriodCampaigns 完全同口径（不发明新日期逻辑�
 
 /* ---------------- IA 9 / 产品 10–11 ---------------- */
 
-describe('9. IA（2026-12-12 用户决定）：月份轴地图 > 档案层 Timeline > Lifecycle > Structural Analogy', () => {
-  it('App.tsx 顺序：SeasonalMap → Timeline（档案层）→ HistoricalSimilarPhase → CurrentTimeLens', () => {
+describe('9. IA（2026-12-28 用户决定）：月份 × 主题甘特图 > 档案层 Timeline > Lifecycle > Structural Analogy', () => {
+  it('App.tsx 顺序：MonthThemeGantt → Timeline（档案层）→ HistoricalSimilarPhase → CurrentTimeLens', () => {
     // 直接检验 App.tsx 源码顺序，避免依赖 jsdom 渲染
     const fs = require('node:fs') as typeof import('node:fs');
     const path = require('node:path') as typeof import('node:path');
@@ -264,8 +264,9 @@ describe('9. IA（2026-12-12 用户决定）：月份轴地图 > 档案层 Timel
       path.resolve(__dirname, '../../../App.tsx'),
       'utf-8',
     );
-    // ① 第一视觉 = 月份轴机会地图（SeasonalMap）
-    expect(indexOfFirst(appSrc, '<SeasonalMap')).toBeLessThan(indexOfFirst(appSrc, '<Timeline'));
+    // ① 第一视觉 = 月份 × 主题历史分布甘特图（旧 SeasonalMap 已移除，不得并存）
+    expect(indexOfFirst(appSrc, '<MonthThemeGantt')).toBeLessThan(indexOfFirst(appSrc, '<Timeline'));
+    expect(appSrc).not.toContain('<SeasonalMap');
     // ② Calendar 的「本月同期」并入月图，不再由 App 渲染 SamePeriodView
     expect(appSrc).not.toContain('<SamePeriodView');
     // ③ 档案层 Timeline 在生命周期之前

@@ -10,7 +10,7 @@ import {
   MIN_WINDOWS_FOR_CONCENTRATION,
   isTodayInConcentrationWindow,
 } from '../themeSeasonality';
-import { SeasonalMap } from '../../../components/SeasonalMap/SeasonalMap';
+
 
 /**
  * 「年内时间集中度」的不变量测试。
@@ -113,43 +113,6 @@ describe('themeSeasonality · 年内集中度（真实数据）', () => {
     const map = seasonalityByTheme(rows);
     expect(map.size).toBe(rows.length);
     expect(map.get('汽车')!.concentrated).toBe(true);
-  });
-});
-
-describe('SeasonalMap · 集中度标注渲染', () => {
-  const html = renderToStaticMarkup(
-    <SeasonalMap rows={rows} today="2026-10-08" openTheme={null} onOpenTheme={() => {}} />,
-  );
-
-  it('★ 行内标注带**计数**（M/N），不只是区间', () => {
-    // 2026-12-12：行内文字压缩为「集中 MM-DD–MM-DD（M/N）」，计数语义不变。
-    expect(html).toContain('集中 05-23–07-23');
-    expect(html).toContain('（6/7）');
-  });
-
-  it('★ 达到判据的主题有标记；未达到的没有', () => {
-    // 标记是 span.sm-seasonal-flag。★ 2026-10-11（R02-03 入库后）由 3 → **2**：
-    // `资源` 因新增煤炭窗口（2021-08~10）落在集中带外而不再达标（3/5 < 2/3）。
-    // 达标者 = 汽车（6/6）· 金融（4/3）。
-    // ★★ 2026-10-13（R02-05 入库后）2 → **3**：新增 **信息通信**
-    //   （T1 补入 C-2017-COMM-5G-SPECTRUM → 对象数 2 → 3，跨过样本门槛）。
-    // ★★ 2026-12-13：3 → **4**，新增 **高端装备**（人形机器人量产段升级后跨过门槛）。
-    const flags = (html.match(/sm-seasonal-flag/g) ?? []).length;
-    expect(flags).toBe(4);
-  });
-
-  it('★★ 集中区间在地图上**画出来**，且与行内计数一致', () => {
-    // 达到判据者：带上有 concentrated 类；未达到者也画（覆盖最多窗口的区间）
-    expect(html).toContain('sm-band');
-    expect(html).toContain('sm-band concentrated');
-    expect(html).toContain('年内集中区间'); // 图例
-    // 汽车那一行的 title 必须与行内文字说同一件事
-    expect(html).toContain('年内窗口 7 个，其中 6 个落在 05-23 ~ 07-23');
-  });
-
-  it('★★ 语义边界说明必须与标注同显', () => {
-    expect(html).toContain('历史计数事实');
-    expect(html).toContain('不代表该主题');
   });
 });
 

@@ -1,19 +1,17 @@
-// @vitest-environment jsdom
 /**
- * 月份轴主题窗口 · CMTR v2 聚合行级可信度（v0_2）。
+ * 月份轴主题窗口 · CMTR v2 聚合行级可信度（v0_2）—— 数据层回归。
+ *
+ * 旧 SeasonalMap 已于 2026-12-28 移除（由月份 × 主题甘特图接替第一视觉）；
+ * 本文件只保留 Research 派生产物的数据级断言（不挂载已删除组件）。
  *
  * 锁定：
  *   · CMTR v2 = CMTR v1 精确同名 + 仅应用 board_theme_classification@v0_1 的 EXACT 板块映射（28/353），
  *     按年份去重；NEEDS_REVIEW / EXCLUDE 一律不映射并保留原因码；
- *   · 有聚合行 → 显示 CMTR 版本 / n / 参与板块数 / 去重说明 / vintage 状态；无 → UNKNOWN + 原因；
  *   · 汽车 6 月窗口（全图唯一 n≥3）必须拿到行级数据且 n 与年份贡献者能对上；
  *   · 不出现命中率 / 超额收益 / 代表股 / 概率点估计 / score / 买卖措辞。
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createRoot, type Root } from 'react-dom/client';
-import { act } from 'react';
 
-import { SeasonalMap } from '../../../components/SeasonalMap/SeasonalMap';
 import { researchTimelineSource } from '../timelineAdapter';
 import { seasonalMapRows, themeAnnualRowsOf } from '../themeAnnualWindow';
 import {
@@ -30,60 +28,17 @@ const rows = seasonalMapRows(themeAnnualRowsOf(researchTimelineSource()));
 let doc: RowConfidenceDoc;
 let patternDoc: RowConfidenceDoc;
 
-const container = document.createElement('div');
-let root: Root | null = null;
-
 beforeEach(async () => {
   doc = await loadRowConfidenceDoc('theme_window');
   patternDoc = await loadRowConfidenceDoc('pattern_discovery_summary');
   __setRowConfidenceDocForTest('theme_window', doc);
   __setRowConfidenceDocForTest('pattern_discovery_summary', patternDoc);
-  (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  document.body.appendChild(container);
 });
 
 afterEach(() => {
-  act(() => root?.unmount());
-  root = null;
-  container.innerHTML = '';
-  container.remove();
   __setRowConfidenceDocForTest('theme_window', null);
   __setRowConfidenceDocForTest('pattern_discovery_summary', null);
-  (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = false;
 });
-
-function rowOf(label: string): HTMLElement {
-  const row = [...container.querySelectorAll<HTMLElement>('[data-month-axis="1"]')].find((el) =>
-    el.textContent?.includes(label),
-  );
-  if (!row) throw new Error(`missing row: ${label}`);
-  return row;
-}
-
-async function renderMap() {
-  await act(async () => {
-    root = createRoot(container);
-    root.render(
-      <SeasonalMap
-        rows={rows}
-        today="2026-12-26"
-        openTheme={null}
-        onOpenTheme={() => {}}
-        monthThemeCount={6}
-      />,
-    );
-    await new Promise((r) => setTimeout(r, 0));
-  });
-}
-
-async function openCluster(label: string, startMonth: number) {
-  await act(async () => {
-    rowOf(label)
-      .querySelector<HTMLButtonElement>(`[data-window-cluster][data-cluster-start="${startMonth}"]`)!
-      .click();
-    await new Promise((r) => setTimeout(r, 0));
-  });
-}
 
 describe('CMTR v2 主题窗口聚合数据（真实发布产物）', () => {
   it('61 个 theme_month 行 · 12 个宏观主题 · 全部继承 FROZEN_VINTAGE_LOST_INDIRECT', () => {
@@ -229,182 +184,5 @@ describe('CMTR v2 主题窗口聚合数据（真实发布产物）', () => {
     ]) {
       expect(text).not.toContain(forbidden);
     }
-  });
-});
-
-describe('月份轴窗口展开层 · 聚合行与 UNKNOWN 原因', () => {
-  it('房地产 11 月窗口：展示 CMTR v2 / 聚合 n / 参与板块数 / 去重说明 / vintage 状态', async () => {
-    await renderMap();
-    await openCluster('房地产', 11);
-    const detail = container.querySelector<HTMLElement>('[data-window-detail="1"]')!;
-    const rc = detail.querySelector<HTMLElement>('[data-window-row-confidence]')!;
-    expect(rc.getAttribute('data-window-row-confidence')).toBe('PARTIAL');
-    expect(rc.querySelector('[data-theme-window-aggregation="1"]')).not.toBeNull();
-    expect(rc.textContent).toContain('CMTR v2');
-    expect(rc.textContent).toContain('canonical-macro-theme-resolution-2');
-    expect(rc.textContent).toContain('参与板块 2 个');
-    expect(rc.textContent).toContain('建筑材料、房地产');
-    expect(rc.textContent).toContain('参与板块覆盖年份（2 个板块去重后）');
-    expect(rc.textContent).toContain('去重前各板块覆盖年份数之和（未去重，仅说明去重量）= 26');
-    expect(rc.textContent).toContain('去重后行级覆盖年份数 = 13');
-    expect(
-      rc.querySelector<HTMLElement>('[data-row-coverage-years]')?.getAttribute('data-row-coverage-years'),
-    ).toBe('13');
-    expect(rc.textContent).toContain('行级覆盖年份（去重后）');
-    expect(rc.textContent).toContain('不是比例分母');
-    expect(rc.textContent).not.toContain('可比 n（计入分母）');
-    expect(rc.querySelector('[data-vintage-state]')?.getAttribute('data-vintage-state')).toBe(
-      'FROZEN_VINTAGE_LOST_INDIRECT',
-    );
-    expect(rc.textContent).toContain('旧口径冻结（间接派生）');
-    expect(rc.textContent).toContain('本行数据来自已丢失的历史数据版本，无法复现');
-    // 不出现绩效 / 概率 / 买卖措辞
-    expect(rc.textContent).not.toContain('%');
-    expect(rc.textContent).not.toMatch(/(胜率|推荐分|命中率|预测值|概率|score)\s*[=:：]?\s*\d/i);
-    expect(rc.textContent).not.toMatch(/买入|卖出|推荐股/);
-  });
-
-  it('★ 汽车 6 月窗口：展示 CMTR v2 聚合行（汽车整车、电池）与去重说明', async () => {
-    await renderMap();
-    await openCluster('汽车', 6);
-    const detail = container.querySelector<HTMLElement>('[data-window-detail="1"]')!;
-    const rc = detail.querySelector<HTMLElement>('[data-window-row-confidence]')!;
-    expect(rc.getAttribute('data-window-row-confidence')).toBe('PARTIAL');
-    expect(rc.getAttribute('data-window-row-missing-reason')).toBeNull();
-    expect(rc.querySelector('[data-theme-window-aggregation="1"]')).not.toBeNull();
-    expect(rc.textContent).toContain('CMTR v2');
-    expect(rc.textContent).toContain('参与板块 2 个');
-    expect(rc.textContent).toContain('汽车整车、电池');
-    expect(rc.textContent).toContain('参与板块覆盖年份（2 个板块去重后）');
-    expect(rc.textContent).toContain('去重前各板块覆盖年份数之和（未去重，仅说明去重量）= 26');
-    expect(rc.textContent).toContain('去重后行级覆盖年份数 = 13');
-    expect(rc.textContent).toContain('合并重复年份计数 13');
-    expect(rc.querySelector('[data-comparable-years-not-denominator="1"]')).not.toBeNull();
-    expect(rc.textContent).not.toContain('%');
-    expect(rc.textContent).not.toMatch(/买入|卖出|推荐股/);
-  });
-
-  it('★★ 两个 n 口径区分：data-window-object-count=3 与 data-row-coverage-years=13 各有标签，不可比较 / 不可相加', async () => {
-    await renderMap();
-    await openCluster('汽车', 6);
-    const detail = container.querySelector<HTMLElement>('[data-window-detail="1"]')!;
-
-    // ① Product 侧：本窗口历史对象数 3 条（覆盖 3 个年份：2020 / 2021 / 2025）
-    const objCount = detail.querySelector<HTMLElement>('[data-window-object-count]')!;
-    expect(objCount).not.toBeNull();
-    expect(objCount.getAttribute('data-window-object-count')).toBe('3');
-    expect(objCount.getAttribute('data-window-year-count')).toBe('3');
-    expect(objCount.textContent).toContain('本窗口历史对象数');
-    expect(objCount.textContent).toContain('3 条');
-
-    // ② Research 侧：参与板块覆盖年份 13（汽车整车 + 电池 两个板块去重后）
-    const rowCoverage = detail.querySelector<HTMLElement>('[data-row-coverage-years]')!;
-    expect(rowCoverage).not.toBeNull();
-    expect(rowCoverage.getAttribute('data-row-coverage-years')).toBe('13');
-    expect(rowCoverage).not.toBe(objCount);
-    const note = detail.querySelector<HTMLElement>('[data-row-coverage-years-note="1"]')!;
-    expect(note).not.toBeNull();
-    expect(note.textContent).toContain('参与板块覆盖年份');
-    expect(note.textContent).toContain('2 个板块去重后');
-    expect(note.textContent).toContain('13');
-    expect(note.textContent).toContain('不是「出现过 13 次」');
-    expect(note.textContent).toContain('不是对象计数');
-    expect(note.textContent).toContain('不是分母');
-    expect(note.textContent).toContain('不可比较');
-    expect(note.textContent).toContain('不可相加');
-
-    // ③ 行级可信度块不再出现会与「不是分母」冲突的「可比 n（计入分母）」
-    expect(detail.textContent).toContain('行级覆盖年份（去重后）');
-    expect(detail.textContent).toContain('不是比例分母');
-    expect(detail.textContent).not.toContain('可比 n（计入分母）');
-
-    // ④ 不同口径不得被呈现为可相加的合计
-    expect(detail.textContent).not.toMatch(/合计\s*[=:：]?\s*16|共计\s*16|3\s*\+\s*13/);
-
-    // ⑤ 同名字段（聚合前 / 去重前）均带明确限定语
-    expect(detail.textContent).toContain('去重前各板块覆盖年份数之和（未去重，仅说明去重量）= 26');
-    expect(detail.textContent).toContain('合并重复年份计数 13');
-    expect(detail.textContent).toContain('主题行 ThemeAnnualRow.comparableYears = 7');
-    expect(detail.textContent).toContain('该主题全部历史年份数，不是本窗口计数');
-  });
-
-  it('★ 每个窗口展开：DOM 计数字段互相区分，且与列表条数 / 聚类年份数一致', async () => {
-    await renderMap();
-    const chips = [...container.querySelectorAll<HTMLButtonElement>('[data-window-cluster]')];
-    expect(chips.length).toBeGreaterThan(0);
-    for (const chip of chips) {
-      await act(async () => {
-        chip.click();
-        await new Promise((r) => setTimeout(r, 0));
-      });
-      const detail = container.querySelector<HTMLElement>('[data-window-detail="1"]')!;
-      expect(detail).not.toBeNull();
-      const objCount = detail.querySelector<HTMLElement>('[data-window-object-count]')!;
-      expect(objCount).not.toBeNull();
-      expect(objCount.textContent).toContain('本窗口历史对象数');
-      expect(objCount.getAttribute('data-window-object-count')).toBe(
-        String(detail.querySelectorAll('.sm-wd-item').length),
-      );
-      expect(objCount.getAttribute('data-window-year-count')).toBe(
-        chip.getAttribute('data-cluster-n'),
-      );
-      const rowCoverage = detail.querySelector<HTMLElement>('[data-row-coverage-years]');
-      if (rowCoverage) {
-        expect(rowCoverage).not.toBe(objCount);
-        const note = rowCoverage.closest<HTMLElement>('[data-row-coverage-years-note="1"]')!;
-        expect(note.textContent).toContain('不是分母');
-        expect(note.textContent).toContain('不可比较');
-        expect(note.textContent).toContain('不可相加');
-      }
-    }
-  });
-
-  it('消费 1 月窗口：主题无映射 → UNKNOWN + 原因码', async () => {
-    await renderMap();
-    await openCluster('消费', 1);
-    const rc = container.querySelector<HTMLElement>(
-      '[data-window-detail="1"] [data-window-row-confidence]',
-    )!;
-    expect(rc.getAttribute('data-window-row-confidence')).toBe('UNKNOWN');
-    expect(rc.getAttribute('data-window-row-missing-reason')).toBe(
-      'NO_CMTR_MAPPED_BOARD_FOR_THEME',
-    );
-    expect(rc.textContent).toContain('NO_CMTR_MAPPED_BOARD_FOR_THEME');
-    expect(rc.textContent).toContain('CMTR v2');
-    expect(rc.textContent).toContain('不按名称模糊匹配');
-    expect(rc.textContent).toContain('不是分母');
-  });
-
-  it('汽车 7 月窗口：主题有映射但该起始月无映射 → UNKNOWN + 月份原因', async () => {
-    await renderMap();
-    await openCluster('汽车', 7);
-    const rc = container.querySelector<HTMLElement>(
-      '[data-window-detail="1"] [data-window-row-confidence]',
-    )!;
-    expect(rc.getAttribute('data-window-row-confidence')).toBe('UNKNOWN');
-    expect(rc.getAttribute('data-window-row-missing-reason')).toBe(
-      'NO_CMTR_MAPPED_BOARD_FOR_THIS_THEME_MONTH',
-    );
-    expect(rc.textContent).toContain('NO_CMTR_MAPPED_BOARD_FOR_THIS_THEME_MONTH');
-    expect(rc.textContent).toContain('不覆盖本窗口的起始 7 月');
-  });
-
-  it('电子 1 月窗口：主题有映射但该起始月无映射 → UNKNOWN + 月份原因', async () => {
-    await renderMap();
-    await openCluster('电子', 1);
-    const rc = container.querySelector<HTMLElement>('[data-window-detail="1"] [data-window-row-confidence]')!;
-    expect(rc.getAttribute('data-window-row-confidence')).toBe('UNKNOWN');
-    expect(rc.getAttribute('data-window-row-missing-reason')).toBe(
-      'NO_CMTR_MAPPED_BOARD_FOR_THIS_THEME_MONTH',
-    );
-    expect(rc.textContent).toContain('NO_CMTR_MAPPED_BOARD_FOR_THIS_THEME_MONTH');
-    expect(rc.textContent).toContain('不覆盖本窗口的起始 1 月');
-  });
-
-  it('未标注大主题 9 月窗口：UNKNOWN + THEME_NOT_A_MACRO_THEME', async () => {
-    await renderMap();
-    await openCluster('未标注大主题', 9);
-    const rc = container.querySelector<HTMLElement>('[data-window-detail="1"] [data-window-row-confidence]')!;
-    expect(rc.getAttribute('data-window-row-missing-reason')).toBe('THEME_NOT_A_MACRO_THEME');
   });
 });

@@ -35,6 +35,7 @@ POINTER_ARTIFACTS = {
     "market_snapshot": ("market_snapshot_index", "current"),
     "current_candidates": ("current_candidates", "current"),
     "candidate_digest": ("candidate_digest", "current"),
+    "month_theme_gantt": ("month_theme_gantt", "current"),
 }
 
 
@@ -87,7 +88,7 @@ def _pointer_version(key: str, version: dict):
     ev = version.get("embedded_version")
     if ev and ev.get("field") in ("timeline_export_version", "artifact_version"):
         return ev.get("value")
-    if key == "structural_analogy_rule_set":
+    if key in ("structural_analogy_rule_set", "month_theme_gantt"):
         label = version.get("label") or ""
         m = re.match(r"^v(\d+)_(\d+)$", label)
         if m:

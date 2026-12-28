@@ -21,7 +21,7 @@ import { conclusionCardsOf, isoWeekOf } from '../../../data/timeline/firstScreen
 
 const html = renderToStaticMarkup(<App />);
 
-/** 首屏区段：`#first-screen` → 月份轴机会地图（第一视觉） */
+/** 首屏区段：`#first-screen` → 月份 × 主题甘特图（第一视觉） */
 function firstScreenHtml(): string {
   const start = html.indexOf('id="first-screen"');
   const end = html.indexOf('data-primary-view="map"');
@@ -36,7 +36,7 @@ function insideDetails(pos: number): boolean {
 }
 
 describe('首屏（方案 B）：位置带 + 结论卡', () => {
-  it('★ 位置带唯一，且在月份轴地图 / 档案层之前', () => {
+  it('★ 位置带唯一，且在月份 × 主题甘特图 / 档案层之前', () => {
     expect((html.match(/data-position-band="1"/g) ?? []).length).toBe(1);
     const bandPos = html.indexOf('data-position-band="1"');
     expect(bandPos).toBeLessThan(html.indexOf('data-primary-view="map"'));
@@ -52,12 +52,12 @@ describe('首屏（方案 B）：位置带 + 结论卡', () => {
     expect(band).toContain('href="#view-calendar"');
   });
 
-  it('★★ 位置带与地图共用同一计数（不允许「位置带 12 / 地图 14」）', () => {
-    const bandMatch = html.match(/本月在窗主题\s*<strong>(\d+)<\/strong>/);
-    const mapMatch = html.match(/data-month-theme-count="(\d+)"/);
-    expect(bandMatch, '位置带应渲染本月在窗主题数').not.toBeNull();
-    expect(mapMatch, '地图页头应渲染同一计数').not.toBeNull();
-    expect(bandMatch![1]).toBe(mapMatch![1]);
+  it('★★ 位置带与地图共用同一计数（SSR 懒加载未完成时都如实显示「—」，不编造数字）', () => {
+    // SSR 不执行 useEffect：甘特图 JSON 尚未按需加载 → 位置带与地图页头都不得编造计数
+    expect(html).toMatch(/本月在窗主题\s*<strong>—<\/strong>/);
+    expect(html).toContain('data-month-theme-gantt="1"');
+    expect(html).toContain('data-gantt-state="loading"');
+    expect(html).not.toContain('data-month-theme-count="');
   });
 
   it('★ ISO 周号是纯日期函数（不随运行时时区变化）', () => {
@@ -80,6 +80,15 @@ describe('首屏（方案 B）：位置带 + 结论卡', () => {
     }
     // 默认折叠：推导链的 <details> 不得带 open
     expect(screen).not.toMatch(/<details[^>]*data-derivation="1"[^>]*\sopen/);
+  });
+
+  it('★ 结论卡默认折叠（保证第一视觉甘特图在 1440×900 首屏可见；内容仍在 DOM）', () => {
+    const pos = html.indexOf('data-conclusion-cards="1"');
+    expect(pos).toBeGreaterThan(-1);
+    const tagStart = html.lastIndexOf('<details', pos);
+    const openingTag = html.slice(tagStart, html.indexOf('>', pos) + 1);
+    expect(openingTag).toContain('fs-cards-fold');
+    expect(openingTag).not.toMatch(/\sopen(=|\s|>)/);
   });
 
   it('★★ 首屏无命中率 / 超额收益 / 代表股 / score / 排名 / 概率 / 买卖措辞', () => {
@@ -114,9 +123,11 @@ describe('首屏（方案 B）：位置带 + 结论卡', () => {
     expect(timeline).toContain('class="timeline"');
     expect(timeline).not.toContain('data-conclusion-card');
 
-    // 第一视觉 = 月份轴地图；Calendar 的「本月同期」并入该图（旧锚点保留为别名）
+    // 第一视觉 = 月份 × 主题甘特图；本月在窗主题并入该图页头（旧锚点保留为别名）
     expect(html).toContain('id="view-map"');
     expect(html).toContain('data-primary-view="map"');
+    expect(html).toContain('data-month-theme-gantt="1"');
+    expect(html).not.toContain('data-month-axis="1"');
     expect(html).toContain('id="view-calendar"');
     for (const id of ['view-map', 'view-timeline', 'view-lifecycle', 'view-analogy']) {
       expect(html).toContain(`id="${id}"`);

@@ -14,7 +14,6 @@ import {
 } from '../themeAnnualWindow';
 import { seasonalityOf, MIN_WINDOWS_FOR_CONCENTRATION } from '../themeSeasonality';
 import { macroThemeOf } from '../researchAttention';
-import { SeasonalMap } from '../../../components/SeasonalMap/SeasonalMap';
 
 /**
  * 主题粒度（ThreeC 1.2 · Usage-Driven）不变量测试。
@@ -237,67 +236,6 @@ describe('粒度文案', () => {
     expect(SUB_GRANULARITY_NOTE).toContain('样本不足时一律不做集中标注');
     for (const bad of ['胜率', '推荐分', '预测', '**', 'score', 'probability']) {
       expect(SUB_GRANULARITY_NOTE).not.toContain(bad);
-    }
-  });
-});
-
-describe('SeasonalMap · 粒度切换渲染', () => {
-  const render = (granularity: 'macro' | 'sub') =>
-    renderToStaticMarkup(
-      createElement(SeasonalMap, {
-        rows: granularity === 'macro' ? macroMap : subMap,
-        today: '2026-10-08',
-        openTheme: null,
-        onOpenTheme: () => {},
-        granularity,
-        onGranularity: () => {},
-      }),
-    );
-
-  const macroHtml = render('macro');
-  const subHtml = render('sub');
-
-  it('切换控件存在，且当前粒度处于选中态（aria-pressed）', () => {
-    expect(macroHtml).toContain('sm-gran');
-    expect(macroHtml).toContain('按大主题');
-    expect(macroHtml).toContain('按主题材');
-    expect(macroHtml).toContain('aria-pressed="true"');
-    // macro 渲染里「按大主题」按钮是选中态
-    expect(macroHtml).toMatch(/aria-pressed="true"[^>]*>按大主题|按大主题<\/button>/);
-  });
-
-  it('纵轴表头随粒度变化（大主题 → 主题材）', () => {
-    expect(macroHtml).toContain('>大主题</div>');
-    expect(subHtml).toContain('>主题材</div>');
-  });
-
-  it('渲染行数 = 该粒度的行数（不是另一粒度的行数）', () => {
-    expect((macroHtml.match(/class="sm-row/g) ?? []).length).toBe(macroMap.length);
-    expect((subHtml.match(/class="sm-row/g) ?? []).length).toBe(subMap.length);
-  });
-
-  it('★ 样本边界说明只在 sub 粒度出现（macro 下不吓唬用户）', () => {
-    expect(subHtml).toContain('样本不足时一律不做集中标注');
-    expect(macroHtml).not.toContain('样本不足时一律不做集中标注');
-  });
-
-  it('★ 集中标注随粒度重算：macro 4 个、sub 2 个', () => {
-    expect((macroHtml.match(/sm-seasonal-flag/g) ?? []).length).toBe(4);
-    expect((subHtml.match(/sm-seasonal-flag/g) ?? []).length).toBe(2);
-    expect(subHtml).toContain('银行');
-  });
-
-  it('★★ 两种粒度下都不引入评分 / 排名 / 概率 / 预测 / 胜率 / 推荐分', () => {
-    for (const html of [macroHtml, subHtml]) {
-      for (const bad of ['score', 'ranking', 'probability', 'prediction', '胜率', '推荐分', '预测']) {
-        expect(html.toLowerCase()).not.toContain(bad.toLowerCase());
-      }
-    }
-  });
-
-  it('★ 切换控件不破坏既有契约：Today 仍只有一根细红线', () => {
-    for (const html of [macroHtml, subHtml]) {
-      expect((html.match(/class="today-span"/g) ?? []).length).toBe(1);
     }
   });
 });

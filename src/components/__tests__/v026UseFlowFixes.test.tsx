@@ -42,18 +42,18 @@ async function mountApp(): Promise<{ root: Root; doc: Document }> {
   return { root, doc: document };
 }
 
-const tabSel = (doc: Document, k: 'seasonal' | 'events') =>
+const tabSel = (doc: Document, k: 'gantt' | 'events') =>
   doc.querySelector(`button[data-map-tab="${k}"]`)?.getAttribute('aria-selected');
 
 describe('v0.64 使用修复：地图标签 / 跳转 / 说明文字', () => {
-  it('★★ 默认停在「年内窗口」，且说明文字只在该标签下出现', async () => {
+  it('★★ 默认停在「月份 × 主题甘特图」，且说明文字只在该标签下出现', async () => {
     const { root, doc } = await mountApp();
-    expect(tabSel(doc, 'seasonal')).toBe('true');
+    expect(tabSel(doc, 'gantt')).toBe('true');
     expect(tabSel(doc, 'events')).toBe('false');
-    // 年内窗口的语义说明在场（横轴 1–12 月 / 条形 = 历史炒作窗口）
-    const note = doc.querySelector('.seasonal-note');
-    expect(note, '默认视图应有季节图口径说明').not.toBeNull();
-    expect(note!.textContent).toContain('横轴 1–12 月');
+    // 甘特图的固定声明在场（历史分布，不是概率也不是规律）
+    const note = doc.querySelector('[data-gantt-statement="1"]');
+    expect(note, '默认视图应有甘特图口径声明').not.toBeNull();
+    expect(note!.textContent).toContain('历史分布，不是概率也不是规律');
 
     await act(async () => { root.unmount(); });
   });
@@ -74,7 +74,7 @@ describe('v0.64 使用修复：地图标签 / 跳转 / 说明文字', () => {
 
     // ① 标签已切到 events（原实现不切 → 目标区域仍在 hidden 容器里）
     expect(tabSel(doc, 'events')).toBe('true');
-    expect(tabSel(doc, 'seasonal')).toBe('false');
+    expect(tabSel(doc, 'gantt')).toBe('false');
 
     // ② 事件地图容器不再被 hidden 包裹（点击后能真正看到目标内容）
     const maps = doc.querySelector('[aria-label="历史题材地图"]') as HTMLElement;
@@ -85,8 +85,8 @@ describe('v0.64 使用修复：地图标签 / 跳转 / 说明文字', () => {
     const active = maps.querySelectorAll('button[data-theme-id][aria-selected="true"]');
     expect(active.length).toBe(1);
 
-    // ④ 季节图专用说明不得残留在事件视图
-    expect(doc.querySelector('.seasonal-note')).toBeNull();
+    // ④ 甘特图专用声明不得残留在事件视图
+    expect(doc.querySelector('[data-gantt-statement="1"]')).toBeNull();
 
     await act(async () => { root.unmount(); });
   });

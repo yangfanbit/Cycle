@@ -1,0 +1,32 @@
+{
+  "actor": "research:month-theme-gantt-migration",
+  "artifact_id": "month_theme_gantt",
+  "builder": {
+    "script": "research/scripts/lab_archive/s8_month_theme_gantt.py",
+    "sha256": "089ee658b9819ae7d1c3ef5d020e3e67211e2b4aace2a313226382476bcf9ef2"
+  },
+  "bytes": 453857,
+  "claims_ref": null,
+  "confidence_summary": null,
+  "data_vintage": "HS-2026-12-11",
+  "embedded_version": null,
+  "family": "month_theme_gantt",
+  "inputs_declared": [],
+  "inputs_observed_ref": null,
+  "kind": "HISTORICAL_DESCRIPTION",
+  "label": "v0_1",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "observed_status": "NOT_COLLECTED",
+  "params_hash": "4db4dd10d44b6004a8f31f09641c96df489ecaa114ef578233da55fd84e54513",
+  "path": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json",
+  "prev_event_sha256": "f40739860bf49d1d2b0350617b84a5f7aa4ec70edad9225a920dac158b213b62",
+  "reproducibility": "STRUCTURE_ONLY",
+  "seq": 461,
+  "sha256": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+  "ts": "2026-12-28T15:32:34Z",
+  "type": "ARTIFACT_PUBLISHED",
+  "unverified_observed": [],
+  "verification": "PROVISIONAL",
+  "version_id": "sha256:77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+  "vintage_state": "EMBEDDED_DATA_VINTAGE"
+}

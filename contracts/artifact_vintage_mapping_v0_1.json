@@ -1,6 +1,6 @@
 {
   "generated_by": "research/scripts/build_vintage_mapping_v0_1.py",
-  "row_count": 44,
+  "row_count": 45,
   "rows": [
     {
       "artifact_file": "research/current/auto_intelligence_historical_events_v0_1.json",
@@ -333,6 +333,27 @@
       "ui_status": "无行情数据 vintage 依赖（基于可见字段保守判定）",
       "vintage_id": "NO_MARKET_DATA",
       "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
+    },
+    {
+      "artifact_file": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json",
+      "decision_basis": "由 THREEC-LAB s7/s8 从 history_scan.db 生成；本地库指纹已核对为 HS-2026-12-11（MATCH）。主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定。",
+      "evidence": {
+        "binding_rule": null,
+        "derivation": "embedded_data_vintage_inherited",
+        "reproducibility": "STRUCTURE_ONLY",
+        "source_artifact": null,
+        "source_sha256": null,
+        "vintage_availability": null
+      },
+      "family": "month_theme_gantt",
+      "indirect_sources": [],
+      "product_key": "month_theme_gantt",
+      "reads_history_scan_db": "direct",
+      "sha256": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+      "sidecar_bound": false,
+      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-11",
+      "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
       "artifact_file": "research/current/narrative_annotations.json",
@@ -751,9 +772,9 @@
   "rule": "未判定默认 UNKNOWN；禁止未登记产物默认为 AVAILABLE；本表不改变任何门禁",
   "schema_version": "v0_1",
   "source_manifest": "contracts/consumption_manifest.json",
-  "source_manifest_artifact_count": 44,
+  "source_manifest_artifact_count": 45,
   "summary_by_state": {
-    "EMBEDDED_DATA_VINTAGE": 2,
+    "EMBEDDED_DATA_VINTAGE": 3,
     "FROZEN_VINTAGE_LOST": 1,
     "FROZEN_VINTAGE_LOST_EVIDENCED": 1,
     "FROZEN_VINTAGE_LOST_INDIRECT": 10,

@@ -11,7 +11,6 @@ import {
   themeAnnualRowsOf,
   themeKey,
 } from '../themeAnnualWindow';
-import { SeasonalMap } from '../../../components/SeasonalMap/SeasonalMap';
 import { MacroThemeSheet } from '../../../components/MacroThemeSheet/MacroThemeSheet';
 import type { TimelineCampaign } from '../timelineTypes';
 
@@ -220,57 +219,6 @@ describe('统计口径：计数事实，不是概率 / 胜率 / 推荐分 / 预�
     expect(s.themeCount).toBe(mapRows.length);
     expect(s.objectCount).toBeLessThan(80); // 无 MAIN_RISE 的对象不进图
     expect(s.themeCount).toBeLessThan(s.windowCount);
-  });
-});
-
-describe('SeasonalMap 渲染契约', () => {
-  const html = renderToStaticMarkup(
-    createElement(SeasonalMap, {
-      rows: mapRows,
-      today: '2026-09-24',
-      openTheme: null,
-      onOpenTheme: () => {},
-    }),
-  );
-
-  it('一行 = 一个大主题（渲染行数 = 主题数，不是对象数）', () => {
-    expect((html.match(/class="sm-row/g) ?? []).length).toBe(mapRows.length);
-    expect(mapRows.length).toBeLessThan(20);
-  });
-
-  it('横轴 1–12 月', () => {
-    expect(html).toContain('1月');
-    expect(html).toContain('12月');
-    expect(html).toContain('sm-months');
-  });
-
-  it('每条形只有 win / onset 两类（不出现 decline / ended 等完整生命周期阶段）', () => {
-    const kinds = new Set([...html.matchAll(/class="sm-bar ([a-z]+)/g)].map((m) => m[1]));
-    expect(kinds.size).toBeGreaterThan(0);
-    for (const k of kinds) expect(['win', 'onset']).toContain(k);
-    for (const bad of ['declining', 'ended', 'retracement', 'decline']) {
-      expect(html).not.toContain(bad);
-    }
-  });
-
-  it('Today = 一根贯穿细红线 + 表头一个日期标记，不逐行重复 TODAY', () => {
-    expect((html.match(/class="today-span"/g) ?? []).length).toBe(1);
-    expect(html).not.toContain('today-flag');
-    expect(html).not.toContain('>TODAY<');
-    expect((html.match(/class="sm-today-mark"/g) ?? []).length).toBe(1);
-    expect(html).toContain('09-24');
-  });
-
-  it('展示事实统计：历史 N 次 / 覆盖 N 个年份', () => {
-    expect(html).toContain('历史 ');
-    expect(html).toContain('个年份');
-  });
-
-  // ★ v0.9：这是**季节性地图本层**的语义范围（该层只做历史描述，不承载概率层）
-  it('本层（季节性地图）不引入评分 / 排名 / 概率 / 预测 / 胜率 / 推荐分', () => {
-    for (const bad of ['score', 'ranking', 'probability', 'prediction', '胜率', '推荐分', '预测']) {
-      expect(html.toLowerCase()).not.toContain(bad.toLowerCase());
-    }
   });
 });
 

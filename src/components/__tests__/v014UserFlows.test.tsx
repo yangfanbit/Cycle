@@ -2,7 +2,7 @@
 /**
  * ★★ v0.14 四个真实用户场景 —— **页面级** jsdom 交互（挂载真实 `<App />` + 真实点击）。
  *
- * 场景 1：汽车 —— 历史季节性地图选主题 → 附页明细 → Campaign 详情；
+ * 场景 1：汽车 —— 主题索引选主题 → 附页明细 → Campaign 详情；
  *         再在「查一个方向」里查「汽车」，核对当前/历史两侧与「查找 ≠ 结构对应」。
  * 场景 2：医药健康 —— 方向查询「医药」→ 历史对象详情（生命周期 / 研究问题）
  *         → 流感历史题材地图（标的索引 / 事件详情 / 经验基准概率）。
@@ -68,15 +68,16 @@ const detailPanel = (doc: Document) =>
 const detailId = (doc: Document) =>
   detailPanel(doc)?.getAttribute('data-campaign-id') ?? '';
 
-describe('场景 1：汽车（地图 → 附页 → 详情 → 方向查询）', () => {
-  it('★★ 主题行 → 历史年度明细 → 打开 Campaign 详情 → 关闭回上下文', async () => {
+describe('场景 1：汽车（主题索引 → 附页 → 详情 → 方向查询）', () => {
+  it('★★ 主题索引行 → 历史年度明细 → 打开 Campaign 详情 → 关闭回上下文', async () => {
     const { root, doc } = await mountApp();
 
-    // 首页季节性地图上找「汽车」行（大主题粒度）
-    const row = [...doc.querySelectorAll('div.sm-row')].find(
+    // 2026-12-28：旧 SeasonalMap 已移除（第一视觉改为月份×主题甘特图）；
+    // 主题附页入口改由「全部大主题索引」的 theme-index-btn 承担。
+    const row = [...doc.querySelectorAll('button.theme-index-btn')].find(
       (r) => (r.textContent ?? '').includes('汽车'),
     );
-    expect(row, '首页应有「汽车」主题行').toBeTruthy();
+    expect(row, '首页应有「汽车」主题索引行').toBeTruthy();
     await click(row as HTMLElement);
 
     // 附页（MacroThemeSheet）：口径如实（8 Campaign / 1 Research Candidate）

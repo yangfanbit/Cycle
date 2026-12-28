@@ -8715,6 +8715,71 @@
         }
       }
     },
+    "month_theme_gantt": {
+      "aliases": {
+        "current": {
+          "alias": "current",
+          "decided_at": "2026-12-28",
+          "decided_by": "research:month-theme-gantt-migration",
+          "expires_on": null,
+          "label": "v0_1",
+          "legacy": false,
+          "owner": null,
+          "path": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json",
+          "reason": "从 THREEC-LAB 迁入月份×主题历史分布甘特图（A 参考口径，不含春节轴）；按版本化研究产物搬入并以 sha256 固定，作为主项目第一视觉数据源。",
+          "seq": 462,
+          "sha256": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd"
+        }
+      },
+      "artifact_id": "month_theme_gantt",
+      "candidate": null,
+      "current": {
+        "alias": "current",
+        "decided_at": "2026-12-28",
+        "decided_by": "research:month-theme-gantt-migration",
+        "expires_on": null,
+        "label": "v0_1",
+        "legacy": false,
+        "owner": null,
+        "path": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json",
+        "reason": "从 THREEC-LAB 迁入月份×主题历史分布甘特图（A 参考口径，不含春节轴）；按版本化研究产物搬入并以 sha256 固定，作为主项目第一视觉数据源。",
+        "seq": 462,
+        "sha256": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd"
+      },
+      "family": "month_theme_gantt",
+      "frozen": null,
+      "legacy": [],
+      "resolution": {
+        "state": "OK"
+      },
+      "retracted": [],
+      "versions": {
+        "v0_1": {
+          "bytes": 453857,
+          "claims_ref": null,
+          "confidence_summary": null,
+          "data_vintage": "HS-2026-12-11",
+          "embedded_version": null,
+          "family": "month_theme_gantt",
+          "inputs_declared": [],
+          "inputs_observed_ref": null,
+          "kind": "HISTORICAL_DESCRIPTION",
+          "label": "v0_1",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "observed_status": "NOT_COLLECTED",
+          "path": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json",
+          "reproducibility": "STRUCTURE_ONLY",
+          "retracted": null,
+          "sha256": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+          "source_event_seq": 461,
+          "status": "PUBLISHED",
+          "verification": "PROVISIONAL",
+          "version_id": "sha256:77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+          "vintage_id": "HS-2026-12-11",
+          "vintage_state": "EMBEDDED_DATA_VINTAGE"
+        }
+      }
+    },
     "monthly_refresh_2026-10-08": {
       "aliases": {},
       "artifact_id": "monthly_refresh_2026-10-08",
@@ -15134,9 +15199,9 @@
     }
   },
   "generated_by": "research/governance/build_registry.py",
-  "head_sha256": "f40739860bf49d1d2b0350617b84a5f7aa4ec70edad9225a920dac158b213b62",
+  "head_sha256": "680566ad6ae9d648177e78571bf82f49312dec22a96dc3dfb8c2603a0bb838bc",
   "schema_version": "v0_1",
-  "through_seq": 460,
+  "through_seq": 462,
   "vintages": {
     "HS-2026-12-11": {
       "availability": "AVAILABLE",

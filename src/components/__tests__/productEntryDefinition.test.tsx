@@ -1,10 +1,11 @@
 /**
- * ★★ 2026-12-12 用户决定：产品第一视觉 = **月份轴历史机会地图**。
+ * ★★ 2026-12-28 用户决定：产品第一视觉 = **月份 × 主题历史分布甘特图**
+ *（从 THREEC-LAB 迁入的 A 参考口径；旧 37 窗口 SeasonalMap 已移除，不并存）。
  *
- * 与 2026-12-08 裁决 A 的差异（这是**契约变更**，不是行为回归）：
- *   · 第一视觉从「按年 Timeline」改为「月份轴机会地图」；
- *   · 按年 Timeline 降为**档案层**（默认折叠的 `<details>`，内容一项不删）；
- *   · Calendar Lens 的「本月同期」并入月份轴地图，不再单列大区块；
+ * 契约变更（不是行为回归）：
+ *   · 第一视觉从「月份轴 37 窗口机会地图」改为「月份 × 主题历史分布甘特图」；
+ *   · 按年 Timeline 仍为**档案层**（默认折叠的 `<details>`，内容一项不删）；
+ *   · Calendar Lens 的「本月在窗主题」并入甘特图页头，不再单列大区块；
  *   · Lifecycle / Structural Analogy 仍为主路径上的常驻视角，标题降级为推导链目标。
  *
  * 只断言**入口与信息架构**，不改变任何视角内部语义（AGENTS.md §5）。
@@ -36,21 +37,22 @@ function insideDetails(pos: number): boolean {
   return opens > closes;
 }
 
-describe('2026-12-12 第一视觉：月份轴机会地图 + 档案层 Timeline', () => {
-  it('★★ 月份轴地图是第一视觉；按年 Timeline 是档案层（默认折叠、内容仍在）', () => {
+describe('2026-12-28 第一视觉：月份 × 主题甘特图 + 档案层 Timeline', () => {
+  it('★★ 月份 × 主题甘特图是第一视觉；按年 Timeline 是档案层（默认折叠、内容仍在）', () => {
     const mapPos = html.indexOf('data-primary-view="map"');
     const archivePos = html.indexOf('data-core-view="view-timeline"');
     expect(mapPos, '第一视觉应渲染').toBeGreaterThan(-1);
     expect(archivePos, '档案层应渲染').toBeGreaterThan(-1);
     expect(mapPos).toBeLessThan(archivePos);
 
-    // 第一视觉必须是月份轴地图，不是时间轴 / 事件列表
+    // 第一视觉必须是月份 × 主题甘特图，不是时间轴 / 事件列表；旧 SeasonalMap 不得并存
     const mapSectionStart = html.lastIndexOf('<section', mapPos);
     const mapSection = html.slice(mapSectionStart, archivePos);
-    expect(mapSection).toContain('月份轴历史机会地图');
-    expect(mapSection).toContain('class="seasonal-block"');
-    expect(mapSection).toContain('1月');
-    expect(mapSection).toContain('12月');
+    expect(mapSection).toContain('data-month-theme-gantt="1"');
+    expect(mapSection).toContain('历史分布，不是概率也不是规律');
+    expect(mapSection).toContain('PIT 收益相关性近似 + 人工归并，非官方分类');
+    expect(mapSection).not.toContain('class="seasonal-block"');
+    expect(mapSection).not.toContain('data-month-axis="1"');
 
     // 档案层 Timeline：包在默认折叠的 <details> 内，且真实渲染出时间轴
     const archiveTagStart = html.lastIndexOf('<details', archivePos);
@@ -69,7 +71,7 @@ describe('2026-12-12 第一视觉：月份轴机会地图 + 档案层 Timeline',
     }
   });
 
-  it('★★ 页头导航：月份轴地图第一项，工作台只作辅助入口', () => {
+  it('★★ 页头导航：月份 × 主题甘特图第一项，工作台只作辅助入口', () => {
     expect(html.includes('data-archive-banner')).toBe(false);
     expect(html).not.toContain('历史档案视图');
 
@@ -80,7 +82,7 @@ describe('2026-12-12 第一视觉：月份轴机会地图 + 档案层 Timeline',
     expect(navHtml).toContain('href="#view-timeline"');
     expect(navHtml).toContain('href="./workbench.html"');
     expect(navHtml).toContain('辅助入口');
-    // 第一项必须是月份轴地图，不是 Timeline / 工作台
+    // 第一项必须是月份 × 主题甘特图，不是 Timeline / 工作台
     expect(navHtml.indexOf('href="#view-map"'))
       .toBeLessThan(navHtml.indexOf('href="#view-timeline"'));
     expect(navHtml.indexOf('href="#view-timeline"'))

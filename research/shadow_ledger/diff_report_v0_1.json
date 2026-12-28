@@ -3,8 +3,8 @@
   "mode": "SHADOW（只比对，不切换/不删除旧表）",
   "registry_file_coverage": {
     "POINTERS": {
-      "covered": 8,
-      "files": 8
+      "covered": 9,
+      "files": 9
     },
     "archive_MANIFEST": {
       "covered": 18,
@@ -16,25 +16,25 @@
       "files": 223
     },
     "consumption_manifest": {
-      "covered": 44,
-      "files": 44
+      "covered": 45,
+      "files": 45
     },
     "uncovered": [],
-    "union_covered": 258,
-    "union_files": 258
+    "union_covered": 259,
+    "union_files": 259
   },
   "report_version": "v0_1",
   "seed_summary": {
     "coverage_by_layer": {
       "exports": 1,
       "research/archive": 18,
-      "research/artifacts": 13,
+      "research/artifacts": 14,
       "research/current": 199,
       "research/research/methodology": 15,
       "research/research/reports": 153
     },
-    "distinct_families": 194,
-    "entry_count": 399
+    "distinct_families": 195,
+    "entry_count": 400
   },
   "vs_archive_manifest": {
     "difference_count": 162,
@@ -1343,7 +1343,7 @@
   },
   "vs_artifact_family_baseline": {
     "baseline_additions": 14,
-    "difference_count": 147,
+    "difference_count": 148,
     "differences": [
       {
         "field": "added_at",
@@ -1623,6 +1623,16 @@
         "registry": "artifact_family_baseline",
         "shadow": [
           "ccb302fd22a851ea73c8057d62887edd84c24a2fe4c02fb36335dff3fe7dc360.json"
+        ]
+      },
+      {
+        "field": "family",
+        "kind": "extra_in_shadow",
+        "legacy": null,
+        "record": "research/artifacts/month_theme_gantt::77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+        "registry": "artifact_family_baseline",
+        "shadow": [
+          "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json"
         ]
       },
       {
@@ -2788,11 +2798,11 @@
       }
     ],
     "legacy_record_count": 78,
-    "shadow_family_count": 197,
+    "shadow_family_count": 198,
     "shadow_matched_records": 78
   },
   "vs_consumption_manifest": {
-    "difference_count": 195,
+    "difference_count": 201,
     "differences": [
       {
         "field": "alias",
@@ -2827,6 +2837,58 @@
           "@exports/timeline_export_v1.json"
         ],
         "record": "timeline_export",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "family",
+        "kind": "mismatch",
+        "legacy": "month_theme_gantt",
+        "record": "month_theme_gantt",
+        "registry": "consumption_manifest",
+        "shadow": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd"
+      },
+      {
+        "field": "key",
+        "kind": "representation_difference",
+        "legacy": "month_theme_gantt",
+        "record": "month_theme_gantt",
+        "registry": "consumption_manifest",
+        "shadow": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd (label=unversioned)"
+      },
+      {
+        "field": "alias",
+        "kind": "missing_in_shadow",
+        "legacy": "@artifacts",
+        "record": "month_theme_gantt",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "declared_allowlisted",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "month_theme_gantt",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "consumers",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "src/data/artifacts.generated.ts"
+        ],
+        "record": "month_theme_gantt",
+        "registry": "consumption_manifest",
+        "shadow": null
+      },
+      {
+        "field": "imports",
+        "kind": "missing_in_shadow",
+        "legacy": [
+          "@artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json"
+        ],
+        "record": "month_theme_gantt",
         "registry": "consumption_manifest",
         "shadow": null
       },
@@ -4567,11 +4629,11 @@
         "shadow": null
       }
     ],
-    "legacy_record_count": 44,
+    "legacy_record_count": 45,
     "manifest_summary": {
-      "artifact_files": 44,
+      "artifact_files": 45,
       "consumer_files": 21,
-      "import_lines": 44,
+      "import_lines": 45,
       "outside_declared_allowlist": [
         "research/current/auto_intelligence_historical_events_v0_1.json",
         "research/current/benchmark_parallel_v0_1.json",
@@ -4604,10 +4666,10 @@
         "research/current/workbench_index_v0_1.json"
       ]
     },
-    "shadow_matched_records": 44
+    "shadow_matched_records": 45
   },
   "vs_pointers": {
-    "difference_count": 19,
+    "difference_count": 23,
     "differences": [
       {
         "field": "status",
@@ -4698,6 +4760,38 @@
         "shadow": null
       },
       {
+        "field": "version",
+        "kind": "missing_in_shadow",
+        "legacy": "0.1",
+        "record": "month_theme_gantt",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "artifact_id",
+        "kind": "representation_difference",
+        "legacy": "month_theme_gantt",
+        "record": "month_theme_gantt",
+        "registry": "POINTERS",
+        "shadow": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd"
+      },
+      {
+        "field": "status",
+        "kind": "missing_in_shadow",
+        "legacy": "CURRENT",
+        "record": "month_theme_gantt",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
+        "field": "must_match_src_import",
+        "kind": "missing_in_shadow",
+        "legacy": true,
+        "record": "month_theme_gantt",
+        "registry": "POINTERS",
+        "shadow": null
+      },
+      {
         "field": "status",
         "kind": "missing_in_shadow",
         "legacy": "CURRENT",
@@ -4762,7 +4856,7 @@
         "shadow": null
       }
     ],
-    "legacy_record_count": 8,
-    "shadow_matched_records": 8
+    "legacy_record_count": 9,
+    "shadow_matched_records": 9
   }
 }

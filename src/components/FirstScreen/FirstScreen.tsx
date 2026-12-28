@@ -4,7 +4,7 @@
  * ## 这一屏回答什么
  *
  * 1. **位置带**：`Today → 年内第 N 周 → 本月在窗主题 X 个 → 进入历史同期`。
- *    计数只来自调用方传入的 `rows`（**与历史机会地图同一份**），不新增研究结论。
+ *    计数只来自调用方传入的月份 × 主题甘特图产物（**与地图同一份**），不新增研究结论。
  * 2. **结论卡**：5–6 张活跃当前对象（CORE 优先），三层结构：
  *    **结论**（Research 产物的一句话 `verdict`）· **可信度**（证据条数 / 强证据 / 有链接 /
  *    三个对象级日期 / 缺口）· **推导链**（原始事件 → 板块映射 → 历史类似结构 →
@@ -15,6 +15,7 @@
  * - 不出现命中率 / 超额收益 / 代表股 / score / 排名 / 概率；也不出现买卖措辞。
  * - 当前对象**不与 Timeline 历史行并列**：历史对象只出现在推导链里（AGENTS.md §5.2）。
  * - 「当前 → 历史」只经冻结 SA（本组件不调用 `currentSimilarity`）。
+ * - ★ 2026-12-28：结论卡默认折叠，保证第一视觉「月份 × 主题甘特图」在 1440×900 首屏可见。
  */
 import type { TimelineCampaign } from '../../data/timeline/timelineTypes';
 import {
@@ -152,7 +153,7 @@ function Card({ card }: { card: ConclusionCard }) {
 }
 
 export interface FirstScreenProps {
-  /** 位置带（由容器用 `positionBandOf(mapRows, today)` **只算一次**，与地图共用） */
+  /** 位置带（由容器用 `positionBandOf(monthThemeCount, themeCount, today)` **只算一次**，与地图共用） */
   band: PositionBand;
   /** 历史对象索引（用于推导链「当时后续」的生命周期；缺省时该环如实说明不可用） */
   campaignsById?: Map<string, TimelineCampaign>;
@@ -172,28 +173,32 @@ export function FirstScreen({ band, campaignsById }: FirstScreenProps) {
         <span className="fs-band-step">年内第 <strong>{band.isoWeek}</strong> 周</span>
         <span className="fs-band-arrow">→</span>
         <span className="fs-band-step">
-          本月在窗主题 <strong>{band.monthThemeCount}</strong> 个
+          本月在窗主题{' '}
+          <strong>{band.monthThemeCount === null ? '—' : band.monthThemeCount}</strong> 个
         </span>
         <span className="fs-band-arrow">→</span>
         <a className="fs-band-link" href="#view-calendar">进入历史同期</a>
         <span className="fs-band-note">
-          计数来自下方历史机会地图的同一份主题行（共 {band.mapThemeCount} 个主题行）；
+          计数来自下方月份 × 主题甘特图的同一份产物（共 {band.themeCount === null ? '—' : band.themeCount} 个主题）；
           只描述位置，不作推断。
         </span>
       </div>
 
-      <div className="fs-cards-head">
-        <h2 className="fs-cards-title">现在能看什么（{cards.length} 张结论卡）</h2>
+      {/* ★ 2026-12-28：甘特图接替第一视觉后，结论卡默认折叠 —— 保证 1440×900 首屏
+          直接看到下方「月份 × 主题历史分布甘特图」主体；内容一项不删，点开即可看。 */}
+      <details className="fs-cards-fold" data-conclusion-cards="1">
+        <summary className="fs-cards-summary">
+          现在能看什么：{cards.length} 张结论卡（默认折叠：结论 / 可信度 / 推导链；内容一项不删）
+        </summary>
         <p className="fs-cards-note">
           只列<strong>当前研究对象</strong>（已退出跟踪的不进首屏），按 Research 侧跟踪档位排序；
           结论一句话只复述该卡已登记事实；本页不给任何建议、排序依据或推断；
           推导链默认折叠，每一环都写明出处。
         </p>
-      </div>
-
-      <ol className="fs-list">
-        {cards.map((card) => <Card key={card.id} card={card} />)}
-      </ol>
+        <ol className="fs-list">
+          {cards.map((card) => <Card key={card.id} card={card} />)}
+        </ol>
+      </details>
     </section>
   );
 }

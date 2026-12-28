@@ -34,6 +34,12 @@
       "status": "CURRENT",
       "version": null
     },
+    "month_theme_gantt": {
+      "file": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json",
+      "must_match_src_import": true,
+      "status": "CURRENT",
+      "version": "v0.1"
+    },
     "peak_referent": {
       "file": "research/research/reports/peak_referent_v0_5.json",
       "must_match_src_import": false,

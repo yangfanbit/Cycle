@@ -337,6 +337,11 @@
       "file": "research/current/forward_observation_v0_7.json",
       "consumer": "src/data/artifacts.generated.ts",
       "reason": "forward_observation v0_7（as_of 2026-12-03，合法取代 v0_6）经账本 ALIAS_SET 成为 current 后，访问层改由账本生成；v0_6 逐字节保留但不再被产品 import。"
+    },
+    {
+      "file": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json",
+      "consumer": "src/data/artifacts.generated.ts",
+      "reason": "2026-12-28 从 THREEC-LAB 迁入的月份×主题历史分布甘特图（A 参考口径，不含春节轴）：经账本发布并由访问层按需懒加载（loadMonthThemeGantt），大 JSON 不进首屏 bundle；POINTERS.month_theme_gantt 指向同一文件。"
     }
   ]
 }

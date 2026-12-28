@@ -19,7 +19,7 @@ import {
 import { HistoricalSimilarPhase } from './components/HistoricalSimilarPhase/HistoricalSimilarPhase';
 import { MacroThemeSheet } from './components/MacroThemeSheet/MacroThemeSheet';
 import { RuleDetail } from './components/RuleDetail/RuleDetail';
-import { SeasonalMap } from './components/SeasonalMap/SeasonalMap';
+import { MonthThemeGantt } from './components/MonthThemeGantt/MonthThemeGantt';
 import { Timeline, type Selection } from './components/Timeline/Timeline';
 import { allCampaigns, campaignById, ruleById } from './data';
 import { researchTimelineSource, verifiedTimelineSource } from './data/timeline/timelineAdapter';
@@ -33,12 +33,10 @@ import { timelineExportData } from './data/timeline/timelinePreview';
 import type { TimelineCampaign } from './data/timeline/timelineTypes';
 import {
   granularityNoun,
-  seasonalMapRows,
-  seasonalMapSummary,
   themeAnnualRowsOf,
   themeKey,
 } from './data/timeline/themeAnnualWindow';
-import type { ThemeGranularity } from './data/timeline/themeAnnualWindow';
+import { activeThemesInMonth, useMonthThemeGanttDoc } from './data/timeline/monthThemeGantt';
 import type { HistoricalCaseAnalogyContext } from './data/timeline/historicalCase';
 import type { CurrentCandidateDataset } from './data/timeline/currentCandidate';
 import { selectCurrentCandidateDataset } from './data/timeline/appDatasets';
@@ -169,16 +167,22 @@ export default function App() {
     [candidatesExample],
   );
 
-  // ★ 首页第一视觉（Product 1.1 第二轮）：主题 × 年内时间窗口聚合。
-  //   一主题一行，同主题的多次历史出现合并观察；不是一对象一行，也不是一年一行。
-  //   ★ 粒度（ThreeC 1.2）：`macro` 大主题（默认） / `sub` 主题材（具体方向）。
-  //     粒度只改**分组口径**，不新增对象、不新增研究结论。
-  const [granularity, setGranularity] = useState<ThemeGranularity>('macro');
-  const allThemeRows = useMemo(
-    () => themeAnnualRowsOf(dataSource, granularity),
-    [dataSource, granularity],
+  // ★ 2026-12-28：第一视觉改为从 THREEC-LAB 迁入的「月份 × 主题」历史分布甘特图
+  //   （A 参考口径，676 波 / 336 段 / 218 板块 / 22 主题；不含春节轴）。
+  //   旧的 37 窗口 SeasonalMap 已移除（36/37 窗口 n≤2，本质上没有分母）。
+  //   数据按需懒加载（大 JSON 不进首屏主包）；位置带与地图页头共用同一计数。
+  const { doc: ganttDoc, state: ganttState } = useMonthThemeGanttDoc();
+  const ganttMonthThemeNames = useMemo(
+    () => (ganttDoc ? activeThemesInMonth(ganttDoc, today) : []),
+    [ganttDoc, today],
   );
-  const mapRows = useMemo(() => seasonalMapRows(allThemeRows), [allThemeRows]);
+  const ganttMonthThemeCount = ganttDoc ? ganttMonthThemeNames.length : null;
+  const ganttThemeCount = ganttDoc ? ganttDoc.themes.length : null;
+  // 主题索引（附加明细）仍按大主题口径；SeasonalMap 已移除，粒度切换不再进入第一视觉。
+  const allThemeRows = useMemo(
+    () => themeAnnualRowsOf(dataSource, 'macro'),
+    [dataSource],
+  );
 
   // ★★ 覆盖边界横幅的**数据驱动**来源（2026-10-16）：Contract v1.2 `taxonomy` 段的根大主题。
   //   取代原人工维护的硬编码「不包含传媒/煤炭/电力/流感疫苗」—— 那四个方向此后都已入库，
@@ -191,12 +195,15 @@ export default function App() {
         .map((n) => n.name),
     [dataSource],
   );
-  const mapSummary = useMemo(() => seasonalMapSummary(mapRows), [mapRows]);
   /**
-   * ★★ 2026-12-12 首屏改版（方案 B）：位置带只算一次，**与地图共用同一份 mapRows**。
-   * 位置带上的「本月在窗主题」与地图页头的计数因此不可能出现两个数。
+   * ★★ 2026-12-28：位置带只算一次，**与月份 × 主题甘特图共用同一份产物**。
+   * 位置带上的「本月在窗主题」与地图页头的计数因此不可能出现两个数；
+   * 数据未加载完成时如实为 null（显示「—」），不编造数字。
    */
-  const positionBand = useMemo(() => positionBandOf(mapRows, today), [mapRows, today]);
+  const positionBand = useMemo(
+    () => positionBandOf(ganttMonthThemeCount, ganttThemeCount, today),
+    [ganttMonthThemeCount, ganttThemeCount, today],
+  );
   /**
    * ★ v0.10：首页「历史题材地图」当前题材。
    * 由外部雷达的「在历史题材地图中查看」联动 —— 点一下即选中并滚到该区块。
@@ -209,7 +216,7 @@ export default function App() {
    * README 与产品定位（「看今天处于一年中的什么位置 → 看历史同期」）没有相反要求，
    * 故按第一视觉改为 `seasonal`；**未改布局**，只改默认选中项。
    */
-  const [mapTab, setMapTab] = useState<'seasonal' | 'events'>('seasonal');
+  const [mapTab, setMapTab] = useState<'gantt' | 'events'>('gantt');
   /**
    * ★★ v0.64：跨模块跳转必须**同时**切标签。
    *
@@ -243,14 +250,6 @@ export default function App() {
     () => allThemeRows.find((r) => themeKey(r) === openTheme) ?? null,
     [allThemeRows, openTheme],
   );
-  /**
-   * ★ 切换粒度时**必须重置展开态**：换口径后原来的 key 未必存在
-   *   （大主题名 ≠ 主题材名），否则附页会悬空或错行。
-   */
-  const changeGranularity = useCallback((g: ThemeGranularity) => {
-    setGranularity(g);
-    setOpenTheme(null);
-  }, []);
 
   // 初始年份：当前年不在数据源年份内时回退到最近的可用年份
   // （如 Research 源 2015–2025、当前 2026 → 打开即显示 2025，而不是空白年）
@@ -343,13 +342,13 @@ export default function App() {
             历史机会地图 / 时间轴 + 四视角是主路径；研究工作台只承载当前侧，降为辅助入口。 */}
         <h1 className="app-title">A股历史机会地图</h1>
         <p className="app-subtitle">
-          月份轴机会地图为第一视觉：今天的位置 → 本月在窗窗口 → 历史对象；按年 Timeline 为档案层
+          月份 × 主题历史分布甘特图为第一视觉：今天的位置 → 本月在窗主题 → 历史分布；按年 Timeline 为档案层
         </p>
         <div className="app-today">
           <span className="today-chip">Today {today}</span>
         </div>
         <nav className="app-viewnav" aria-label="核心视角">
-          <a href="#view-map">① 月份轴机会地图（第一视觉）</a>
+          <a href="#view-map">① 月份 × 主题甘特图（第一视觉）</a>
           <a href="#view-timeline">② 按年档案 Timeline</a>
           <a href="#view-lifecycle">③ 生命周期 Lifecycle Lens</a>
           <a href="#view-analogy">④ 结构类比 Structural Analogy</a>
@@ -371,20 +370,20 @@ export default function App() {
             ★ 结论卡只列当前研究对象（AGENTS.md §5.2），历史对象只出现在推导链里。 */}
         <FirstScreen band={positionBand} campaignsById={researchCampaignsById} />
 
-        {/* ═════════ 月份轴机会地图 · **第一视觉**（2026-12-12 用户决定） ═════════
-            ★ 真正的时间轴是**月份轴**：同一主题历史上在几月反复出现。
-              按年 Timeline 降为**档案层**（下方 `<details>`，内容一项不删）。
-            ★ 本区保留历史题材 / 事件标签（来源与季节窗口相同），默认停在「月份轴」。
-            ★ `id="view-calendar"` 作为旧锚点别名保留：Calendar 的「本月同期」
-              已并入本图页头（本月在窗主题 + 主题名），不再单列一个大区块。 */}
-        <section className="core-view" id="view-map" data-primary-view="map" aria-label="月份轴历史机会地图">
+        {/* ═════════ 月份 × 主题历史分布甘特图 · **第一视觉**（2026-12-28 迁入） ═════════
+            ★ 从 THREEC-LAB 迁入的 A 参考口径（676 波 / 336 段 / 218 板块 / 22 主题），
+              接替旧 37 窗口 SeasonalMap（旧图 36/37 窗口 n≤2，本质上没有分母，已移除）。
+              不含春节轴。
+            ★ 按年 Timeline 仍为**档案层**（下方 `<details>`，内容一项不删）。
+            ★ `id="view-calendar"` 旧锚点保留：本月在窗主题 + 主题名并入甘特图页头。 */}
+        <section className="core-view" id="view-map" data-primary-view="map" aria-label="月份 × 主题历史分布甘特图（第一视觉）">
           <span id="view-calendar" />
-        {/* ★★ B. 历史机会地图（标签切换：月份轴 / 历史题材·事件） */}
+        {/* ★★ B. 历史机会地图（标签切换：月份 × 主题甘特图 / 历史题材·事件） */}
         <div className="hm-tabs" role="tablist" aria-label="历史机会地图视图">
-          <button type="button" role="tab" aria-selected={mapTab === 'seasonal'}
-                  className={`hm-tab${mapTab === 'seasonal' ? ' is-active' : ''}`}
-                  data-map-tab="seasonal" onClick={() => setMapTab('seasonal')}>
-            月份轴机会地图
+          <button type="button" role="tab" aria-selected={mapTab === 'gantt'}
+                  className={`hm-tab${mapTab === 'gantt' ? ' is-active' : ''}`}
+                  data-map-tab="gantt" onClick={() => setMapTab('gantt')}>
+            月份 × 主题甘特图
           </button>
           <button type="button" role="tab" aria-selected={mapTab === 'events'}
                   className={`hm-tab${mapTab === 'events' ? ' is-active' : ''}`}
@@ -393,39 +392,17 @@ export default function App() {
           </button>
         </div>
 
-        <div hidden={mapTab !== 'seasonal'}>
-        {!verifiedMode && mapRows.length > 0 && (
-          <SeasonalMap
-            rows={mapRows}
+        <div hidden={mapTab !== 'gantt'}>
+        {mapTab === 'gantt' && !verifiedMode && (
+          <MonthThemeGantt
+            doc={ganttDoc}
+            state={ganttState}
             today={today}
-            openTheme={openTheme}
-            onOpenTheme={setOpenTheme}
-            granularity={granularity}
-            onGranularity={changeGranularity}
-            monthThemeCount={positionBand.monthThemeCount}
-            onOpenObject={openHistoricalObject}
+            monthThemeCount={ganttMonthThemeCount}
+            monthThemeNames={ganttMonthThemeNames}
           />
         )}
-
         </div>
-        {/* 一句数据语义说明（首页唯一的数据口径声明）
-            ★★ v0.64：这段只描述**年内窗口图**（横轴 1–12 月 / 条形 = 历史炒作窗口），
-            必须只在 `seasonal` 标签下出现；原实现无条件渲染，切到「历史题材 / 事件」
-            仍显示只适用于季节图的解释 → 与当前视图不符。 */}
-        {mapTab === 'seasonal' && !verifiedMode && mapRows.length > 0 && (
-          <p className="seasonal-note">
-            横轴 1–12 月、每行一个{granularityNoun(granularity)}；条形为该主题历史<strong>主要炒作</strong>
-            在年内的窗口（长周期仅标起始位置）；窗口的 <strong>n = 覆盖的年份数</strong>，
-            年份逐条摊开，<strong>n ≤ 2 只写「仅出现过」</strong>。「历史 N 次 / 覆盖 N 个年份」是
-            <strong>计数事实</strong>，不是概率、胜率或预测。共 {mapSummary.themeCount} 个
-            {granularityNoun(granularity)} / {mapSummary.objectCount} 个研究对象
-            {mapSummary.yearFrom !== null && mapSummary.yearTo !== null
-              ? `（${mapSummary.yearFrom}–${mapSummary.yearTo}）`
-              : ''}
-            ，来自 Cycle-Research canonical export，研究对象含 PROVISIONAL / CONFLICT，
-            <strong>非正式历史事实</strong>。
-          </p>
-        )}
 
         {/* ★★ 历史题材地图（v0.10 新增 · **直接入口**）——
             5 个题材的历史事后重建（索引驱动），首屏可切换，**不需要**先展开外部线索。
@@ -586,7 +563,7 @@ export default function App() {
             ★ 现在由 Contract v1.2 的 `taxonomy` 段**实时推导**：列出当前**根大主题**，
               「不在其中」即未覆盖。覆盖范围由 Research 决定；扩边属研究轮次，
               Product 侧不自行推断、不编造父主题。 */}
-        {!verifiedMode && mapRows.length > 0 && (
+        {!verifiedMode && allThemeRows.length > 0 && (
           <p className="seasonal-scope">
             <strong>分类体系</strong>：
             {taxonomyRoots.length > 0 ? (
@@ -687,8 +664,8 @@ export default function App() {
           {/* 全部主题索引：含**未形成年内季节性窗口**的主题（地图上不展示，但对象可查）
               ★ 随当前粒度走 —— 口径与上面的地图保持一致，避免「地图按主题材、索引按大主题」的错位 */}
           <DrillSection
-            title={`全部${granularityNoun(granularity)}索引（含无季节性窗口的主题）`}
-            note={`${allThemeRows.length} 个${granularityNoun(granularity)} · 数据库级入口`}
+            title={`全部${granularityNoun('macro')}索引（含无季节性窗口的主题）`}
+            note={`${allThemeRows.length} 个${granularityNoun('macro')} · 数据库级入口`}
           >
             <ul className="theme-index">
               {allThemeRows.map((r) => (

@@ -1,0 +1,20 @@
+{
+  "annotation_version": "v0_1",
+  "artifact_id": "month_theme_gantt",
+  "label": "v0_1",
+  "owner": "research",
+  "family": "month_theme_gantt",
+  "kind": "HISTORICAL_DESCRIPTION",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "inputs_declared": [],
+  "reproducibility": "STRUCTURE_ONLY",
+  "verification": "PROVISIONAL",
+  "data_vintage": "HS-2026-12-11",
+  "vintage_state": "EMBEDDED_DATA_VINTAGE",
+  "embedded_version": null,
+  "builder": {
+    "script": "research/scripts/lab_archive/s8_month_theme_gantt.py"
+  },
+  "actor": "research:month-theme-gantt-migration",
+  "notes": "从 THREEC-LAB 迁入的 A 参考口径月份×主题历史分布（676 波 / 336 段主题波段 / 218 行业板块 / 22 主题）。按用户要求不带春节轴：spring / anchors / summary.spring / theme_stats.spring_* / config.spring_note / counts.spring_covered 已剔除，其余数值未改。生成脚本需 history_scan.db（1.7 GB，gitignored），主项目 CI 不复算；产物以 sha256 固定，只读。"
+}

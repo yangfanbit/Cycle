@@ -15,8 +15,8 @@
     "includes_tests": true
   },
   "summary": {
-    "artifact_files": 44,
-    "import_lines": 44,
+    "artifact_files": 45,
+    "import_lines": 45,
     "consumer_files": 21,
     "outside_declared_allowlist": [
       "research/current/auto_intelligence_historical_events_v0_1.json",
@@ -69,6 +69,21 @@
       ],
       "imports": [
         "@exports/timeline_export_v1.json"
+      ]
+    },
+    {
+      "key": "month_theme_gantt",
+      "alias": "@artifacts",
+      "file": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json",
+      "family": "month_theme_gantt",
+      "version": null,
+      "declared_allowlisted": true,
+      "sha256": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+      "consumers": [
+        "src/data/artifacts.generated.ts"
+      ],
+      "imports": [
+        "@artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json"
       ]
     },
     {

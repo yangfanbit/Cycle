@@ -4,12 +4,12 @@
   "access_layer_globs": [
     "/research/current/market_snapshots/snapshots/*.json"
   ],
-  "access_layer_imports": 44,
+  "access_layer_imports": 45,
   "compat_layer": "src/data/artifacts.ts",
   "generated_by": "research/governance/check_consumption_boundary.py",
   "note": "测试直连不写手工白名单：由扫描自动列出；指向文件必须存在。fetch 属运行时联网风险，生产代码一律禁止；生产代码 import __tests__ helper 单独判红。",
   "rule": "AST 扫描：非测试文件只允许 src/data/artifacts.generated.ts 直连；动态 import/require/glob/fetch/测试 helper 中转均判红；src/**/__tests__/ 按路径规则豁免并自动列出",
-  "scanned_files": 211,
+  "scanned_files": 212,
   "scanner": "typescript-compiler-api",
   "schema_version": "v0_1",
   "test_direct_imports": [

@@ -177,8 +177,8 @@
     }
   },
   "generated_by": "research/governance/build_consumption_map.py",
-  "note": "Stage C 一次性迁移裁决输入：44 个被消费 key（37 个基线 + 7 个行级可信度派生） → (artifact_id, alias, label)。旧表（consumption_manifest.json / POINTERS.json / consumption_legacy_allowlist.json）不删除、不降级；本文件只驱动账本别名与生成访问层。",
-  "row_count": 44,
+  "note": "Stage C 一次性迁移裁决输入：45 个被消费 key（37 个基线 + 8 个账本直连产物：行级可信度派生 + 月份×主题甘特图） → (artifact_id, alias, label)。旧表（consumption_manifest.json / POINTERS.json / consumption_legacy_allowlist.json）不删除、不降级；本文件只驱动账本别名与生成访问层。",
+  "row_count": 45,
   "rows": [
     {
       "alias": "current",
@@ -564,6 +564,22 @@
       "reason": "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。",
       "sha256": "cfefa7d3518ef8f73b0fb285872d18d93ec6dbea1fd0bf186fa14637002ea9dc",
       "source_file": "research/current/media_historical_events_v0_1.json"
+    },
+    {
+      "alias": "current",
+      "artifact_id": "month_theme_gantt",
+      "embedded_version": null,
+      "export_name": null,
+      "extra_export_names": [],
+      "family": "month_theme_gantt",
+      "key": "month_theme_gantt",
+      "label": "v0_1",
+      "lazy_export_name": "loadMonthThemeGantt",
+      "legacy": false,
+      "owner": "product",
+      "reason": "2026-12-28 从 THREEC-LAB 迁入的月份×主题历史分布甘特图（A 参考口径，不含春节轴）：经账本发布并由访问层按需懒加载（loadMonthThemeGantt），大 JSON 不进首屏 bundle；产物需 history_scan.db，CI 不复算，只读。",
+      "sha256": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+      "source_file": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json"
     },
     {
       "alias": "current",

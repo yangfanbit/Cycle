@@ -92,6 +92,9 @@ EXPORTS = {
     # 2026-12-26：主题窗口派生升级到 CMTR v2（新 artifact 族 row_confidence_theme_window_v2@v0_2），
     # 导出名保持不变；旧族 row_confidence_theme_window@v0_1 逐字节保留在账本，但不再被产品消费。
     "row_confidence_theme_window_v2": {"lazy": "loadRowConfidenceThemeWindow"},
+    # 2026-12-28：从 THREEC-LAB 迁入的月份×主题甘特图（A 参考口径，不含春节轴），
+    # 账本发布、按需懒加载；大 JSON 不进首屏 bundle。
+    "month_theme_gantt": {"lazy": "loadMonthThemeGantt"},
 }
 
 # 2026-12-25 新增：由 publish.py 写入 research/artifacts/ 的派生产物（不在影子账本中）。
@@ -105,6 +108,25 @@ DERIVED_CONFIDENCE_KEYS = frozenset({
     "row_confidence_candidate_digest",
     "row_confidence_theme_window_v2",
 })
+
+# 2026-12-28：同样由 publish.py 写入 research/artifacts/、只能从账本别名解析的产物 key。
+# （非行级可信度派生，但不在影子账本中，走同一账本解析分支。）
+LEDGER_ONLY_KEYS = DERIVED_CONFIDENCE_KEYS | frozenset({
+    "month_theme_gantt",
+})
+
+
+def _ledger_only_reason(key: str) -> str:
+    if key == "month_theme_gantt":
+        return (
+            "2026-12-28 从 THREEC-LAB 迁入的月份×主题历史分布甘特图（A 参考口径，不含春节轴）："
+            "经账本发布并由访问层按需懒加载（loadMonthThemeGantt），大 JSON 不进首屏 bundle；"
+            "产物需 history_scan.db，CI 不复算，只读。"
+        )
+    return (
+        "Stage B 行级可信度派生（research/derived/confidence 正式登记）："
+        "产品通过访问层按需动态 import，不拖慢首屏；只读、不改源产物字节。"
+    )
 
 # 已退役的产品消费 key：旧 artifact 仍保留在账本（逐字节保留），但产品不再 import；
 # 生成消费映射时跳过，避免把已退役 key 写回迁移表。
@@ -205,12 +227,12 @@ def build_doc() -> dict:
             continue
         rel = art["file"]
         ov = ALIAS_OVERRIDES.get(key, {})
-        if key in DERIVED_CONFIDENCE_KEYS:
+        if key in LEDGER_ONLY_KEYS:
             res = L.resolve_alias(proj, key, "current")
             if not res:
-                raise SystemExit("FAIL: 派生产物无法解析账本别名：%s@current" % key)
+                raise SystemExit("FAIL: 账本直连产物无法解析账本别名：%s@current" % key)
             if res["sha256"] != art["sha256"] or res["path"] != rel:
-                raise SystemExit("FAIL: 派生产物账本与消费清单不一致：%s" % key)
+                raise SystemExit("FAIL: 账本直连产物账本与消费清单不一致：%s" % key)
             aid, label = key, res["label"]
             entry = {
                 "sha256": res["sha256"],
@@ -228,11 +250,8 @@ def build_doc() -> dict:
         ex = EXPORTS.get(key)
         if not ex:
             raise SystemExit("FAIL: 缺导出名映射：%s" % key)
-        if key in DERIVED_CONFIDENCE_KEYS:
-            reason = (
-                "Stage B 行级可信度派生（research/derived/confidence 正式登记）："
-                "产品通过访问层按需动态 import，不拖慢首屏；只读、不改源产物字节。"
-            )
+        if key in LEDGER_ONLY_KEYS:
+            reason = _ledger_only_reason(key)
         else:
             reason = ov.get("reason") or (
                 "单一现行版本，产品实际消费；账本别名 current 指向同一文件，不改变消费行为。"
@@ -262,15 +281,15 @@ def build_doc() -> dict:
     # ★ 2026-12-25：派生行级可信度产物的 key 不依赖消费清单的扫描顺序：
     # 直接由账本 current 别名解析生成（即使 manifest 尚未 --write 也能先产出访问层）。
     existing_keys = {r["key"] for r in rows}
-    for key in sorted(DERIVED_CONFIDENCE_KEYS):
+    for key in sorted(LEDGER_ONLY_KEYS):
         if key in existing_keys:
             continue
         res = L.resolve_alias(proj, key, "current")
         if not res:
-            raise SystemExit("FAIL: 派生产物无法解析账本别名：%s@current" % key)
+            raise SystemExit("FAIL: 账本直连产物无法解析账本别名：%s@current" % key)
         ex = EXPORTS.get(key)
         if not ex or not ex.get("lazy"):
-            raise SystemExit("FAIL: 派生产物缺 lazy 导出名映射：%s" % key)
+            raise SystemExit("FAIL: 账本直连产物缺 lazy 导出名映射：%s" % key)
         rows.append({
             "key": key,
             "artifact_id": key,
@@ -285,10 +304,7 @@ def build_doc() -> dict:
             "export_name": None,
             "lazy_export_name": ex["lazy"],
             "extra_export_names": [],
-            "reason": (
-                "Stage B 行级可信度派生（research/derived/confidence 正式登记）："
-                "产品通过访问层按需动态 import，不拖慢首屏；只读、不改源产物字节。"
-            ),
+            "reason": _ledger_only_reason(key),
         })
     rows.sort(key=lambda r: r["key"])
 
@@ -378,12 +394,12 @@ def build_doc() -> dict:
         "generated_by": "research/governance/build_consumption_map.py",
         "adopted_at": ADOPTED_AT,
         "note": (
-            "Stage C 一次性迁移裁决输入：%d 个被消费 key（%d 个基线 + %d 个行级可信度派生）"
+            "Stage C 一次性迁移裁决输入：%d 个被消费 key（%d 个基线 + %d 个账本直连产物：行级可信度派生 + 月份×主题甘特图）"
             " → (artifact_id, alias, label)。"
             "旧表（consumption_manifest.json / POINTERS.json / consumption_legacy_allowlist.json）"
             "不删除、不降级；本文件只驱动账本别名与生成访问层。"
-        ) % (len(rows), len(rows) - len(DERIVED_CONFIDENCE_KEYS),
-             len(DERIVED_CONFIDENCE_KEYS)),
+        ) % (len(rows), len(rows) - len(LEDGER_ONLY_KEYS),
+             len(LEDGER_ONLY_KEYS)),
         "row_count": len(rows),
         "rows": rows,
         "dual_version_adjudications": adjudications,
@@ -401,10 +417,10 @@ def main(argv=None) -> int:
     out = os.path.join(ROOT, OUT_REL)
     if args.write:
         L.write_text_lf(out, text)
-        print("已写 %s：%d 行（%d 个基线 + %d 个行级可信度派生消费 key）"
+        print("已写 %s：%d 行（%d 个基线 + %d 个账本直连产物消费 key）"
               % (OUT_REL, doc["row_count"],
-                 doc["row_count"] - len(DERIVED_CONFIDENCE_KEYS),
-                 len(DERIVED_CONFIDENCE_KEYS)))
+                 doc["row_count"] - len(LEDGER_ONLY_KEYS),
+                 len(LEDGER_ONLY_KEYS)))
         return 0
     if not os.path.isfile(out):
         print("FAIL: 缺少 %s" % OUT_REL)

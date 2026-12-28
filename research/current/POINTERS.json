@@ -56,6 +56,12 @@
       "version": "0.20",
       "status": "CURRENT",
       "must_match_src_import": true
+    },
+    "month_theme_gantt": {
+      "file": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json",
+      "version": "v0.1",
+      "status": "CURRENT",
+      "must_match_src_import": true
     }
   }
 }

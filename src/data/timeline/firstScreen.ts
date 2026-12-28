@@ -41,9 +41,7 @@ import {
   type RowConfidenceDoc,
   type RowConfidenceRow,
 } from './rowConfidence';
-import type { ThemeAnnualRow, AnnualWindow } from './themeAnnualWindow';
 import type { TimelineCampaign } from './timelineTypes';
-import { daysInYear } from '../../utils';
 
 /* ============================ 位置带 ============================ */
 
@@ -53,10 +51,10 @@ export interface PositionBand {
   isoWeek: number;
   /** 月份（1–12） */
   month: number;
-  /** 本月仍在历史窗口内的主题数（**取自与地图同一份行**） */
-  monthThemeCount: number;
-  /** 地图总行数（同一份行） */
-  mapThemeCount: number;
+  /** 本月在窗主题数（取自月份 × 主题甘特图产物；未加载时 null） */
+  monthThemeCount: number | null;
+  /** 甘特图主题总数（22；未加载时 null） */
+  themeCount: number | null;
 }
 
 const DAY_MS = 86400000;
@@ -74,44 +72,21 @@ export function isoWeekOf(dateISO: string): number {
   return Math.floor((thursday.getTime() - yearStart) / DAY_MS / 7) + 1;
 }
 
-/** 当前月对应的年内比例区间（用于「本月在窗」判定）。 */
-export function monthFractionRange(today: string): { from: number; to: number } {
-  const y = Number(today.slice(0, 4));
-  const m = Number(today.slice(5, 7));
-  const diy = daysInYear(y);
-  const yearStart = Date.UTC(y, 0, 1);
-  const monthStart = Date.UTC(y, m - 1, 1);
-  const nextMonth = Date.UTC(y, m, 1);
-  const doyOf = (t: number) => Math.floor((t - yearStart) / DAY_MS) + 1;
-  return {
-    from: (doyOf(monthStart) - 1) / diy,
-    to: doyOf(nextMonth - DAY_MS) / diy,
-  };
-}
-
 /**
- * 本月仍在历史窗口内的主题行。
- *
- * ★ 判定只用**已投影的年内窗口**（`AnnualWindow.startFrac/endFrac`），
- *   与 `SeasonalMap` 画的是同一份 `rows` —— 因此不会出现「位置带 12 / 地图 14」。
+ * 首屏位置带（唯一计数来源：月份 × 主题甘特图产物，由 App 传入）。
+ * 数据懒加载未完成时如实为 null（显示「—」），不编造数字。
  */
-export function themesOverlappingMonth(
-  rows: ThemeAnnualRow[],
+export function positionBandOf(
+  monthThemeCount: number | null,
+  themeCount: number | null,
   today: string,
-): ThemeAnnualRow[] {
-  const { from, to } = monthFractionRange(today);
-  const overlaps = (w: AnnualWindow) => w.startFrac <= to && w.endFrac >= from;
-  return rows.filter((r) => r.windows.some(overlaps));
-}
-
-/** 首屏位置带（唯一计数来源：调用方传入的 `mapRows`）。 */
-export function positionBandOf(rows: ThemeAnnualRow[], today: string): PositionBand {
+): PositionBand {
   return {
     today,
     isoWeek: isoWeekOf(today),
     month: Number(today.slice(5, 7)),
-    monthThemeCount: themesOverlappingMonth(rows, today).length,
-    mapThemeCount: rows.length,
+    monthThemeCount,
+    themeCount,
   };
 }
 

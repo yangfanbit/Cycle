@@ -8373,6 +8373,59 @@
         }
       }
     },
+    "month_theme_gantt": {
+      "aliases": {
+        "current": {
+          "alias": "current",
+          "decided_at": "2026-12-28",
+          "decided_by": "research:month-theme-gantt-migration",
+          "expires_on": null,
+          "gate_run": "publish_preflight",
+          "label": "v0_1",
+          "owner": null,
+          "previous": null,
+          "reason": "从 THREEC-LAB 迁入月份×主题历史分布甘特图（A 参考口径，不含春节轴）；按版本化研究产物搬入并以 sha256 固定，作为主项目第一视觉数据源。",
+          "seq": 462
+        }
+      },
+      "artifact_id": "month_theme_gantt",
+      "family": "month_theme_gantt",
+      "frozen": [],
+      "retracted": [],
+      "versions": {
+        "v0_1": {
+          "builder": {
+            "script": "research/scripts/lab_archive/s8_month_theme_gantt.py",
+            "sha256": "089ee658b9819ae7d1c3ef5d020e3e67211e2b4aace2a313226382476bcf9ef2"
+          },
+          "bytes": 453857,
+          "claims_ref": null,
+          "confidence_summary": null,
+          "data_vintage": "HS-2026-12-11",
+          "embedded_governance_fields": {},
+          "embedded_version": null,
+          "family": "month_theme_gantt",
+          "inferred_inputs": [],
+          "inputs_declared": [],
+          "inputs_observed_ref": null,
+          "kind": "HISTORICAL_DESCRIPTION",
+          "label": "v0_1",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "observed_status": "NOT_COLLECTED",
+          "params_hash": "4db4dd10d44b6004a8f31f09641c96df489ecaa114ef578233da55fd84e54513",
+          "path": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json",
+          "reproducibility": "STRUCTURE_ONLY",
+          "sha256": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+          "source_event_seq": 461,
+          "status": "PUBLISHED",
+          "unverified_observed": [],
+          "verification": "PROVISIONAL",
+          "version_id": "sha256:77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+          "vintage_id": "HS-2026-12-11",
+          "vintage_state": "EMBEDDED_DATA_VINTAGE"
+        }
+      }
+    },
     "monthly_refresh_2026-10-08": {
       "aliases": {},
       "artifact_id": "monthly_refresh_2026-10-08",
@@ -14737,12 +14790,12 @@
       }
     }
   },
-  "event_count": 460,
+  "event_count": 462,
   "generated_by": "research/governance/build_registry.py",
-  "head_event_sha256": "f40739860bf49d1d2b0350617b84a5f7aa4ec70edad9225a920dac158b213b62",
-  "projection_sha256": "c804392b3c7a6b8a5bd1435447a5a9920ee22358aa97bdd2f10729acf4438ece",
+  "head_event_sha256": "680566ad6ae9d648177e78571bf82f49312dec22a96dc3dfb8c2603a0bb838bc",
+  "projection_sha256": "79d3bc2c6e038f66a91b721f9dbfa8f2a749645f14582e1b181b1bb13ffe311e",
   "schema_version": "v0_1",
-  "through_seq": 460,
+  "through_seq": 462,
   "vintages": {
     "HS-2026-12-11": {
       "availability": "AVAILABLE",
