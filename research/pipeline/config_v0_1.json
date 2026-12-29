@@ -1,0 +1,82 @@
+{
+  "schema_version": "v0_1",
+  "note": "THREEC 数据更新管线第一期配置：路径集中在此，不在各脚本硬编码。阈值参数见 params_file。",
+  "paths": {
+    "lab_root": "../THREEC-LAB",
+    "history_scan_db": "research/database/history_scan.db",
+    "params_file": "research/pipeline/params_frozen_v0_1.json",
+    "workspace_root": ".tmp/update_pipeline",
+    "report_path": "deliverables/update_report.md"
+  },
+  "steps": [
+    "market_coverage",
+    "lab_recompute",
+    "canary",
+    "publish",
+    "regenerate",
+    "frontend_build",
+    "report"
+  ],
+  "lab_scripts": [
+    {"script": "detect_adjust.py", "outputs": ["data/adjust_suspects.csv", "data/adjust_exclusions.json"]},
+    {"script": "build_board_map.py", "outputs": ["data/stock_board_map_pit.csv", "data/pit_board_map_audit.json"]},
+    {"script": "build_theme_map.py", "outputs": ["data/board_theme_map.csv"]},
+    {"script": "s1_limit_up.py", "outputs": ["data/limit_up_events.csv", "data/five_pct_episodes.csv", "data/s1_summary.json"]},
+    {"script": "s2_path_a.py", "outputs": ["data/waves_A.json"]},
+    {"script": "s2_path_b.py", "outputs": ["data/waves_B.json", "data/s2_B_rolling_clusters.csv", "data/s2_B_anchor_clusters.csv"]},
+    {"script": "s2_effective.py", "outputs": ["output/effective_criteria.json"]},
+    {"script": "s2_5_sentiment.py", "outputs": ["data/s2_5_sentiment_market_daily.csv", "data/s2_5_sentiment_board_daily.csv", "data/s2_5_sentiment_summary.json"]},
+    {"script": "s2_compare.py", "outputs": ["data/s2_comparison.json", "output/wave_list.json"]},
+    {"script": "s3_seasonality.py", "outputs": ["output/seasonality.json", "data/s3_merged_theme_episodes.json"]},
+    {"script": "s3_cluster_seasonality.py", "outputs": ["output/seasonality_cluster.json"]},
+    {"script": "s4_stage.py", "outputs": ["output/s4_stage.json", "data/s4_stage_replay.csv"]},
+    {"script": "s7_month_theme.py", "outputs": ["output/month_theme.json"]},
+    {"script": "s8_month_theme_gantt.py", "outputs": ["data/spring_festival_anchors.json", "output/month_theme_gantt.json"]}
+  ],
+  "canary": {
+    "known_waves": ["2015券商", "2017有色", "2020新能源", "2023算力", "2024机器人"],
+    "known_wave_path": "B",
+    "min_known_wave_coverage": 5,
+    "limit_up_panel_daily": true,
+    "row_confidence_status": true
+  },
+  "artifacts": {
+    "month_theme_gantt": {
+      "builder": "research/scripts/build_month_theme_gantt_v0_3.py",
+      "annotation": {
+        "owner": "research",
+        "family": "month_theme_gantt",
+        "kind": "HISTORICAL_DESCRIPTION",
+        "layer": "HISTORICAL_DESCRIPTION",
+        "vintage_state": "EMBEDDED_DATA_VINTAGE",
+        "reproducibility": "STRUCTURE_ONLY",
+        "verification": "PROVISIONAL",
+        "actor": "pipeline:update_pipeline",
+        "notes": "由数据更新管线从 THREEC-LAB 重算结果搬入；行级可信度按冻结阈值派生；数值等价性由管线等价性门禁校验。"
+      }
+    },
+    "stage_replay": {
+      "builder": "research/scripts/build_stage_replay_v0_2.py",
+      "artifact_prefix": "stage_replay_year_",
+      "index_artifact": "stage_replay_index",
+      "annotation": {
+        "owner": "research",
+        "family": "stage_replay",
+        "kind": "HISTORICAL_DESCRIPTION",
+        "layer": "HISTORICAL_DESCRIPTION",
+        "vintage_state": "EMBEDDED_DATA_VINTAGE",
+        "reproducibility": "STRUCTURE_ONLY",
+        "verification": "PROVISIONAL",
+        "actor": "pipeline:update_pipeline",
+        "notes": "由数据更新管线从 THREEC-LAB S4 重算结果搬入；行级可信度按冻结阈值派生；数值等价性由管线等价性门禁校验。"
+      }
+    }
+  },
+  "regenerate_commands": [
+    ["python", "research/scripts/audit_consumption_refs.py", "--write"],
+    ["python", "research/governance/build_consumption_map.py", "--write"],
+    ["python", "research/governance/build_registry.py", "--write", "--full"],
+    ["python", "research/governance/check_consumption_boundary.py", "--write"]
+  ],
+  "frontend_build_command": ["npm", "run", "build"]
+}

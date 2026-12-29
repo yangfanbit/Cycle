@@ -1,0 +1,464 @@
+{
+  "schema_version": "v0_1",
+  "frozen_on": "2026-12-29",
+  "note": "THREEC 数据更新管线冻结参数。数值必须与当前已发布产物对应的 THREEC-LAB 口径逐项一致；任何改动视为改口径，需新增版本并重新做等价性验收。",
+  "common": {
+    "STOCK_DATA_FULL_START": "2001-07-25",
+    "GEM_REFORM_DATE": "2020-08-24",
+    "STAR_LAUNCH_DATE": "2019-07-22",
+    "MAIN_ST_10PCT_DATE": "2026-07-06",
+    "BSE_30PCT_START": "2020-07-27",
+    "MAIN_REGISTRATION_DATE": "2023-04-10",
+    "NEW_LISTING_WINDOW_STAR": 5,
+    "NEW_LISTING_WINDOW_GEM_REG": 5,
+    "NEW_LISTING_WINDOW_GEM_OLD": 1,
+    "NEW_LISTING_WINDOW_MAIN_REG": 5,
+    "NEW_LISTING_WINDOW_MAIN_OLD": 1,
+    "NEW_LISTING_WINDOW_BSE": 1,
+    "RECENT_IPO_DAYS": 60,
+    "DATA_VINTAGE_ID": "HS-2026-12-11",
+    "DATA_VINTAGE_DATE": "2026-12-11"
+  },
+  "detect_adjust": {
+    "RANGE_START": "2010-01-01",
+    "RANGE_END": "2026-12-11",
+    "TOL": 0.006
+  },
+  "build_board_map": {
+    "OLD_ERA_END": "2018-11-26",
+    "S2_START": "2010-01-04",
+    "S2_END": "2026-12-11",
+    "MIN_STOCK_WEEKS": 12,
+    "SAMPLE_N": 70,
+    "REFINE_TOP": 8,
+    "AUDIT_2019_END": "2019-12-31"
+  },
+  "s1_limit_up": {
+    "FIVE_PCT_MIN_DAYS": 20,
+    "FIVE_PCT_MIN_HITS": 2,
+    "FIVE_PCT_TRAILING_MIN_HITS": 1,
+    "FIVE_PCT_TOL": 0.005,
+    "RECENT_IPO_DAYS": 60
+  },
+  "s2_core": {
+    "S2_START": "2010-01-04",
+    "S2_END": "2026-12-11",
+    "DEEP_MIN_H": 4,
+    "DEEP_MIN_N": 4,
+    "SHALLOW_H": 3,
+    "SHALLOW_MIN_N": 7,
+    "SHALLOW_MIN_LEVELS": 3,
+    "WIDE_MIN_H": 2,
+    "WIDE_MAX_H": 3,
+    "WIDE_MIN_N": 7,
+    "GAP_TOL": 2,
+    "DEDUPE_DAYS": 20,
+    "OLD_ERA_END": "2018-11-26",
+    "ACTIVE_MIN_N": 2,
+    "ACTIVE_MIN_H": 2,
+    "COLLAPSE_LOOKAHEAD_MAX": 10,
+    "COLLAPSE_EXTRA_DAYS": 5,
+    "COLLAPSE_N_RATIO": 0.5,
+    "PEAK_W_H": 2.0,
+    "PEAK_W_N": 0.4,
+    "PEAK_W_LEVELS": 0.5,
+    "LEADERS_TOP": 5,
+    "LEVELS_MIN": 2
+  },
+  "s2_path_b": {
+    "WINDOW": 20,
+    "EDGE_T": 0.035,
+    "EDGE_MIN_CO": 2,
+    "QUIET_N": 45,
+    "ANCHOR_WINDOW": 50,
+    "NAMING_MIN_SHARE": 0.5,
+    "LABEL_PROP_ROUNDS": 30,
+    "CAND_MIN_N": 4,
+    "CAND_MIN_STREAK": 4,
+    "CAND_ALT_MIN_N": 7,
+    "ANCHOR_DEDUPE_JACCARD": 0.35,
+    "ANCHOR_DEDUPE_LEADER_JACCARD": 0.15,
+    "WAVE_DEDUPE_OVERLAP": 0.5,
+    "WAVE_DEDUPE_JACCARD": 0.25,
+    "DOMINANT_TOP": 5,
+    "LEADERS_TOP": 5
+  },
+  "s2_effective": {
+    "MIN_MAIN_DAYS": 16,
+    "MIN_MAIN_GAIN_PCT": 10.0,
+    "BASE": {
+      "dd_threshold_pct": 8.0,
+      "dd_window": 20,
+      "nh_window": 20,
+      "nh_tol_pct": 0.0
+    },
+    "DD_THRESHOLDS": [
+      5.0,
+      8.0,
+      10.0,
+      12.0
+    ],
+    "DD_WINDOWS": [
+      15,
+      20,
+      30
+    ],
+    "NH_WINDOWS": [
+      10,
+      15,
+      20,
+      30
+    ],
+    "NH_TOLS": [
+      0.0,
+      2.0,
+      5.0
+    ],
+    "WILSON_Z": 1.959963984540054
+  },
+  "s2_5_sentiment": {
+    "RECENT_IPO_DAYS": 60,
+    "DOWN5_THRESHOLD_PCT": -5.0,
+    "PROMOTE_MIN_STREAK": 2,
+    "NCOL": 21
+  },
+  "s2_compare": {
+    "RELATED_SHARE_MIN": 0.25,
+    "KEY_LEADER_SHARE_MIN": 0.1,
+    "SCORE_W_SHARE": 40.0,
+    "SCORE_W_KEY_LEADER": 4.0,
+    "BOARDS_GE10PCT": 0.1,
+    "PURITY_TOP1_GE": [
+      0.3,
+      0.5
+    ],
+    "KNOWN_WAVES": [
+      {
+        "name": "2015券商",
+        "window": [
+          "2014-11-15",
+          "2015-01-15"
+        ],
+        "secondary_window": [
+          "2015-10-25",
+          "2015-11-20"
+        ],
+        "reference": "2014-11-21 启动 → 2014-12-08 高潮（国投资本15板，中信/招商/太平洋/方正/广发/西部等3板群）→ 2014-12-09 塌陷；2015-11-04~06 另有券商二次脉冲",
+        "related_boards": [
+          "证券",
+          "保险",
+          "多元金融",
+          "银行"
+        ],
+        "key_stocks": [
+          "国投资本",
+          "中信证券",
+          "招商证券",
+          "太平洋",
+          "方正证券",
+          "广发证券",
+          "西部证券",
+          "西南证券",
+          "越秀资本",
+          "光大证券",
+          "兴业证券",
+          "华泰证券",
+          "国海证券",
+          "长江证券"
+        ]
+      },
+      {
+        "name": "2017有色",
+        "window": [
+          "2017-07-01",
+          "2017-10-15"
+        ],
+        "secondary_window": null,
+        "reference": "2017 资源/周期趋势行情：7-07 小金属9家涨停、7-19 有色+煤炭+钢铁 19家涨停、7-31/8-07 扩散；连板高度低（2-3板），9月寒锐钴业4板、科恒股份5板",
+        "related_boards": [
+          "工业金属",
+          "小金属",
+          "贵金属",
+          "金属新材料",
+          "钢铁",
+          "煤炭开采加工",
+          "能源金属",
+          "铜",
+          "铝",
+          "稀土",
+          "其他小金属",
+          "普钢",
+          "特钢"
+        ],
+        "key_stocks": [
+          "鄂尔多斯",
+          "方大特钢",
+          "北方稀土",
+          "盛和资源",
+          "厦门钨业",
+          "中稀有色",
+          "寒锐钴业",
+          "西宁特钢",
+          "安阳钢铁",
+          "云铝股份",
+          "神火股份",
+          "宝泰隆",
+          "科恒股份",
+          "方大炭素",
+          "云煤能源",
+          "中国铝业",
+          "株冶集团",
+          "凌钢股份",
+          "广晟有色"
+        ]
+      },
+      {
+        "name": "2020新能源",
+        "window": [
+          "2020-06-01",
+          "2021-02-28"
+        ],
+        "secondary_window": null,
+        "reference": "跨年多段：2020-08 沧州明珠6板(电池)、2020-09 双良节能6板(光伏)、2020-10 光伏宽底、2020-12~2021-01 锂电/能源金属/汽车零部件（雅化集团4板、长华集团6板、石大胜华3板等）",
+        "related_boards": [
+          "电池",
+          "光伏设备",
+          "能源金属",
+          "汽车零部件",
+          "汽车整车",
+          "乘用车",
+          "风电设备",
+          "其他电源设备",
+          "电网设备",
+          "电机"
+        ],
+        "key_stocks": [
+          "沧州明珠",
+          "双良节能",
+          "雅化集团",
+          "天齐锂业",
+          "赣锋锂业",
+          "永兴材料",
+          "川能动力",
+          "隆基绿能",
+          "通威股份",
+          "阳光电源",
+          "福莱特",
+          "赛力斯",
+          "蓝黛科技",
+          "路畅科技",
+          "长华集团",
+          "石大胜华",
+          "天赐材料",
+          "蔚蓝锂芯",
+          "丰元股份",
+          "诺德股份",
+          "璞泰来",
+          "科达利"
+        ]
+      },
+      {
+        "name": "2023算力",
+        "window": [
+          "2023-01-15",
+          "2023-12-20"
+        ],
+        "secondary_window": null,
+        "reference": "两季：2023-02~06 AI/CPO/光模块（汉王科技7板、剑桥科技3板、铭普光磁5板、华脉科技6板）；2023-09~11 华为算力/算力租赁（捷荣技术6板、真视通9板、高新发展11板）",
+        "related_boards": [
+          "通信设备",
+          "计算机设备",
+          "半导体",
+          "元件",
+          "软件开发",
+          "IT服务",
+          "印制电路板",
+          "光学光电子",
+          "通信服务"
+        ],
+        "key_stocks": [
+          "剑桥科技",
+          "中际旭创",
+          "寒武纪",
+          "工业富联",
+          "光迅科技",
+          "铭普光磁",
+          "华脉科技",
+          "睿能科技",
+          "真视通",
+          "高新发展",
+          "汉王科技",
+          "拓维信息",
+          "鸿博股份",
+          "金桥信息",
+          "太辰光",
+          "新易盛",
+          "中贝通信",
+          "恒为科技",
+          "华工科技",
+          "捷荣技术"
+        ]
+      },
+      {
+        "name": "2024机器人",
+        "window": [
+          "2024-10-15",
+          "2025-01-15"
+        ],
+        "secondary_window": null,
+        "reference": "2024-11-04~06 第一波（自动化设备 亿嘉和/能科科技/雷赛智能/拓斯达/柯力传感等）；2024-11-29~12-06 跨板块高潮（大业股份/五洲新春/巨轮智能 5-6板，机器人链17家涨停）→ 12月中塌陷；2024-12-24~2025-01 电光科技/海得控制二次脉冲",
+        "related_boards": [
+          "自动化设备",
+          "通用设备",
+          "专用设备",
+          "电机",
+          "汽车零部件",
+          "工程机械",
+          "仪器仪表"
+        ],
+        "key_stocks": [
+          "亿嘉和",
+          "能科科技",
+          "雷赛智能",
+          "拓斯达",
+          "柯力传感",
+          "埃斯顿",
+          "埃夫特",
+          "兆威机电",
+          "鸣志电器",
+          "巨轮智能",
+          "大业股份",
+          "五洲新春",
+          "日发精机",
+          "泰尔股份",
+          "弘讯科技",
+          "电光科技",
+          "海得控制",
+          "蓝黛科技",
+          "中大力德",
+          "丰立智能",
+          "三花智控",
+          "长盛轴承"
+        ]
+      }
+    ]
+  },
+  "s3_seasonality": {
+    "MERGE_GAP": 5,
+    "PEAK_W_H": 2.0,
+    "PEAK_W_N": 0.4,
+    "PEAK_W_LEVELS": 0.5,
+    "PEAK_LEADERS_TOP": 5,
+    "MULTI_YEAR_MIN": 2
+  },
+  "s3_cluster_seasonality": {
+    "EXCLUDED_YEARS": [
+      2015,
+      2020
+    ],
+    "N_PERM": 5000,
+    "ALPHA": 0.05,
+    "BONF_DIVISOR": 12,
+    "SEED": 20261227,
+    "WILSON_Z": 1.959963984540054
+  },
+  "s4_stage": {
+    "MATCH_JACCARD": 0.3,
+    "MATCH_GAP": 10,
+    "OVERLAP_MIN": 0.3,
+    "HORIZON": 120,
+    "CONFIRM_BUFFER": 40,
+    "BASELINE_DRAWS": 2000,
+    "SEED": 20261227,
+    "WILSON_Z": 1.959963984540054,
+    "MONEY_EFFECT": {
+      "prem_min": 0.0,
+      "promote_min": 20.0,
+      "bomb_max": 30.0,
+      "hot_min": 2,
+      "medium_min": 1
+    },
+    "MARKET_RULES": {
+      "climax_H1": 7,
+      "climax_LB1": 12,
+      "climax_H2": 6,
+      "climax_LB2": 10,
+      "climax_N2": 50,
+      "climax_H3": 5,
+      "climax_N3": 90,
+      "climax_LB3": 12,
+      "climax_ME3": 2,
+      "decline_ME_MAX": 1,
+      "decline_PREM_LT": 0,
+      "decline_BOMB_GT": 40,
+      "decline_LB_MAX": 2,
+      "decline_H_MAX": 3,
+      "diffusion_H1": 5,
+      "diffusion_LB1": 8,
+      "diffusion_N1": 80,
+      "diffusion_LB1b": 8,
+      "diffusion_H2": 4,
+      "diffusion_N2": 60,
+      "diffusion_ME2": 2,
+      "start_H1": 4,
+      "start_LB1": 3,
+      "start_N1": 30,
+      "start_H2": 3,
+      "start_LB2": 3,
+      "start_N3": 40,
+      "start_ME3": 2
+    },
+    "CLUSTER_RULES": {
+      "diffusion_H": 3,
+      "diffusion_H2": 2,
+      "diffusion_N2": 4,
+      "start_H": 2,
+      "decline_H_MAX": 1,
+      "decline_ME_MAX": 1
+    }
+  },
+  "s7_month_theme": {
+    "ATTRIBUTION_MEMBERS_TOP": 5,
+    "TOP_COMBOS": 8,
+    "RARE_N_MAX": 2
+  },
+  "s8_month_theme_gantt": {
+    "YEARS_START": 2010,
+    "YEARS_END": 2026,
+    "FULL_AVG_YEAR_START": 2010,
+    "FULL_AVG_YEAR_END": 2025,
+    "WINDOW": 20,
+    "DROP_TOL_PCT": -8.0,
+    "NH_TOL_PCT": 0.0,
+    "C1_MIN_MAIN_DAYS": 16,
+    "C1_MIN_MAIN_GAIN_PCT": 10.0,
+    "GE5_MAIN_DAYS": 5,
+    "GT15_MAIN_DAYS": 15,
+    "ANCHOR_MIN_GAP_DAYS": 7
+  },
+  "scale_analysis": {
+    "DUR_BUCKETS": [
+      "<5",
+      "5-15",
+      ">15"
+    ],
+    "GAIN_BUCKETS": [
+      "<10",
+      "10-30",
+      ">30",
+      "NA"
+    ],
+    "EFF_MIN_DAYS": 16,
+    "EFF_MIN_GAIN": 10.0
+  },
+  "row_confidence": {
+    "month_theme_gantt": {
+      "MIN_N": 3,
+      "MIN_YEARS": 2
+    },
+    "stage_replay": {
+      "CLUSTER_MIN_N_LIMIT_UP": 2,
+      "CLUSTER_MIN_TRACK_AGE": 2
+    }
+  }
+}
