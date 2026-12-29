@@ -8,7 +8,8 @@
  * - 676 波 / 336 段主题波段 / 218 行业板块 / 22 主题；
  * - 历史分布，不是概率也不是规律；板块与主题归属为 PIT 收益相关性近似 + 人工归并，非官方分类；
  * - 不含春节轴（迁入时已剔除 spring 相关字段）；
- * - 行级可信度：本产物未提供逐行置信度（UNKNOWN），不生成概率 / 胜率 / 评分。
+ * - 行级可信度：v0_2 起产物内嵌 `row_confidence`（主题×公历月 + 波段明细两种行种），
+ *   只读展示 Research 已判定的 COMPLETE / PARTIAL / UNKNOWN 与 n / 分母 / 排除项；不重算、不生成概率 / 胜率 / 评分。
  */
 import { useEffect, useState } from 'react';
 import { loadMonthThemeGantt } from '../artifacts.generated';
@@ -83,6 +84,49 @@ export interface GanttDataVintage {
   reproducibility?: string;
 }
 
+export interface GanttRowConfidenceExclusion {
+  id?: string;
+  reason?: string;
+}
+
+export interface GanttRowConfidenceGap {
+  field?: string;
+  reason?: string;
+  where?: string;
+}
+
+export interface GanttRowConfidenceRow {
+  row_key: { kind: string; theme?: string; month?: number; wave_id?: string };
+  artifact_id: string;
+  label: string;
+  sha256: string;
+  layer: string;
+  verification: string;
+  n: number | null;
+  comparable_n: number | null;
+  denominator_definition: string | null;
+  denominator_status: string;
+  exclusions: GanttRowConfidenceExclusion[] | null;
+  uncertainty: unknown;
+  non_denominator_counts: { field?: string; value?: number | null; role?: string; note?: string }[];
+  vintage_id: string | null;
+  vintage_state: string;
+  reproducibility: string;
+  confidence_status: 'COMPLETE' | 'PARTIAL' | 'UNKNOWN';
+  missing_reason: string | null;
+  unknown_fields: GanttRowConfidenceGap[];
+  payload_gaps: GanttRowConfidenceGap[];
+  conclusion: Record<string, unknown> | null;
+  source_ref: string;
+}
+
+export interface GanttRowConfidenceBlock {
+  schema_version?: string;
+  rules?: Record<string, unknown>;
+  coverage?: Record<string, unknown>;
+  rows: GanttRowConfidenceRow[];
+}
+
 export interface MonthThemeGanttDoc {
   generated_at?: string;
   scope: string;
@@ -139,6 +183,7 @@ export interface MonthThemeGanttDoc {
   };
   data_vintage?: GanttDataVintage;
   provenance?: Record<string, unknown>;
+  row_confidence?: GanttRowConfidenceBlock;
 }
 
 function isObject(v: unknown): v is Record<string, unknown> {
@@ -282,6 +327,36 @@ export function waveYearLabel(w: GanttWave): string {
 export function effText(w: GanttWave): string {
   const base = `C1 ${w.c1 ? '✓' : '✗'} · C2 ${w.c2 ? '✓' : '✗'} · C3 ${w.c3 ? '✓' : '✗'}`;
   return w.evaluable ? base : `${base}（末端截断，不计入分母）`;
+}
+
+/* ============================ 行级可信度查找（纯查找，不重算） ============================ */
+
+/** 波段明细行 → Research 行级可信度行（只有 wave_id 相等才命中；不匹配不回退）。 */
+export function ganttWaveRowConfidence(
+  doc: MonthThemeGanttDoc,
+  waveId: string,
+): GanttRowConfidenceRow | null {
+  const rows = doc.row_confidence?.rows ?? [];
+  return (
+    rows.find((r) => r.row_key?.kind === 'wave' && r.row_key?.wave_id === waveId) ?? null
+  );
+}
+
+/** 主题 × 公历月行 → Research 行级可信度行（theme 与 month 同时相等才命中）。 */
+export function ganttThemeMonthRowConfidence(
+  doc: MonthThemeGanttDoc,
+  theme: string,
+  month: number,
+): GanttRowConfidenceRow | null {
+  const rows = doc.row_confidence?.rows ?? [];
+  return (
+    rows.find(
+      (r) =>
+        r.row_key?.kind === 'theme_month' &&
+        r.row_key?.theme === theme &&
+        r.row_key?.month === month,
+    ) ?? null
+  );
 }
 
 export interface CoverageRow {

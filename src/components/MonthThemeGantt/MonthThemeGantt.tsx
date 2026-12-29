@@ -20,6 +20,8 @@ import {
   activeThemesInMonth,
   coverageRows,
   effText,
+  ganttThemeMonthRowConfidence,
+  ganttWaveRowConfidence,
   gregLayout,
   gregRect,
   monthThemeCountOf,
@@ -30,6 +32,7 @@ import {
   wavesOfTheme,
   type GanttBucketKey,
   type GanttLoadState,
+  type GanttRowConfidenceRow,
   type GanttWave,
   type MonthThemeGanttDoc,
 } from '../../data/timeline/monthThemeGantt';
@@ -60,6 +63,60 @@ function yearColor(ys: string, years: string[]): string {
   const yi = years.indexOf(ys);
   const t = years.length > 1 ? (yi < 0 ? 0 : yi) / (years.length - 1) : 0;
   return `rgb(${Math.round(c0[0] + (c1[0] - c0[0]) * t)},${Math.round(c0[1] + (c1[1] - c0[1]) * t)},${Math.round(c0[2] + (c1[2] - c0[2]) * t)})`;
+}
+
+function confidenceGaps(row: GanttRowConfidenceRow): string[] {
+  const out: string[] = [];
+  for (const g of row.payload_gaps ?? []) {
+    out.push(`${g.field ?? '字段'}（${g.reason ?? '缺失'}）${g.where ? ` · ${g.where}` : ''}`);
+  }
+  for (const g of row.unknown_fields ?? []) {
+    out.push(`字段 ${g.field ?? '未标注'}（${g.reason ?? '未知'}）`);
+  }
+  return out;
+}
+
+function GanttRowConfidenceLine({
+  row,
+  note,
+}: {
+  row: GanttRowConfidenceRow | null;
+  note?: string;
+}) {
+  if (!row) {
+    return (
+      <p className="mtg-detail-line mtg-muted" data-gantt-row-confidence="UNKNOWN">
+        行级可信度：<b>UNKNOWN</b>（本产物未提供该行行级口径；不回退产物级计数）
+      </p>
+    );
+  }
+  const excl = Array.isArray(row.exclusions) ? row.exclusions : null;
+  const gaps = confidenceGaps(row);
+  return (
+    <p
+      className="mtg-detail-line mtg-muted"
+      data-gantt-row-confidence={row.confidence_status}
+      data-gantt-row-n={row.n === null ? '' : String(row.n)}
+      data-gantt-row-comparable-n={row.comparable_n === null ? '' : String(row.comparable_n)}
+      data-gantt-row-exclusions={excl === null ? '' : String(excl.length)}
+    >
+      行级可信度：<b>{row.confidence_status}</b>
+      {' · '}n = <b>{row.n === null ? '—' : row.n}</b>
+      {' · '}可比 n = <b>{row.comparable_n === null ? '—' : row.comparable_n}</b>
+      {' · '}排除 {excl === null ? '未知' : `${excl.length} 条`}
+      {excl && excl.length > 0
+        ? `（${excl.map((e) => `${e.id ?? '?'}：${e.reason ?? '未注明'}`).join('；')}）`
+        : ''}
+      {' · '}分母：{row.denominator_definition ?? 'UNKNOWN'}
+      {row.missing_reason ? (
+        <>
+          {' · '}missing_reason：<code>{row.missing_reason}</code>
+        </>
+      ) : null}
+      {gaps.length > 0 ? <>{' · '}缺口：{gaps.join('；')}</> : null}
+      {note ? <>{' · '}{note}</> : null}
+    </p>
+  );
 }
 
 function AttrBlock({ w }: { w: GanttWave }) {
@@ -340,9 +397,9 @@ export function MonthThemeGantt({
                 <p className="mtg-detail-line mtg-muted">
                   归属口径：{doc.config.attribution} · {doc.labels.detail}
                 </p>
-                <p className="mtg-detail-line mtg-muted" data-gantt-row-confidence="UNKNOWN">
-                  行级可信度：<b>UNKNOWN</b>（本产物为全样本历史分布描述，未提供逐行置信度；不生成概率 / 胜率 / 预测）。
-                </p>
+                <GanttRowConfidenceLine
+                  row={ganttWaveRowConfidence(doc, selectedWave.id)}
+                />
               </div>
             ) : selectedCell ? (
               <div
@@ -362,6 +419,10 @@ export function MonthThemeGantt({
                   覆盖该月的波段 {cellWaves.length} 个；一波覆盖 k 个月则每月各记 1/k，单位「波段-月」。
                   {cellWaves.length > 0 ? ' 点击表格行可看单波 PIT 归属与代表个股。' : ' 当前分档下该月没有波段。'}
                 </p>
+                <GanttRowConfidenceLine
+                  row={ganttThemeMonthRowConfidence(doc, selectedCell.theme, selectedCell.month)}
+                  note="行级口径按主题×公历月全样本（不按单年 / 当前分档细分）"
+                />
                 {cellWaves.length === 0 ? null : (
                 <div className="mtg-table-wrap">
                   <table className="mtg-table">

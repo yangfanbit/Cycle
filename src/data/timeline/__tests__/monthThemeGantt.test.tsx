@@ -23,6 +23,8 @@ import {
   __setMonthThemeGanttDocForTest,
   activeThemesInMonth,
   coverageRows,
+  ganttThemeMonthRowConfidence,
+  ganttWaveRowConfidence,
   gregLayout,
   gregRect,
   loadMonthThemeGanttDoc,
@@ -204,11 +206,11 @@ describe('月份 × 主题甘特图 · 渲染与交互', () => {
     expect(html).not.toContain('胜率');
   });
 
-  it('点击横条 → 明细含年份/起止/高潮日/主升持续/最高板/主升涨幅/C1C2C3/PIT/代表个股', async () => {
+  it('点击横条 → 明细含年份/起止/高潮日/主升持续/最高板/主升涨幅/C1C2C3/PIT/代表个股/真实行级可信度', async () => {
     await mount();
     const defaultTheme = sortedThemes(doc)[0].name;
     const target = Object.values(doc.waves).find(
-      (w) => w.theme === defaultTheme && w.attr.members.length > 0 && w.attr.snapshots.length > 0,
+      (w) => w.theme === defaultTheme && w.evaluable && w.attr.members.length > 0 && w.attr.snapshots.length > 0,
     )!;
     expect(target).toBeTruthy();
     const bar = container.querySelector<SVGGElement>(`[data-wave="${target.id}"]`)!;
@@ -225,7 +227,12 @@ describe('月份 × 主题甘特图 · 渲染与交互', () => {
     ]) {
       expect(detail.textContent).toContain(label);
     }
-    expect(detail.textContent).toContain('UNKNOWN');
+    const rc = detail.querySelector<HTMLElement>('[data-gantt-row-confidence]')!;
+    expect(rc).not.toBeNull();
+    expect(rc.getAttribute('data-gantt-row-confidence')).toBe('COMPLETE');
+    expect(rc.getAttribute('data-gantt-row-n')).toBe('1');
+    expect(rc.getAttribute('data-gantt-row-comparable-n')).toBe('1');
+    expect(detail.textContent).toContain('分母：');
   });
 
   it('点击年份网格格子 → 出现该月波段明细表（非空格：行含全部字段）', async () => {
@@ -307,5 +314,118 @@ describe('月份 × 主题甘特图 · 渲染与交互', () => {
     expect(html).toContain('历史分布，不是概率也不是规律');
     expect(html).not.toContain('data-wave=');
     expect(html).not.toContain('data-cov-table');
+  });
+
+  it('点击年份网格格子 → 主题×公历月行级可信度显示真实状态与 n / 分母（PARTIAL 与 UNKNOWN 均可见）', async () => {
+    await mount();
+    const defaultTheme = sortedThemes(doc)[0].name;
+    // 默认主题 2026-11：含 6 条末端截断排除 → PARTIAL
+    const partialCell = container.querySelector<SVGRectElement>('[data-grid-cell="2026-11"]')!;
+    expect(partialCell).not.toBeNull();
+    await act(async () => {
+      partialCell.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    const partialRow = ganttThemeMonthRowConfidence(doc, defaultTheme, 11)!;
+    expect(partialRow.confidence_status).toBe('PARTIAL');
+    const partialDetail = container.querySelector<HTMLElement>('[data-detail-cell]')!;
+    const partialRc = partialDetail.querySelector<HTMLElement>('[data-gantt-row-confidence]')!;
+    expect(partialRc.getAttribute('data-gantt-row-confidence')).toBe('PARTIAL');
+    expect(partialRc.getAttribute('data-gantt-row-n')).toBe(String(partialRow.n));
+    expect(partialRc.getAttribute('data-gantt-row-comparable-n')).toBe(String(partialRow.comparable_n));
+    expect(partialDetail.textContent).toContain('行级可信度：');
+    expect(partialDetail.textContent).toContain('分母：');
+    expect(partialDetail.textContent).toContain('排除 6 条');
+
+    // 切到「石油石化」并点击零样本月（2 月）→ UNKNOWN + missing_reason
+    const select = container.querySelector<HTMLSelectElement>('[data-theme-select="1"]')!;
+    await act(async () => {
+      select.value = '石油石化';
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    const zeroCell = container.querySelector<SVGRectElement>('[data-grid-cell="2010-02"]')!;
+    expect(zeroCell).not.toBeNull();
+    await act(async () => {
+      zeroCell.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    const zeroRow = ganttThemeMonthRowConfidence(doc, '石油石化', 2)!;
+    expect(zeroRow.confidence_status).toBe('UNKNOWN');
+    expect(zeroRow.missing_reason).toBe('NO_WAVES_IN_THEME_MONTH');
+    const zeroDetail = container.querySelector<HTMLElement>('[data-detail-cell]')!;
+    const zeroRc = zeroDetail.querySelector<HTMLElement>('[data-gantt-row-confidence]')!;
+    expect(zeroRc.getAttribute('data-gantt-row-confidence')).toBe('UNKNOWN');
+    expect(zeroRc.getAttribute('data-gantt-row-n')).toBe('0');
+    expect(zeroDetail.textContent).toContain('NO_WAVES_IN_THEME_MONTH');
+  });
+});
+
+describe('月份 × 主题甘特图 · 行级可信度（v0_2 内嵌，不许全绿）', () => {
+  it('940 行 = 264 主题×月 + 676 波段；状态分布 COMPLETE 793 / PARTIAL 116 / UNKNOWN 31', () => {
+    expect(doc.row_confidence).toBeTruthy();
+    const rows = doc.row_confidence!.rows;
+    expect(rows).toHaveLength(940);
+    const counts = { COMPLETE: 0, PARTIAL: 0, UNKNOWN: 0 };
+    for (const r of rows) counts[r.confidence_status] += 1;
+    expect(counts).toEqual({ COMPLETE: 793, PARTIAL: 116, UNKNOWN: 31 });
+    const byKind = (kind: string) => rows.filter((r) => r.row_key.kind === kind);
+    expect(byKind('theme_month')).toHaveLength(264);
+    expect(byKind('wave')).toHaveLength(676);
+  });
+
+  it('主题×月：薄样本（n<=2 或只覆盖 1 年）判 PARTIAL；n=0 判 UNKNOWN；只有 n>=3 且年数>=2 且无排除才 COMPLETE', () => {
+    const rows = doc.row_confidence!.rows.filter((r) => r.row_key.kind === 'theme_month');
+    for (const r of rows) {
+      const c = r.conclusion as Record<string, unknown>;
+      if (r.confidence_status === 'UNKNOWN') {
+        expect(r.n).toBe(0);
+        expect(r.missing_reason).toBe('NO_WAVES_IN_THEME_MONTH');
+        expect(r.payload_gaps.length).toBeGreaterThan(0);
+      } else if (r.confidence_status === 'COMPLETE') {
+        expect(r.n as number).toBeGreaterThanOrEqual(3);
+        expect(c.year_count as number).toBeGreaterThanOrEqual(2);
+        expect(r.comparable_n).toBe(r.n);
+        expect(r.exclusions).toEqual([]);
+      } else {
+        expect(r.missing_reason).toBeNull();
+        const basis = c.basis_codes as string[];
+        const thin = (r.n as number) <= 2 || (c.year_count as number) <= 1;
+        expect(thin || (r.comparable_n as number) < (r.n as number)).toBe(true);
+        expect(basis.some((b) => ['THIN_N_LE_2', 'SINGLE_YEAR_ONLY', 'EXCLUSIONS_PRESENT'].includes(b))).toBe(true);
+      }
+    }
+    const thin = rows.find((r) => r.n === 1)!;
+    expect(thin.confidence_status).toBe('PARTIAL');
+    expect((thin.conclusion as Record<string, unknown>).basis_codes).toContain('THIN_N_LE_2');
+    const zero = rows.find((r) => r.confidence_status === 'UNKNOWN')!;
+    expect(zero.missing_reason).toBe('NO_WAVES_IN_THEME_MONTH');
+  });
+
+  it('波段明细：可评估 661 行 COMPLETE；末端截断 15 行 PARTIAL 且逐条列出排除项', () => {
+    const rows = doc.row_confidence!.rows.filter((r) => r.row_key.kind === 'wave');
+    const complete = rows.filter((r) => r.confidence_status === 'COMPLETE');
+    const partial = rows.filter((r) => r.confidence_status === 'PARTIAL');
+    expect(complete).toHaveLength(661);
+    expect(partial).toHaveLength(15);
+    expect(rows.filter((r) => r.confidence_status === 'UNKNOWN')).toHaveLength(0);
+    for (const r of complete) {
+      expect(r.n).toBe(1);
+      expect(r.comparable_n).toBe(1);
+      expect(r.exclusions).toEqual([]);
+    }
+    for (const r of partial) {
+      expect(r.n).toBe(1);
+      expect(r.comparable_n).toBe(0);
+      expect(r.exclusions).toEqual([
+        { id: r.row_key.wave_id, reason: 'END_TRUNCATED_WINDOW_INSUFFICIENT' },
+      ]);
+      expect(r.payload_gaps.length).toBeGreaterThan(0);
+    }
+    expect(ganttWaveRowConfidence(doc, 'A0001')?.confidence_status).toBe('COMPLETE');
+    expect(ganttWaveRowConfidence(doc, 'A0662')?.confidence_status).toBe('PARTIAL');
+    expect(ganttWaveRowConfidence(doc, '不存在')).toBeNull();
+    expect(ganttThemeMonthRowConfidence(doc, '石油石化', 2)?.confidence_status).toBe('UNKNOWN');
+    expect(ganttThemeMonthRowConfidence(doc, '不存在', 1)).toBeNull();
   });
 });
