@@ -27,6 +27,7 @@
     {"script": "research/scripts/build_peak_referent_v0_5.py", "artifacts": ["peak_referent"]},
     {"script": "research/scripts/build_phase_declaration_log_v0_1.py", "artifacts": ["phase_declaration_log_view"]},
     {"script": "research/scripts/build_stage_replay_v0_1.py", "artifacts": ["stage_replay_index", "stage_replay_year_2010", "stage_replay_year_2011", "stage_replay_year_2012", "stage_replay_year_2013", "stage_replay_year_2014", "stage_replay_year_2015", "stage_replay_year_2016", "stage_replay_year_2017", "stage_replay_year_2018", "stage_replay_year_2019", "stage_replay_year_2020", "stage_replay_year_2021", "stage_replay_year_2022", "stage_replay_year_2023", "stage_replay_year_2024", "stage_replay_year_2025", "stage_replay_year_2026"]},
+    {"script": "research/scripts/build_stage_replay_v0_2.py", "artifacts": ["stage_replay_index", "stage_replay_year_2010", "stage_replay_year_2011", "stage_replay_year_2012", "stage_replay_year_2013", "stage_replay_year_2014", "stage_replay_year_2015", "stage_replay_year_2016", "stage_replay_year_2017", "stage_replay_year_2018", "stage_replay_year_2019", "stage_replay_year_2020", "stage_replay_year_2021", "stage_replay_year_2022", "stage_replay_year_2023", "stage_replay_year_2024", "stage_replay_year_2025", "stage_replay_year_2026"]},
     {"script": "research/scripts/build_structural_analogy_v0_15.py", "artifacts": ["structural_analogy_explanations"]},
     {"script": "research/scripts/build_theme_discovery_v0_1.py", "artifacts": ["theme_discovery"]},
     {"script": "research/scripts/build_theme_map_v0_1.py", "artifacts": ["theme_map"]},
@@ -46,6 +47,7 @@
     {"script": "research/scripts/audit_market_limit_up_v0_1.py", "artifacts": ["limit_up_audit"]},
     {"script": "research/scripts/prepare_month_theme_gantt_v0_1.py", "artifacts": ["month_theme_gantt"]},
     {"script": "research/scripts/build_month_theme_gantt_v0_2.py", "artifacts": ["month_theme_gantt"]},
+    {"script": "research/scripts/build_month_theme_gantt_v0_3.py", "artifacts": ["month_theme_gantt"]},
     {"script": "research/scripts/verify_external_claims_v0_1.py", "artifacts": ["external_claim_verification"]}
   ],
   "exceptions": [
