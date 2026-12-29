@@ -186,6 +186,41 @@
         "PARTIAL": "必填 payload 字段齐全，但存在关联缺口（core_unknown_fields 非空 / 无标的映射 / SA 非 RECORDED / 无行情跟踪日）或 verification ∈ {CONFLICT, INSUFFICIENT, UNKNOWN}（例如 verdict.judgement=INSUFFICIENT 证据不足，但仍给出明确缺口）；缺什么逐条列在 payload_gaps",
         "UNKNOWN": "关键 payload 字段缺失/null（CORE_FIELDS_MISSING_IN_PAYLOAD）；缺什么逐条列在 payload_gaps（NULL_IN_PAYLOAD），不填默认值"
       }
+    },
+    "month_theme_gantt_theme_month": {
+      "source": "research/artifacts/month_theme_gantt/<sha256>.json#row_confidence.rows[]（kind=theme_month；v0_2 起内嵌，数据源为同族 v0_1 payload 的 waves[]）",
+      "row_key": "{kind: 'theme_month', theme, month}；theme 为 A 参考口径主题名，month 为 1–12 公历月",
+      "n_rule": "覆盖该公历月的波段数（A 参考口径 676 波；按 start..end 覆盖月份计入，同一波段在该月只计 1 次；不是产物级 676，也不是该主题总波数）",
+      "comparable_n_rule": "该格覆盖波段中 evaluable=true 的波段数（排除末端截断：高潮后 40 交易日窗口不在数据内的 15 波，均为 2026 年）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "denominator_basis": "分母 = 该主题 A 参考口径全部波段中覆盖本公历月的波段集合（n）；comparable_n = 其中 evaluable=true 的波段数。year_count（覆盖年份数）与 coverage_wave_months（波段-月）不是分母。",
+      "exclusions_rule": "逐条列出该格覆盖波段中 evaluable=false 的波段 [{id, reason: 'END_TRUNCATED_WINDOW_INSUFFICIENT'}]；确实无排除时为 []。",
+      "thin_sample_thresholds": {"min_n": 3, "min_years": 2},
+      "verification_source": "PROVISIONAL（继承 month_theme_gantt@v0_1；PIT 收益相关性近似 + 人工归并，未人工复核）；样本不足行用 INSUFFICIENT",
+      "reproducibility_note": "行级计数可由 v0_1 payload 逐字节复算（REPRODUCIBLE_NOW）；底层波段行情需 history_scan.db（vintage HS-2026-12-11），CI 不复算底层",
+      "state_semantics": {
+        "UNKNOWN": "n == 0（该主题×公历月无覆盖波段，missing_reason=NO_WAVES_IN_THEME_MONTH；payload_gaps 逐条写明）",
+        "PARTIAL": "n > 0 且（n <= 2 或 year_count <= 1 或 comparable_n < n）：样本太薄（min_n=3 / min_years=2）或含末端截断被排除的波段；basis_codes 与 payload_gaps 留下可复核依据",
+        "COMPLETE": "n >= 3 且 year_count >= 2 且 comparable_n == n（无排除、无薄样本）"
+      },
+      "forbidden_in_product": ["概率点估计", "胜率", "命中率", "score", "排名", "买卖措辞"]
+    },
+    "month_theme_gantt_wave": {
+      "source": "research/artifacts/month_theme_gantt/<sha256>.json#row_confidence.rows[]（kind=wave；v0_2 起内嵌，数据源为 waves[]）",
+      "row_key": "{kind: 'wave', wave_id}",
+      "n_rule": "1（单波明细行：描述 1 个历史波段本身）",
+      "comparable_n_rule": "1 若 evaluable=true（高潮后 40 交易日在数据内）；0 若 evaluable=false（末端截断，不计入有效走出分母）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "denominator_basis": "有效走出（C1∧C2∧C3）判定的可评估波段集合：A 参考口径 661 / 676；末端截断 15 波（均 2026 年）不计入分母。",
+      "exclusions_rule": "evaluable=false → [{id: wave_id, reason: 'END_TRUNCATED_WINDOW_INSUFFICIENT'}]；否则 []。",
+      "verification_source": "PROVISIONAL（单波字段完整）；evaluable=false 用 INSUFFICIENT",
+      "reproducibility_note": "行级状态可由 v0_1 payload 逐字节复算（REPRODUCIBLE_NOW）；底层波段行情需 history_scan.db（vintage HS-2026-12-11），CI 不复算底层",
+      "state_semantics": {
+        "UNKNOWN": "波段关键字段缺失（本产物未出现；缺失时逐条列 payload_gaps）",
+        "PARTIAL": "evaluable=false（comparable_n=0，末端截断窗口不足；payload_gaps 与 exclusions 逐条写明）",
+        "COMPLETE": "evaluable=true（n=1, comparable_n=1, exclusions=[], 字段齐全）"
+      },
+      "forbidden_in_product": ["概率点估计", "胜率", "命中率", "score", "排名", "买卖措辞"]
     }
   },
   "missing_reason_codes": {
@@ -199,7 +234,8 @@
     "CORE_FIELDS_MISSING_IN_PAYLOAD": "candidate_digest：当前对象卡的关键 payload 字段缺失/null（逐条列在 payload_gaps，NULL_IN_PAYLOAD）",
     "THEME_NOT_A_MACRO_THEME": "Product 侧月份轴：该行未归属宏观主题（或当前不是宏观粒度），不做主题窗口聚合",
     "NO_CMTR_MAPPED_BOARD_FOR_THEME": "Product 侧月份轴：该宏观主题下没有经 CMTR v1 精确解析到本主题的板块窗口",
-    "NO_CMTR_MAPPED_BOARD_FOR_THIS_THEME_MONTH": "Product 侧月份轴：该宏观主题有经 CMTR v1 解析的板块窗口，但不覆盖本窗口起始月"
+    "NO_CMTR_MAPPED_BOARD_FOR_THIS_THEME_MONTH": "Product 侧月份轴：该宏观主题有经 CMTR v1 解析的板块窗口，但不覆盖本窗口起始月",
+    "NO_WAVES_IN_THEME_MONTH": "month_theme_gantt：该主题×公历月没有覆盖波段（n=0），无可声明样本"
   },
   "confidence_status_rules": {
     "UNKNOWN": "missing_reason 非空（核心数据缺失或结论本身为 INSUFFICIENT）；missing_reason 必填，且 unknown_fields / payload_gaps 逐条写明缺什么。",

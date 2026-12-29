@@ -2,7 +2,7 @@
   "artifact_id": "candidate_digest",
   "contract": {
     "path": "contracts/row_confidence_contract_v0_1.json",
-    "sha256": "f508b29e15bfb57ba7be0d0b0188014a3569dbefc917c5bd0576a8bd6813a4b0"
+    "sha256": "e47b93cc1f0fc7f5e88acc208bd99a8f88014cd7f75bcffc3148cba1d1c07d2a"
   },
   "coverage": {
     "by_confidence_status": {

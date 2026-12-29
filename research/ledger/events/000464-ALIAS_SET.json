@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "month_theme_gantt",
+  "decided_at": "2026-12-29",
+  "decided_by": "governance:run_builder",
+  "gate_run": "run_builder",
+  "label": "v0_2",
+  "prev_event_sha256": "7986b1edb3e12921d5d65416eb07c9cc507291682902983c6e5da5f7ad47b9ed",
+  "previous": "v0_1",
+  "reason": "run_builder 发布并切换别名",
+  "seq": 464,
+  "ts": "2026-12-29T13:14:09Z",
+  "type": "ALIAS_SET"
+}

@@ -44,6 +44,7 @@
     {"script": "research/scripts/audit_jump_guard_v0_1.py", "artifacts": ["jump_guard_audit"]},
     {"script": "research/scripts/audit_market_limit_up_v0_1.py", "artifacts": ["limit_up_audit"]},
     {"script": "research/scripts/prepare_month_theme_gantt_v0_1.py", "artifacts": ["month_theme_gantt"]},
+    {"script": "research/scripts/build_month_theme_gantt_v0_2.py", "artifacts": ["month_theme_gantt"]},
     {"script": "research/scripts/verify_external_claims_v0_1.py", "artifacts": ["external_claim_verification"]}
   ],
   "exceptions": [

@@ -8377,15 +8377,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-28",
-          "decided_by": "research:month-theme-gantt-migration",
+          "decided_at": "2026-12-29",
+          "decided_by": "governance:run_builder",
           "expires_on": null,
-          "gate_run": "publish_preflight",
-          "label": "v0_1",
+          "gate_run": "run_builder",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "从 THREEC-LAB 迁入月份×主题历史分布甘特图（A 参考口径，不含春节轴）；按版本化研究产物搬入并以 sha256 固定，作为主项目第一视觉数据源。",
-          "seq": 462
+          "previous": "v0_1",
+          "reason": "run_builder 发布并切换别名",
+          "seq": 464
         }
       },
       "artifact_id": "month_theme_gantt",
@@ -8421,6 +8421,50 @@
           "unverified_observed": [],
           "verification": "PROVISIONAL",
           "version_id": "sha256:77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+          "vintage_id": "HS-2026-12-11",
+          "vintage_state": "EMBEDDED_DATA_VINTAGE"
+        },
+        "v0_2": {
+          "builder": {
+            "script": "research/scripts/build_month_theme_gantt_v0_2.py",
+            "sha256": "31b2d3549285bcc71e388471d801e2e08e602c2cac4f023eda67cb5ffa4a0469"
+          },
+          "bytes": 1953710,
+          "claims_ref": null,
+          "confidence_summary": {
+            "COMPLETE": 793,
+            "PARTIAL": 116,
+            "UNKNOWN": 31,
+            "layer": "HISTORICAL_DESCRIPTION",
+            "rows": 940
+          },
+          "data_vintage": "HS-2026-12-11",
+          "embedded_governance_fields": {},
+          "embedded_version": null,
+          "family": "month_theme_gantt",
+          "inferred_inputs": [],
+          "inputs_declared": [
+            {
+              "artifact_id": "month_theme_gantt",
+              "label": "v0_1",
+              "role": "base_payload",
+              "sha256": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd"
+            }
+          ],
+          "inputs_observed_ref": ".tmp/traced_run/run_20261229T131407Z_20576/observed_inputs.json",
+          "kind": "HISTORICAL_DESCRIPTION",
+          "label": "v0_2",
+          "layer": "HISTORICAL_DESCRIPTION",
+          "observed_status": "COLLECTED",
+          "params_hash": "07368a191d4feb038b134558655a9298e19c4c66b7727a032699090669c77473",
+          "path": "research/artifacts/month_theme_gantt/ee539c793a9abe9ac12f547e8b13ab5dc3a49ba375f9888cc44ec7d2e920db73.json",
+          "reproducibility": "STRUCTURE_ONLY",
+          "sha256": "ee539c793a9abe9ac12f547e8b13ab5dc3a49ba375f9888cc44ec7d2e920db73",
+          "source_event_seq": 463,
+          "status": "PUBLISHED",
+          "unverified_observed": [],
+          "verification": "PROVISIONAL",
+          "version_id": "sha256:ee539c793a9abe9ac12f547e8b13ab5dc3a49ba375f9888cc44ec7d2e920db73",
           "vintage_id": "HS-2026-12-11",
           "vintage_state": "EMBEDDED_DATA_VINTAGE"
         }
@@ -14790,12 +14834,12 @@
       }
     }
   },
-  "event_count": 462,
+  "event_count": 464,
   "generated_by": "research/governance/build_registry.py",
-  "head_event_sha256": "680566ad6ae9d648177e78571bf82f49312dec22a96dc3dfb8c2603a0bb838bc",
-  "projection_sha256": "79d3bc2c6e038f66a91b721f9dbfa8f2a749645f14582e1b181b1bb13ffe311e",
+  "head_event_sha256": "27425171f6f62d4af3832160fc13707865ce913c36db661b4564cf967d355693",
+  "projection_sha256": "fa3e14d25b6b6e0b762dbffe8e8e24c55e86a2a5120b4d89359dc75aaaee54a2",
   "schema_version": "v0_1",
-  "through_seq": 462,
+  "through_seq": 464,
   "vintages": {
     "HS-2026-12-11": {
       "availability": "AVAILABLE",

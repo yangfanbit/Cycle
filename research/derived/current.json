@@ -4,7 +4,7 @@
       "artifact_id": "candidate_digest",
       "contract": {
         "path": "contracts/row_confidence_contract_v0_1.json",
-        "sha256": "f508b29e15bfb57ba7be0d0b0188014a3569dbefc917c5bd0576a8bd6813a4b0"
+        "sha256": "e47b93cc1f0fc7f5e88acc208bd99a8f88014cd7f75bcffc3148cba1d1c07d2a"
       },
       "coverage": {
         "by_confidence_status": {
@@ -521,7 +521,7 @@
       "artifact_id": "early_observation",
       "contract": {
         "path": "contracts/row_confidence_contract_v0_1.json",
-        "sha256": "f508b29e15bfb57ba7be0d0b0188014a3569dbefc917c5bd0576a8bd6813a4b0"
+        "sha256": "e47b93cc1f0fc7f5e88acc208bd99a8f88014cd7f75bcffc3148cba1d1c07d2a"
       },
       "coverage": {
         "by_confidence_status": {
@@ -4685,7 +4685,7 @@
       "artifact_id": "kline_confirmation",
       "contract": {
         "path": "contracts/row_confidence_contract_v0_1.json",
-        "sha256": "f508b29e15bfb57ba7be0d0b0188014a3569dbefc917c5bd0576a8bd6813a4b0"
+        "sha256": "e47b93cc1f0fc7f5e88acc208bd99a8f88014cd7f75bcffc3148cba1d1c07d2a"
       },
       "coverage": {
         "by_confidence_status": {
@@ -8104,7 +8104,7 @@
       "artifact_id": "pattern_discovery_summary",
       "contract": {
         "path": "contracts/row_confidence_contract_v0_1.json",
-        "sha256": "f508b29e15bfb57ba7be0d0b0188014a3569dbefc917c5bd0576a8bd6813a4b0"
+        "sha256": "e47b93cc1f0fc7f5e88acc208bd99a8f88014cd7f75bcffc3148cba1d1c07d2a"
       },
       "coverage": {
         "by_confidence_status": {
@@ -8753,7 +8753,7 @@
       "artifact_id": "structural_analogy_explanations",
       "contract": {
         "path": "contracts/row_confidence_contract_v0_1.json",
-        "sha256": "f508b29e15bfb57ba7be0d0b0188014a3569dbefc917c5bd0576a8bd6813a4b0"
+        "sha256": "e47b93cc1f0fc7f5e88acc208bd99a8f88014cd7f75bcffc3148cba1d1c07d2a"
       },
       "coverage": {
         "by_confidence_status": {
@@ -55506,7 +55506,7 @@
       "artifact_id": "timeline_export",
       "contract": {
         "path": "contracts/row_confidence_contract_v0_1.json",
-        "sha256": "f508b29e15bfb57ba7be0d0b0188014a3569dbefc917c5bd0576a8bd6813a4b0"
+        "sha256": "e47b93cc1f0fc7f5e88acc208bd99a8f88014cd7f75bcffc3148cba1d1c07d2a"
       },
       "coverage": {
         "by_confidence_status": {
@@ -60338,7 +60338,7 @@
   },
   "contract": {
     "path": "contracts/row_confidence_contract_v0_1.json",
-    "sha256": "f508b29e15bfb57ba7be0d0b0188014a3569dbefc917c5bd0576a8bd6813a4b0"
+    "sha256": "e47b93cc1f0fc7f5e88acc208bd99a8f88014cd7f75bcffc3148cba1d1c07d2a"
   },
   "cross_artifact_coverage": {
     "gaps": [
@@ -60401,7 +60401,7 @@
   "vintage_contracts": {
     "artifact_vintage_mapping": {
       "path": "contracts/artifact_vintage_mapping_v0_1.json",
-      "sha256": "f641d2a2d450c13acdb12f65e9bea80acf7943824d0f9a9614f93a84034ed70d"
+      "sha256": "cdfadcf4c3a16c9da32ae1b2df85ff2a38d95941d225e509913b570fdbf56d63"
     },
     "data_vintages": {
       "path": "contracts/data_vintages.json",

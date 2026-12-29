@@ -573,13 +573,13 @@
       "extra_export_names": [],
       "family": "month_theme_gantt",
       "key": "month_theme_gantt",
-      "label": "v0_1",
+      "label": "v0_2",
       "lazy_export_name": "loadMonthThemeGantt",
       "legacy": false,
       "owner": "product",
       "reason": "2026-12-28 从 THREEC-LAB 迁入的月份×主题历史分布甘特图（A 参考口径，不含春节轴）：经账本发布并由访问层按需懒加载（loadMonthThemeGantt），大 JSON 不进首屏 bundle；产物需 history_scan.db，CI 不复算，只读。",
-      "sha256": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
-      "source_file": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json"
+      "sha256": "ee539c793a9abe9ac12f547e8b13ab5dc3a49ba375f9888cc44ec7d2e920db73",
+      "source_file": "research/artifacts/month_theme_gantt/ee539c793a9abe9ac12f547e8b13ab5dc3a49ba375f9888cc44ec7d2e920db73.json"
     },
     {
       "alias": "current",

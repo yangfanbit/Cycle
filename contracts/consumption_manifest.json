@@ -74,16 +74,16 @@
     {
       "key": "month_theme_gantt",
       "alias": "@artifacts",
-      "file": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json",
+      "file": "research/artifacts/month_theme_gantt/ee539c793a9abe9ac12f547e8b13ab5dc3a49ba375f9888cc44ec7d2e920db73.json",
       "family": "month_theme_gantt",
       "version": null,
       "declared_allowlisted": true,
-      "sha256": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd",
+      "sha256": "ee539c793a9abe9ac12f547e8b13ab5dc3a49ba375f9888cc44ec7d2e920db73",
       "consumers": [
         "src/data/artifacts.generated.ts"
       ],
       "imports": [
-        "@artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json"
+        "@artifacts/month_theme_gantt/ee539c793a9abe9ac12f547e8b13ab5dc3a49ba375f9888cc44ec7d2e920db73.json"
       ]
     },
     {
