@@ -4,8 +4,9 @@
 依据 `docs/DESIGN_RESEARCH_DELIVERY_REBUILD_v0_2.md` §3.2 / §3.3 / §3.4 与 B1/B3/B4：
 - 权威形态：`research/ledger/events/<seq:06d>-<TYPE>.json`（UTF-8 无 BOM、LF、单写者锁）；
 - `research/registry/ledger.jsonl` 只是生成器拼接的只读视图，不提交；
-- 事件类型 6 种：ARTIFACT_PUBLISHED / ALIAS_SET / ARTIFACT_RETRACTED /
-  ARTIFACT_FROZEN / VINTAGE_REGISTERED / LEGACY_IMPORTED；
+- 事件类型 7 种：ARTIFACT_PUBLISHED / ALIAS_SET / ARTIFACT_RETRACTED /
+  ARTIFACT_FROZEN / VINTAGE_REGISTERED / LEGACY_IMPORTED /
+  ARTIFACT_OBSERVED_REF_CORRECTED；
 - 单事件 ≤ 8 KB（G1 校验）；`claims` 不进事件，只走 `claims_ref`；
 - 别名键 = `(artifact_id, alias)`；`current` / `candidate` 各至多一个；
   `legacy*` 允许并存，必须带 `owner / reason / expires_on`（过期由 G4 判红）；
@@ -33,9 +34,11 @@ EVENT_TYPES = (
     "ARTIFACT_FROZEN",
     "VINTAGE_REGISTERED",
     "LEGACY_IMPORTED",
+    "ARTIFACT_OBSERVED_REF_CORRECTED",
 )
 
 EVENT_DIR_REL = "research/ledger/events"
+OBSERVED_DIR_REL = "research/ledger/observed"
 LOCK_REL = "research/ledger/.lock"
 REGISTRY_DIR_REL = "research/registry"
 STATE_REL = "research/registry/state.json"
@@ -293,6 +296,10 @@ def validate_event_required(ev: dict) -> None:
     elif typ == "LEGACY_IMPORTED":
         req += ["original_path", "sha256", "inferred_label", "inferred_alias",
                 "inferred_embedded_fields", "source_registry"]
+    elif typ == "ARTIFACT_OBSERVED_REF_CORRECTED":
+        req += ["target_seq", "artifact_id", "label",
+                "previous_inputs_observed_ref", "inputs_observed_ref",
+                "reason", "decided_by"]
     missing = [k for k in req if k not in ev]
     if missing:
         raise LedgerError("事件 %s(seq=%s) 缺必需字段：%s"
@@ -443,6 +450,23 @@ def apply_event(proj: dict, ev: dict) -> None:
                 "frozen_kind": ev["frozen_kind"], "reason": ev["reason"],
                 "decided_by": ev["decided_by"], "review_by": ev.get("review_by"),
             })
+        elif typ == "ARTIFACT_OBSERVED_REF_CORRECTED":
+            aid = ev["artifact_id"]
+            label = ev["label"]
+            art = proj["artifacts"].get(aid)
+            if not art or label not in art["versions"]:
+                raise LedgerError("observed_ref 修正指向未知版本：%s@%s" % (aid, label))
+            ver = art["versions"][label]
+            if ev.get("target_seq") != ver.get("source_event_seq"):
+                raise LedgerError(
+                    "observed_ref 修正 target_seq 不匹配：%s@%s target_seq=%s 实际=%s"
+                    % (aid, label, ev.get("target_seq"), ver.get("source_event_seq")))
+            if ev.get("previous_inputs_observed_ref") != ver.get("inputs_observed_ref"):
+                raise LedgerError(
+                    "observed_ref 修正 previous 不匹配：%s@%s previous=%r 实际=%r"
+                    % (aid, label, ev.get("previous_inputs_observed_ref"),
+                       ver.get("inputs_observed_ref")))
+            ver["inputs_observed_ref"] = ev["inputs_observed_ref"]
         else:
             raise LedgerError("未处理的事件类型：%s" % typ)
 
@@ -646,6 +670,12 @@ def validate_ledger(root_dir: str | None = None, full: bool = True,
     observed_checked = 0
     observed_missing = 0
     not_collected = 0
+    corrections = {}
+    for item in events:
+        ev = item["event"]
+        if ev["type"] == "ARTIFACT_OBSERVED_REF_CORRECTED":
+            corrections[(ev["artifact_id"], ev["label"], ev["target_seq"])] = \
+                ev["inputs_observed_ref"]
     for item in events:
         ev = item["event"]
         if ev["type"] != "ARTIFACT_PUBLISHED":
@@ -671,7 +701,9 @@ def validate_ledger(root_dir: str | None = None, full: bool = True,
                 if bad:
                     fails.append("G0：新发布产物 %s@%s 仍含旧治理字段 %s"
                                  % (ev["artifact_id"], ev["label"], bad))
-        obs_ref = ev.get("inputs_observed_ref")
+        obs_ref = corrections.get(
+            (ev["artifact_id"], ev["label"], ev["seq"]),
+            ev.get("inputs_observed_ref"))
         declared = ev.get("inputs_declared") or []
         if obs_ref:
             try:
@@ -693,7 +725,8 @@ def validate_ledger(root_dir: str | None = None, full: bool = True,
             not_collected += 1
     stats.update({"observed_checked": observed_checked,
                   "observed_missing_declared": observed_missing,
-                  "observed_not_collected": not_collected})
+                  "observed_not_collected": not_collected,
+                  "observed_ref_corrections": len(corrections)})
 
     # state checkpoint 对账
     state_path = p(root_dir, STATE_REL)

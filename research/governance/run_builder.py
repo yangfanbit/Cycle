@@ -15,7 +15,9 @@
     2. 对每个 staged 产物：
        - 按 `--artifact/--label/--annotation` 或 `--spec`（多产物）匹配；
        - 注解文件必须存在（缺注解即失败，不写产物）；
-       - 注入 builder sha 与 inputs_observed_ref 后调用 publish.publish 发布到账本，
+       - 注入 builder sha 与 inputs_observed_ref 后调用 publish.publish 发布到账本：
+         publish 会把实读证据复制到持久路径 `research/ledger/observed/<seq>.json`，
+         事件只引用该持久路径（不引用 .tmp/ 临时文件），
          并（可选）切换 current 别名、重建 registry/current.json 与 generated.ts。
 
 多产物 builder 用 `--spec <json>`：

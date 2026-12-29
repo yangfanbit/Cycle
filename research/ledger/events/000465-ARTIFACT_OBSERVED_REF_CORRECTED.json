@@ -1,0 +1,13 @@
+{
+  "artifact_id": "month_theme_gantt",
+  "decided_by": "governance:observed_ref_correction",
+  "inputs_observed_ref": "research/ledger/observed/000463.json",
+  "label": "v0_2",
+  "prev_event_sha256": "27425171f6f62d4af3832160fc13707865ce913c36db661b4564cf967d355693",
+  "previous_inputs_observed_ref": ".tmp/traced_run/run_20261229T131407Z_20576/observed_inputs.json",
+  "reason": "事件 000463 的 inputs_observed_ref 指向 .tmp/ 临时文件（被 .gitignore 忽略，干净 checkout 不存在）；按账本规则新增修正事件，将实读证据持久化到 research/ledger/observed/000463.json，不就地改写已发布事件。",
+  "seq": 465,
+  "target_seq": 463,
+  "ts": "2026-12-29T13:52:35Z",
+  "type": "ARTIFACT_OBSERVED_REF_CORRECTED"
+}

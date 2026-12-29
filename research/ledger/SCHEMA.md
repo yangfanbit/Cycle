@@ -9,16 +9,17 @@
 - 新发布产物（`ARTIFACT_PUBLISHED`）不得内嵌 `artifact_version / status / supersedes / supersedes_note`
   （G0 判红）；版本关系一律由 `ALIAS_SET` 表达。
 
-## 事件类型（6 种封闭集合）
+## 事件类型（7 种封闭集合）
 
 | 类型 | 必需字段 |
 |---|---|
-| `ARTIFACT_PUBLISHED` | `seq, prev_event_sha256, type, ts, actor, artifact_id, label, version_id, sha256, bytes, path, builder, params_hash, inputs_declared, reproducibility, verification, data_vintage, confidence_summary, claims_ref`（可选 `inputs_observed_ref, observed_status, unverified_observed, family, layer, kind, embedded_version, vintage_state`） |
+| `ARTIFACT_PUBLISHED` | `seq, prev_event_sha256, type, ts, actor, artifact_id, label, version_id, sha256, bytes, path, builder, params_hash, inputs_declared, reproducibility, verification, data_vintage, confidence_summary, claims_ref`（可选 `inputs_observed_ref, observed_status, unverified_observed, family, layer, kind, embedded_version, vintage_state`；`inputs_observed_ref` 必须指向随仓库提交的持久路径，通常为 `research/ledger/observed/<seq>.json`，不得指向被 `.gitignore` 忽略的 `.tmp/`） |
 | `ALIAS_SET` | `seq, prev_event_sha256, type, ts, alias, artifact_id, label, previous, decided_by, decided_at, reason, gate_run`；`alias` 以 `legacy` 开头时另需 `owner, expires_on` |
 | `ARTIFACT_RETRACTED` | `seq, prev_event_sha256, type, ts, target_seq, artifact_id, label, reason, decided_by` |
 | `ARTIFACT_FROZEN` | `seq, prev_event_sha256, type, ts, artifact_id, label, frozen_kind, reason, decided_by, review_by` |
 | `VINTAGE_REGISTERED` | `seq, prev_event_sha256, type, ts, vintage_id, source, content, availability, backup_location, verified_at, limitations, recorded_at` |
 | `LEGACY_IMPORTED` | `seq, prev_event_sha256, type, ts, original_path, sha256, inferred_label, inferred_alias, inferred_embedded_fields, source_registry`（可选 `artifact_id, family, bytes, layer, kind, embedded_version, vintage_id, vintage_state, inferred_inputs`） |
+| `ARTIFACT_OBSERVED_REF_CORRECTED` | `seq, prev_event_sha256, type, ts, target_seq, artifact_id, label, previous_inputs_observed_ref, inputs_observed_ref, reason, decided_by`（只追加、不就地改写已发布事件；`target_seq` 必须等于该版本 `ARTIFACT_PUBLISHED` 的 seq，`previous_inputs_observed_ref` 必须等于修正前的引用） |
 
 ## 别名键
 

@@ -10,6 +10,7 @@
 - `claims` 写 `research/claims/<artifact_id>/<sha256>.json`，事件只带 `claims_ref`；
 - `inputs_declared` 必须解析到账本版本且 sha 一致；若给 `inputs_observed_ref`，
   执行 G1「声明 ⊆ 实读」；`inputs_declared` 的 sha 必须出现在实际读取列表里；
+  实读证据会被持久化到 `research/ledger/observed/<seq>.json`，事件引用该持久路径；
 - 事件 ≤8KB；追加后立即 `build_registry` 重生成 state/current/generated.ts；
 - 失败时回滚本次刚写的事件文件（不触碰历史事件）。
 
@@ -130,10 +131,17 @@ def publish(root_dir, artifact_id, label, payload_path, annotation_path,
         obs_ref = ann.get("inputs_observed_ref")
         observed_status = "NOT_COLLECTED"
         unverified = []
+        obs_raw = None
         if obs_ref:
             op = _resolve_input_path(root_abs, obs_ref)
             if not os.path.isfile(op):
                 raise L.LedgerError("inputs_observed_ref 文件不存在：%s" % obs_ref)
+            with open(op, "rb") as fh:
+                obs_raw = fh.read()
+            if obs_raw.startswith(b"\xef\xbb\xbf"):
+                raise L.LedgerError("inputs_observed_ref 含 BOM：%s" % obs_ref)
+            if b"\r" in obs_raw:
+                raise L.LedgerError("inputs_observed_ref 含 CRLF/CR（必须 LF）：%s" % obs_ref)
             odoc = L.load_json(op)
             observed = odoc.get("observed_inputs")
             if not isinstance(observed, list):
@@ -190,6 +198,16 @@ def publish(root_dir, artifact_id, label, payload_path, annotation_path,
             "builder": builder_rec,
         }).encode("utf-8"))
         seq, prev = L.next_seq_and_prev(root_abs)
+        # 实读证据持久化：事件只引用会随仓库提交的 research/ledger/observed/<seq>.json，
+        # 不再引用 .tmp/ 等被 .gitignore 忽略的临时文件。
+        persistent_obs_ref = None
+        persistent_obs_path = None
+        persistent_obs_written = False
+        if obs_ref:
+            persistent_obs_ref = "%s/%06d.json" % (L.OBSERVED_DIR_REL, seq)
+            persistent_obs_path = L.p(root_abs, persistent_obs_ref)
+            if obs_raw is not None and not obs_raw.endswith(b"\n"):
+                obs_raw += b"\n"
         ev = L.make_event(
             seq, prev, "ARTIFACT_PUBLISHED", ts or L.now_ts(),
             actor=ann.get("actor") or decided_by,
@@ -198,7 +216,7 @@ def publish(root_dir, artifact_id, label, payload_path, annotation_path,
             path=target_rel,
             builder=builder_rec, params_hash=params_hash,
             inputs_declared=declared,
-            inputs_observed_ref=obs_ref,
+            inputs_observed_ref=persistent_obs_ref,
             observed_status=observed_status,
             unverified_observed=unverified,
             reproducibility=ann["reproducibility"],
@@ -215,10 +233,22 @@ def publish(root_dir, artifact_id, label, payload_path, annotation_path,
         ev_raw = L.serialize_event(ev)
         if len(ev_raw) > L.MAX_EVENT_BYTES:
             raise L.LedgerError("事件超过 %d 字节（%d）" % (L.MAX_EVENT_BYTES, len(ev_raw)))
-        rec = L.append_event(root_abs, ev)
-        L.apply_event(proj, ev)
-        written = [rec["path"]]
+        if persistent_obs_ref:
+            if os.path.isfile(persistent_obs_path):
+                with open(persistent_obs_path, "rb") as fh:
+                    existing = fh.read()
+                if existing != obs_raw:
+                    raise L.LedgerError("持久化 observed 路径已有不同内容：%s"
+                                        % persistent_obs_ref)
+            else:
+                L.write_bytes_lf(persistent_obs_path, obs_raw)
+                persistent_obs_written = True
+        written = []
+        rec = None
         try:
+            rec = L.append_event(root_abs, ev)
+            written.append(rec["path"])
+            L.apply_event(proj, ev)
             if alias:
                 art_now = proj["artifacts"].get(artifact_id) or {}
                 cur_alias = art_now.get("aliases", {}).get(alias)
@@ -241,9 +271,12 @@ def publish(root_dir, artifact_id, label, payload_path, annotation_path,
                     os.remove(w)
             if claims_path and os.path.isfile(claims_path):
                 os.remove(claims_path)
+            if persistent_obs_written and persistent_obs_path and os.path.isfile(persistent_obs_path):
+                os.remove(persistent_obs_path)
             raise
     return {"event_seq": rec["seq"], "path": target_rel, "sha256": sha,
             "bytes": len(raw), "observed_status": observed_status,
+            "observed_ref": persistent_obs_ref,
             "through_seq": info["through_seq"]}
 
 

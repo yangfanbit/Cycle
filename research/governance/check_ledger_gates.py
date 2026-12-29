@@ -11,7 +11,9 @@
 5. 新发布产物（G0）不得内嵌旧治理字段；claims 只走 claims_ref；
 6. `registry/state.json` checkpoint 与全量重放投影一致；
 7. 消费映射行集合与 contracts/consumption_manifest.json 的 key 集合逐一相等
-   （数量与集合均从清单推导，不写死），且均能解析到账本别名。
+   （数量与集合均从清单推导，不写死），且均能解析到账本别名；
+8. 账本事件引用的所有文件必须存在、为仓库内相对路径，且未被 .gitignore 忽略
+   （由 git check-ignore 判定；被忽略的临时路径如 .tmp/ 判红）。
 
 用法：
   python research/governance/check_ledger_gates.py --check
@@ -21,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import subprocess
 import sys
 
 GOV_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -175,6 +178,96 @@ def check_builder_ledger(root_dir=None) -> tuple[list[str], dict]:
                    "unregistered": len(unregistered)}
 
 
+def _collect_event_file_refs(events):
+    """收集账本事件引用的文件；observed_ref 已被修正事件覆盖时取修正后的引用。"""
+    corrections = {}
+    for item in events:
+        ev = item["event"]
+        if ev["type"] == "ARTIFACT_OBSERVED_REF_CORRECTED":
+            corrections[(ev["artifact_id"], ev["label"], ev["target_seq"])] = \
+                ev["inputs_observed_ref"]
+    refs = []
+    for item in events:
+        ev = item["event"]
+        seq = ev["seq"]
+        typ = ev["type"]
+        if typ == "ARTIFACT_PUBLISHED":
+            for field in ("path", "claims_ref"):
+                if ev.get(field):
+                    refs.append((seq, field, ev[field]))
+            builder = ev.get("builder")
+            if isinstance(builder, dict) and builder.get("script"):
+                refs.append((seq, "builder.script", builder["script"]))
+            obs_ref = corrections.get(
+                (ev["artifact_id"], ev["label"], seq),
+                ev.get("inputs_observed_ref"))
+            if obs_ref:
+                refs.append((seq, "inputs_observed_ref", obs_ref))
+        elif typ == "LEGACY_IMPORTED":
+            if ev.get("original_path"):
+                refs.append((seq, "original_path", ev["original_path"]))
+        elif typ == "ARTIFACT_OBSERVED_REF_CORRECTED":
+            if ev.get("inputs_observed_ref"):
+                refs.append((seq, "inputs_observed_ref", ev["inputs_observed_ref"]))
+    return refs
+
+
+def check_event_file_refs(root_dir=None) -> tuple[list[str], dict]:
+    """硬检查：账本事件引用的所有文件必须存在且不被 .gitignore 忽略。"""
+    fails = []
+    root_abs = L.root(root_dir)
+    events = L.load_events(root_abs)
+    unique = {}
+    for seq, field, ref in _collect_event_file_refs(events):
+        unique.setdefault(ref, (seq, field))
+    missing = []
+    abs_refs = []
+    rels = []
+    for ref in sorted(unique):
+        seq, field = unique[ref]
+        if os.path.isabs(ref):
+            abs_refs.append("%s(seq=%s %s)" % (ref, seq, field))
+            fp = ref
+        else:
+            rels.append(ref)
+            fp = L.p(root_abs, ref)
+        if not os.path.isfile(fp):
+            missing.append("%s(seq=%s %s)" % (ref, seq, field))
+    fails.extend("账本事件引用的文件不存在：%s" % x for x in missing)
+    fails.extend("账本事件引用的文件必须是仓库内相对路径：%s" % x for x in abs_refs)
+    ignored = set()
+    if rels:
+        try:
+            top = subprocess.run(
+                ["git", "-C", root_abs, "rev-parse", "--show-toplevel"],
+                capture_output=True, text=True)
+        except OSError as exc:
+            fails.append("无法调用 git 校验账本引用文件是否被忽略：%s" % exc)
+            top = None
+        if top is not None:
+            if top.returncode != 0:
+                fails.append(
+                    "无法确认账本引用文件未被 git 忽略（不是 git 仓库或 git 不可用）：%s"
+                    % (top.stderr.strip() or top.stdout.strip()))
+            else:
+                proc = subprocess.run(
+                    ["git", "-C", root_abs, "check-ignore", "-z", "--stdin"],
+                    input="\0".join(sorted(rels)) + "\0",
+                    capture_output=True, text=True)
+                if proc.returncode not in (0, 1):
+                    fails.append("git check-ignore 执行失败：%s"
+                                 % (proc.stderr.strip() or proc.stdout.strip()))
+                elif proc.returncode == 0:
+                    ignored = {x for x in proc.stdout.split("\0") if x}
+                    for ref in sorted(ignored):
+                        seq, field = unique.get(ref, (None, None))
+                        fails.append(
+                            "账本事件引用的文件被 .gitignore 忽略（不会随提交进入仓库）："
+                            "seq=%s %s → %s" % (seq, field, ref))
+    return fails, {"refs_unique": len(unique), "ignored": len(ignored),
+                   "missing": len(missing)}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", required=True)
@@ -183,9 +276,11 @@ def main(argv=None) -> int:
     cmap_fails, cmap_stats = check_consumption_map(None)
     pub_fails, pub_stats = check_published_inputs(None)
     bld_fails, bld_stats = check_builder_ledger(None)
+    ref_fails, ref_stats = check_event_file_refs(None)
     fails.extend(cmap_fails)
     fails.extend(pub_fails)
     fails.extend(bld_fails)
+    fails.extend(ref_fails)
     for w in warns:
         print("WARN:", w)
     if fails:
@@ -194,16 +289,20 @@ def main(argv=None) -> int:
         print("GATE FAIL: ledger（%d 项失败）" % len(fails))
         return 1
     print("PASS: ledger gates（events=%d versions=%d aliases=%d vintages=%d；"
-          "消费映射 %d/%d；observed checked=%d not_collected=%d；legacy_expired=%d；"
-          "builders governed=%d exceptions=%d unregistered=%d）"
+          "消费映射 %d/%d；observed checked=%d not_collected=%d ref_corrections=%d；"
+          "legacy_expired=%d；builders governed=%d exceptions=%d unregistered=%d；"
+          "refs=%d ignored=%d missing=%d）"
           % (stats.get("events", 0), stats.get("versions", 0),
              stats.get("aliases", 0), stats.get("vintages", 0),
              cmap_stats["resolved"], cmap_stats["rows"],
              stats.get("observed_checked", 0),
              stats.get("observed_not_collected", 0),
+             stats.get("observed_ref_corrections", 0),
              stats.get("legacy_expired", 0),
              bld_stats.get("governed", 0), bld_stats.get("exceptions", 0),
-             bld_stats.get("unregistered", 0)))
+             bld_stats.get("unregistered", 0),
+             ref_stats.get("refs_unique", 0), ref_stats.get("ignored", 0),
+             ref_stats.get("missing", 0)))
     return 0
 
 

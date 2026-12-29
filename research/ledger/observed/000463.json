@@ -1,0 +1,41 @@
+{
+  "builder": "research/scripts/build_month_theme_gantt_v0_2.py",
+  "builder_sha256": "31b2d3549285bcc71e388471d801e2e08e602c2cac4f023eda67cb5ffa4a0469",
+  "excluded_prefixes": [
+    "research/scripts/",
+    "research/governance/",
+    "research/ledger/",
+    "research/registry/",
+    "research/annotations/",
+    "research/claims/",
+    "research/derived/"
+  ],
+  "exit_code": 0,
+  "monitored_roots": [
+    "research/",
+    "exports/"
+  ],
+  "note": "由 sys.addaudithook 捕获的 open() 读取与写入；仅记录产物类扩展名，不含脚本/账本/生成物。stage_writes=true 时产物目录写入被重定向到 .tmp staging，由 run_builder.py 经 publish.py 发布。",
+  "observed_inputs": [
+    {
+      "access": "read",
+      "bytes": 453857,
+      "path": "research/artifacts/month_theme_gantt/77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd.json",
+      "sha256": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd"
+    }
+  ],
+  "observed_writes": [
+    {
+      "access": "write",
+      "bytes": 1953710,
+      "exists": true,
+      "path": "research/artifacts/month_theme_gantt/v0_2.json",
+      "sha256": "ee539c793a9abe9ac12f547e8b13ab5dc3a49ba375f9888cc44ec7d2e920db73",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/run_20261229T131407Z_20576/staged/research/artifacts/month_theme_gantt/v0_2.json"
+    }
+  ],
+  "run_id": "run_20261229T131407Z_20576",
+  "schema_version": "v0_1",
+  "stage_writes": true
+}

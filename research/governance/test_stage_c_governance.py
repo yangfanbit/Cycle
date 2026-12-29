@@ -40,6 +40,7 @@ import publish as PUB  # noqa: E402
 import seed_ledger as S  # noqa: E402
 import check_consumption_boundary as CB  # noqa: E402
 import chain_coverage as CC  # noqa: E402
+import check_ledger_gates as CLG  # noqa: E402
 import traced_run as TR  # noqa: E402
 import run_builder as RB  # noqa: E402
 
@@ -481,8 +482,14 @@ class SandboxTests(unittest.TestCase):
             ev = pub_events[-1]
             self.assertIn(ev["observed_status"],
                           ("COLLECTED", "COLLECTED_WITH_UNVERIFIED"))
-            self.assertEqual(ev["inputs_observed_ref"],
-                             ".tmp/traced_run/rb1/observed_inputs.json")
+            persistent_ref = "%s/%06d.json" % (L.OBSERVED_DIR_REL, ev["seq"])
+            self.assertEqual(ev["inputs_observed_ref"], persistent_ref)
+            self.assertFalse(ev["inputs_observed_ref"].startswith(".tmp/"))
+            self.assertTrue(os.path.isfile(os.path.join(sb, persistent_ref)))
+            self.assertEqual(
+                L.sha256_file(os.path.join(sb, persistent_ref)),
+                L.sha256_file(os.path.join(
+                    sb, ".tmp/traced_run/rb1/observed_inputs.json")))
 
             # 缺注解 → 拒绝发布，且旧路径仍不被写入
             builder2 = "research/scripts/probe_ledger_builder2.py"
@@ -538,9 +545,11 @@ class SandboxTests(unittest.TestCase):
 
 
 class MinimalGateTests(unittest.TestCase):
-    def _minimal_root(self, events_spec):
-        os.makedirs(os.path.join(REPO, ".tmp"), exist_ok=True)
-        root = tempfile.mkdtemp(prefix="stage_c_min_", dir=os.path.join(REPO, ".tmp"))
+    def _minimal_root(self, events_spec, base_dir=None):
+        if base_dir is None:
+            os.makedirs(os.path.join(REPO, ".tmp"), exist_ok=True)
+            base_dir = os.path.join(REPO, ".tmp")
+        root = tempfile.mkdtemp(prefix="stage_c_min_", dir=base_dir)
         payload_rel = "research/artifacts/probe/a.json"
         payload_abs = os.path.join(root, payload_rel)
         os.makedirs(os.path.dirname(payload_abs), exist_ok=True)
@@ -598,6 +607,40 @@ class MinimalGateTests(unittest.TestCase):
             self.assertFalse(any("声明了但实际未读取" in f for f in fails2), fails2)
         finally:
             shutil.rmtree(root, ignore_errors=True)
+
+    def test_event_file_ref_ignored_path_is_red(self):
+        """负例：账本事件引用被 .gitignore 忽略的路径（.tmp/）必须判红。"""
+        os.makedirs(os.path.join(REPO, ".tmp"), exist_ok=True)
+        sb = tempfile.mkdtemp(prefix="stage_c_git_", dir=os.path.join(REPO, ".tmp"))
+        try:
+            subprocess.run(["git", "init", "-q"], cwd=sb, check=True)
+            L.write_text_lf(os.path.join(sb, ".gitignore"), ".tmp/\n")
+            root, _sha = self._minimal_root(lambda s: [{
+                "type": "ARTIFACT_PUBLISHED",
+                "fields": self._published_fields(s, [], ".tmp/obs.json"),
+            }], base_dir=sb)
+            L.write_text_lf(os.path.join(root, ".tmp/obs.json"),
+                            L.canonical_json({"observed_inputs": []}))
+            fails, stats = CLG.check_event_file_refs(root)
+            self.assertEqual(stats["ignored"], 1, stats)
+            self.assertTrue(
+                any(".tmp/obs.json" in f and "被 .gitignore 忽略" in f for f in fails),
+                fails)
+            # 同构事件改为引用未被忽略的持久路径 → 不再因 ignore 判红
+            root2, _sha2 = self._minimal_root(lambda s: [{
+                "type": "ARTIFACT_PUBLISHED",
+                "fields": self._published_fields(
+                    s, [], "research/ledger/observed/000001.json"),
+            }], base_dir=sb)
+            L.write_text_lf(
+                os.path.join(root2, "research/ledger/observed/000001.json"),
+                L.canonical_json({"observed_inputs": []}))
+            fails2, stats2 = CLG.check_event_file_refs(root2)
+            self.assertEqual(stats2["ignored"], 0, stats2)
+            self.assertFalse(
+                any("被 .gitignore 忽略" in f for f in fails2), fails2)
+        finally:
+            shutil.rmtree(sb, ignore_errors=True)
 
     def test_g4_legacy_expiry_red(self):
         root, sha = self._minimal_root(lambda s: [

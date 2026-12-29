@@ -8451,7 +8451,7 @@
               "sha256": "77f2e1a3ea530fda99a31e01e4ed660f40ecf903282e7d0c0370787eae4a3dbd"
             }
           ],
-          "inputs_observed_ref": ".tmp/traced_run/run_20261229T131407Z_20576/observed_inputs.json",
+          "inputs_observed_ref": "research/ledger/observed/000463.json",
           "kind": "HISTORICAL_DESCRIPTION",
           "label": "v0_2",
           "layer": "HISTORICAL_DESCRIPTION",
@@ -14834,12 +14834,12 @@
       }
     }
   },
-  "event_count": 464,
+  "event_count": 465,
   "generated_by": "research/governance/build_registry.py",
-  "head_event_sha256": "27425171f6f62d4af3832160fc13707865ce913c36db661b4564cf967d355693",
-  "projection_sha256": "fa3e14d25b6b6e0b762dbffe8e8e24c55e86a2a5120b4d89359dc75aaaee54a2",
+  "head_event_sha256": "9244f319cce4c57cafdcffc49aaaf798a1cd2001da109aa13f192d5e64a96c86",
+  "projection_sha256": "3e9933946b8734c7d101ce34f3b08ce81856b0a9fc1e52b1c6bc65db4556a597",
   "schema_version": "v0_1",
-  "through_seq": 464,
+  "through_seq": 465,
   "vintages": {
     "HS-2026-12-11": {
       "availability": "AVAILABLE",
