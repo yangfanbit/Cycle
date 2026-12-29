@@ -111,6 +111,70 @@ def check_published_inputs(root_dir=None) -> tuple[list[str], dict]:
     return fails, {"declared_inputs_checked": declared_checked}
 
 
+ARTIFACT_SCAN_ROOTS = (
+    "research/current", "research/research/reports",
+    "research/research/methodology", "exports", "research/artifacts",
+)
+# 与 Stage C 种子扫描口径一致：只把 .json / .md 视作产物；CSV 是研究侧中间证据表，
+# 不在账本版本集合内（不进入 Product 消费）。
+ARTIFACT_SCAN_EXT = (".json", ".md")
+
+
+def check_builder_ledger(root_dir=None) -> tuple[list[str], dict]:
+    """Stage D：builder 接入账本（builders_v0_1.json）+ 产物目录无未登记文件。
+
+    - governed 脚本必须存在；
+    - exceptions 必须写明 reason；
+    - 产物目录内出现**账本未登记**的产物文件 → 说明有脚本绕开账本直接写了产物。
+    """
+    fails = []
+    root_abs = L.root(root_dir)
+    rel = "research/governance/builders_v0_1.json"
+    p = L.p(root_abs, rel)
+    if not os.path.isfile(p):
+        return ["缺少 %s" % rel], {"governed": 0}
+    doc = L.load_json(p)
+    governed = doc.get("governed") or []
+    exceptions = doc.get("exceptions") or []
+    for g in governed:
+        script = g.get("script")
+        if not script:
+            fails.append("builders_v0_1：governed 条目缺 script")
+            continue
+        if not os.path.isfile(L.p(root_abs, script)):
+            fails.append("builders_v0_1：governed 脚本不存在：%s" % script)
+        if not g.get("artifacts"):
+            fails.append("builders_v0_1：governed 缺 artifacts：%s" % script)
+    for e in exceptions:
+        if not e.get("reason"):
+            fails.append("builders_v0_1：exception 缺 reason：%s" % e.get("kind"))
+    # 产物目录扫描：账本版本路径之外的文件 = 绕开账本的直写
+    proj = L.replay(L.load_events(root_abs))
+    registered = set()
+    for art in proj["artifacts"].values():
+        for v in art["versions"].values():
+            registered.add(v["path"])
+    allowed_extra = {"research/archive/MANIFEST.json"}
+    unregistered = []
+    for scan_root in ARTIFACT_SCAN_ROOTS:
+        base = L.p(root_abs, scan_root)
+        if not os.path.isdir(base):
+            continue
+        for dp, dn, fns in os.walk(base):
+            dn[:] = [d for d in dn if d not in ("__pycache__",)]
+            for fn in sorted(fns):
+                if not fn.lower().endswith(ARTIFACT_SCAN_EXT):
+                    continue
+                relp = os.path.relpath(os.path.join(dp, fn), root_abs).replace(os.sep, "/")
+                if relp in registered or relp in allowed_extra:
+                    continue
+                unregistered.append(relp)
+    for relp in sorted(unregistered):
+        fails.append("产物目录出现账本未登记文件（疑似绕过账本直写）：%s" % relp)
+    return fails, {"governed": len(governed), "exceptions": len(exceptions),
+                   "unregistered": len(unregistered)}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", required=True)
@@ -118,8 +182,10 @@ def main(argv=None) -> int:
     fails, warns, stats = L.validate_ledger(None, full=True)
     cmap_fails, cmap_stats = check_consumption_map(None)
     pub_fails, pub_stats = check_published_inputs(None)
+    bld_fails, bld_stats = check_builder_ledger(None)
     fails.extend(cmap_fails)
     fails.extend(pub_fails)
+    fails.extend(bld_fails)
     for w in warns:
         print("WARN:", w)
     if fails:
@@ -128,13 +194,16 @@ def main(argv=None) -> int:
         print("GATE FAIL: ledger（%d 项失败）" % len(fails))
         return 1
     print("PASS: ledger gates（events=%d versions=%d aliases=%d vintages=%d；"
-          "消费映射 %d/%d；observed checked=%d not_collected=%d；legacy_expired=%d）"
+          "消费映射 %d/%d；observed checked=%d not_collected=%d；legacy_expired=%d；"
+          "builders governed=%d exceptions=%d unregistered=%d）"
           % (stats.get("events", 0), stats.get("versions", 0),
              stats.get("aliases", 0), stats.get("vintages", 0),
              cmap_stats["resolved"], cmap_stats["rows"],
              stats.get("observed_checked", 0),
              stats.get("observed_not_collected", 0),
-             stats.get("legacy_expired", 0)))
+             stats.get("legacy_expired", 0),
+             bld_stats.get("governed", 0), bld_stats.get("exceptions", 0),
+             bld_stats.get("unregistered", 0)))
     return 0
 
 

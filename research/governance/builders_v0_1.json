@@ -1,0 +1,120 @@
+{
+  "schema_version": "v0_1",
+  "stage": "Stage D",
+  "updated_on": "2026-12-29",
+  "entrypoint": "python -m research.governance.run_builder",
+  "policy": "builder 的 --write 只能经 traced_run（记录读写）+ publish（发布到账本）执行；产物目录不得被脚本直接写入。",
+  "governed": [
+    {"script": "research/scripts/build_benchmark_parallel_v0_1.py", "artifacts": ["benchmark_parallel"]},
+    {"script": "research/scripts/build_board_semantics_v0_1.py", "artifacts": ["board_semantics"]},
+    {"script": "research/scripts/build_board_theme_classification_v0_1.py", "artifacts": ["board_theme_classification"]},
+    {"script": "research/scripts/build_candidate_digest_v0_1.py", "artifacts": ["candidate_digest"]},
+    {"script": "research/scripts/build_data_gap_audit_v0_1.py", "artifacts": ["data_gap_audit"]},
+    {"script": "research/scripts/build_early_observation_v0_3.py", "artifacts": ["early_observation"]},
+    {"script": "research/scripts/build_external_seasonal_review_v0_2.py", "artifacts": ["external_seasonal_calendar"]},
+    {"script": "research/scripts/build_forward_observation_v0_1.py", "artifacts": ["forward_observation"]},
+    {"script": "research/scripts/build_frontier_board_v0_2.py", "artifacts": ["frontier_board", "event_calendar"]},
+    {"script": "research/scripts/build_governance_classification_v0_1.py", "artifacts": ["governance_classification"]},
+    {"script": "research/scripts/build_historical_info_events_v0_1.py", "artifacts": ["historical_info_events"]},
+    {"script": "research/scripts/build_historical_market_roles_v0_1.py", "artifacts": ["historical_market_roles"]},
+    {"script": "research/scripts/build_historical_replay_v0_3.py", "artifacts": ["historical_replay"]},
+    {"script": "research/scripts/build_kline_confirmation_v0_5.py", "artifacts": ["kline_confirmation"]},
+    {"script": "research/scripts/build_lifecycle_from_intake_v0_2.py", "artifacts": ["lifecycle_from_intake"]},
+    {"script": "research/scripts/build_new_theme_radar_v0_12.py", "artifacts": ["new_theme_radar_view", "new_theme_radar_evidence"]},
+    {"script": "research/scripts/build_official_index_parallel_v0_1.py", "artifacts": ["semiconductor_ai_compute_historical_events"]},
+    {"script": "research/scripts/build_participant_evidence_v0_1.py", "artifacts": ["participant_evidence"]},
+    {"script": "research/scripts/build_pattern_summary_v0_1.py", "artifacts": ["pattern_discovery_summary"]},
+    {"script": "research/scripts/build_peak_referent_v0_5.py", "artifacts": ["peak_referent"]},
+    {"script": "research/scripts/build_phase_declaration_log_v0_1.py", "artifacts": ["phase_declaration_log_view"]},
+    {"script": "research/scripts/build_structural_analogy_v0_15.py", "artifacts": ["structural_analogy_explanations"]},
+    {"script": "research/scripts/build_theme_discovery_v0_1.py", "artifacts": ["theme_discovery"]},
+    {"script": "research/scripts/build_theme_map_v0_1.py", "artifacts": ["theme_map"]},
+    {"script": "research/scripts/build_theme_market_performance.py", "artifacts": ["theme_market_performance"]},
+    {"script": "research/scripts/build_theme_market_v0_1.py", "artifacts": ["theme_market"]},
+    {"script": "research/scripts/build_theme_window_row_confidence_v0_2.py", "artifacts": ["row_confidence_theme_window_v2"]},
+    {"script": "research/scripts/build_time_observation_patterns_v0_2.py", "artifacts": ["time_observation_patterns"]},
+    {"script": "research/scripts/build_weekly_research_v0_1.py", "artifacts": ["weekly_research"]},
+    {"script": "research/scripts/build_workbench_basis_v0_1.py", "artifacts": ["workbench_index", "workbench_eval_basis"]},
+    {"script": "research/scripts/canonicalize_historical_drivers_v0_1.py", "artifacts": ["historical_driver_canonicalization"]},
+    {"script": "research/scripts/check_security_list_alignment_v0_1.py", "artifacts": ["security_list_alignment"]},
+    {"script": "research/scripts/cross_check_price_v0_1.py", "artifacts": ["price_cross_check"]},
+    {"script": "research/scripts/export.py", "artifacts": ["timeline_export"]},
+    {"script": "research/scripts/extract_row_confidence_v0_1.py", "artifacts": ["row_confidence_candidate_digest", "row_confidence_early_observation", "row_confidence_kline_confirmation", "row_confidence_pattern_discovery_summary", "row_confidence_structural_analogy_explanations", "row_confidence_theme_window", "row_confidence_theme_window_v2", "row_confidence_timeline_export"]},
+    {"script": "research/scripts/audit_hfq_basis_v0_1.py", "artifacts": ["hfq_basis_audit"]},
+    {"script": "research/scripts/audit_jump_guard_v0_1.py", "artifacts": ["jump_guard_audit"]},
+    {"script": "research/scripts/audit_market_limit_up_v0_1.py", "artifacts": ["limit_up_audit"]},
+    {"script": "research/scripts/prepare_month_theme_gantt_v0_1.py", "artifacts": ["month_theme_gantt"]},
+    {"script": "research/scripts/verify_external_claims_v0_1.py", "artifacts": ["external_claim_verification"]}
+  ],
+  "exceptions": [
+    {
+      "kind": "unversioned_in_place",
+      "scripts": [
+        "research/scripts/admit_new_themes_v0_1.py",
+        "research/scripts/archive_current_round.py",
+        "research/scripts/monthly_candidate_ledger.py",
+        "research/scripts/monthly_refresh.py",
+        "research/scripts/refresh_current_research.py",
+        "research/current/market_snapshots/scripts/build_market_snapshot_v0_1.py",
+        "research/current/market_snapshots/scripts/project_cc_to_objects_v0_1.py",
+        "research/current/market_snapshots/scripts/project_sa_to_candidates_v0_10.py",
+        "research/current/market_snapshots/scripts/fetch_market_regime_v0_1.py"
+      ],
+      "artifacts": ["current_candidates", "market_snapshot_index", "example_candidates", "narrative_annotations"],
+      "reason": "这些脚本就地改写无版本字段的现行文件（current_candidates.json / market_snapshots/index.json 等）或编排式刷新。publish 要求不可变 (artifact_id, label) 且禁止就地改写，必须先在设计层确定无版本产物的 label 策略（如 snapshot 日期或对象版本），本阶段不擅自发明口径。"
+    },
+    {
+      "kind": "no_builder_script",
+      "artifacts": [
+        "auto_intelligence_historical_events",
+        "consumer_season_historical_events",
+        "flu_historical_events",
+        "media_historical_events",
+        "power_historical_events",
+        "resource_metal_historical_events",
+        "robotics_historical_events",
+        "historical_event_maps_index",
+        "structural_analogy_rule_set"
+      ],
+      "reason": "仓库内没有可复算的 builder 脚本：历史事件地图由 intake/人工研究编纂并经账本 seed 导入，规则集是方法论文档。无脚本可接入 traced_run/publish；后续若补 builder，再登记进 governed。"
+    },
+    {
+      "kind": "frozen_historical_versions",
+      "scripts_glob": [
+        "research/scripts/build_kline_confirmation_v0_[1-4].py",
+        "research/scripts/build_peak_referent_v0_[1-4].py",
+        "research/scripts/build_structural_analogy_explanation_v0_*.py",
+        "research/scripts/build_structural_analogy_research_v0_*.py",
+        "research/scripts/build_structural_analogy_rule_calibration_v0_*.py",
+        "research/scripts/build_structural_analogy_robustness_v0_*.py",
+        "research/scripts/build_structural_analogy_feasibility*.py",
+        "research/scripts/build_structural_analogy_readiness_v0_2.py",
+        "research/scripts/build_structural_analogy_v0_14.py",
+        "research/scripts/build_early_observation_v0_[12].py",
+        "research/scripts/build_frontier_board_v0_1.py",
+        "research/scripts/build_historical_replay_v0_[12].py",
+        "research/scripts/canonicalize_historical_drivers_v0_[234].py",
+        "research/scripts/build_theme_window_row_confidence_v0_1.py",
+        "research/scripts/build_new_theme_radar_v0_1.py",
+        "research/scripts/build_time_observation_patterns.py",
+        "research/scripts/discover_time_observation_patterns.py",
+        "research/scripts/project_sa_to_candidates_v0_[1-9].py",
+        "research/scripts/review_peak_referent_v0_*.py"
+      ],
+      "reason": "已被同族更新版本取代的历史版本脚本；其中部分脚本字节被 check_derived_chain 的 source_sha256_16 锁定（改一字节即红）。它们只用于历史版本溯源，不再用于新版本构建；新版本应新增脚本并登记到 governed。"
+    },
+    {
+      "kind": "test_or_helper",
+      "scripts_glob": [
+        "research/scripts/test_*.py",
+        "research/scripts/gate_*_vintage.py",
+        "research/scripts/validate_*.py",
+        "research/scripts/make_research_handoff_sandbox.py",
+        "research/scripts/batch_auto_research.py",
+        "research/scripts/vintage_support.py",
+        "research/scripts/audit_consumption_refs.py"
+      ],
+      "reason": "测试 / 校验 / 交接沙箱 / 治理辅助脚本，不产出 Product-facing 产物；不在 builder 账本接入范围内。"
+    }
+  ]
+}
