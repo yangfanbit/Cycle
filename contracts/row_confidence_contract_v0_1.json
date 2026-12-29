@@ -221,6 +221,41 @@
         "COMPLETE": "evaluable=true（n=1, comparable_n=1, exclusions=[], 字段齐全）"
       },
       "forbidden_in_product": ["概率点估计", "胜率", "命中率", "score", "排名", "买卖措辞"]
+    },
+    "stage_replay_market_day": {
+      "source": "research/artifacts/stage_replay_year_<YYYY>/<sha256>.json#market_days[]（索引快照见 stage_replay_index#latest.market；行内只存 confidence_code，完整字段由规则 + 行值确定性展开）",
+      "row_key": "{kind: 'stage_replay_market_day', date}；date 为该行交易日 YYYY-MM-DD",
+      "n_rule": "1（单日市场状态行：描述 1 个交易日的规则输出本身，不是频率统计）",
+      "comparable_n_rule": "null（单日对象，分母不适用）",
+      "denominator_status": "NOT_APPLICABLE",
+      "denominator_basis": "无分母：单日市场状态描述，不是比例或频率。n_limit_up / lianban_count / H / prem_close_mean / promote_rate / bomb_rate 均为当日观测值，列入 non_denominator_counts（role=NOT_DENOMINATOR）。",
+      "exclusions_rule": "[]（单日对象无排除项）",
+      "verification_source": "PROVISIONAL（PIT 阶段判定器输出：固定阈值 + 合法迁移状态机，未人工复核）；缺指标行用 INSUFFICIENT",
+      "reproducibility_note": "行级字段可由产物 payload 逐字节复算（STRUCTURE_ONLY：底层行情需 history_scan.db，CI 不复算底层；vintage HS-2026-12-11）",
+      "state_semantics": {
+        "UNKNOWN": "prem_close_mean / promote_rate / bomb_rate 任一为 null（missing_reason=MARKET_METRICS_MISSING_IN_PAYLOAD；unknown_fields 列出缺失字段，payload_gaps 逐条写明 NULL_IN_PAYLOAD）",
+        "PARTIAL": "字段齐全，但 forced=1（状态机校正）或 raw_illegal=1（原始阈值阶段非法）或 new_track=1（首日）；payload_gaps 逐条写明原因",
+        "COMPLETE": "六项指标齐全、forced=0、raw_illegal=0、new_track=0（missing_reason=null，payload_gaps=[]）"
+      },
+      "forbidden_in_product": ["概率点估计", "胜率", "命中率", "score", "排名", "买卖措辞", "预测"]
+    },
+    "stage_replay_cluster_day": {
+      "source": "research/artifacts/stage_replay_year_<YYYY>/<sha256>.json#cluster_days[date][]（行内只存 confidence_code，完整字段由规则 + 行值确定性展开）",
+      "row_key": "{kind: 'stage_replay_cluster_day', date, object_id}；object_id 为滚动共现簇 track id",
+      "n_rule": "n_limit_up（该簇当日纳入阶段判定的涨停股数；梯队宇宙已排除次新/ST/北交所）",
+      "comparable_n_rule": "同 n（n_limit_up）",
+      "denominator_status": "DERIVED_FROM_PAYLOAD_FIELDS",
+      "denominator_basis": "分母 = 该簇当日涨停成员数 n_limit_up；track_age（追踪天数）、levels（梯队层数）、H（最高板）、lianban_count（连板家数）不是分母，列入 non_denominator_counts（role=NOT_DENOMINATOR）。市场级 me_score 不是簇内样本，亦不入分母。",
+      "exclusions_rule": "[]（梯队宇宙的次新/ST/北交所排除是全局口径，不在行级逐条列出）",
+      "thin_sample_thresholds": {"min_n_limit_up": 3, "min_track_age": 3},
+      "verification_source": "PROVISIONAL（单簇单日状态；簇成员为滚动共现近似，非官方分类）；首次观测用 INSUFFICIENT",
+      "reproducibility_note": "行级字段可由产物 payload 逐字节复算（STRUCTURE_ONLY：底层行情需 history_scan.db，CI 不复算底层；vintage HS-2026-12-11）",
+      "state_semantics": {
+        "UNKNOWN": "new_track=1（首次观测，prev_stage=新生，无 prior track 历史；missing_reason=CLUSTER_FIRST_OBSERVATION_NO_TRACK_HISTORY；unknown_fields=[prior_track_history]，payload_gaps 写明）",
+        "PARTIAL": "非首次观测，但 n_limit_up<=2 或 track_age<=2（样本薄）或 forced=1 或 raw_illegal=1；verification=PROVISIONAL，payload_gaps 逐条写明薄样本/校正依据",
+        "COMPLETE": "非首次观测、n_limit_up>=3、track_age>=3、forced=0、raw_illegal=0（missing_reason=null，payload_gaps=[]）"
+      },
+      "forbidden_in_product": ["概率点估计", "胜率", "命中率", "score", "排名", "买卖措辞", "预测"]
     }
   },
   "missing_reason_codes": {
@@ -235,7 +270,9 @@
     "THEME_NOT_A_MACRO_THEME": "Product 侧月份轴：该行未归属宏观主题（或当前不是宏观粒度），不做主题窗口聚合",
     "NO_CMTR_MAPPED_BOARD_FOR_THEME": "Product 侧月份轴：该宏观主题下没有经 CMTR v1 精确解析到本主题的板块窗口",
     "NO_CMTR_MAPPED_BOARD_FOR_THIS_THEME_MONTH": "Product 侧月份轴：该宏观主题有经 CMTR v1 解析的板块窗口，但不覆盖本窗口起始月",
-    "NO_WAVES_IN_THEME_MONTH": "month_theme_gantt：该主题×公历月没有覆盖波段（n=0），无可声明样本"
+    "NO_WAVES_IN_THEME_MONTH": "month_theme_gantt：该主题×公历月没有覆盖波段（n=0），无可声明样本",
+    "MARKET_METRICS_MISSING_IN_PAYLOAD": "stage_replay：市场日行缺 prem_close_mean / promote_rate / bomb_rate（源数据缺失）",
+    "CLUSTER_FIRST_OBSERVATION_NO_TRACK_HISTORY": "stage_replay：簇 track 首次观测（new_track=1，prev_stage=新生），无 prior track 历史可迁移，阶段仅为出生状态"
   },
   "confidence_status_rules": {
     "UNKNOWN": "missing_reason 非空（核心数据缺失或结论本身为 INSUFFICIENT）；missing_reason 必填，且 unknown_fields / payload_gaps 逐条写明缺什么。",

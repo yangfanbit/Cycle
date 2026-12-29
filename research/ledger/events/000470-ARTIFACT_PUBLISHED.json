@@ -1,0 +1,52 @@
+{
+  "actor": "research:stage-replay-migration",
+  "artifact_id": "stage_replay_year_2011",
+  "builder": {
+    "script": "research/scripts/build_stage_replay_v0_1.py",
+    "sha256": "321101df70954134df8e7446d778b5cddd6512c991db2795014ae72c85dad8b1"
+  },
+  "bytes": 38641,
+  "claims_ref": null,
+  "confidence_summary": {
+    "cluster_day": {
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "UNKNOWN": 141,
+      "missing_reason": {
+        "CLUSTER_FIRST_OBSERVATION_NO_TRACK_HISTORY": 141
+      },
+      "rows": 141
+    },
+    "layer": "HISTORICAL_DESCRIPTION",
+    "market_day": {
+      "COMPLETE": 151,
+      "PARTIAL": 89,
+      "UNKNOWN": 4,
+      "missing_reason": {
+        "MARKET_METRICS_MISSING_IN_PAYLOAD": 4
+      },
+      "rows": 244
+    }
+  },
+  "data_vintage": "HS-2026-12-11",
+  "embedded_version": null,
+  "family": "stage_replay",
+  "inputs_declared": [],
+  "inputs_observed_ref": "research/ledger/observed/000470.json",
+  "kind": "HISTORICAL_DESCRIPTION",
+  "label": "v0_1",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "observed_status": "COLLECTED",
+  "params_hash": "51ff1acdff030f2c24811b59ffe9b49555e963a394a9ea8e0756dca728fcf2be",
+  "path": "research/artifacts/stage_replay_year_2011/7e8f72a54dbcfc1caa086316e2b0b4670c962f32533dd6bc4b349783f708d3dd.json",
+  "prev_event_sha256": "5c57688b37515fec03d99607c998c59e1342a8f32cc182287d65a8242d26ddbc",
+  "reproducibility": "STRUCTURE_ONLY",
+  "seq": 470,
+  "sha256": "7e8f72a54dbcfc1caa086316e2b0b4670c962f32533dd6bc4b349783f708d3dd",
+  "ts": "2026-12-29T14:20:32Z",
+  "type": "ARTIFACT_PUBLISHED",
+  "unverified_observed": [],
+  "verification": "PROVISIONAL",
+  "version_id": "sha256:7e8f72a54dbcfc1caa086316e2b0b4670c962f32533dd6bc4b349783f708d3dd",
+  "vintage_state": "EMBEDDED_DATA_VINTAGE"
+}

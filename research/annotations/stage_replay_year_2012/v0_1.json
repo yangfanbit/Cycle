@@ -1,0 +1,39 @@
+{
+  "actor": "research:stage-replay-migration",
+  "annotation_version": "v0_1",
+  "artifact_id": "stage_replay_year_2012",
+  "builder": {
+    "script": "research/scripts/build_stage_replay_v0_1.py"
+  },
+  "confidence": {
+    "cluster_day": {
+      "COMPLETE": 0,
+      "PARTIAL": 13,
+      "UNKNOWN": 426,
+      "missing_reason": {
+        "CLUSTER_FIRST_OBSERVATION_NO_TRACK_HISTORY": 426
+      },
+      "rows": 439
+    },
+    "layer": "HISTORICAL_DESCRIPTION",
+    "market_day": {
+      "COMPLETE": 184,
+      "PARTIAL": 59,
+      "UNKNOWN": 0,
+      "missing_reason": {},
+      "rows": 243
+    }
+  },
+  "data_vintage": "HS-2026-12-11",
+  "embedded_version": null,
+  "family": "stage_replay",
+  "inputs_declared": [],
+  "kind": "HISTORICAL_DESCRIPTION",
+  "label": "v0_1",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "notes": "THREEC-LAB S4 阶段回放按年分块（2012）：市场日行 + 簇日行；只读转写，不重算阶段；行级可信度按 contracts/row_confidence_contract_v0_1.json 的 stage_replay_market_day / stage_replay_cluster_day 声明（簇行样本薄：首次观测 UNKNOWN、n_limit_up<=2 或 track_age<=2 PARTIAL）。上游脚本需 history_scan.db（1.7 GB，gitignored），主项目 CI 不复算，产物以 sha256 固定。",
+  "owner": "research",
+  "reproducibility": "STRUCTURE_ONLY",
+  "verification": "PROVISIONAL",
+  "vintage_state": "EMBEDDED_DATA_VINTAGE"
+}

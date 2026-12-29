@@ -26,6 +26,7 @@ import {
 } from '../../data/timeline/firstScreen';
 import { useRowConfidenceDoc } from '../../data/timeline/rowConfidence';
 import { RichText } from '../RichText';
+import { StageReplayStrip } from '../StageReplay/StageReplayStrip';
 
 const dated = (v: string | null) => (v ? v : '—');
 const numText = (v: number | null) => (v === null ? 'UNKNOWN' : String(v));
@@ -183,6 +184,11 @@ export function FirstScreen({ band, campaignsById }: FirstScreenProps) {
           只描述位置，不作推断。
         </span>
       </div>
+
+      {/* ★ 2026-12-29：THREEC-LAB「当前状态」查询 —— 全局位置上的紧凑状态条。
+          只放在这里（首屏全局位置），不得渲染进任何历史波段详情面板；
+          甘特图仍是第一视觉，本条不占主体。 */}
+      <StageReplayStrip />
 
       {/* ★ 2026-12-28：甘特图接替第一视觉后，结论卡默认折叠 —— 保证 1440×900 首屏
           直接看到下方「月份 × 主题历史分布甘特图」主体；内容一项不删，点开即可看。 */}

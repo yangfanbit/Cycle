@@ -95,7 +95,31 @@ EXPORTS = {
     # 2026-12-28：从 THREEC-LAB 迁入的月份×主题甘特图（A 参考口径，不含春节轴），
     # 账本发布、按需懒加载；大 JSON 不进首屏 bundle。
     "month_theme_gantt": {"lazy": "loadMonthThemeGantt"},
+    # 2026-12-29：从 THREEC-LAB 迁入的 S4 阶段回放「当前状态」查询：
+    # 索引 + 按年份分块（18 个账本产物），按需懒加载，选哪年加载哪年。
+    "stage_replay_index": {"lazy": "loadStageReplayIndex"},
+    "stage_replay_year_2010": {"lazy": "loadStageReplayYear2010"},
+    "stage_replay_year_2011": {"lazy": "loadStageReplayYear2011"},
+    "stage_replay_year_2012": {"lazy": "loadStageReplayYear2012"},
+    "stage_replay_year_2013": {"lazy": "loadStageReplayYear2013"},
+    "stage_replay_year_2014": {"lazy": "loadStageReplayYear2014"},
+    "stage_replay_year_2015": {"lazy": "loadStageReplayYear2015"},
+    "stage_replay_year_2016": {"lazy": "loadStageReplayYear2016"},
+    "stage_replay_year_2017": {"lazy": "loadStageReplayYear2017"},
+    "stage_replay_year_2018": {"lazy": "loadStageReplayYear2018"},
+    "stage_replay_year_2019": {"lazy": "loadStageReplayYear2019"},
+    "stage_replay_year_2020": {"lazy": "loadStageReplayYear2020"},
+    "stage_replay_year_2021": {"lazy": "loadStageReplayYear2021"},
+    "stage_replay_year_2022": {"lazy": "loadStageReplayYear2022"},
+    "stage_replay_year_2023": {"lazy": "loadStageReplayYear2023"},
+    "stage_replay_year_2024": {"lazy": "loadStageReplayYear2024"},
+    "stage_replay_year_2025": {"lazy": "loadStageReplayYear2025"},
+    "stage_replay_year_2026": {"lazy": "loadStageReplayYear2026"},
 }
+
+STAGE_REPLAY_KEYS = frozenset({"stage_replay_index"} | {
+    "stage_replay_year_%d" % y for y in range(2010, 2027)
+})
 
 # 2026-12-25 新增：由 publish.py 写入 research/artifacts/ 的派生产物（不在影子账本中）。
 # 它们只能从账本别名解析，不接受影子账本回退。
@@ -113,10 +137,16 @@ DERIVED_CONFIDENCE_KEYS = frozenset({
 # （非行级可信度派生，但不在影子账本中，走同一账本解析分支。）
 LEDGER_ONLY_KEYS = DERIVED_CONFIDENCE_KEYS | frozenset({
     "month_theme_gantt",
-})
+}) | STAGE_REPLAY_KEYS
 
 
 def _ledger_only_reason(key: str) -> str:
+    if key in STAGE_REPLAY_KEYS:
+        return (
+            "2026-12-29 从 THREEC-LAB 迁入的 S4 阶段回放「当前状态」查询（索引 + 按年份分块）："
+            "经账本发布并由访问层按需懒加载（loadStageReplayIndex / loadStageReplayYearYYYY），"
+            "95,297 行不进首屏 bundle；产物需 history_scan.db，CI 不复算，只读。"
+        )
     if key == "month_theme_gantt":
         return (
             "2026-12-28 从 THREEC-LAB 迁入的月份×主题历史分布甘特图（A 参考口径，不含春节轴）："
@@ -238,7 +268,9 @@ def build_doc() -> dict:
                 "sha256": res["sha256"],
                 "embedded_version": res["version"].get("embedded_version"),
             }
-            fam = art.get("family")
+            # 账本直连产物：family 取账本事件登记值（audit_consumption_refs 对
+            # research/artifacts/<artifact_id>/ 会按目录名给 family，多块同族时须与账本一致）。
+            fam = res["version"].get("family") or art.get("family")
         else:
             entry = by_path.get(rel)
             if not entry:

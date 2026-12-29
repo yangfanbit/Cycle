@@ -1,0 +1,41 @@
+{
+  "actor": "research:stage-replay-migration",
+  "annotation_version": "v0_1",
+  "artifact_id": "stage_replay_index",
+  "builder": {
+    "script": "research/scripts/build_stage_replay_v0_1.py"
+  },
+  "confidence": {
+    "cluster_day": {
+      "COMPLETE": 170,
+      "PARTIAL": 26078,
+      "UNKNOWN": 64935,
+      "missing_reason": {
+        "CLUSTER_FIRST_OBSERVATION_NO_TRACK_HISTORY": 64935
+      },
+      "rows": 91183
+    },
+    "layer": "HISTORICAL_DESCRIPTION",
+    "market_day": {
+      "COMPLETE": 3302,
+      "PARTIAL": 805,
+      "UNKNOWN": 7,
+      "missing_reason": {
+        "MARKET_METRICS_MISSING_IN_PAYLOAD": 7
+      },
+      "rows": 4114
+    }
+  },
+  "data_vintage": "HS-2026-12-11",
+  "embedded_version": null,
+  "family": "stage_replay",
+  "inputs_declared": [],
+  "kind": "HISTORICAL_DESCRIPTION",
+  "label": "v0_1",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "notes": "THREEC-LAB S4 阶段回放迁移索引：覆盖 2010-01-04 ~ 2026-12-11（4,114 市场日 / 91,183 簇行 / 3,832 个有簇快照交易日 / 64,935 track）。只读转写，不重算阶段；剔除兑现率/预测/信号相关定义与 forced_correction 原文（仅保留布尔标记）；按年份分块（stage_replay_year_2010..2026）供 Product 按需懒加载。上游脚本 research/scripts/lab_archive/s4_stage.py 需 history_scan.db（1.7 GB，gitignored），主项目 CI 不复算，产物以 sha256 固定。",
+  "owner": "research",
+  "reproducibility": "STRUCTURE_ONLY",
+  "verification": "PROVISIONAL",
+  "vintage_state": "EMBEDDED_DATA_VINTAGE"
+}

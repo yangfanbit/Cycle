@@ -154,11 +154,36 @@ def _key_for(alias: str, rel: str) -> str:
     return stem.replace("/", ".") or alias.lstrip("@") + ".index"
 
 
+_LEDGER_FAMILIES: dict | None = None
+
+
+def _ledger_families() -> dict:
+    """账本 current 投影里的 artifact family（多块同族产物以账本登记为准）。"""
+    global _LEDGER_FAMILIES
+    if _LEDGER_FAMILIES is None:
+        _LEDGER_FAMILIES = {}
+        path = os.path.join(ROOT, "research", "registry", "current.json")
+        if os.path.isfile(path):
+            try:
+                with io.open(path, encoding="utf-8") as fh:
+                    doc = json.load(fh)
+                for aid, art in (doc.get("artifacts") or {}).items():
+                    fam = (art or {}).get("family")
+                    if fam:
+                        _LEDGER_FAMILIES[aid] = fam
+            except (OSError, ValueError):
+                _LEDGER_FAMILIES = {}
+    return _LEDGER_FAMILIES
+
+
 def _family_for(rel: str) -> str:
     """family = 文件名去掉版本后缀（跨目录同名视为同族，便于双版本检测）。"""
     parts = rel.replace("\\", "/").split("/")
     if len(parts) >= 3 and parts[0] == "research" and parts[1] == "artifacts":
-        return parts[2]
+        aid = parts[2]
+        # 账本发布的多块同族产物（如 stage_replay_index + stage_replay_year_*）：
+        # family 由账本事件登记，须与账本投影一致；无登记时退回 artifact_id。
+        return _ledger_families().get(aid, aid)
     stem = os.path.basename(rel)
     stem = stem[:-5] if stem.endswith(".json") else stem
     return _strip_version(stem)

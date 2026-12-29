@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "stage_replay_year_2023",
+  "decided_at": "2026-12-29",
+  "decided_by": "governance:run_builder",
+  "gate_run": "run_builder",
+  "label": "v0_1",
+  "prev_event_sha256": "93457534a437c15f5f1a94c5eb2b4d02d052b6d2881fb8d81162ceda242ce792",
+  "previous": null,
+  "reason": "run_builder 发布并切换别名",
+  "seq": 495,
+  "ts": "2026-12-29T14:21:05Z",
+  "type": "ALIAS_SET"
+}
