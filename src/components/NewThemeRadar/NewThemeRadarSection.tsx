@@ -25,7 +25,7 @@
  * 待人工复核」；具体主题看「主题：」（由实际命中关键词映射），方向只是上层分组。
  */
 import { useState } from 'react';
-import { newThemeRadarView as raw, loadNewThemeRadarEvidence } from '../../data/artifacts';
+import { newThemeRadarView as raw, loadNewThemeRadarEvidence } from '../../data/artifacts.generated';
 import { RichText } from '../RichText';
 
 interface ThemeLink {

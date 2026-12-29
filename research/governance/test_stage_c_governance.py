@@ -5,8 +5,8 @@
 1. 等价夹具（字段级，不是数量级）：
    - 消费 key（集合由 consumption_manifest.json 推导）：账本投影 vs manifest（含 2 个已登记的
      version 表示差异：manifest null vs payload 内嵌 current_candidates_version）；
-   - 8 个 POINTERS：账本投影 vs research/current/POINTERS.json 逐字段；
-   - 78 个 family / 223 个文件：账本 family 投影 vs contracts/artifact_family_baseline.json；
+   - 旧 POINTERS / family baseline 已于 Stage D 退役：断言文件不存在，并核对账本投影
+     与生成视图（pointers_compat / registry current）一致；
    - 18 条 archive 记录：账本 vs research/archive/MANIFEST.json 逐字段；
    - CHAIN 14 节点覆盖报告（未覆盖如实标 UNKNOWN / FROZEN_SKIP）。
 2. 沙盒发布链路：traced_run 捕获实读 → publish（claims_ref / observed）→
@@ -40,6 +40,8 @@ import publish as PUB  # noqa: E402
 import seed_ledger as S  # noqa: E402
 import check_consumption_boundary as CB  # noqa: E402
 import chain_coverage as CC  # noqa: E402
+import traced_run as TR  # noqa: E402
+import run_builder as RB  # noqa: E402
 
 REPO = L.DEFAULT_ROOT
 
@@ -58,7 +60,6 @@ class EquivalenceTests(unittest.TestCase):
         cls.proj = _proj()
         cls.cmap = _load(L.CONSUMPTION_MAP_REL)
         cls.manifest = _load("contracts/consumption_manifest.json")
-        cls.pointers = _load("research/current/POINTERS.json")
         cls.pointers_compat = _load(L.POINTERS_COMPAT_REL)
         cls.generated_ts = _read_text(os.path.join(REPO, L.GENERATED_TS_REL))
 
@@ -104,10 +105,10 @@ class EquivalenceTests(unittest.TestCase):
                 rep_diffs.append((key, man["version"], emb))
             # consumers：只允许访问层 + 测试文件
             for c in man.get("consumers") or []:
-                allowed = c in (L.GENERATED_TS_REL, "src/data/artifacts.ts") or \
+                allowed = c == L.GENERATED_TS_REL or \
                     "/__tests__/" in c or c.endswith(".test.ts") or c.endswith(".test.tsx")
                 self.assertTrue(allowed, "非法 consumer：%s → %s" % (key, c))
-            self.assertTrue(any(c in (L.GENERATED_TS_REL, "src/data/artifacts.ts")
+            self.assertTrue(any(c == L.GENERATED_TS_REL
                                 for c in man.get("consumers") or []),
                             "消费清单缺访问层 consumer：%s" % key)
         self.assertEqual(
@@ -121,93 +122,38 @@ class EquivalenceTests(unittest.TestCase):
         self.assertEqual(disk_files, {a["file"] for a in manifest_arts.values()})
         self.assertEqual(disk_files, {r["source_file"] for r in self.cmap["rows"]})
 
-    def test_02_pointers_field_level_equivalence(self):
-        old = self.pointers["pointers"]
-        new = self.pointers_compat["pointers"]
-        self.assertEqual(set(old), set(new))
-        for key in sorted(old):
-            self.assertEqual(old[key], new[key], "指针字段不一致：%s" % key)
+    def test_02_retired_legacy_tables_absent_and_pointers_from_ledger(self):
+        # Stage D：五张旧表退役后不得复活
+        for rel in ("research/current/POINTERS.json",
+                    "contracts/consumption_registrations.json",
+                    "contracts/consumption_baseline.json",
+                    "contracts/consumption_legacy_allowlist.json",
+                    "contracts/artifact_family_baseline.json"):
+            self.assertFalse(os.path.exists(os.path.join(REPO, rel)),
+                             "已退役旧表仍存在：%s" % rel)
+        # pointers_compat 的每个指针都必须能解析到账本现行版本
+        for key, entry in self.pointers_compat["pointers"].items():
+            self.assertEqual(entry["status"], "CURRENT")
+            fp = os.path.join(REPO, entry["file"])
+            self.assertTrue(os.path.isfile(fp), "指针文件不存在：%s → %s" % (key, entry["file"]))
         self.assertEqual(self.pointers_compat["_meta"]["governance_flag"],
                          "DRAFT_CONSUMED")
         self.assertEqual(self.pointers_compat["_meta"]["resolved_snapshot_status"], "DRAFT")
+        self.assertEqual(self.pointers_compat["_meta"]["status"], "GENERATED_COMPAT_VIEW")
 
-    def test_03_family_baseline_field_level_equivalence(self):
-        baseline = _load("contracts/artifact_family_baseline.json")["families"]
-        ver_re = re.compile(r"_v(\d+)_(\d+)$")
-        ver1_re = re.compile(r"_v(\d+)$")
-
-        def is_versioned(name):
-            stem = name[:-5] if name.endswith(".json") else name
-            return bool(ver_re.search(stem) or ver1_re.search(stem))
-
-        projected = {}
-        projected_oldrule = {}
-        version_by_path = {}
-        path_by_entry = {}
+    def test_03_family_projection_has_no_duplicate_current(self):
+        # 旧 family baseline 退役后，「一 artifact 一 current」由账本别名约束
         for aid, art in self.proj["artifacts"].items():
-            for label, v in art["versions"].items():
-                p = v["path"]
-                version_by_path[p] = v
-                if p.startswith("research/current/market_snapshots/") or \
-                        p.startswith("research/current/fixtures/") or \
-                        p.startswith("research/current/candidates_archive/"):
-                    continue
-                if p.startswith("research/current/"):
-                    scope = "research/current"
-                elif p.startswith("research/research/reports/"):
-                    scope = "research/research/reports"
-                else:
-                    continue
-                fam = v.get("family") or aid
-                name = os.path.basename(p)
-                key = "%s::%s" % (scope, fam)
-                projected.setdefault(key, []).append(name)
-                path_by_entry[(key, name)] = p
-                # 旧基线（check_family_version_count.py）口径：仅 .json 且文件名以版本号结尾
-                if p.endswith(".json") and is_versioned(name):
-                    oldfam = ver1_re.sub("", ver_re.sub("", name[:-5]))
-                    projected_oldrule.setdefault(
-                        "%s::%s" % (scope, oldfam), []).append(name)
-
-        self.assertEqual(len(baseline), 78)
-        self.assertEqual(sum(len(v) for v in baseline.values()), 223)
-        self.assertEqual(len(projected_oldrule), 78)
-        self.assertEqual(sum(len(v) for v in projected_oldrule.values()), 223)
-        # 双向断言：基线集合 == 旧规则账本投影（不再只验「旧表 ⊆ 账本」）
-        self.assertEqual(
-            {k: sorted(v) for k, v in baseline.items()},
-            {k: sorted(v) for k, v in projected_oldrule.items()},
-            "family 基线集合与旧规则账本投影不一致（双向）")
-
-        # 账本同口径全量投影比旧基线多出的 63 族 / 72 文件：逐条分类核验去向。
-        # 结论：全部属于「账本覆盖更宽」而非「旧基线漏登记」——
-        #   · 25 个非 .json 文件（reports 的 .md 研究记录 + README）
-        #   · 47 个 .json 但不以 _vN(_M) 结尾（CF-/CL-/FO- 日期戳、new_theme_radar
-        #     _view/_evidence、current_candidates / manifest / schema 等无版本名文件）
-        # 这 72 个文件在旧口径（.json + 末尾版本号）下本就不属于 family 版本计数范围。
-        extra_fams = sorted(set(projected) - set(baseline))
-        extra_files = []
-        for key in sorted(projected):
-            base_files = set(baseline.get(key, []))
-            for name in projected[key]:
-                if name not in base_files:
-                    extra_files.append((key, name))
-        self.assertEqual(len(extra_fams), 63)
-        self.assertEqual(len(extra_files), 72)
-        self.assertEqual(sum(len(projected[k]) for k in extra_fams), 72)
-        non_json = [x for x in extra_files if not x[1].endswith(".json")]
-        suffix_json = [x for x in extra_files
-                       if x[1].endswith(".json") and not is_versioned(x[1])]
-        self.assertEqual(len(non_json), 25)
-        self.assertEqual(len(suffix_json), 47)
-        self.assertEqual(len(non_json) + len(suffix_json), 72)
-        for key, name in extra_files:
-            rel = path_by_entry[(key, name)]
-            self.assertIn(rel, version_by_path, "基线外文件不在账本：%s" % rel)
-            fp = os.path.join(REPO, rel)
-            self.assertTrue(os.path.isfile(fp), "基线外文件不在磁盘：%s" % rel)
-            self.assertEqual(L.sha256_file(fp), version_by_path[rel]["sha256"],
-                             "基线外文件磁盘 sha 与账本不一致：%s" % rel)
+            cur = [a for a in art.get("aliases", {}) if a == "current"]
+            self.assertLessEqual(len(cur), 1, "artifact 出现多个 current 别名：%s" % aid)
+            if cur:
+                label = art["aliases"]["current"]["label"]
+                self.assertIn(label, art["versions"], "%s current 指向不存在版本" % aid)
+        # 账本投影的消费 key 全部解析到磁盘上存在的现行版本
+        for row in self.cmap["rows"]:
+            res = L.resolve_alias(self.proj, row["artifact_id"], row["alias"])
+            self.assertIsNotNone(res)
+            self.assertTrue(os.path.isfile(os.path.join(REPO, res["path"])))
 
     def test_08_ledger_versions_disk_sha_bidirectional(self):
         versions = []
@@ -231,7 +177,7 @@ class EquivalenceTests(unittest.TestCase):
         # 反向：旧产物目录下全部 .json/.md 产物文件 == 386 个 seed 账本版本路径
         roots = ("research/current", "research/research/reports",
                  "research/research/methodology", "research/archive", "exports")
-        skip = {"research/archive/MANIFEST.json", "research/current/POINTERS.json"}
+        skip = {"research/archive/MANIFEST.json"}
         disk_artifacts = set()
         for root_rel in roots:
             base = os.path.join(REPO, root_rel)
@@ -479,6 +425,117 @@ class SandboxTests(unittest.TestCase):
         finally:
             shutil.rmtree(sb, ignore_errors=True)
 
+    def test_run_builder_stages_writes_and_publishes_to_ledger(self):
+        sb = self._make_sandbox()
+        try:
+            builder_rel = "research/scripts/probe_ledger_builder.py"
+            builder_abs = os.path.join(sb, builder_rel)
+            os.makedirs(os.path.dirname(builder_abs), exist_ok=True)
+            L.write_text_lf(builder_abs, (
+                "import json, os\n"
+                "root = os.environ['THREEC_GOVERNANCE_ROOT']\n"
+                "inp = os.path.join(root, 'exports', 'timeline_export_v1.json')\n"
+                "with open(inp, encoding='utf-8') as f:\n"
+                "    json.load(f)\n"
+                "out = os.path.join(root, 'research/current/probe_v0_1.json')\n"
+                "with open(out, 'w', encoding='utf-8', newline='\\n') as f:\n"
+                "    f.write('{\"probe\": \"v1\"}\\n')\n"
+                "print('built')\n"))
+            ann_rel = "research/annotations/stage_c_probe/v0_1.json"
+            ann_abs = os.path.join(sb, ann_rel)
+            os.makedirs(os.path.dirname(ann_abs), exist_ok=True)
+            self._write_json(ann_abs, {
+                "annotation_version": "v0_1", "artifact_id": "stage_c_probe",
+                "label": "v0_1", "owner": "test", "inputs_declared": [],
+                "reproducibility": "FULL", "verification": "PROVISIONAL",
+                "actor": "test:stage_d"})
+            spec = [{"match": "research/current/probe_v0_1.json",
+                     "artifact_id": "stage_c_probe", "label": "v0_1",
+                     "annotation": ann_rel, "alias": "current"}]
+            res = RB.run_builder(sb, spec, builder_rel, [], run_id="rb1")
+            self.assertTrue(res["ok"], res)
+            # builder 不得直接写产物目录：旧路径不存在，只在 .tmp staging 里有
+            self.assertFalse(os.path.exists(
+                os.path.join(sb, "research/current/probe_v0_1.json")))
+            staged_abs = os.path.join(
+                sb, ".tmp/governed_run/rb1/staged/research/current/probe_v0_1.json")
+            self.assertTrue(os.path.isfile(staged_abs))
+            # 已发布到账本内容寻址路径 + 切 current 别名
+            pub = res["published"][0]
+            self.assertTrue(pub["path"].startswith("research/artifacts/stage_c_probe/"))
+            self.assertTrue(os.path.isfile(os.path.join(sb, pub["path"])))
+            proj = L.replay(L.load_events(sb))
+            cur = proj["artifacts"]["stage_c_probe"]["aliases"]["current"]
+            self.assertEqual(cur["label"], "v0_1")
+            # traced 文档同时记录 reads 与 writes，且 observed 引用已进事件
+            obs = _load_abs(os.path.join(
+                sb, ".tmp/traced_run/rb1/observed_inputs.json"))
+            self.assertTrue(any(i["path"] == "exports/timeline_export_v1.json"
+                                for i in obs["observed_inputs"]))
+            self.assertTrue(any(w["path"] == "research/current/probe_v0_1.json"
+                                for w in obs["observed_writes"]))
+            pub_events = [item["event"] for item in L.load_events(sb)
+                          if item["event"]["type"] == "ARTIFACT_PUBLISHED"
+                          and item["event"]["artifact_id"] == "stage_c_probe"]
+            self.assertTrue(pub_events)
+            ev = pub_events[-1]
+            self.assertIn(ev["observed_status"],
+                          ("COLLECTED", "COLLECTED_WITH_UNVERIFIED"))
+            self.assertEqual(ev["inputs_observed_ref"],
+                             ".tmp/traced_run/rb1/observed_inputs.json")
+
+            # 缺注解 → 拒绝发布，且旧路径仍不被写入
+            builder2 = "research/scripts/probe_ledger_builder2.py"
+            b2 = os.path.join(sb, builder2)
+            L.write_text_lf(b2, (
+                "import os\n"
+                "root = os.environ['THREEC_GOVERNANCE_ROOT']\n"
+                "out = os.path.join(root, 'research/current/probe2_v0_1.json')\n"
+                "with open(out, 'w', encoding='utf-8', newline='\\n') as f:\n"
+                "    f.write('{\"probe\": \"v2\"}\\n')\n"))
+            spec2 = [{"match": "research/current/probe2_v0_1.json",
+                      "artifact_id": "stage_c_probe", "label": "v0_2",
+                      "annotation": "research/annotations/stage_c_probe/v0_2.json"}]
+            res2 = RB.run_builder(sb, spec2, builder2, [], run_id="rb2")
+            self.assertFalse(res2["ok"])
+            self.assertIn("annotation 文件不存在", res2["error"])
+            self.assertFalse(os.path.exists(
+                os.path.join(sb, "research/current/probe2_v0_1.json")))
+        finally:
+            shutil.rmtree(sb, ignore_errors=True)
+
+    def test_traced_run_records_reads_and_writes_without_staging(self):
+        os.makedirs(os.path.join(REPO, ".tmp"), exist_ok=True)
+        sb = tempfile.mkdtemp(prefix="stage_d_trace_", dir=os.path.join(REPO, ".tmp"))
+        try:
+            for rel in ("research/current/a.json",
+                        "research/research/reports/out.json"):
+                p = os.path.join(sb, rel)
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+            L.write_text_lf(os.path.join(sb, "research/current/a.json"),
+                            L.canonical_json({"a": 1}))
+            builder = os.path.join(sb, "research/scripts/probe_trace.py")
+            os.makedirs(os.path.dirname(builder), exist_ok=True)
+            L.write_text_lf(builder, (
+                "import json, os\n"
+                "root = os.environ['THREEC_GOVERNANCE_ROOT']\n"
+                "with open(os.path.join(root, 'research/current/a.json'), encoding='utf-8') as f:\n"
+                "    json.load(f)\n"
+                "out = os.path.join(root, 'research/research/reports/out.json')\n"
+                "with open(out, 'w', encoding='utf-8', newline='\\n') as f:\n"
+                "    f.write('{\"b\": 2}\\n')\n"))
+            res = TR.run_traced(sb, builder, [], run_id="tr1")
+            self.assertEqual(res["exit_code"], 0)
+            doc = res["doc"]
+            self.assertEqual([i["path"] for i in doc["observed_inputs"]],
+                             ["research/current/a.json"])
+            self.assertEqual([w["path"] for w in doc["observed_writes"]],
+                             ["research/research/reports/out.json"])
+            self.assertTrue(doc["observed_writes"][0]["exists"])
+            self.assertEqual(len(doc["observed_writes"][0]["sha256"]), 64)
+        finally:
+            shutil.rmtree(sb, ignore_errors=True)
+
 
 class MinimalGateTests(unittest.TestCase):
     def _minimal_root(self, events_spec):
@@ -628,8 +685,6 @@ class BoundaryTests(unittest.TestCase):
                 "import x from '@current/x.json';\ntest('x', () => expect(x).toBeTruthy());\n")
             put("src/data/artifacts.generated.ts",
                 "export { default as x } from '@current/x.json';\n")
-            put("src/data/artifacts.ts",
-                "export * from './artifacts.generated';\n")
             rep = CB.scan(root)
             self.assertTrue(any("src/components/Bad.tsx" in v for v in rep["violations"]),
                             rep["violations"])
@@ -637,11 +692,12 @@ class BoundaryTests(unittest.TestCase):
             self.assertTrue(any(t["file"] == "src/components/__tests__/Good.test.tsx"
                                 for t in rep["test_direct_imports"]))
             self.assertFalse(any("artifacts.generated.ts" in v for v in rep["violations"]))
-            # 兼容层若直连也判红
+            # Stage D：兼容层 artifacts.ts 已移除；若有人新建同名文件直连产物，同样判红
             put("src/data/artifacts.ts",
                 "export { default as x } from '@current/x.json';\n")
             rep2 = CB.scan(root)
-            self.assertTrue(any("兼容层不得直连" in v for v in rep2["violations"]),
+            self.assertTrue(any("直连禁止" in v and "artifacts.ts" in v
+                                for v in rep2["violations"]),
                             rep2["violations"])
         finally:
             shutil.rmtree(root, ignore_errors=True)
@@ -661,7 +717,6 @@ class BoundaryTests(unittest.TestCase):
         put("src/data/artifacts.generated.ts",
             "export { default as x } from '@current/x.json';\n"
             "export const all = import.meta.glob('@current/*.json');\n")
-        put("src/data/artifacts.ts", "export * from './artifacts.generated';\n")
         for rel, text in files.items():
             put(rel, text)
         return root

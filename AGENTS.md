@@ -45,6 +45,11 @@ ThreeC = **A股历史机会时间轴 / 历史机会地图**。
 
 Product runtime 不联网、不调用 LLM、不自行生成研究结论。
 
+**Builder 写入账本（Stage D 起）**：Research builder 的 `--write` 必须经
+`python -m research.governance.run_builder`（`traced_run` 记录实际读写 + `publish` 发布到账本），
+不得由脚本直接写产物目录；例外登记在 `research/governance/builders_v0_1.json` 并写明原因，
+产物目录出现账本未登记文件由 `check_ledger_gates.py --check` 判红。
+
 ## 3. 数据与研究原则
 
 永久有效的概念链：
@@ -105,32 +110,35 @@ ThreeC **可以**研究：历史频率 · 条件概率 · 阶段变化概率 · 
 **结构冻结**：`research/schema/schema.sql` 不得就地修改；结构变更只能新增迁移脚本，
 并在 `docs/decisions/` 留一条记录。
 
-**现行指针**是唯一权威，位于 `research/current/POINTERS.json`，
-由 `research/scripts/refresh_downstream.py --check` 的 **C11** 校验
-（`audit_consumption_refs.py` **只复核消费清单，不读 POINTERS** —— 归口不要写错）：
+**现行版本唯一权威 = 事件账本** `research/ledger/events/`；机器可读视图是
+`research/registry/current.json`（由 `research/governance/build_registry.py` 从账本投影生成，
+**不手改**）。原 `research/current/POINTERS.json` 与 C11 已于 Stage D 退役；
+`research/governance/check_ledger_gates.py --check` 与 `build_registry.py --check --full`
+校验别名、sha 与生成视图一致。以下为指针 key 的语义清单（**不在此手写版本号**，
+现行版本以生成视图为准）：
 
-| key | 现行版本 | 状态 |
-|---|---|---|
-| timeline_export | 1.2 | CURRENT |
-| structural_analogy_rule_set | v0.3 | CURRENT |
-| structural_analogy_explanations | 0.15 | CURRENT |
-| market_snapshot | MS-2026-10-23-01（索引 `index.json`） | CURRENT |
-| current_candidates | 无版本字段 | CURRENT |
-| candidate_digest | 0.20 | CURRENT |
-| kline_confirmation | 0.5 | CURRENT |
-| peak_referent | 0.5 | CURRENT |
-| month_theme_gantt | v0.1 | CURRENT |
+| key | 说明 |
+|---|---|
+| timeline_export | canonical export（固定路径 `exports/timeline_export_v1.json`） |
+| structural_analogy_rule_set | SA 方法论文档（`.md`） |
+| structural_analogy_explanations | SA 解释（Product-facing） |
+| market_snapshot | 市场快照索引（`market_snapshots/index.json`） |
+| current_candidates | 当前候选（无版本字段） |
+| candidate_digest | 候选摘要（Product-facing） |
+| kline_confirmation | K 线证实状态（Product-facing） |
+| peak_referent | 峰值参照物（Research-only 上游产物） |
+| month_theme_gantt | 月份×主题历史分布（`research/artifacts/`，账本发布） |
 
 ★ `month_theme_gantt` 为 2026-12-28 从 THREEC-LAB 迁入的 A 参考口径月份×主题历史分布
 （676 波 / 336 段 / 218 板块 / 22 主题，**不含春节轴**）；产物在 `research/artifacts/`，
 经账本发布并按 sha256 固定；生成脚本需 `history_scan.db`（1.7 GB，gitignored），CI 不复算。
 
-指针指向的文件不存在、或产品实际 import 与指针不一致时，CI 失败。
+指针指向的文件不存在、或产品实际 import 与账本现行版本不一致时，CI 失败。
 
 ★ **例外（必须知道）**：`structural_analogy_rule_set` 是 `.md` 方法论文档、`peak_referent`
-是 Research-only 上游产物，产品都不 import，故这两个指针的 `must_match_src_import` 为
+是 Research-only 上游产物，产品都不 import，故这两个 key 的 `must_match_src_import` 为
 `false` —— 对它们**只校验文件存在**，不校验 import 一致性。
-其余指针均为 `true`，按上面的规则判红。
+其余 key 均为 `true`，按账本/消费边界规则判红。
 
 历史版本永不删除，只登记 sha256 并归档到 `research/archive/`。
 `Research Model v1.0` 无独立文件，其语义由本节前四条承载，故不单列指针。
@@ -142,19 +150,20 @@ Canonical Macro Theme Resolution = **CMTR v1**，唯一实现：
 
 ★ **2026-12-11 改成诚实的迁移期口径**：工作树内「同一个 artifact 只保留一个现行版本」
 是**目标状态**，不是当前事实。`research/current/` 与 `research/research/reports/` 至今仍有
-多族版本并存（现状基线见 `contracts/artifact_family_baseline.json`）。
+多族版本并存。
+★ **2026-12-29（Stage D）**：旧 `contracts/artifact_family_baseline.json` 与
+`check_family_version_count.py` 已退役 —— 「一 artifact 一 current」由事件账本别名约束
+（`research/governance/check_ledger_gates.py --check` 校验 current 指向未撤回版本）。
 因此本节的可执行约束是**下面这几条**，而不是一句「只保留一个版本」：
 
 - **迁移期按族逐步归档**：每批只清一族，清完一批再收口；优先清引用关系明确的族。
-- **同族版本数不得增加**：`research/current/` 与 `research/research/reports/` 下
-  同一族的版本数**出现增加即 CI 失败**（`research/scripts/check_family_version_count.py --check`
-  对照基线判定）。新增版本只能以「新增文件 + 同批更新基线 + 写明原因」的方式进入，
-  不允许悄悄躺在目录里。
+- **新版本只能走账本发布**：新增版本以账本事件 + 新 `(artifact_id, label)` 表达，
+  不再在旧目录悄悄放一个新文件。
 - 历史版本移入 `research/archive/<kind>/`，并在 `research/archive/MANIFEST.json`
   登记 path / sha256 / 生成脚本 / 生成日期 / 取代关系。
 - 不删除任何字节；不就地修改；需要时按 sha256 校验后可恢复到工作树。
 - 同一 artifact 有两个版本同时被 Product import → CI 失败
-  （`legacy_reason` 白名单除外）。
+  （仅允许账本 `legacy` 别名显式表达，且必须带 `owner/reason/expires_on`，过期 G4 判红）。
 - ★ **有引用的版本不得硬归档**：归档前逐条确认 `src/`、脚本、测试、文档中的可复现命令
   都不再引用它；只要还有引用就保留，并在本文件或 `docs/` 写明原因。
 
@@ -183,20 +192,22 @@ Canonical Macro Theme Resolution = **CMTR v1**，唯一实现：
 
 ### 5.1 Product 消费边界（ThreeC 1.2 固化）
 
-Product 读取研究产物的**唯一入口**是 `src/data/artifacts.ts` 的具名 key；
-不得在组件或数据层直接 import `@current` / `@observation` / `@exports` / `@market` 路径。
+Product 读取研究产物的**唯一入口**是 `src/data/artifacts.generated.ts` 的具名 key
+（由 `research/governance/build_registry.py` 从事件账本生成，不手改；
+原 `src/data/artifacts.ts` 兼容层已于 Stage D 移除）；
+不得在组件或数据层直接 import `@current` / `@observation` / `@exports` / `@market` / `@artifacts` 路径。
 （`src/**/__tests__/` 为对照测试，可直接读取产物，但必须登记在消费清单中。）
 
 `research/scripts/audit_consumption_refs.py` 从源码生成
-`contracts/consumption_manifest.json`（key → 文件 → 版本 → 消费模块）。
+`contracts/consumption_manifest.json`（key → 文件 → 版本 → 消费模块，生成视图）。
 CI 规则：
-- 源码出现未登记的直连 import → 失败；
-- manifest 中**已登记在** `POINTERS.json` 的 key，必须解析到指针的现行版本 → 失败；
+- 源码出现未登记的直连 import → 失败（G4 AST 检查）；
+- manifest 中每个消费 key 必须能解析到账本别名现行版本 → 失败；
 - 新增消费点必须在同一次提交中更新 manifest（脚本生成，不手写）。
 
 允许消费的目录（版本化 · 只读 · 静态 import，无运行时网络）：
 
-- `exports/timeline_export_v1.json` —— canonical export（版本以 §4 指针表为准）
+- `exports/timeline_export_v1.json` —— canonical export（版本以账本现行别名为准）
 - `research/current/` 下的 Product-facing artifact（`current_candidates.json` · `market_snapshots/`）
 - `research/research/reports/` 下被正式指定的 Product-facing artifact
   （SA · TO · Driver canonicalization · K-Line Confirmation · Early Observation）
@@ -204,8 +215,9 @@ CI 规则：
   按需动态 import，大 JSON 不进首屏主包）
 
 禁止消费：`research/scripts` · `research/database` · `research/intake` · 任何中间结果。
-同一 artifact 的两个版本同时被消费 → 失败，除非在
-`contracts/consumption_legacy_allowlist.json` 登记 `legacy_reason`。
+同一 artifact 的两个版本同时被消费 → 失败；迁移期双版本只能由账本 `legacy` 别名
+（带 `owner / reason / expires_on`）显式表达，过期由 G4 判红
+（原 `contracts/consumption_legacy_allowlist.json` 已于 Stage D 退役）。
 
 > ★ **2026-10-08 新增指定**：`research/research/reports/early_observation_v0_2.json` ——
 > 「**启动前观察**」：每个历史 Campaign **启动前多检查点**（T-60/40/20/10/5/1 交易日）的量价状态

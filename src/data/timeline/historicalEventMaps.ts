@@ -28,7 +28,7 @@ import {
   semiconductorHistoricalEvents as semiDoc,
   consumerSeasonHistoricalEvents as consumerDoc,
   resourceMetalHistoricalEvents as resourceDoc,
-} from '../artifacts';
+} from '../artifacts.generated';
 
 /* ------------------------------------------------------ 通用类型 */
 

@@ -24,7 +24,7 @@ import {
   loadRowConfidenceStructuralAnalogy,
   loadRowConfidenceThemeWindow,
   loadRowConfidenceTimelineExport,
-} from '../artifacts';
+} from '../artifacts.generated';
 
 export type RowConfidenceArtifactId =
   | 'timeline_export'

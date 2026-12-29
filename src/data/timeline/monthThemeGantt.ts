@@ -2,7 +2,7 @@
  * monthThemeGantt.ts —— 月份 × 主题历史分布甘特图（A 参考口径）的只读数据层。
  *
  * 数据来源：`research/artifacts/month_theme_gantt/<sha256>.json`（账本发布，current 别名）。
- * 由 `src/data/artifacts.ts` 的 `loadMonthThemeGantt` 按需动态 import —— 大 JSON 不进首屏 bundle。
+ * 由 `src/data/artifacts.generated.ts` 的 `loadMonthThemeGantt` 按需动态 import —— 大 JSON 不进首屏 bundle。
  *
  * 口径（产物内嵌，原样消费，不改写）：
  * - 676 波 / 336 段主题波段 / 218 行业板块 / 22 主题；
@@ -11,7 +11,7 @@
  * - 行级可信度：本产物未提供逐行置信度（UNKNOWN），不生成概率 / 胜率 / 评分。
  */
 import { useEffect, useState } from 'react';
-import { loadMonthThemeGantt } from '../artifacts';
+import { loadMonthThemeGantt } from '../artifacts.generated';
 
 export type GanttBucketKey = 'all' | 'ge5' | 'gt15' | 'eff';
 export type GanttLoadState = 'loading' | 'ready' | 'failed';

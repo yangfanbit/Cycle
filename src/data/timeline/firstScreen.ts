@@ -23,7 +23,7 @@
  * - 「当前 → 历史」只经 Structural Analogy（不调用 `currentSimilarity`）。
  */
 
-import { candidateDigest, structuralAnalogyExplanations } from '../artifacts';
+import { candidateDigest, structuralAnalogyExplanations } from '../artifacts.generated';
 import {
   parseStructuralAnalogyDataset,
   structuralAnalogyForCandidate,

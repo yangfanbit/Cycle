@@ -49,7 +49,6 @@ ALIASES = {
     "@artifacts": "research/artifacts",
 }
 ACCESS_LAYER = "src/data/artifacts.generated.ts"
-COMPAT_LAYER = "src/data/artifacts.ts"
 
 
 def _run_ast_scan(root_abs):
@@ -196,10 +195,6 @@ def scan(root_dir=None) -> dict:
                 target = _resolve_spec(root_abs, rel, spec)
                 if not target or not _is_artifact_target(target):
                     continue
-                if rel == COMPAT_LAYER:
-                    violations.append(
-                        "%s：兼容层不得直连 %s（请由 artifacts.generated.ts 承接）" % (loc, spec))
-                    continue
                 if rel != ACCESS_LAYER:
                     violations.append(
                         "直连禁止：%s 使用 import.meta.glob 读取 %s（目标 %s）"
@@ -255,10 +250,6 @@ def scan(root_dir=None) -> dict:
                 if not exists:
                     violations.append("%s：测试直连目标不存在 %s" % (loc, spec))
                 continue
-            if rel == COMPAT_LAYER:
-                violations.append(
-                    "%s：兼容层不得直连 %s（请由 artifacts.generated.ts 承接）" % (loc, spec))
-                continue
             if rel != ACCESS_LAYER:
                 violations.append(
                     "直连禁止：%s 直接 import %s（目标 %s）" % (loc, spec, target))
@@ -294,7 +285,6 @@ def scan(root_dir=None) -> dict:
                  "动态 import/require/glob/fetch/测试 helper 中转均判红；"
                  "src/**/__tests__/ 按路径规则豁免并自动列出"),
         "access_layer": ACCESS_LAYER,
-        "compat_layer": COMPAT_LAYER,
         "scanned_files": len(files),
         "access_layer_imports": len(access_imports),
         "access_layer_globs": sorted({g["specifier"] for g in access_globs}),

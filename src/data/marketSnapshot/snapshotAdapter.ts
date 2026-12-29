@@ -1,4 +1,4 @@
-import { marketSnapshotIndex as indexJson, marketSnapshotLoaders } from '../artifacts';
+import { marketSnapshotIndex as indexJson, marketSnapshotLoaders } from '../artifacts.generated';
 import { diffSnapshots } from './snapshotDiff';
 import type { MarketSnapshot, SnapshotDiff } from './types';
 import {

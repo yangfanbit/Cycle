@@ -28,7 +28,7 @@
  * 本模块**不**复用 `currentSimilarity.ts` 的任何判定逻辑（该模块为 `LEGACY / FREEZE`）。
  */
 
-import { loadStructuralAnalogyExplanations } from '../artifacts';
+import { loadStructuralAnalogyExplanations } from '../artifacts.generated';
 
 /* ================= 1. 枚举 ================= */
 

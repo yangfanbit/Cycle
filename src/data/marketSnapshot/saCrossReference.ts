@@ -23,7 +23,7 @@
  * - **只读**：不写文件、不联网、不调 LLM、不改冻结产物。
  */
 import type { MarketSnapshot } from './types';
-import { marketSnapshotLoaders } from '../artifacts';
+import { marketSnapshotLoaders } from '../artifacts.generated';
 import { CANONICAL, snapshotIndex, type SnapshotIndexEntry } from './snapshotAdapter';
 import { STRUCTURAL_STATUS_LABEL, type StructuralStatus } from '../timeline/structuralAnalogy';
 

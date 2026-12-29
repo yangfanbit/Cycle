@@ -44,7 +44,7 @@ import {
   timelineExportV1 as timelineExportJson,
   structuralAnalogyExplanations as saArtifactJson,
   timeObservationPatterns as toArtifactJson,
-} from './artifacts';
+} from './artifacts.generated';
 
 /** 构建时由 Vite `define` 注入；未注入时（如 vitest 直接跑源码）为 `undefined`。 */
 declare const __THREEC_PRODUCT_VERSION__: string | undefined;

@@ -36,9 +36,8 @@ const read = (rel: string) => fs.readFileSync(path.resolve(repo, rel), 'utf-8');
 /** 产品实际消费的 SA artifact（唯一事实来源 = 访问层 / provenance 的静态 import） */
 function importedSaFile(): string {
   // Stage C：静态 import 在账本生成的访问层 artifacts.generated.ts；
-  // artifacts.ts 保留为兼容 re-export 层。
+  // Stage D：兼容层 artifacts.ts 已移除，访问层是唯一入口。
   const src =
-    read('src/data/artifacts.ts') + '\n' +
     read('src/data/artifacts.generated.ts') + '\n' +
     read('src/data/buildProvenance.ts');
   const m = src.match(/structural_analogy_explanations_v0_(\d+)\.json/);

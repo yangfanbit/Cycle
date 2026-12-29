@@ -20,7 +20,6 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 
 const repo = process.cwd();
 const read = (rel: string) => fs.readFileSync(path.resolve(repo, rel), 'utf-8');
@@ -44,9 +43,8 @@ describe('★ 部署溯源一致性（deploy.yml ↔ 产品实际消费）', () 
   const onDisk = saFilesOnDisk();
   const latest = onDisk[onDisk.length - 1];
   // A-6b：SA 的静态 import 位于单一访问层；Stage C 起由账本生成 artifacts.generated.ts，
-  // artifacts.ts 保留为兼容 re-export 层。provenance 仍保留其余引用逻辑。
+  // Stage D 移除兼容层后它就是唯一入口。provenance 仍保留其余引用逻辑。
   const provenanceSrc =
-    read('src/data/artifacts.ts') + '\n' +
     read('src/data/artifacts.generated.ts') + '\n' +
     read('src/data/buildProvenance.ts');
   const deployYml = read('.github/workflows/deploy.yml');
@@ -77,14 +75,15 @@ describe('★ 部署溯源一致性（deploy.yml ↔ 产品实际消费）', () 
     ).toEqual([]);
   });
 
-  it('★★ deploy.yml 通过**可测试的解析器**取版本，且解析器存在', () => {
-    expect(deployYml, 'deploy.yml 应调用解析器').toContain('scripts/resolve_sa_artifact.py');
-    expect(fs.existsSync(path.resolve(repo, 'scripts/resolve_sa_artifact.py'))).toBe(true);
+  it('★★ deploy.yml 通过账本生成视图取版本（Stage D：resolve_sa_artifact 已退役）', () => {
+    expect(deployYml, 'deploy.yml 应读取账本生成视图').toContain('research/registry/current.json');
+    expect(deployYml).not.toMatch(/python\s+scripts\/resolve_sa_artifact\.py/);
+    expect(fs.existsSync(path.resolve(repo, 'scripts/resolve_sa_artifact.py'))).toBe(false);
     // 不得再内联「ls + sort」自行推断版本
     expect(deployYml).not.toMatch(/ls .*structural_analogy_explanations_v\*\.json/);
   });
 
-  it('★★ 解析器的**版本选择规则**：按 (minor, patch) 数值比较，**不是**字典序', () => {
+  it('★★ 版本选择规则：按 (minor, patch) 数值比较，**不是**字典序', () => {
     // 真实场景：仓库里同时存在 v0_9 与 v0_14。
     //   数值比较 → v0_14（正确）；字典序 → v0_9（错误）。
     const names = onDisk.map((x) => x.file);
@@ -97,23 +96,19 @@ describe('★ 部署溯源一致性（deploy.yml ↔ 产品实际消费）', () 
     expect(byLexical[byLexical.length - 1]).not.toBe(latest.file);
   });
 
-  it('★★ 解析器实跑：与产品消费一致时退出 0，且输出 imported 字段', () => {
-    const out = execFileSync(
-      process.env.PYTHON ?? 'python3',
-      ['scripts/resolve_sa_artifact.py', '--json'],
-      { cwd: repo, encoding: 'utf-8' },
-    );
-    const res = JSON.parse(out) as { ok: boolean; imported: string; latest: string };
-    expect(res.ok).toBe(true);
-    expect(res.imported).toBe(latest.file);
-    expect(res.latest).toBe(latest.file);
+  it('★★ registry/current.json 的现行 SA 与磁盘最新一致，且与产品消费一致', () => {
+    const registry = JSON.parse(read('research/registry/current.json')) as {
+      artifacts: Record<string, { current?: { path: string; label: string } }>;
+    };
+    const current = registry.artifacts.structural_analogy_explanations.current;
+    expect(current, 'registry/current.json 缺少 SA 现行别名').toBeTruthy();
+    expect(path.basename(current!.path)).toBe(latest.file);
+    expect(fs.existsSync(path.resolve(repo, current!.path))).toBe(true);
   });
 
-  it('★★ deploy.yml 保留硬门禁：与产品消费版本不一致时拒绝部署', () => {
-    // 硬门禁现在由解析器的退出码承担（`set -euo pipefail` + 非 0 退出即失败）
-    expect(deployYml).toContain('scripts/resolve_sa_artifact.py');
+  it('★★ deploy.yml 保留硬门禁：registry 指向的文件必须存在', () => {
+    expect(deployYml).toContain('research/registry/current.json');
     expect(deployYml).toContain('set -euo pipefail');
-    // 解析器必须能在不一致时报错退出（规则本身在其单测/本测试的上一条覆盖）
-    expect(deployYml).toMatch(/SA_JSON=\$\(python scripts\/resolve_sa_artifact\.py --json\)/);
+    expect(deployYml).toContain('test -f "$SA_REL"');
   });
 });

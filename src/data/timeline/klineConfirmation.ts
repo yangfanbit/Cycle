@@ -42,7 +42,7 @@
 import {
   klineConfirmation as confirmationJson,
   timelineExportV1 as exportJson,
-} from '../artifacts';
+} from '../artifacts.generated';
 
 /** 证实状态（封闭集合） */
 export type KlineConfirmationStatus =

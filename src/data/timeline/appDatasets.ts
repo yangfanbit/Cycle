@@ -13,7 +13,7 @@
  *
  * ★ 语义：本函数只做**数据集选取**，不改写数据、不做推断。
  */
-import { exampleCandidatesFixture as currentCandidateFixtureJson } from '../artifacts';
+import { exampleCandidatesFixture as currentCandidateFixtureJson } from '../artifacts.generated';
 import {
   defaultCurrentCandidateDataset,
   parseCurrentCandidateDataset,

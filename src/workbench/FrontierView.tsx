@@ -17,7 +17,7 @@
  */
 import { useMemo, useState } from 'react';
 import { RichText } from '../components/RichText';
-import { loadBenchmarkParallel } from '../data/artifacts';
+import { loadBenchmarkParallel } from '../data/artifacts.generated';
 
 /** v0_2 机制链接：一条 item 在每个 scope 下最多一条，依据写入产物、不在这里重算。 */
 export interface MechanismLink {

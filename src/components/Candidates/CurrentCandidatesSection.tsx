@@ -17,10 +17,10 @@
  * 分桶不是评分 / 排序 / 概率，也不是「今天也有这种机会」的对照。
  */
 import { useEffect, useMemo, useState } from 'react';
-import { candidateDigest as raw } from '../../data/artifacts';
+import { candidateDigest as raw } from '../../data/artifacts.generated';
 // ★ 跟踪状态 / C1-C3 退出判据来自 canonical 当前候选数据集（只读，用于**解释分桶**；
 //   本组件不修改 tracking_state、不改阈值、不重新判定）。
-import { currentCandidates as trackingRaw } from '../../data/artifacts';
+import { currentCandidates as trackingRaw } from '../../data/artifacts.generated';
 import { RichText } from '../RichText';
 
 interface RelatedSecurity {

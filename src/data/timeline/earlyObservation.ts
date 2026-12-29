@@ -30,7 +30,7 @@
 import {
   earlyObservation as earlyJson,
   timelineExportV1 as exportJson,
-} from '../artifacts';
+} from '../artifacts.generated';
 
 /** 单点的观测量（`relStrength20` 仅 L2 有 —— L1 相对自身恒为 0，故不输出） */
 export interface EarlyObservationPoint {

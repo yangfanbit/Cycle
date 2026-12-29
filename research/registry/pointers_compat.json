@@ -2,7 +2,7 @@
   "_meta": {
     "generated_by": "research/governance/build_registry.py",
     "governance_flag": "DRAFT_CONSUMED",
-    "note": "Stage C 并行视图：字段与 research/current/POINTERS.json 对齐，由账本投影生成；旧 POINTERS.json 保留为只读兼容表，Stage D 再退役。",
+    "note": "Stage D：旧 POINTERS.json 已退役；本视图完全由账本投影生成，是现行指针的唯一机器可读视图（不手改）。",
     "resolved_snapshot_status": "DRAFT",
     "source": "research/ledger",
     "status": "GENERATED_COMPAT_VIEW"

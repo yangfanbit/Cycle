@@ -23,7 +23,7 @@ import {
   themeDiscovery as themeDiscoveryRaw,
   loadWorkbenchEvalBasis,
   loadPhaseDeclarationLog,
-} from '../data/artifacts';
+} from '../data/artifacts.generated';
 import type { DeclarationView, EvalDoc, IndexDoc, PosthocEval, RecordType, UseRecord, WorkbenchItem } from './types';
 import { FrontierView } from './FrontierView';
 import type { FrontierDoc, EventCalendar, ThemeDiscoveryDoc, WeeklyResearchDoc } from './FrontierView';

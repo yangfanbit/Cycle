@@ -14,7 +14,7 @@
  *   **不**证明业务与事件机制相关（联环药业对耳念珠菌的澄清即是反例）。
  * - 无行情的标的**如实显示缺失**，不展示为 0 涨幅、不补造数据。
  */
-import { fluHistoricalEventsV0_4 as eventsRaw } from '../artifacts';
+import { fluHistoricalEventsV0_4 as eventsRaw } from '../artifacts.generated';
 
 export type ParticipantCategory =
   | 'MECHANISM_DIRECT'

@@ -36,7 +36,7 @@
  * 无副作用、无 IO、无网络。
  */
 
-import { currentCandidates as canonicalJson } from '../artifacts';
+import { currentCandidates as canonicalJson } from '../artifacts.generated';
 import { previewTimelineSource } from './timelineAdapter';
 import { parseCurrentCandidateDataset, DIMENSION_LABEL, type PhaseDimension } from './currentCandidate';
 import { buildCurrentCandidateViews } from './currentCandidateAdapter';

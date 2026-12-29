@@ -21,7 +21,7 @@
 
 import type { TimelineCampaign } from './timelineTypes';
 import { campaignDrivers, driverGroupBounds } from './timelineAdapter';
-import { loadHistoricalDriverCanonicalization } from '../artifacts';
+import { loadHistoricalDriverCanonicalization } from '../artifacts.generated';
 
 /* ================= 1. 证据类别轴（Evidence Category） ================= */
 
