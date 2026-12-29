@@ -55,7 +55,6 @@ ARTIFACT_DIRS = (
 ARTIFACT_EXTS = (".json", ".md")
 # 登记表 / 非产物文件不纳入“已发布产物”基线
 NON_ARTIFACT_REL = {
-    "research/current/POINTERS.json",
     "research/archive/MANIFEST.json",
 }
 GOVERNANCE_FIELDS = (

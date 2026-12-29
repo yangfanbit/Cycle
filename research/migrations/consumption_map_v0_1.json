@@ -177,7 +177,7 @@
     }
   },
   "generated_by": "research/governance/build_consumption_map.py",
-  "note": "Stage C 一次性迁移裁决输入：45 个被消费 key（37 个基线 + 8 个账本直连产物：行级可信度派生 + 月份×主题甘特图） → (artifact_id, alias, label)。旧表（consumption_manifest.json / POINTERS.json / consumption_legacy_allowlist.json）不删除、不降级；本文件只驱动账本别名与生成访问层。",
+  "note": "Stage C 一次性迁移裁决输入：45 个被消费 key（37 个基线 + 8 个账本直连产物：行级可信度派生 + 月份×主题甘特图） → (artifact_id, alias, label)。Stage D 已退役 POINTERS.json 与 consumption 三件套/族基线；consumption_manifest.json 保留为生成视图；本文件驱动账本别名与生成访问层。",
   "row_count": 45,
   "rows": [
     {

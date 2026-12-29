@@ -102,15 +102,14 @@ jobs:
       #     · 同一 artifact 两个版本同时被 import 且未登记 legacy_reason → 失败；
       #     · 允许清单之外的直连**只 WARN 并逐条打印**（先做到「可见」，A-6b 再迁移）。
       #
-      #   ★ 2026-12-11（A-8）：新增「消费关系基线」这道锁。
-      #     · manifest 之外还比对 contracts/consumption_baseline.json；
-      #     · 出现基线之外的**新增消费关系**（产物 ← 消费文件）且未在
-      #       contracts/consumption_registrations.json 登记 reason → 失败；
-      #     · `--write` **不写**基线也不写登记表，所以「组件加一条直连 + 跑一次 --write」
-      #       不再能让 CI 变绿（实测：洗白后 --check 仍 exit 1）。
+      #   ★ Stage D：consumption_baseline / consumption_registrations /
+      #     consumption_legacy_allowlist 已退役；本步骤只生成/对账
+      #     contracts/consumption_manifest.json（生成视图）。
+      #     新增直连由 G4 AST（check_consumption_boundary.py --check）判红，
+      #     双版本由账本 legacy 别名（带 owner/reason/expires_on）表达。
       #   不改任何 Research 产物 / 冻结文档；manifest 由脚本生成，不手写。
       # ----------------------------------------------------------------------
-      - name: Consumption manifest + registry (--check)
+      - name: Consumption manifest (--check)
         run: |
           set -euo pipefail
           python research/scripts/audit_consumption_refs.py --check
@@ -129,25 +128,6 @@ jobs:
         run: |
           set -euo pipefail
           python research/scripts/build_archive_manifest_v0_1.py --check
-
-      # ----------------------------------------------------------------------
-      # ★★ A-8（2026-12-11）：§4.1「同族版本数不得增加」。
-      #
-      #   背景：§4.1 原写「工作树内同一个 artifact 只保留一个现行版本」，但仓库至今
-      #   仍有 30+ 族多版本并存 —— 条文与事实不符。2026-12-11 改为**迁移期口径**：
-      #   按族逐步归档，清完一批再收口，但「同族版本数不得增加」必须可机器判定。
-      #
-      #   规则（只读）：
-      #     · 出现 contracts/artifact_family_baseline.json 之外的版本文件 → 失败；
-      #     · 版本文件减少（已归档）→ 只 WARN，提示 --seed-baseline 收口；
-      #     · 新族一次出现多版本 → 失败（新产物应从单版本开始）。
-      #
-      #   ★ 只拦新增，不要求一次清干净 —— 否则这条门禁第一天就全红，等于逼人放宽它。
-      # ----------------------------------------------------------------------
-      - name: Family version count (--check)
-        run: |
-          set -euo pipefail
-          python research/scripts/check_family_version_count.py --check
 
       # ----------------------------------------------------------------------
       # ★★ A-5（2026-12-10）：docs/INDEX.md 由 front-matter 生成。
@@ -182,8 +162,6 @@ jobs:
             python research/scripts/check_vintage_bindings.py --check
           python research/scripts/gate.py --id vintage_mapping -- \
             python research/scripts/build_vintage_mapping_v0_1.py --check
-          python research/scripts/gate.py --id shadow_ledger -- \
-            python research/scripts/build_shadow_ledger_v0_1.py --check
           python research/scripts/test_vintage_governance.py
 
       # ----------------------------------------------------------------------
@@ -197,8 +175,10 @@ jobs:
       #     · 生成物一致：state/current/pointers_compat/artifacts.generated.ts 与账本重算一致；
       #     · G4 消费边界：非测试文件只允许 src/data/artifacts.generated.ts 直连，
       #       src/**/__tests__/ 按路径规则豁免并自动列入报告（不写手工白名单）；
-      #     · 旧表（POINTERS/consumption_manifest/family_baseline/archive MANIFEST/docs
-      #       index_baseline）不删除、不降级，并行比对；旧 gates 继续跑。
+      #     · Stage D 已退役五张旧表（POINTERS / consumption_registrations /
+      #       consumption_baseline / consumption_legacy_allowlist / artifact_family_baseline）
+      #       及 C11 / resolve_sa_artifact / check_family_version_count；consumption_manifest
+      #       保留为生成视图，archive MANIFEST / CHAIN / object_change_registry 暂留。
       # ----------------------------------------------------------------------
       - name: Ledger governance (Stage C)
         run: |
@@ -389,7 +369,7 @@ jobs:
 
           # ★ 这条最关键：C0–C10 覆盖「DB↔export 同步」「产品引用最新 SA」
           #   「快照回指」「themeColors↔根主题」「lifecycle 覆盖」等**跨层一致性**。
-          echo "::group::refresh_downstream --check (C0–C11)"
+          echo "::group::refresh_downstream --check (C0–C10)"
           python research/scripts/gate.py --id refresh_downstream -- \
             python research/scripts/refresh_downstream.py --check
           echo "::endgroup::"
@@ -482,21 +462,17 @@ jobs:
         run: |
           set -euo pipefail
 
-          # ---- ★ SA artifact 版本解析（规则抽到可测试脚本里）----
+          # ---- ★ SA artifact 版本解析（Stage D：改为读账本生成视图 registry/current.json）----
           #   历史教训（2026-10-13）：此处曾写死 `…_v0_5.json`，而产品早已消费 `…_v0_13.json`
           #   → 部署摘要**报错误的版本号**，而 v0_5 文件仍在，所以**不报错、只静默失真**。
-          #
-          #   ★ 规则（见 `scripts/resolve_sa_artifact.py` 的模块 docstring，可独立单测）：
-          #     ① **权威来源 = 产品实际消费**（`src/data/buildProvenance.ts` 的静态 import），不是推断
-          #     ② 最新 = 按 **(minor, patch) 数值**比较取最大 —— ★ **不是**字典序
-          #        （字典序会把 `v0_9` 排到 `v0_13` 之后），★ **不是** mtime
-          #     ③ 两者必须一致，且权威来源指向的文件必须存在；否则**拒绝部署**
-          echo "::group::SA artifact 版本解析"
-          python scripts/resolve_sa_artifact.py
+          #   Stage D 已删除 resolve_sa_artifact.py 与 POINTERS.json：现行版本唯一来源 =
+          #   事件账本投影 `research/registry/current.json`（由 build_registry 生成，不手改）。
+          echo "::group::SA artifact 版本解析（registry/current.json）"
+          SA_REL=$(python -c "import json; d=json.load(open('research/registry/current.json', encoding='utf-8')); print(d['artifacts']['structural_analogy_explanations']['current']['path'])")
+          SA_FILE=$(basename "$SA_REL")
+          test -f "$SA_REL"
+          echo "SA artifact: $SA_REL"
           echo "::endgroup::"
-
-          SA_JSON=$(python scripts/resolve_sa_artifact.py --json)
-          SA_FILE=$(printf '%s' "$SA_JSON" | python -c 'import json,sys; print(json.load(sys.stdin)["imported"])')
 
           {
             echo '## Deployment provenance'
@@ -511,8 +487,8 @@ jobs:
             echo "| Research export generated_at | \`$(node -p "require('./exports/timeline_export_v1.json').generated_at")\` |"
             echo "| Historical objects | \`$(node -p "require('./exports/timeline_export_v1.json').campaigns.length")\` Campaign + \`$(node -p "require('./exports/timeline_export_v1.json').research_candidates.length")\` RC |"
             echo "| SA artifact | \`${SA_FILE}\` |"
-            echo "| SA artifact_version | \`$(node -p "require('./research/research/reports/${SA_FILE}').artifact_version")\` |"
-            echo "| SA rule_set_version | \`$(node -p "require('./research/research/reports/${SA_FILE}').rule_set_version")\` |"
+            echo "| SA artifact_version | \`$(node -p "require('./${SA_REL}').artifact_version")\` |"
+            echo "| SA rule_set_version | \`$(node -p "require('./${SA_REL}').rule_set_version")\` |"
             echo "| TO artifact_version | \`$(node -p "require('./research/research/reports/time_observation_patterns_v0_2.json').artifact_version")\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 

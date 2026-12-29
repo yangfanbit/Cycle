@@ -10,36 +10,33 @@
 本脚本把「谁在消费什么」变成**可生成、可对账**的产物：
 
     src/**/*.{ts,tsx}
-      → 扫描 @exports / @current / @observation / @market 别名 import
+      → 扫描 @exports / @current / @observation / @market / @artifacts 别名 import
       → contracts/consumption_manifest.json（key / file / version / consumers / sha256）
 
-## 两种用法
+## 用法
 
     python research/scripts/audit_consumption_refs.py --write        # 生成/更新 manifest
     python research/scripts/audit_consumption_refs.py --check        # CI 对账（只读）
-    python research/scripts/audit_consumption_refs.py --seed-baseline # 人工：登记当前消费关系基线
 
 `--check` 的失败条件（任一即退出 1）：
 
 1. `src/` 出现**未登记**的直连 import（重新生成的 manifest 与已提交文件不一致）；
-2. import 指向的文件不存在，或落在允许目录之外；
-3. 同一 artifact 的两个版本**同时**被 `src/` import，且未在
-   `contracts/consumption_legacy_allowlist.json` 登记 `legacy_reason`（A-7）；
-4. ★ 出现基线（`contracts/consumption_baseline.json`）之外的**新增消费关系**
-   （file, consumer），且未在 `contracts/consumption_registrations.json` 登记理由。
+2. import 指向的文件不存在；
+3. key 冲突。
 
-★ 第 4 条为什么存在：`--write` 会把源码现状直接写成 manifest，
-于是「组件里加一条直连 → 跑一次 --write → CI 全绿」可以绕过 §5.1 的消费边界。
-`--write` **不写**基线、也不写登记表，所以洗白不再成立：要么改回 `artifacts.ts`，
-要么在登记表里写明为什么必须直连。
+## Stage D 口径
+
+`contracts/consumption_baseline.json` / `consumption_registrations.json` /
+`consumption_legacy_allowlist.json` 已退役（设计 §5.2）：
+- 新增直连由 `research/governance/check_consumption_boundary.py`（G4 AST）判红；
+- 双版本并存由账本 `legacy` 别名（带 `owner/expires_on`）与 G4 过期检查表达；
+- 本脚本只负责生成 / 对账 `consumption_manifest.json` 这一生成视图。
 
 ## 边界
 
-- **只读**（`--write` 只写 manifest；`--seed-baseline` 只写基线 + manifest）。
-  不改任何 Research 产物 / 冻结文档。
-- 不判断「该不该消费」，只让消费关系**可见**。`AGENTS.md` §5.1 的允许目录不变。
-- 允许清单外但仍在允许目录内的直连**只报告 WARN**，不判红 —— 先做到「可见」，
-  逐项迁移到单一访问层（A-6b）再收紧，避免一次性大改。
+- **只读**（`--write` 只写 manifest）。
+- 不改任何 Research 产物 / 冻结文档。
+- 允许清单外但仍在允许目录内的直连**只报告 WARN**，不判红。
 """
 from __future__ import annotations
 
@@ -55,9 +52,6 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
 SRC = os.path.join(ROOT, "src")
 MANIFEST = os.path.join(ROOT, "contracts", "consumption_manifest.json")
-LEGACY_ALLOWLIST = os.path.join(ROOT, "contracts", "consumption_legacy_allowlist.json")
-BASELINE = os.path.join(ROOT, "contracts", "consumption_baseline.json")
-REGISTRATIONS = os.path.join(ROOT, "contracts", "consumption_registrations.json")
 
 # 别名 → 仓库内目录（与 tsconfig.json / vite.config.ts 保持一致）
 ALIASES = {
@@ -263,109 +257,6 @@ def scan() -> dict:
     }
 
 
-def _load_legacy_allowlist() -> dict:
-    if not os.path.isfile(LEGACY_ALLOWLIST):
-        return {"entries": {}}
-    with io.open(LEGACY_ALLOWLIST, encoding="utf-8") as fh:
-        return json.load(fh)
-
-
-def _pairs(manifest: dict) -> set[tuple[str, str]]:
-    """(产物文件, 消费文件) 的消费关系集合 —— 基线/登记表都以它为最小单位。"""
-    return {(row["file"], consumer)
-            for row in manifest["artifacts"]
-            for consumer in row["consumers"]}
-
-
-def _load_baseline():
-    if not os.path.isfile(BASELINE):
-        return None
-    with io.open(BASELINE, encoding="utf-8") as fh:
-        return json.load(fh)
-
-
-def _write_baseline(manifest: dict) -> None:
-    """基线只登记「此刻已存在的消费关系」。--write 不写它 —— 否则新直连可被洗白。"""
-    doc = {
-        "baseline_version": "v0_1",
-        "adopted_at": "2026-12-11",
-        "note": (
-            "A-6b 之后新增的消费关系基线：记录此刻 src/ 里全部 (产物文件, 消费文件)。"
-            "此后**出现基线之外的新增关系即 --check 失败**，除非在 "
-            "contracts/consumption_registrations.json 登记理由。"
-            "本文件只能由 --seed-baseline 更新（人工动作），--write 不会动它。"
-        ),
-        "policy": "fail on added pairs；removed 只 WARN（提示收口）。",
-        "pairs": [{"file": f, "consumer": c} for f, c in sorted(_pairs(manifest))],
-    }
-    with io.open(BASELINE, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(doc, fh, ensure_ascii=False, indent=2)
-        fh.write("\n")
-
-
-def _load_registrations() -> set[tuple[str, str]]:
-    if not os.path.isfile(REGISTRATIONS):
-        return set()
-    with io.open(REGISTRATIONS, encoding="utf-8") as fh:
-        doc = json.load(fh)
-    return {(e.get("file"), e.get("consumer")) for e in doc.get("entries", [])}
-
-
-def _registration_findings(manifest: dict) -> tuple[list[str], list[str]]:
-    """新增消费关系必须登记理由；--write 不能替代登记。"""
-    baseline = _load_baseline()
-    if baseline is None:
-        return ["未找到 %s —— 先运行 --seed-baseline（没有基线就无法判断哪些是新增）"
-                % _posix(os.path.relpath(BASELINE, ROOT))], []
-    base = {(e.get("file"), e.get("consumer")) for e in baseline.get("pairs", [])}
-    cur = _pairs(manifest)
-    registered = _load_registrations()
-    added = cur - base
-    unregistered = sorted(added - registered)
-    fails = [
-        "新增消费关系未登记：%s ← %s（若确需直连，在 contracts/consumption_registrations.json "
-        "登记 reason；否则请改走 src/data/artifacts.ts）" % (f, c)
-        for f, c in unregistered
-    ]
-    warns = [
-        "消费关系消失（请 --seed-baseline 收口）：%s ← %s" % (f, c)
-        for f, c in sorted(base - cur)
-    ]
-    return fails, warns
-
-
-def _dual_version_findings(manifest: dict) -> tuple[list[str], list[str]]:
-    """同一 family 两个版本同时被 import → FAIL（allowlist 除外）。"""
-    by_family: dict[str, list[dict]] = {}
-    for row in manifest["artifacts"]:
-        by_family.setdefault(row["family"], []).append(row)
-
-    allow = _load_legacy_allowlist().get("entries", {})
-    fails, notes = [], []
-    for family, rows in sorted(by_family.items()):
-        versions = sorted({r["version"]["value"] for r in rows if r["version"]})
-        if len(rows) < 2 or len(versions) < 2:
-            continue
-        detail = "；".join(
-            "%s ← %s" % (r["file"], ", ".join(r["consumers"])) for r in rows
-        )
-        entry = allow.get(family)
-        if entry and set(versions) == {
-            entry.get("legacy_version"), entry.get("current_version")
-        }:
-            notes.append(
-                "%s：%s 与 %s 并存（已登记 legacy_reason：%s）"
-                % (family, entry.get("legacy_version"), entry.get("current_version"),
-                   entry.get("reason"))
-            )
-            continue
-        fails.append(
-            "同一 artifact 双版本被 import：%s（%s）→ %s"
-            % (family, ", ".join(versions), detail)
-        )
-    return fails, notes
-
-
 def _diff_manifest(current: dict) -> list[str]:
     if not os.path.isfile(MANIFEST):
         return ["未找到 %s —— 先运行 --write 生成基线" % _posix(os.path.relpath(MANIFEST, ROOT))]
@@ -407,23 +298,9 @@ def main(argv: list[str]) -> int:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--write", action="store_true", help="生成/更新 contracts/consumption_manifest.json")
     g.add_argument("--check", action="store_true", help="CI 对账（只读）")
-    g.add_argument("--seed-baseline", action="store_true",
-                   help="人工：把当前消费关系写成基线（--write 不会动基线）")
     args = ap.parse_args(argv)
 
     manifest = scan()
-
-    if args.seed_baseline:
-        os.makedirs(os.path.dirname(MANIFEST), exist_ok=True)
-        with io.open(MANIFEST, "w", encoding="utf-8", newline="\n") as fh:
-            json.dump(manifest, fh, ensure_ascii=False, indent=2, sort_keys=False)
-            fh.write("\n")
-        _write_baseline(manifest)
-        _print_manifest_summary(manifest)
-        print("已写入 %s（基线）与 %s（清单）：%d 条消费关系"
-              % (_posix(os.path.relpath(BASELINE, ROOT)),
-                 _posix(os.path.relpath(MANIFEST, ROOT)), len(_pairs(manifest))))
-        return 0
 
     if args.write:
         os.makedirs(os.path.dirname(MANIFEST), exist_ok=True)
@@ -459,14 +336,6 @@ def main(argv: list[str]) -> int:
         warnings.append("允许清单之外的直连 %d 项（仅可见，暂不判红）：%s"
                         % (len(outside), ", ".join(outside)))
 
-    dual_fails, dual_notes = _dual_version_findings(manifest)
-    fails.extend(dual_fails)
-    warnings.extend("双版本已登记：" + n for n in dual_notes)
-
-    reg_fails, reg_warns = _registration_findings(manifest)
-    fails.extend(reg_fails)
-    warnings.extend(reg_warns)
-
     _print_manifest_summary(manifest)
     for w in warnings:
         print("WARN " + w)
@@ -475,7 +344,7 @@ def main(argv: list[str]) -> int:
             print("FAIL " + f)
         print("--check：%d 项 FAIL" % len(fails))
         return 1
-    print("--check PASS：消费清单与源码一致 · 无双版本冲突（白名单除外）")
+    print("--check PASS：消费清单与源码一致")
     return 0
 
 

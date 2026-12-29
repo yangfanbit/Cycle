@@ -53,7 +53,6 @@ class TestVintageContract(unittest.TestCase):
             ("build_vintage_sidecar_v0_1.py", ["--check"]),
             ("check_vintage_bindings.py", ["--check"]),
             ("build_vintage_mapping_v0_1.py", ["--check"]),
-            ("build_shadow_ledger_v0_1.py", ["--check"]),
         ):
             rc, out, err = _run(script, *args)
             self.assertEqual(rc, 0, "%s rc=%s out=%s err=%s" % (script, rc, out, err))

@@ -396,8 +396,8 @@ def build_doc() -> dict:
         "note": (
             "Stage C 一次性迁移裁决输入：%d 个被消费 key（%d 个基线 + %d 个账本直连产物：行级可信度派生 + 月份×主题甘特图）"
             " → (artifact_id, alias, label)。"
-            "旧表（consumption_manifest.json / POINTERS.json / consumption_legacy_allowlist.json）"
-            "不删除、不降级；本文件只驱动账本别名与生成访问层。"
+            "Stage D 已退役 POINTERS.json 与 consumption 三件套/族基线；"
+            "consumption_manifest.json 保留为生成视图；本文件驱动账本别名与生成访问层。"
         ) % (len(rows), len(rows) - len(LEDGER_ONLY_KEYS),
              len(LEDGER_ONLY_KEYS)),
         "row_count": len(rows),
