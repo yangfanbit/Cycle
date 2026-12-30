@@ -168,7 +168,7 @@ export default function App() {
   );
 
   // ★ 2026-12-28：第一视觉改为从 THREEC-LAB 迁入的「月份 × 主题」历史分布甘特图
-  //   （A 参考口径，676 波 / 336 段 / 218 板块 / 22 主题；不含春节轴）。
+  //   （A 参考口径，679 波 / 336 段 / 218 板块 / 22 主题；不含春节轴）。
   //   旧的 37 窗口 SeasonalMap 已移除（36/37 窗口 n≤2，本质上没有分母）。
   //   数据按需懒加载（大 JSON 不进首屏主包）；位置带与地图页头共用同一计数。
   const { doc: ganttDoc, state: ganttState } = useMonthThemeGanttDoc();
@@ -371,7 +371,7 @@ export default function App() {
         <FirstScreen band={positionBand} campaignsById={researchCampaignsById} />
 
         {/* ═════════ 月份 × 主题历史分布甘特图 · **第一视觉**（2026-12-28 迁入） ═════════
-            ★ 从 THREEC-LAB 迁入的 A 参考口径（676 波 / 336 段 / 218 板块 / 22 主题），
+            ★ 从 THREEC-LAB 迁入的 A 参考口径（679 波 / 336 段 / 218 板块 / 22 主题），
               接替旧 37 窗口 SeasonalMap（旧图 36/37 窗口 n≤2，本质上没有分母，已移除）。
               不含春节轴。
             ★ 按年 Timeline 仍为**档案层**（下方 `<details>`，内容一项不删）。

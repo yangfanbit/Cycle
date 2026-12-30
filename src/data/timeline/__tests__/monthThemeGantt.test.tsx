@@ -78,15 +78,15 @@ async function mount(d: MonthThemeGanttDoc = doc) {
 }
 
 describe('月份 × 主题甘特图 · 产物口径', () => {
-  it('A 参考口径计数：676 波 / 336 段 / 218 板块 / 22 主题；分档 676/384/80/22', () => {
-    expect(doc.counts.waves).toBe(676);
+  it('A 参考口径计数：679 波 / 336 段 / 218 板块 / 22 主题；分档 679/385/80/22', () => {
+    expect(doc.counts.waves).toBe(679);
     expect(doc.counts.episodes).toBe(336);
     expect(doc.counts.boards).toBe(218);
     expect(doc.counts.themes).toBe(22);
-    expect(Object.keys(doc.waves).length).toBe(676);
+    expect(Object.keys(doc.waves).length).toBe(679);
     expect(doc.themes.length).toBe(22);
     const byKey = Object.fromEntries(doc.buckets.map((b) => [b.key, b.n]));
-    expect(byKey).toEqual({ all: 676, ge5: 384, gt15: 80, eff: 22 });
+    expect(byKey).toEqual({ all: 679, ge5: 385, gt15: 80, eff: 22 });
     expect(doc.summary.effective.effective).toBe(22);
   });
 
@@ -120,8 +120,8 @@ describe('月份 × 主题甘特图 · 产物口径', () => {
     expect(String(doc.provenance?.excluded_views)).toContain('spring_festival_axis');
   });
 
-  it('数据版本固定为 HS-2026-12-11（需 history_scan.db，CI 不复算）', () => {
-    expect(doc.data_vintage?.vintage_id).toBe('HS-2026-12-11');
+  it('数据版本固定为 HS-2026-12-30（需 history_scan.db，CI 不复算）', () => {
+    expect(doc.data_vintage?.vintage_id).toBe('HS-2026-12-30');
     expect(doc.data_vintage?.vintage_state).toBe('EMBEDDED_DATA_VINTAGE');
     expect(String(doc.provenance?.ci_recompute)).toBe('false');
     expect(String(doc.provenance?.ci_note)).toContain('CI 不复算');
@@ -189,8 +189,8 @@ describe('月份 × 主题甘特图 · 渲染与交互', () => {
     expect(html).toContain('历史分布，不是概率也不是规律');
     expect(html).toContain('PIT 收益相关性近似 + 人工归并，非官方分类');
     expect(html).toContain('data-gantt-bucket="all"');
-    expect(html).toContain('data-bucket-n="676"');
-    expect(html).toContain('data-bucket-n="384"');
+    expect(html).toContain('data-bucket-n="679"');
+    expect(html).toContain('data-bucket-n="385"');
     expect(html).toContain('data-bucket-n="80"');
     expect(html).toContain('data-bucket-n="22"');
     expect(html).toContain('A 参考口径');
@@ -362,16 +362,16 @@ describe('月份 × 主题甘特图 · 渲染与交互', () => {
 });
 
 describe('月份 × 主题甘特图 · 行级可信度（v0_2 内嵌，不许全绿）', () => {
-  it('940 行 = 264 主题×月 + 676 波段；状态分布 COMPLETE 793 / PARTIAL 116 / UNKNOWN 31', () => {
+  it('943 行 = 264 主题×月 + 679 波段；状态分布 COMPLETE 801 / PARTIAL 111 / UNKNOWN 31', () => {
     expect(doc.row_confidence).toBeTruthy();
     const rows = doc.row_confidence!.rows;
-    expect(rows).toHaveLength(940);
+    expect(rows).toHaveLength(943);
     const counts = { COMPLETE: 0, PARTIAL: 0, UNKNOWN: 0 };
     for (const r of rows) counts[r.confidence_status] += 1;
-    expect(counts).toEqual({ COMPLETE: 793, PARTIAL: 116, UNKNOWN: 31 });
+    expect(counts).toEqual({ COMPLETE: 801, PARTIAL: 111, UNKNOWN: 31 });
     const byKind = (kind: string) => rows.filter((r) => r.row_key.kind === kind);
     expect(byKind('theme_month')).toHaveLength(264);
-    expect(byKind('wave')).toHaveLength(676);
+    expect(byKind('wave')).toHaveLength(679);
   });
 
   it('主题×月：薄样本（n<=2 或只覆盖 1 年）判 PARTIAL；n=0 判 UNKNOWN；只有 n>=3 且年数>=2 且无排除才 COMPLETE', () => {
@@ -402,11 +402,11 @@ describe('月份 × 主题甘特图 · 行级可信度（v0_2 内嵌，不许全
     expect(zero.missing_reason).toBe('NO_WAVES_IN_THEME_MONTH');
   });
 
-  it('波段明细：可评估 661 行 COMPLETE；末端截断 15 行 PARTIAL 且逐条列出排除项', () => {
+  it('波段明细：可评估 664 行 COMPLETE；末端截断 15 行 PARTIAL 且逐条列出排除项', () => {
     const rows = doc.row_confidence!.rows.filter((r) => r.row_key.kind === 'wave');
     const complete = rows.filter((r) => r.confidence_status === 'COMPLETE');
     const partial = rows.filter((r) => r.confidence_status === 'PARTIAL');
-    expect(complete).toHaveLength(661);
+    expect(complete).toHaveLength(664);
     expect(partial).toHaveLength(15);
     expect(rows.filter((r) => r.confidence_status === 'UNKNOWN')).toHaveLength(0);
     for (const r of complete) {
@@ -423,7 +423,7 @@ describe('月份 × 主题甘特图 · 行级可信度（v0_2 内嵌，不许全
       expect(r.payload_gaps.length).toBeGreaterThan(0);
     }
     expect(ganttWaveRowConfidence(doc, 'A0001')?.confidence_status).toBe('COMPLETE');
-    expect(ganttWaveRowConfidence(doc, 'A0662')?.confidence_status).toBe('PARTIAL');
+    expect(ganttWaveRowConfidence(doc, 'A0679')?.confidence_status).toBe('PARTIAL');
     expect(ganttWaveRowConfidence(doc, '不存在')).toBeNull();
     expect(ganttThemeMonthRowConfidence(doc, '石油石化', 2)?.confidence_status).toBe('UNKNOWN');
     expect(ganttThemeMonthRowConfidence(doc, '不存在', 1)).toBeNull();

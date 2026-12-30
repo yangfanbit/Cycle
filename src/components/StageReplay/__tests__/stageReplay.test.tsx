@@ -90,39 +90,39 @@ function textWithoutDisclaimer(el: HTMLElement): string {
 }
 
 describe('S4 阶段回放 · 产物口径与体积', () => {
-  it('索引覆盖 2010-01-04 ~ 2026-12-11：4,114 市场日 / 91,183 簇行 / 3,832 簇日 / 64,935 track', () => {
+  it('索引覆盖 2010-01-04 ~ 2026-12-30：4,127 市场日 / 91,504 簇行 / 3,845 簇日 / 65,219 track', () => {
     expect(index.coverage.first_date).toBe('2010-01-04');
-    expect(index.coverage.last_date).toBe('2026-12-11');
-    expect(index.coverage.market_days).toBe(4114);
-    expect(index.coverage.cluster_rows).toBe(91183);
-    expect(index.coverage.cluster_days).toBe(3832);
-    expect(index.coverage.tracks).toBe(64935);
+    expect(index.coverage.last_date).toBe('2026-12-30');
+    expect(index.coverage.market_days).toBe(4127);
+    expect(index.coverage.cluster_rows).toBe(91504);
+    expect(index.coverage.cluster_days).toBe(3845);
+    expect(index.coverage.tracks).toBe(65219);
     expect(index.coverage.years).toEqual([
       '2010', '2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018',
       '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026',
     ]);
-    expect(index.trading_dates.length).toBe(4114);
-    expect(index.latest.date).toBe('2026-12-11');
+    expect(index.trading_dates.length).toBe(4127);
+    expect(index.latest.date).toBe('2026-12-30');
   });
 
-  it('最新日快照：市场阶段 扩散 + 六项情绪值（61 / 15 / 5 / 2.14% / 24.59% / 25.61%）', () => {
+  it('最新日快照：市场阶段 启动 + 六项情绪值（48 / 12 / 3 / -0.42% / 17.65% / 29.41%）', () => {
     const latest = marketDayOfYear(year2026, index.latest.date)!;
-    expect(latest.stage).toBe('扩散');
-    expect(latest.nLimitUp).toBe(61);
-    expect(latest.lianbanCount).toBe(15);
-    expect(latest.H).toBe(5);
-    expect(latest.premCloseMean).toBeCloseTo(2.136, 3);
-    expect(latest.promoteRate).toBeCloseTo(24.59, 2);
-    expect(latest.bombRate).toBeCloseTo(25.61, 2);
-    expect(index.latest.cluster_total).toBe(49);
-    expect(index.latest.cluster_non_unstarted).toBe(9);
+    expect(latest.stage).toBe('启动');
+    expect(latest.nLimitUp).toBe(48);
+    expect(latest.lianbanCount).toBe(12);
+    expect(latest.H).toBe(3);
+    expect(latest.premCloseMean).toBeCloseTo(-0.423, 3);
+    expect(latest.promoteRate).toBeCloseTo(17.647, 3);
+    expect(latest.bombRate).toBeCloseTo(29.412, 3);
+    expect(index.latest.cluster_total).toBe(28);
+    expect(index.latest.cluster_non_unstarted).toBe(2);
   });
 
-  it('按年份分块：2015 最大（21,166 簇行），2026 含最新日 49 条簇；年份块计数与索引一致', () => {
+  it('按年份分块：2015 最大（21,166 簇行），2026 含最新日 28 条簇；年份块计数与索引一致', () => {
     expect(year2015.coverage.cluster_rows).toBe(21166);
     expect(year2015.coverage.market_days).toBe(244);
-    expect(year2026.coverage.cluster_rows).toBe(11735);
-    expect(clusterDaysOfYear(year2026, '2026-12-11').length).toBe(49);
+    expect(year2026.coverage.cluster_rows).toBe(12056);
+    expect(clusterDaysOfYear(year2026, '2026-12-30').length).toBe(28);
     let rows = 0;
     let days = 0;
     for (const y of index.coverage.years!) {
@@ -130,15 +130,15 @@ describe('S4 阶段回放 · 产物口径与体积', () => {
       rows += meta.cluster_rows;
       days += meta.cluster_days;
     }
-    expect(rows).toBe(91183);
-    expect(days).toBe(3832);
+    expect(rows).toBe(91504);
+    expect(days).toBe(3845);
   });
 
-  it('固定声明与数据 vintage：HS-2026-12-11；CI 不复算', () => {
+  it('固定声明与数据 vintage：HS-2026-12-30；CI 不复算', () => {
     expect(STAGE_REPLAY_DISCLAIMER).toBe(
-      '这是状态描述，不是信号；数据截止 2026-12-11，需要更新历史库才能往后走。',
+      '这是状态描述，不是信号；数据截止 2026-12-30，需要更新历史库才能往后走。',
     );
-    expect(index.data_vintage.vintage_id).toBe('HS-2026-12-11');
+    expect(index.data_vintage.vintage_id).toBe('HS-2026-12-30');
     expect(index.data_vintage.vintage_state).toBe('EMBEDDED_DATA_VINTAGE');
     expect(String(index.provenance.ci_recompute)).toBe('false');
     expect(String(index.provenance.ci_note)).toContain('CI 不复算');
@@ -165,12 +165,12 @@ describe('S4 阶段回放 · 日期回退与导航', () => {
     expect(holiday.message).toContain(holiday.date);
   });
 
-  it('超出截止日 → 提示并回退到 2026-12-11；早于起始日 → 回退到 2010-01-04', () => {
-    const after = resolveStageReplayDate(index, '2026-12-20');
-    expect(after.date).toBe('2026-12-11');
+  it('超出截止日 → 提示并回退到 2026-12-30；早于起始日 → 回退到 2010-01-04', () => {
+    const after = resolveStageReplayDate(index, '2027-01-05');
+    expect(after.date).toBe('2026-12-30');
     expect(after.fallback).toBe('AFTER_CUTOFF');
     expect(after.message).toContain('晚于数据截止日');
-    expect(after.message).toContain('2026-12-11');
+    expect(after.message).toContain('2026-12-30');
     expect(after.message).toContain('更新历史库');
 
     const before = resolveStageReplayDate(index, '2009-06-01');
@@ -181,17 +181,17 @@ describe('S4 阶段回放 · 日期回退与导航', () => {
 
   it('上一交易日 / 下一交易日边界：首日无上一日、末日无下一日', () => {
     expect(prevTradingDate(index, '2010-01-04')).toBeNull();
-    expect(prevTradingDate(index, '2026-12-11')).toBe('2026-12-10');
-    expect(nextTradingDate(index, '2026-12-11')).toBeNull();
-    expect(nextTradingDate(index, '2026-12-10')).toBe('2026-12-11');
+    expect(prevTradingDate(index, '2026-12-30')).toBe('2026-12-29');
+    expect(nextTradingDate(index, '2026-12-30')).toBeNull();
+    expect(nextTradingDate(index, '2026-12-29')).toBe('2026-12-30');
   });
 });
 
 describe('S4 阶段回放 · 簇排序与行级可信度', () => {
   it('默认只显示非「未启动」簇；排序：阶段→H→涨停家数→连板家数→追踪天数', () => {
-    const rows = clusterDaysOfYear(year2026, '2026-12-11');
+    const rows = clusterDaysOfYear(year2026, '2026-12-30');
     const non = sortStageReplayClusters(rows, false);
-    expect(non.length).toBe(9);
+    expect(non.length).toBe(2);
     expect(non.every((r) => r.stage !== '未启动')).toBe(true);
     expect(non[0].stage).toBe('高潮');
     for (let i = 1; i < non.length; i += 1) {
@@ -205,20 +205,20 @@ describe('S4 阶段回放 · 簇排序与行级可信度', () => {
       ).toBe(true);
     }
     const all = sortStageReplayClusters(rows, true);
-    expect(all.length).toBe(49);
-    expect(all.slice(-40).every((r) => r.stage === '未启动')).toBe(true);
+    expect(all.length).toBe(28);
+    expect(all.slice(-26).every((r) => r.stage === '未启动')).toBe(true);
   });
 
-  it('★ 行级可信度计数如实：市场日行 3302/805/7；簇行 170/26078/64935（C/P/U）', () => {
+  it('★ 行级可信度计数如实：市场日行 3314/806/7；簇行 171/26114/65219（C/P/U）', () => {
     const summary = index.row_confidence.summary!;
-    expect(summary.market_day.rows).toBe(4114);
-    expect(summary.market_day.COMPLETE).toBe(3302);
-    expect(summary.market_day.PARTIAL).toBe(805);
+    expect(summary.market_day.rows).toBe(4127);
+    expect(summary.market_day.COMPLETE).toBe(3314);
+    expect(summary.market_day.PARTIAL).toBe(806);
     expect(summary.market_day.UNKNOWN).toBe(7);
-    expect(summary.cluster_day.rows).toBe(91183);
-    expect(summary.cluster_day.COMPLETE).toBe(170);
-    expect(summary.cluster_day.PARTIAL).toBe(26078);
-    expect(summary.cluster_day.UNKNOWN).toBe(64935);
+    expect(summary.cluster_day.rows).toBe(91504);
+    expect(summary.cluster_day.COMPLETE).toBe(171);
+    expect(summary.cluster_day.PARTIAL).toBe(26114);
+    expect(summary.cluster_day.UNKNOWN).toBe(65219);
     // 簇行不得全标 COMPLETE
     expect(summary.cluster_day.COMPLETE).toBeLessThan(summary.cluster_day.rows * 0.01);
   });
@@ -231,17 +231,17 @@ describe('S4 阶段回放 · 簇排序与行级可信度', () => {
       'reproducibility', 'confidence_status', 'missing_reason', 'unknown_fields',
       'payload_gaps', 'conclusion', 'source_ref',
     ];
-    const clusters = clusterDaysOfYear(year2026, '2026-12-11');
+    const clusters = clusterDaysOfYear(year2026, '2026-12-30');
     const unknown = clusters.find((r) => r.confidence === 'UNKNOWN')!;
     const partial = clusters.find((r) => r.confidence === 'PARTIAL');
-    const market = marketDayOfYear(year2026, '2026-12-11')!;
+    const market = marketDayOfYear(year2026, '2026-12-30')!;
     const mrc = stageReplayMarketDayConfidence(year2026, market, 'stage_replay_year_2026');
     for (const k of required) expect(mrc, `market 缺字段 ${k}`).toHaveProperty(k);
     expect(mrc.confidence_status).toBe('COMPLETE');
     expect(mrc.n).toBe(1);
     expect(mrc.comparable_n).toBeNull();
     expect(mrc.denominator_status).toBe('NOT_APPLICABLE');
-    expect(mrc.vintage_id).toBe('HS-2026-12-11');
+    expect(mrc.vintage_id).toBe('HS-2026-12-30');
     expect(mrc.sha256.length).toBe(64);
 
     const urc = stageReplayClusterDayConfidence(year2026, unknown, 'stage_replay_year_2026');
@@ -282,7 +282,7 @@ describe('S4 阶段回放 · 组件（首屏紧凑状态条 + 折叠簇明细）
     const html = renderToStaticMarkup(<StageReplayStrip />);
     expect(html).toContain('data-stage-replay="1"');
     expect(html).toContain('data-stage-replay-disclaimer="1"');
-    expect(html).toContain('这是状态描述，不是信号；数据截止 2026-12-11，需要更新历史库才能往后走。');
+    expect(html).toContain('这是状态描述，不是信号；数据截止 2026-12-30，需要更新历史库才能往后走。');
     // 懒加载未完成时不得编造状态数字
     expect(html).toContain('data-stage-replay-state="loading"');
   });
@@ -291,20 +291,20 @@ describe('S4 阶段回放 · 组件（首屏紧凑状态条 + 折叠簇明细）
     await mount();
     const section = container.querySelector<HTMLElement>('[data-stage-replay="1"]')!;
     expect(section).not.toBeNull();
-    expect(section.getAttribute('data-stage-replay-date')).toBe('2026-12-11');
-    expect(section.textContent).toContain('2026-12-11');
-    expect(section.querySelector('[data-market-stage]')?.getAttribute('data-market-stage')).toBe('扩散');
+    expect(section.getAttribute('data-stage-replay-date')).toBe('2026-12-30');
+    expect(section.textContent).toContain('2026-12-30');
+    expect(section.querySelector('[data-market-stage]')?.getAttribute('data-market-stage')).toBe('启动');
     const metric = (k: string) => section.querySelector(`[data-metric="${k}"]`)?.textContent;
-    expect(metric('n_limit_up')).toBe('61');
-    expect(metric('lianban_count')).toBe('15');
-    expect(metric('H')).toBe('5');
-    expect(metric('prem_close_mean')).toBe('2.14%');
-    expect(metric('promote_rate')).toBe('24.59%');
-    expect(metric('bomb_rate')).toBe('25.61%');
+    expect(metric('n_limit_up')).toBe('48');
+    expect(metric('lianban_count')).toBe('12');
+    expect(metric('H')).toBe('3');
+    expect(metric('prem_close_mean')).toBe('-0.42%');
+    expect(metric('promote_rate')).toBe('17.65%');
+    expect(metric('bomb_rate')).toBe('29.41%');
     expect(section.textContent).toContain(STAGE_REPLAY_DISCLAIMER);
     expect(section.textContent).toContain('2010-01-04');
-    expect(section.textContent).toContain('2026-12-11');
-    expect(section.textContent).toContain('4114');
+    expect(section.textContent).toContain('2026-12-30');
+    expect(section.textContent).toContain('4127');
     const clean = textWithoutDisclaimer(section);
     for (const word of ['建议', '买入', '概率', '大概率', '信号', '预测', '胜率', '评分', '排名']) {
       expect(clean.includes(word), `状态条不得出现「${word}」`).toBe(false);
@@ -330,7 +330,7 @@ describe('S4 阶段回放 · 组件（首屏紧凑状态条 + 折叠簇明细）
     await act(async () => {
       await new Promise((r) => setTimeout(r, 0));
     });
-    expect(container.querySelectorAll('[data-cluster-row]').length).toBe(9);
+    expect(container.querySelectorAll('[data-cluster-row]').length).toBe(2);
     const stages = Array.from(container.querySelectorAll('[data-cluster-row]')).map(
       (el) => el.getAttribute('data-cluster-stage'),
     );
@@ -342,8 +342,9 @@ describe('S4 阶段回放 · 组件（首屏紧凑状态条 + 折叠簇明细）
       toggle.dispatchEvent(new MouseEvent('click', { bubbles: true }));
       await new Promise((r) => setTimeout(r, 0));
     });
-    // 49 条 > PAGE_SIZE 30：不一次铺满
-    expect(container.querySelectorAll('[data-cluster-row]').length).toBe(30);
+    // 28 条 <= PAGE_SIZE 30：一次显示全部，无「显示更多」按钮
+    expect(container.querySelectorAll('[data-cluster-row]').length).toBe(28);
+    expect(container.querySelector('[data-stage-replay-more]')).toBeNull();
     const allStages = Array.from(container.querySelectorAll('[data-cluster-row]')).map(
       (el) => el.getAttribute('data-cluster-stage'),
     );
@@ -355,13 +356,6 @@ describe('S4 阶段回放 · 组件（首屏紧凑状态条 + 折叠簇明细）
     expect(confs).toContain('UNKNOWN');
     expect(confs).toContain('PARTIAL');
     expect(confs.filter((c) => c === 'COMPLETE').length).toBeLessThan(confs.length);
-
-    const more = container.querySelector<HTMLButtonElement>('[data-stage-replay-more]')!;
-    await act(async () => {
-      more.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-      await new Promise((r) => setTimeout(r, 0));
-    });
-    expect(container.querySelectorAll('[data-cluster-row]').length).toBe(49);
   });
 
   it('切换日期：上一交易日 / 下一交易日 / 最新 / 非交易日回退 / 超出截止日回退 / 按年份加载', async () => {
@@ -377,14 +371,14 @@ describe('S4 阶段回放 · 组件（首屏紧凑状态条 + 折叠簇明细）
       await new Promise((r) => setTimeout(r, 0));
     });
     await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
-    expect(section().getAttribute('data-stage-replay-date')).toBe('2026-12-10');
+    expect(section().getAttribute('data-stage-replay-date')).toBe('2026-12-29');
     expect(latestBtn().disabled).toBe(false);
 
     await act(async () => {
       latestBtn().dispatchEvent(new MouseEvent('click', { bubbles: true }));
       await new Promise((r) => setTimeout(r, 0));
     });
-    expect(section().getAttribute('data-stage-replay-date')).toBe('2026-12-11');
+    expect(section().getAttribute('data-stage-replay-date')).toBe('2026-12-30');
     expect(nextBtn().disabled).toBe(true);
 
     const input = () => container.querySelector<HTMLInputElement>('[data-stage-replay-date-input]')!;
@@ -407,8 +401,8 @@ describe('S4 阶段回放 · 组件（首屏紧凑状态条 + 折叠簇明细）
     expect(fb.textContent).toContain('2026-12-04');
 
     // 超出截止日 → 回退 + 提示
-    await changeDate('2026-12-20');
-    expect(section().getAttribute('data-stage-replay-date')).toBe('2026-12-11');
+    await changeDate('2027-01-05');
+    expect(section().getAttribute('data-stage-replay-date')).toBe('2026-12-30');
     const fb2 = section().querySelector<HTMLElement>('[data-stage-replay-fallback]')!;
     expect(fb2.getAttribute('data-stage-replay-fallback')).toBe('AFTER_CUTOFF');
     expect(fb2.textContent).toContain('晚于数据截止日');
