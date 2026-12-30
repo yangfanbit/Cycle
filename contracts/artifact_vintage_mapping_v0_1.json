@@ -335,7 +335,7 @@
       "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
     },
     {
-      "artifact_file": "research/artifacts/month_theme_gantt/d4136af11d0c942d08eddbe9608325c2e321567cca193d26fc8819547049e96b.json",
+      "artifact_file": "research/artifacts/month_theme_gantt/ca9e8704af9a55694bc75ecc32fa0ea15923311816e37a41c6d38b4dc1f6cb99.json",
       "decision_basis": "由 THREEC-LAB s7/s8 从 history_scan.db 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定。",
       "evidence": {
         "binding_rule": null,
@@ -349,10 +349,10 @@
       "indirect_sources": [],
       "product_key": "month_theme_gantt",
       "reads_history_scan_db": "direct",
-      "sha256": "d4136af11d0c942d08eddbe9608325c2e321567cca193d26fc8819547049e96b",
+      "sha256": "ca9e8704af9a55694bc75ecc32fa0ea15923311816e37a41c6d38b4dc1f6cb99",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
@@ -671,7 +671,7 @@
       "vintage_state": "NO_MARKET_DATA_DEPENDENCY"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_index/3af7e1e78b31141acd6aee1b169064df8c7e0d0730a9b1841dc661161c3f1e13.json",
+      "artifact_file": "research/artifacts/stage_replay_index/04fbaadc477b0f858c6355bf37a81dac553cb6ebd7a87910d6a7acd71bdea96f.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -685,14 +685,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_index",
       "reads_history_scan_db": "direct",
-      "sha256": "3af7e1e78b31141acd6aee1b169064df8c7e0d0730a9b1841dc661161c3f1e13",
+      "sha256": "04fbaadc477b0f858c6355bf37a81dac553cb6ebd7a87910d6a7acd71bdea96f",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2010/ba5b69a31d764c527e7f0f8f59982f1638191734d2635463167bf65eab0a939b.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2010/c9d8abd68af301a85704086d2394be660ee50c9872d546818d6ee54e736993ca.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -706,14 +706,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2010",
       "reads_history_scan_db": "direct",
-      "sha256": "ba5b69a31d764c527e7f0f8f59982f1638191734d2635463167bf65eab0a939b",
+      "sha256": "c9d8abd68af301a85704086d2394be660ee50c9872d546818d6ee54e736993ca",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2011/e8f2c6d57545f1c17bcf2f44fad36ada46be99ae3df63973864bd5237945a8ba.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2011/6744adea6e9d458cd982690322b2cd7ed17c8e0ae207b38ff7c97a475a7241ee.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -727,14 +727,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2011",
       "reads_history_scan_db": "direct",
-      "sha256": "e8f2c6d57545f1c17bcf2f44fad36ada46be99ae3df63973864bd5237945a8ba",
+      "sha256": "6744adea6e9d458cd982690322b2cd7ed17c8e0ae207b38ff7c97a475a7241ee",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2012/1936c864185e5703455f893c6ef3e4a1d6cb7763be027fc4f3d783c1baa57361.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2012/351bc9f95b0f4009d8173352aa27518b2721d092a824d522205802329e3e6a72.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -748,14 +748,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2012",
       "reads_history_scan_db": "direct",
-      "sha256": "1936c864185e5703455f893c6ef3e4a1d6cb7763be027fc4f3d783c1baa57361",
+      "sha256": "351bc9f95b0f4009d8173352aa27518b2721d092a824d522205802329e3e6a72",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2013/ea7e2dd7980fd7915d8f8714ced1c7521fa5d8eb3790fdb0bd139e88535d57db.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2013/2e12b64a0b056558490c802885a4d151d4aeab4b382469f6575d60f2f912a56b.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -769,14 +769,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2013",
       "reads_history_scan_db": "direct",
-      "sha256": "ea7e2dd7980fd7915d8f8714ced1c7521fa5d8eb3790fdb0bd139e88535d57db",
+      "sha256": "2e12b64a0b056558490c802885a4d151d4aeab4b382469f6575d60f2f912a56b",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2014/3bea6c81726ff6fc3bc750e1a4e5715e4db67c785801122887c1cab9aa7b9b2d.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2014/b6636ff88078fd0f106421ebe819b0e8e883d77c2428b6f4f4e175af8d5ad64a.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -790,14 +790,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2014",
       "reads_history_scan_db": "direct",
-      "sha256": "3bea6c81726ff6fc3bc750e1a4e5715e4db67c785801122887c1cab9aa7b9b2d",
+      "sha256": "b6636ff88078fd0f106421ebe819b0e8e883d77c2428b6f4f4e175af8d5ad64a",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2015/7b935e5724cc06d9d63ddf62313162eaa93db1029aaebdad9aa234c3215b697a.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2015/a76af0f546199e125c272f883448a9cd646795aa1e267340c054179dbaf420cb.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -811,14 +811,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2015",
       "reads_history_scan_db": "direct",
-      "sha256": "7b935e5724cc06d9d63ddf62313162eaa93db1029aaebdad9aa234c3215b697a",
+      "sha256": "a76af0f546199e125c272f883448a9cd646795aa1e267340c054179dbaf420cb",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2016/ad8267cc7e4f164da1215ce0450694839d855556b2b9f152283cd0fbd97ca32b.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2016/a7ef26e3f2aed9a911227907b401349080f8797da9438d53031661b882ad23ce.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -832,14 +832,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2016",
       "reads_history_scan_db": "direct",
-      "sha256": "ad8267cc7e4f164da1215ce0450694839d855556b2b9f152283cd0fbd97ca32b",
+      "sha256": "a7ef26e3f2aed9a911227907b401349080f8797da9438d53031661b882ad23ce",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2017/706bb41d4f4a744f12e15847a5489e0a026b7f52bab00a2ebd18afbbc1ff497e.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2017/b18ae512eceb35e135a5ea406c53eab312d61658b853715f09a4872f240cad10.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -853,14 +853,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2017",
       "reads_history_scan_db": "direct",
-      "sha256": "706bb41d4f4a744f12e15847a5489e0a026b7f52bab00a2ebd18afbbc1ff497e",
+      "sha256": "b18ae512eceb35e135a5ea406c53eab312d61658b853715f09a4872f240cad10",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2018/28a9a72493adb5f3996a8f95c3b0b0a2008eaec65a7bab201fa44e77f753e198.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2018/fbfd9afa34d9c8bd65369fd000d73262585623b5e5ebdeeb9ee6c59c9ced6c99.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -874,14 +874,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2018",
       "reads_history_scan_db": "direct",
-      "sha256": "28a9a72493adb5f3996a8f95c3b0b0a2008eaec65a7bab201fa44e77f753e198",
+      "sha256": "fbfd9afa34d9c8bd65369fd000d73262585623b5e5ebdeeb9ee6c59c9ced6c99",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2019/496bee2dc706fb26caca6f792391768c730b248a2a19a7e5770e8c4f6b438b10.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2019/310369a1b7f2a9c421858853c769707437373ecefac7057d2f488d4df237abea.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -895,14 +895,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2019",
       "reads_history_scan_db": "direct",
-      "sha256": "496bee2dc706fb26caca6f792391768c730b248a2a19a7e5770e8c4f6b438b10",
+      "sha256": "310369a1b7f2a9c421858853c769707437373ecefac7057d2f488d4df237abea",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2020/ad94f83f0f267c5f00da3f866ab9a0063e4f4215c1bc37646d0181d22e82f06e.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2020/30b9e350da989ea7549b6b1f7ae80cefabaaec4b8bd2c84b1addce081fd9c034.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -916,14 +916,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2020",
       "reads_history_scan_db": "direct",
-      "sha256": "ad94f83f0f267c5f00da3f866ab9a0063e4f4215c1bc37646d0181d22e82f06e",
+      "sha256": "30b9e350da989ea7549b6b1f7ae80cefabaaec4b8bd2c84b1addce081fd9c034",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2021/fc0e0b0ff002e3535fc4fc36696c60660f4d87c48558db256f5bf73ed9f13185.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2021/c5cfdbff5e96f356bdf7e97659e4baada10d87f2b34100d940b460f308c79433.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -937,14 +937,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2021",
       "reads_history_scan_db": "direct",
-      "sha256": "fc0e0b0ff002e3535fc4fc36696c60660f4d87c48558db256f5bf73ed9f13185",
+      "sha256": "c5cfdbff5e96f356bdf7e97659e4baada10d87f2b34100d940b460f308c79433",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2022/9773356d49d4f5d604d6c4ca0136c83346de6ec35281086fb9bc1d5196e82461.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2022/7830136361bc70ae7dd61f5a10ed407a39112a849f397195d3b0c23d5b10995f.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -958,14 +958,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2022",
       "reads_history_scan_db": "direct",
-      "sha256": "9773356d49d4f5d604d6c4ca0136c83346de6ec35281086fb9bc1d5196e82461",
+      "sha256": "7830136361bc70ae7dd61f5a10ed407a39112a849f397195d3b0c23d5b10995f",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2023/574457356e6bfa23add9ccdbc75533056bc3ee6c6fae672e190697e6b4fec2a5.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2023/4ec65dfa203c60cd48190d4cbd1db8fc88d9c72859fa101715aec0dca4f2e8ad.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -979,14 +979,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2023",
       "reads_history_scan_db": "direct",
-      "sha256": "574457356e6bfa23add9ccdbc75533056bc3ee6c6fae672e190697e6b4fec2a5",
+      "sha256": "4ec65dfa203c60cd48190d4cbd1db8fc88d9c72859fa101715aec0dca4f2e8ad",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2024/e85b31335042471ca2b03a1603bff3368770303fb2f4d896708ad8eb5cd39a40.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2024/3520c0e2e58aeed8a402e7610cbe7138cb9ee99c101ba73ef00bc768f8d8543e.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -1000,14 +1000,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2024",
       "reads_history_scan_db": "direct",
-      "sha256": "e85b31335042471ca2b03a1603bff3368770303fb2f4d896708ad8eb5cd39a40",
+      "sha256": "3520c0e2e58aeed8a402e7610cbe7138cb9ee99c101ba73ef00bc768f8d8543e",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2025/e9b3954f91cd741d64e5cdb789943f17ebaf24a9a0e6da5d44390cb973d6e5ba.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2025/bddfc727b107b4da5907cf254ffcd8f65d5e34fd73040bea091528cf451c7cb6.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -1021,14 +1021,14 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2025",
       "reads_history_scan_db": "direct",
-      "sha256": "e9b3954f91cd741d64e5cdb789943f17ebaf24a9a0e6da5d44390cb973d6e5ba",
+      "sha256": "bddfc727b107b4da5907cf254ffcd8f65d5e34fd73040bea091528cf451c7cb6",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {
-      "artifact_file": "research/artifacts/stage_replay_year_2026/962065e6272131ee5ee4135b4edb49923380db4a947722fbe9b60e60f656ded7.json",
+      "artifact_file": "research/artifacts/stage_replay_year_2026/73ef950fe135d767a2108b28abeb921eda28f5d52a8c97b63c677b1699ac0aee.json",
       "decision_basis": "由 THREEC-LAB s4_stage.py 从 history_scan.db 与 THREEC-LAB/data 生成；主项目 CI 无该库，故按版本化研究产物搬入并以 sha256 固定，只读。",
       "evidence": {
         "binding_rule": null,
@@ -1042,10 +1042,10 @@
       "indirect_sources": [],
       "product_key": "stage_replay_year_2026",
       "reads_history_scan_db": "direct",
-      "sha256": "962065e6272131ee5ee4135b4edb49923380db4a947722fbe9b60e60f656ded7",
+      "sha256": "73ef950fe135d767a2108b28abeb921eda28f5d52a8c97b63c677b1699ac0aee",
       "sidecar_bound": false,
-      "ui_status": "V2 数据（HS-2026-12-11）· 需 history_scan.db，CI 不复算",
-      "vintage_id": "HS-2026-12-11",
+      "ui_status": "V2 数据（HS-2026-12-30）· 需 history_scan.db，CI 不复算",
+      "vintage_id": "HS-2026-12-30",
       "vintage_state": "EMBEDDED_DATA_VINTAGE"
     },
     {

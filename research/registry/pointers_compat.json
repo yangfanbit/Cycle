@@ -35,10 +35,10 @@
       "version": null
     },
     "month_theme_gantt": {
-      "file": "research/artifacts/month_theme_gantt/d4136af11d0c942d08eddbe9608325c2e321567cca193d26fc8819547049e96b.json",
+      "file": "research/artifacts/month_theme_gantt/ca9e8704af9a55694bc75ecc32fa0ea15923311816e37a41c6d38b4dc1f6cb99.json",
       "must_match_src_import": true,
       "status": "CURRENT",
-      "version": "v0.3"
+      "version": "v0.4"
     },
     "peak_referent": {
       "file": "research/research/reports/peak_referent_v0_5.json",

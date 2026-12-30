@@ -8381,11 +8381,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_3",
+          "label": "v0_4",
           "owner": null,
-          "previous": "v0_2",
+          "previous": "v0_3",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 521
+          "seq": 560
         }
       },
       "artifact_id": "month_theme_gantt",
@@ -12428,11 +12428,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 522
+          "seq": 561
         }
       },
       "artifact_id": "stage_replay_index",
@@ -12603,11 +12603,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 523
+          "seq": 562
         }
       },
       "artifact_id": "stage_replay_year_2010",
@@ -12778,11 +12778,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 524
+          "seq": 563
         }
       },
       "artifact_id": "stage_replay_year_2011",
@@ -12953,11 +12953,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 525
+          "seq": 564
         }
       },
       "artifact_id": "stage_replay_year_2012",
@@ -13122,11 +13122,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 526
+          "seq": 565
         }
       },
       "artifact_id": "stage_replay_year_2013",
@@ -13291,11 +13291,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 527
+          "seq": 566
         }
       },
       "artifact_id": "stage_replay_year_2014",
@@ -13460,11 +13460,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 528
+          "seq": 567
         }
       },
       "artifact_id": "stage_replay_year_2015",
@@ -13629,11 +13629,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 529
+          "seq": 568
         }
       },
       "artifact_id": "stage_replay_year_2016",
@@ -13798,11 +13798,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 530
+          "seq": 569
         }
       },
       "artifact_id": "stage_replay_year_2017",
@@ -13967,11 +13967,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 531
+          "seq": 570
         }
       },
       "artifact_id": "stage_replay_year_2018",
@@ -14136,11 +14136,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 532
+          "seq": 571
         }
       },
       "artifact_id": "stage_replay_year_2019",
@@ -14305,11 +14305,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 533
+          "seq": 572
         }
       },
       "artifact_id": "stage_replay_year_2020",
@@ -14474,11 +14474,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 534
+          "seq": 573
         }
       },
       "artifact_id": "stage_replay_year_2021",
@@ -14643,11 +14643,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 535
+          "seq": 574
         }
       },
       "artifact_id": "stage_replay_year_2022",
@@ -14812,11 +14812,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 536
+          "seq": 575
         }
       },
       "artifact_id": "stage_replay_year_2023",
@@ -14981,11 +14981,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 537
+          "seq": 576
         }
       },
       "artifact_id": "stage_replay_year_2024",
@@ -15150,11 +15150,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 538
+          "seq": 577
         }
       },
       "artifact_id": "stage_replay_year_2025",
@@ -15319,11 +15319,11 @@
           "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
           "gate_run": "switch_pointer",
-          "label": "v0_2",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
+          "previous": "v0_2",
           "reason": "人工确认后切换 current 指针（update_pipeline）",
-          "seq": 539
+          "seq": 578
         }
       },
       "artifact_id": "stage_replay_year_2026",
@@ -17968,12 +17968,12 @@
       }
     }
   },
-  "event_count": 559,
+  "event_count": 578,
   "generated_by": "research/governance/build_registry.py",
-  "head_event_sha256": "3d6d53fb578e5251fbad9fc2bf85560ff85c869eb0c23dd60eacbe8215a0495a",
-  "projection_sha256": "5ff974882eb13e29f8e20f33344ef960eb135555d058b5e09516ddce3894c529",
+  "head_event_sha256": "460b3f5e61b81f4504a52b2852f16599d53b0a45589cbe674a4fb0eebe0453e0",
+  "projection_sha256": "ec3f15af1727dfa196d3afa1dc58bb890a21737118d0e111df197686300b5598",
   "schema_version": "v0_1",
-  "through_seq": 559,
+  "through_seq": 578,
   "vintages": {
     "HS-2026-12-11": {
       "availability": "AVAILABLE",
