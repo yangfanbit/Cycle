@@ -1,0 +1,50 @@
+{
+  "actor": "pipeline:update_pipeline",
+  "artifact_id": "stage_replay_year_2016",
+  "builder": {
+    "script": "research/scripts/build_stage_replay_v0_2.py",
+    "sha256": "e4cc27d4d0044537d649a41c87c981e5110fd776ab6b009c3f0938717c7afeb4"
+  },
+  "bytes": 202539,
+  "claims_ref": null,
+  "confidence_summary": {
+    "cluster_day": {
+      "COMPLETE": 5,
+      "PARTIAL": 378,
+      "UNKNOWN": 2097,
+      "missing_reason": {
+        "CLUSTER_FIRST_OBSERVATION_NO_TRACK_HISTORY": 2097
+      },
+      "rows": 2480
+    },
+    "layer": "HISTORICAL_DESCRIPTION",
+    "market_day": {
+      "COMPLETE": 228,
+      "PARTIAL": 16,
+      "UNKNOWN": 0,
+      "missing_reason": {},
+      "rows": 244
+    }
+  },
+  "data_vintage": "HS-2026-12-30",
+  "embedded_version": null,
+  "family": "stage_replay",
+  "inputs_declared": [],
+  "inputs_observed_ref": "research/ledger/observed/000548.json",
+  "kind": "HISTORICAL_DESCRIPTION",
+  "label": "v0_3",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "observed_status": "COLLECTED",
+  "params_hash": "307fce380c3604ba080d0e3cae088c5859aefe28bac781d73e0c5cefb23ca811",
+  "path": "research/artifacts/stage_replay_year_2016/a7ef26e3f2aed9a911227907b401349080f8797da9438d53031661b882ad23ce.json",
+  "prev_event_sha256": "57bf766f5efd51872c858cb7c99d0598b72723d988157725667db2d88ee705ed",
+  "reproducibility": "STRUCTURE_ONLY",
+  "seq": 548,
+  "sha256": "a7ef26e3f2aed9a911227907b401349080f8797da9438d53031661b882ad23ce",
+  "ts": "2026-12-30T15:39:14Z",
+  "type": "ARTIFACT_PUBLISHED",
+  "unverified_observed": [],
+  "verification": "PROVISIONAL",
+  "version_id": "sha256:a7ef26e3f2aed9a911227907b401349080f8797da9438d53031661b882ad23ce",
+  "vintage_state": "EMBEDDED_DATA_VINTAGE"
+}

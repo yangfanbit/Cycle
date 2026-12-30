@@ -1,0 +1,27 @@
+{
+  "annotation_version": "v0_4",
+  "artifact_id": "month_theme_gantt",
+  "label": "v0_4",
+  "owner": "research",
+  "family": "month_theme_gantt",
+  "kind": "HISTORICAL_DESCRIPTION",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "inputs_declared": [],
+  "reproducibility": "STRUCTURE_ONLY",
+  "verification": "PROVISIONAL",
+  "data_vintage": "HS-2026-12-30",
+  "vintage_state": "EMBEDDED_DATA_VINTAGE",
+  "embedded_version": null,
+  "builder": {
+    "script": "research/scripts/build_month_theme_gantt_v0_3.py"
+  },
+  "actor": "pipeline:update_pipeline",
+  "confidence": {
+    "rows": 943,
+    "COMPLETE": 801,
+    "PARTIAL": 111,
+    "UNKNOWN": 31,
+    "layer": "HISTORICAL_DESCRIPTION"
+  },
+  "notes": "数据更新管线从 THREEC-LAB 重算结果搬入（as_of=2026-12-30）；剔除春节轴；行级可信度按冻结阈值派生；数值等价性由管线门禁校验。不生成概率/评分/预测。"
+}

@@ -1,0 +1,39 @@
+{
+  "annotation_version": "v0_3",
+  "artifact_id": "stage_replay_year_2018",
+  "label": "v0_3",
+  "owner": "research",
+  "family": "stage_replay",
+  "kind": "HISTORICAL_DESCRIPTION",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "inputs_declared": [],
+  "reproducibility": "STRUCTURE_ONLY",
+  "verification": "PROVISIONAL",
+  "data_vintage": "HS-2026-12-30",
+  "vintage_state": "EMBEDDED_DATA_VINTAGE",
+  "embedded_version": null,
+  "builder": {
+    "script": "research/scripts/build_stage_replay_v0_2.py"
+  },
+  "actor": "pipeline:update_pipeline",
+  "confidence": {
+    "market_day": {
+      "COMPLETE": 227,
+      "PARTIAL": 16,
+      "UNKNOWN": 0,
+      "missing_reason": {},
+      "rows": 243
+    },
+    "cluster_day": {
+      "COMPLETE": 3,
+      "PARTIAL": 278,
+      "UNKNOWN": 2176,
+      "missing_reason": {
+        "CLUSTER_FIRST_OBSERVATION_NO_TRACK_HISTORY": 2176
+      },
+      "rows": 2457
+    },
+    "layer": "HISTORICAL_DESCRIPTION"
+  },
+  "notes": "数据更新管线从 THREEC-LAB S4 重算结果搬入（as_of=2026-12-30）；只读转写，不重算阶段；行级可信度按冻结阈值派生；数值等价性由管线门禁校验。不生成概率/评分/预测。"
+}

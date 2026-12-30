@@ -17,13 +17,16 @@ import glob
 import io
 import json
 import os
+import sqlite3
 import sys
 
 import vintage_support as vs
 
 V1_ID = "HS-LEGACY-2026-12-03"
 V2_ID = "HS-2026-12-11"
+V3_ID = "HS-2026-12-30"
 REGISTERED_AT = "2026-12-24"
+V3_RECORDED_AT = "2026-12-31"
 
 BINDING_PATTERNS = {
     "pattern_discovery": (
@@ -78,18 +81,51 @@ def _v1_doc() -> dict:
     }
 
 
-def _v2_doc(existing: dict = None) -> dict:
-    """从当前 history_scan.db 计算 V2 指纹；无库时保留已有记录（CI 只校验结构）。"""
+def _read_ingest_meta() -> dict:
+    """读取增量补数写入 scan_meta 的来源与时间（拉取来源/时间必须如实登记）。"""
+    con = sqlite3.connect("file:%s?mode=ro" % vs.SCAN_DB, uri=True)
+    try:
+        row = con.execute(
+            "SELECT k, v FROM scan_meta WHERE k LIKE 'incremental_update_%' ORDER BY k DESC LIMIT 1"
+        ).fetchone()
+    finally:
+        con.close()
+    if not row:
+        raise SystemExit("FAIL: scan_meta 缺少 incremental_update_* 来源记录，无法登记 %s" % V3_ID)
+    meta = json.loads(row[1])
+    return {
+        "meta_key": row[0],
+        "script": meta.get("script"),
+        "fetched_at": meta.get("fetched_at"),
+        "cutoff": meta.get("cutoff"),
+        "calendar_new_dates": meta.get("calendar_new_dates") or [],
+        "appended_rows_by_kind": meta.get("appended_rows_by_kind") or {},
+        "sources": meta.get("sources") or {},
+    }
+
+
+def _v3_doc(existing: dict = None) -> dict:
+    """从当前 history_scan.db 计算 V3（HS-2026-12-30）指纹；无库时保留已有记录。
+
+    - 已登记 V3 不得就地改写：当前库指纹与已有记录不一致时直接失败；
+    - HS-2026-12-11（V2）记录由 build_data_vintages 原样保留，不在此重算。
+    """
     db = vs.SCAN_DB
     if not os.path.exists(db):
         if existing:
             return existing
-        raise SystemExit("FAIL: 本地无 history_scan.db，无法生成 %s 指纹" % V2_ID)
+        raise SystemExit("FAIL: 本地无 history_scan.db，无法生成 %s 指纹" % V3_ID)
     fp = vs.db_fingerprint(db, with_file_sha=True)
     manifest = fp["manifest"]
+    if existing:
+        if (existing.get("manifest_sha256") != fp["manifest_sha256"]
+                or existing.get("db_sha256") != fp["file_sha256"]):
+            raise SystemExit(
+                "FAIL: 当前 history_scan.db 指纹与已登记 %s 不一致；"
+                "已登记 vintage 不得就地改写，请新增 vintage" % V3_ID)
     return {
-        "vintage_id": V2_ID,
-        "label": "V2 · 新库口径（2026-12-11 重建）",
+        "vintage_id": V3_ID,
+        "label": "V3 · 增量更新口径（2026-12-30；基于 HS-2026-12-11 追加 13 交易日）",
         "db_path": vs.SCAN_DB_REL,
         "availability": "AVAILABLE",
         "as_of": manifest["scan_daily"]["last_date"],
@@ -106,16 +142,22 @@ def _v2_doc(existing: dict = None) -> dict:
         "rows_by_kind_ok": manifest["rows_by_kind_ok"],
         "date_ranges_by_kind_ok": manifest["date_ranges_by_kind_ok"],
         "scan_daily_rows": manifest["scan_daily"]["rows"],
+        "ingest": _read_ingest_meta(),
         "concept_basket_policy": "ABSENT",
         "scope": "INDUSTRY_BOARD_ONLY",
         "reproducibility": "FULL_WITHIN_VINTAGE",
         "backup_location": None,
         "verified_at": None,
         "limitations": [
-            "概念篮子 CPT_* 在本轮重建后为 0 条；概念相关历史统计不可在 V2 复现",
-            "行业板块登记数、个股深度与截止日相对 V1 已变化，V1/V2 结论不可直接拼接或相减",
+            "仅对既有 5,582 只个股 / 218 个行业板块 / 4 个指数追加 2026-12-12~2026-12-30 新交易日；"
+            "期间新上市或已退市股票不在库内，存在幸存者偏差",
+            "概念篮子 CPT_* 仍为 0 条；概念相关历史统计不可在本 vintage 复现",
+            "全库 price_type='raw'，无复权因子；除权嫌疑仅事后检测排除",
+            "行业板块：4 个旧板块（BK884125/884140/884147/884157）无重叠未填；"
+            "5 个板块缺 2026-12-30（BK884176/884178/884180/884181/884184）",
+            "V3 与 V2 结论不可直接拼接或相减（截止日不同）",
         ],
-        "recorded_at": REGISTERED_AT,
+        "recorded_at": V3_RECORDED_AT,
     }
 
 
@@ -123,16 +165,23 @@ def build_data_vintages() -> dict:
     existing = {}
     if os.path.isfile(vs.VINTAGES_PATH):
         existing = vs.load_json(vs.VINTAGES_PATH).get("vintages") or {}
+    if V2_ID not in existing:
+        raise SystemExit("FAIL: contracts/data_vintages.json 缺少历史登记 %s（不得重算覆盖）" % V2_ID)
+    vintages = {
+        V1_ID: _v1_doc(),
+        V2_ID: existing[V2_ID],
+    }
+    v3 = _v3_doc(existing.get(V3_ID))
+    if v3:
+        vintages[V3_ID] = v3
     return {
         "schema_version": "v0_1",
         "generated_by": "research/scripts/build_vintage_sidecar_v0_1.py",
         "source_design": "docs/DESIGN_DATA_VINTAGE_AND_REPRODUCIBILITY_v0_1.md",
         "availability_enum": list(vs.AVAILABILITY_ENUM),
-        "note": "Stage A sidecar：不改任何已发布产物字节；V1 为历史丢失 vintage，V2 为当前工作库。",
-        "vintages": {
-            V1_ID: _v1_doc(),
-            V2_ID: _v2_doc(existing.get(V2_ID)),
-        },
+        "note": "Stage A sidecar：不改任何已发布产物字节；V1 为历史丢失 vintage，"
+                "V2 为 2026-12-11 重建库，V3 为 2026-12-30 增量库（V2 记录逐字节保留）。",
+        "vintages": vintages,
     }
 
 

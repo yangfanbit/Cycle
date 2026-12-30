@@ -1,0 +1,187 @@
+{
+  "builder": "research/scripts/build_stage_replay_v0_2.py",
+  "builder_sha256": "e4cc27d4d0044537d649a41c87c981e5110fd776ab6b009c3f0938717c7afeb4",
+  "excluded_prefixes": [
+    "research/scripts/",
+    "research/governance/",
+    "research/ledger/",
+    "research/registry/",
+    "research/annotations/",
+    "research/claims/",
+    "research/derived/"
+  ],
+  "exit_code": 0,
+  "monitored_roots": [
+    "research/",
+    "exports/"
+  ],
+  "note": "由 sys.addaudithook 捕获的 open() 读取与写入；仅记录产物类扩展名，不含脚本/账本/生成物。stage_writes=true 时产物目录写入被重定向到 .tmp staging，由 run_builder.py 经 publish.py 发布。",
+  "observed_inputs": [],
+  "observed_writes": [
+    {
+      "access": "write",
+      "bytes": 69001,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_index/v0_3.json",
+      "sha256": "04fbaadc477b0f858c6355bf37a81dac553cb6ebd7a87910d6a7acd71bdea96f",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_index/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 51220,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2010/v0_3.json",
+      "sha256": "c9d8abd68af301a85704086d2394be660ee50c9872d546818d6ee54e736993ca",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2010/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 38641,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2011/v0_3.json",
+      "sha256": "6744adea6e9d458cd982690322b2cd7ed17c8e0ae207b38ff7c97a475a7241ee",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2011/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 59663,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2012/v0_3.json",
+      "sha256": "351bc9f95b0f4009d8173352aa27518b2721d092a824d522205802329e3e6a72",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2012/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 70770,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2013/v0_3.json",
+      "sha256": "2e12b64a0b056558490c802885a4d151d4aeab4b382469f6575d60f2f912a56b",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2013/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 74346,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2014/v0_3.json",
+      "sha256": "b6636ff88078fd0f106421ebe819b0e8e883d77c2428b6f4f4e175af8d5ad64a",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2014/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 1506101,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2015/v0_3.json",
+      "sha256": "a76af0f546199e125c272f883448a9cd646795aa1e267340c054179dbaf420cb",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2015/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 202539,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2016/v0_3.json",
+      "sha256": "a7ef26e3f2aed9a911227907b401349080f8797da9438d53031661b882ad23ce",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2016/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 59152,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2017/v0_3.json",
+      "sha256": "b18ae512eceb35e135a5ea406c53eab312d61658b853715f09a4872f240cad10",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2017/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 199707,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2018/v0_3.json",
+      "sha256": "fbfd9afa34d9c8bd65369fd000d73262585623b5e5ebdeeb9ee6c59c9ced6c99",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2018/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 388715,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2019/v0_3.json",
+      "sha256": "310369a1b7f2a9c421858853c769707437373ecefac7057d2f488d4df237abea",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2019/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 558688,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2020/v0_3.json",
+      "sha256": "30b9e350da989ea7549b6b1f7ae80cefabaaec4b8bd2c84b1addce081fd9c034",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2020/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 566404,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2021/v0_3.json",
+      "sha256": "c5cfdbff5e96f356bdf7e97659e4baada10d87f2b34100d940b460f308c79433",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2021/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 588150,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2022/v0_3.json",
+      "sha256": "7830136361bc70ae7dd61f5a10ed407a39112a849f397195d3b0c23d5b10995f",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2022/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 139371,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2023/v0_3.json",
+      "sha256": "4ec65dfa203c60cd48190d4cbd1db8fc88d9c72859fa101715aec0dca4f2e8ad",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2023/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 800213,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2024/v0_3.json",
+      "sha256": "3520c0e2e58aeed8a402e7610cbe7138cb9ee99c101ba73ef00bc768f8d8543e",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2024/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 685932,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2025/v0_3.json",
+      "sha256": "bddfc727b107b4da5907cf254ffcd8f65d5e34fd73040bea091528cf451c7cb6",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2025/v0_3.json"
+    },
+    {
+      "access": "write",
+      "bytes": 864908,
+      "exists": true,
+      "path": "research/artifacts/stage_replay_year_2026/v0_3.json",
+      "sha256": "73ef950fe135d767a2108b28abeb921eda28f5d52a8c97b63c677b1699ac0aee",
+      "staged": true,
+      "staged_path": ".tmp/governed_run/20261230T231003-stage-replay/staged/research/artifacts/stage_replay_year_2026/v0_3.json"
+    }
+  ],
+  "run_id": "20261230T231003-stage-replay",
+  "schema_version": "v0_1",
+  "stage_writes": true
+}

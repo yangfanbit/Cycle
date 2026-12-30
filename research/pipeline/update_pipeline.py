@@ -162,7 +162,7 @@ def normalize_payload(obj, drop=DROP_KEYS):
 def diff_paths(a, b, path="", out=None, limit=30):
     if out is None:
         out = []
-    if len(out) >= limit:
+    if limit is not None and len(out) >= limit:
         return out
     if type(a) is not type(b):
         out.append((path, repr(a)[:120], repr(b)[:120]))
@@ -173,14 +173,14 @@ def diff_paths(a, b, path="", out=None, limit=30):
                 out.append((path + "/" + k, repr(a.get(k))[:120], repr(b.get(k))[:120]))
             else:
                 diff_paths(a[k], b[k], path + "/" + k, out, limit)
-            if len(out) >= limit:
+            if limit is not None and len(out) >= limit:
                 break
     elif isinstance(a, list):
         if len(a) != len(b):
             out.append((path + "/len", str(len(a)), str(len(b))))
         for i, (x, y) in enumerate(zip(a, b)):
             diff_paths(x, y, path + "[%d]" % i, out, limit)
-            if len(out) >= limit:
+            if limit is not None and len(out) >= limit:
                 break
     elif a != b:
         out.append((path, repr(a)[:120], repr(b)[:120]))
@@ -493,6 +493,67 @@ def _lab_csv_by_date(path: Path, key: str = "date") -> dict:
     return rows
 
 
+def _gantt_rc_consistency(doc: dict) -> list[str]:
+    """行级可信度内部一致性（合计必须对得上；不要求与旧 vintage 相等）。"""
+    fails = []
+    rc = doc.get("row_confidence") or {}
+    cov = rc.get("coverage") or {}
+    rows = rc.get("rows") or []
+    total = cov.get("rows_total")
+    by_status = cov.get("by_confidence_status") or {}
+    by_kind = cov.get("by_kind") or {}
+    by_kind_status = cov.get("by_kind_confidence_status") or {}
+    if total is None:
+        fails.append("gantt coverage.rows_total 缺失")
+        return fails
+    if sum(int(v or 0) for v in by_status.values()) != total:
+        fails.append("gantt by_confidence_status 合计 %s != rows_total %s"
+                     % (sum(int(v or 0) for v in by_status.values()), total))
+    if sum(int(v or 0) for v in by_kind.values()) != total:
+        fails.append("gantt by_kind 合计 %s != rows_total %s"
+                     % (sum(int(v or 0) for v in by_kind.values()), total))
+    if len(rows) != total:
+        fails.append("gantt rows 行数 %d != rows_total %s" % (len(rows), total))
+    for kind, n in by_kind.items():
+        sub = by_kind_status.get(kind) or {}
+        if sum(int(v or 0) for v in sub.values()) != int(n or 0):
+            fails.append("gantt by_kind_confidence_status[%s] 合计 %s != by_kind %s"
+                         % (kind, sum(int(v or 0) for v in sub.values()), n))
+    tally = collections.Counter(r.get("confidence_status") for r in rows)
+    for k in sorted(set(tally) | set(by_status)):
+        if int(tally.get(k) or 0) != int(by_status.get(k) or 0):
+            fails.append("gantt rows 状态计数 %s=%s 与 coverage=%s 不一致"
+                         % (k, tally.get(k), by_status.get(k)))
+    return fails
+
+
+def _stage_replay_rc_consistency(doc: dict) -> list[str]:
+    fails = []
+    rc = doc.get("row_confidence") or {}
+    summary = rc.get("summary") or {}
+    for kind in ("market_day", "cluster_day"):
+        d = summary.get(kind) or {}
+        rows = int(d.get("rows") or 0)
+        s = sum(int(d.get(x) or 0) for x in ("COMPLETE", "PARTIAL", "UNKNOWN"))
+        if rows != s:
+            fails.append("stage_replay %s 状态合计 %d != rows %d" % (kind, s, rows))
+        mr = sum(int(v or 0) for v in (d.get("missing_reason") or {}).values())
+        if int(d.get("UNKNOWN") or 0) != mr:
+            fails.append("stage_replay %s missing_reason 合计 %d != UNKNOWN %s"
+                         % (kind, mr, d.get("UNKNOWN")))
+    yc = doc.get("year_chunks") or {}
+    for kind in ("market_day", "cluster_day"):
+        tot = 0
+        for info in yc.values():
+            conf = (info.get("confidence") or {}).get(kind) or {}
+            tot += int(conf.get("rows") or 0)
+        want = int((summary.get(kind) or {}).get("rows") or 0)
+        if yc and tot != want:
+            fails.append("stage_replay year_chunks %s 合计 %d != summary.rows %d"
+                         % (kind, tot, want))
+    return fails
+
+
 def step_canary(ctx: dict) -> dict:
     root, cfg, run = ctx["root"], ctx["cfg"], ctx["run"]
     lab_data = Path(ctx.get("lab_data_dir") or (run.run_dir / "lab" / "data"))
@@ -570,7 +631,7 @@ def step_canary(ctx: dict) -> dict:
     if cfg["canary"].get("limit_up_panel_daily", True) and not s25:
         failures.append("情绪面板为空")
 
-    # 3) 行级可信度各状态合计与现有产物一致
+    # 3) 行级可信度：合计必须内部对得上；与旧 vintage 的差异如实记录（数据推进允许变化）
     cur_gantt = load_json(current_artifact_path(root, registry, "month_theme_gantt"))
     cand_gantt = load_json(Path(staged["files"]["month_theme_gantt"]))
     old_cov = (cur_gantt.get("row_confidence") or {}).get("coverage") or {}
@@ -581,16 +642,17 @@ def step_canary(ctx: dict) -> dict:
         "by_kind_confidence_status": [old_cov.get("by_kind_confidence_status"),
                                       new_cov.get("by_kind_confidence_status")],
     }
-    for k, (old_v, new_v) in rc_gantt_checks.items():
-        if old_v != new_v:
-            failures.append("gantt 行级可信度 %s 不一致：旧=%r 新=%r" % (k, old_v, new_v))
+    gantt_consistency_fails = _gantt_rc_consistency(cand_gantt)
+    for msg in gantt_consistency_fails:
+        failures.append(msg)
 
     cur_idx = load_json(current_artifact_path(root, registry, "stage_replay_index"))
     cand_idx = load_json(Path(staged["files"]["stage_replay_index"]))
     old_sum = (cur_idx.get("row_confidence") or {}).get("summary")
     new_sum = (cand_idx.get("row_confidence") or {}).get("summary")
-    if old_sum != new_sum:
-        failures.append("stage_replay 行级可信度 summary 不一致：旧=%r 新=%r" % (old_sum, new_sum))
+    stage_consistency_fails = _stage_replay_rc_consistency(cand_idx)
+    for msg in stage_consistency_fails:
+        failures.append(msg)
 
     if failures:
         raise StepError("金丝雀校验未通过：" + "；".join(failures))
@@ -604,7 +666,12 @@ def step_canary(ctx: dict) -> dict:
             "s1_mismatches": s1_mismatch,
         },
         "row_confidence_gantt": rc_gantt_checks,
+        "row_confidence_gantt_changed": any(v[0] != v[1] for v in rc_gantt_checks.values()),
+        "row_confidence_gantt_consistency_ok": not gantt_consistency_fails,
         "row_confidence_stage_replay_equal": old_sum == new_sum,
+        "row_confidence_stage_replay_consistency_ok": not stage_consistency_fails,
+        "row_confidence_stage_replay_old": old_sum,
+        "row_confidence_stage_replay_new": new_sum,
         "staged": staged,
     }
 
@@ -668,10 +735,13 @@ def step_publish(ctx: dict) -> dict:
             staged = build_stage_candidates(ctx, labels)
         ctx["staged"] = staged
 
-    # ---- 等价性门禁 ----
+    # ---- 等价性门禁（默认阻断；显式 --accept-changes 才放行数据推进差异）----
+    accept_changes = bool(ctx.get("accept_changes"))
+    run.doc["accept_changes"] = accept_changes
     eq_details = []
-    eq_failures = []
+    same_vintage_failures = []
     allow_data_change = False
+    diff_dir = run.run_dir / "equivalence_diffs"
     for aid in sorted(staged["files"]):
         cand_path = Path(staged["files"][aid])
         cur_path = current_artifact_path(root, registry, aid)
@@ -686,29 +756,66 @@ def step_publish(ctx: dict) -> dict:
             allow_data_change = True
         norm_cur = normalize_payload(cur_doc)
         norm_cand = normalize_payload(cand_doc)
-        diffs = diff_paths(norm_cur, norm_cand)
+        diffs = diff_paths(norm_cur, norm_cand, limit=None)
+        cur_label = (registry["artifacts"][aid].get("current") or {}).get("label")
+        cand_label = labels["month_theme_gantt"] if aid == "month_theme_gantt" else labels["stage_replay"]
+        diff_file = None
+        if diffs:
+            diff_dir.mkdir(parents=True, exist_ok=True)
+            dp = diff_dir / (aid + ".json")
+            write_json_lf(dp, {
+                "artifact_id": aid,
+                "current_label": cur_label,
+                "candidate_label": cand_label,
+                "old_vintage": old_vintage,
+                "new_vintage": new_vintage,
+                "diff_count": len(diffs),
+                "diffs": [{"path": p, "old": o, "new": n} for p, o, n in diffs],
+            })
+            diff_file = rel_posix(root, dp)
         eq_details.append({
             "artifact_id": aid,
-            "current_label": (registry["artifacts"][aid].get("current") or {}).get("label"),
-            "candidate_label": labels["month_theme_gantt"] if aid == "month_theme_gantt" else labels["stage_replay"],
+            "current_label": cur_label,
+            "candidate_label": cand_label,
             "old_vintage": old_vintage,
             "new_vintage": new_vintage,
             "numeric_equal": len(diffs) == 0,
             "diff_count": len(diffs),
             "diff_samples": diffs[:8],
+            "diff_file": diff_file,
         })
         if diffs and same_vintage:
-            eq_failures.append("%s 数值不一致（%d 处，示例 %r）" % (aid, len(diffs), diffs[:3]))
-    eq_ok = len(eq_failures) == 0
-    if eq_failures:
+            same_vintage_failures.append("%s 数值不一致（%d 处，示例 %r）" % (aid, len(diffs), diffs[:3]))
+    total_diffs = sum(int(x["diff_count"] or 0) for x in eq_details)
+    changed_artifacts = [x["artifact_id"] for x in eq_details if x["diff_count"]]
+    if same_vintage_failures:
         raise StepError("等价性验收失败：数据 vintage 未变但产物数值不同，视为改了口径，停止发布。"
-                        + "；".join(eq_failures[:5]))
+                        + "；".join(same_vintage_failures[:5]))
+    if total_diffs and not accept_changes:
+        raise StepError(
+            "等价性验收阻断：数据 vintage 推进后 %d 个产物存在 %d 处数值差异（%s）。"
+            "管线默认阻断；请先审阅差异清单（%s/equivalence_diffs/）确认逐条可解释，"
+            "再显式加 --accept-changes 放行。"
+            % (len(changed_artifacts), total_diffs, ", ".join(changed_artifacts),
+               rel_posix(root, run.run_dir)))
+    eq_ok = total_diffs == 0
+    accepted_changes = bool(total_diffs and accept_changes)
+    eq_doc = {
+        "ok": eq_ok,
+        "differences_present": total_diffs > 0,
+        "accepted_changes": accepted_changes,
+        "accept_changes_flag": accept_changes,
+        "allow_data_change": allow_data_change,
+        "total_diff_count": total_diffs,
+        "changed_artifacts": changed_artifacts,
+        "artifacts": eq_details,
+    }
+    run.save()
 
     if run.dry_run:
         return {
             "dry_run": True,
-            "equivalence": {"ok": eq_ok, "allow_data_change": allow_data_change,
-                            "artifacts": eq_details},
+            "equivalence": eq_doc,
             "published": [],
             "note": "dry-run：等价性已校验，未写注解、未发布、未切指针",
         }
@@ -812,8 +919,7 @@ def step_publish(ctx: dict) -> dict:
     run.save()
     return {
         "dry_run": False,
-        "equivalence": {"ok": eq_ok, "allow_data_change": allow_data_change,
-                        "artifacts": eq_details},
+        "equivalence": eq_doc,
         "published": published,
         "publish_durations": {"gantt": elapsed, "stage_replay": elapsed2},
         "pointer_switched": False,
@@ -937,7 +1043,10 @@ def step_report(ctx: dict) -> dict:
     lines.append("")
     lines.append("- run_id：`%s`" % run.run_id)
     lines.append("- as_of：`%s`" % ctx["as_of"])
-    lines.append("- 模式：%s" % ("dry-run（不发布/不重生/不构建）" if run.dry_run else "完整执行（已发布新版本，未切 current 指针）"))
+    lines.append("- 模式：%s" % ("dry-run（不发布/不重生/不构建）" if run.dry_run else
+                                ("完整执行（--accept-changes 已显式放行数据变化差异；已发布新版本，未切 current 指针）"
+                                 if run.doc.get("accept_changes") else
+                                 "完整执行（已发布新版本，未切 current 指针）")))
     lines.append("- 生成时间：%s" % now_iso())
     lines.append("- 冻结参数：`%s`（sha256 `%s`）"
                  % (cfg["paths"]["params_file"], (run.doc.get("params_frozen_sha256") or "")[:16]))
@@ -950,6 +1059,17 @@ def step_report(ctx: dict) -> dict:
         lines.append("- 本次新发布版本：`month_theme_gantt@%s`、`stage_replay_*@%s`（共 %d 个产物，待单独命令切指针）"
                      % (labels["month_theme_gantt"], labels["stage_replay"], len(run.doc["published"])))
         lines.append("- 切指针命令（默认不执行）：`python -m research.pipeline.switch_pointer --run-id %s`" % run.run_id)
+    lines.append("")
+    cov_cp = run.read_checkpoint(1, "market_coverage")
+    cov_details = (cov_cp or {}).get("details") or {}
+    lines.append("## 0. 数据覆盖（history_scan.db）")
+    lines.append("")
+    lines.append("- 覆盖区间：`%s` → `%s`；`scan_daily` 总行数 %s"
+                 % (cov_details.get("db_min_date"), cov_details.get("db_max_date"),
+                    cov_details.get("db_rows")))
+    for kind, info in sorted((cov_details.get("by_kind") or {}).items()):
+        lines.append("- `%s`：最新交易日 %s，行数 %s"
+                     % (kind, (info or {}).get("max_date"), (info or {}).get("rows")))
     lines.append("")
     lines.append("## 1. 核心数值变化")
     lines.append("")
@@ -1023,16 +1143,30 @@ def step_report(ctx: dict) -> dict:
     rc = canary.get("row_confidence_gantt") or {}
     rt = rc.get("rows_total") or [None, None]
     bs = rc.get("by_confidence_status") or [{}, {}]
-    lines.append("- 行级可信度状态合计：甘特 `rows_total` %s → %s；状态 %s → %s；阶段回放 summary 一致=%s"
+    lines.append("- 行级可信度状态合计：甘特 `rows_total` %s → %s；状态 %s → %s；内部合计一致=%s；阶段回放 summary 与旧一致=%s、内部合计一致=%s"
                  % (rt[0], rt[1], bs[0], bs[1],
-                    canary.get("row_confidence_stage_replay_equal")))
+                    canary.get("row_confidence_gantt_consistency_ok"),
+                    canary.get("row_confidence_stage_replay_equal"),
+                    canary.get("row_confidence_stage_replay_consistency_ok")))
+    if canary.get("row_confidence_gantt_changed") or not canary.get("row_confidence_stage_replay_equal"):
+        lines.append("- 行级可信度变化（数据推进导致）：阶段回放旧 summary=%s → 新 summary=%s"
+                     % (canary.get("row_confidence_stage_replay_old"),
+                        canary.get("row_confidence_stage_replay_new")))
     lines.append("")
     lines.append("## 5. 等价性验收")
     lines.append("")
-    lines.append("- 结论：%s" % ("**数值与当前已发布版本一致**（忽略 label/sha/时间戳/provenance 等元数据）"
-                             if eq.get("ok") else "**失败 / 未通过**"))
-    lines.append("- 比较产物数：%s；允许数据变化（as_of 推进）：%s"
-                 % (len(eq.get("artifacts") or []), eq.get("allow_data_change")))
+    if eq.get("ok"):
+        conclusion = "**数值与当前已发布版本一致**（忽略 label/sha/时间戳/provenance 等元数据）"
+    elif eq.get("accepted_changes"):
+        conclusion = ("**存在 %d 处数值差异，已由 --accept-changes 显式放行**（逐条列于本节；"
+                      "均来自数据 vintage 推进，金丝雀已知波段与行级可信度合计校验通过）"
+                      % int(eq.get("total_diff_count") or 0))
+    else:
+        conclusion = "**失败 / 未通过**"
+    lines.append("- 结论：%s" % conclusion)
+    lines.append("- 比较产物数：%s；允许数据变化（as_of 推进）：%s；差异总数：%s；--accept-changes=%s"
+                 % (len(eq.get("artifacts") or []), eq.get("allow_data_change"),
+                    eq.get("total_diff_count"), eq.get("accept_changes_flag")))
     lines.append("")
     if eq.get("artifacts"):
         lines.append("| 产物 | 当前版本 | 新版本 | 旧 vintage | 新 vintage | 数值一致 | 差异数 |")
@@ -1043,6 +1177,29 @@ def step_report(ctx: dict) -> dict:
                             a.get("old_vintage"), a.get("new_vintage"),
                             "是" if a.get("numeric_equal") else "否", a.get("diff_count")))
         lines.append("")
+    # 逐条列出全部差异（来自 run 工作区 equivalence_diffs/*.json）
+    if eq.get("differences_present"):
+        lines.append("### 5.1 逐条差异清单")
+        lines.append("")
+        for a in eq.get("artifacts") or []:
+            if not a.get("diff_count"):
+                continue
+            lines.append("#### %s（%s → %s，%d 处）"
+                         % (a.get("artifact_id"), a.get("old_vintage"), a.get("new_vintage"),
+                            int(a.get("diff_count") or 0)))
+            lines.append("")
+            diff_rel = a.get("diff_file")
+            diff_path = (root / diff_rel) if diff_rel else None
+            if diff_path and diff_path.is_file():
+                dd = load_json(diff_path)
+                for item in dd.get("diffs") or []:
+                    lines.append("- `%s`：`%s` → `%s`"
+                                 % (item.get("path"), item.get("old"), item.get("new")))
+            else:
+                for pth, o, n in a.get("diff_samples") or []:
+                    lines.append("- `%s`：`%s` → `%s`" % (pth, o, n))
+                lines.append("- （仅前 8 条示例；完整清单见 run 工作区）")
+            lines.append("")
     lines.append("## 6. 各步骤耗时")
     lines.append("")
     lines.append("| # | 步骤 | 状态 | 耗时（秒） | 备注 |")
@@ -1051,12 +1208,15 @@ def step_report(ctx: dict) -> dict:
     lines.append("")
     lines.append("总耗时：%.2f 秒（日志位于 `.tmp/update_pipeline/%s/logs/`，本报告不粘贴日志）" % (total_dur, run.run_id))
     lines.append("")
-    lines.append("## 7. 第一期明确未覆盖")
+    lines.append("## 7. 局限与第一期明确未覆盖")
     lines.append("")
-    lines.append("- 不做增量数据层：`history_scan.db` 仍按现有方式获得；若库覆盖不到 `--as-of`，管线直接报错并提示需要第二期。")
+    lines.append("- **幸存者偏差**：本次仅对库内既有 5,582 只个股追加新交易日；期间新上市或已退市股票不在库内，无法补入（退市股数据源不提供完整历史），如实记录，不补造。")
+    lines.append("- **概念篮子**：`concept_basket` 在 V2 库口径下为 0 条，本次不补；概念相关历史统计不可复现。")
+    lines.append("- **复权口径**：`history_scan.db` 全部 `price_type='raw'`，无复权因子/分红送转字段；除权嫌疑日仅能事后检测并排除。")
+    lines.append("- **增量数据层**：`history_scan.db` 由 `scripts/fetch_history_scan_incremental_v0_1.py` 手工增量追加；管线本身仍只检查覆盖，若库覆盖不到 `--as-of` 直接报错。")
     lines.append("- 不自动切 current 指针：切指针必须单独执行 `python -m research.pipeline.switch_pointer`，默认不执行。")
     lines.append("- 不覆盖 THREEC-LAB 的其余产物（如 HTML/案例/结论/稳健性等）；本管线只搬入 `month_theme_gantt` 与 `stage_replay_*`。")
-    lines.append("- 不改任何口径、阈值数值或已发布产物字节；等价性不通过时停止发布。")
+    lines.append("- 不改任何口径、阈值数值或已发布产物字节；数值差异默认阻断，只有显式 `--accept-changes` 才放行。")
     lines.append("")
 
     report_path = resolve(root, cfg["paths"]["report_path"])
@@ -1105,6 +1265,8 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="跑覆盖/重算/金丝雀/等价性并出报告，不发布/不重生/不构建")
     ap.add_argument("--from-step", default=None, help="从指定步骤开始（名称或 1-7 序号）；需配合已有 run-id")
     ap.add_argument("--run-id", default=None, help="复用/指定工作区 run_id（可重入）")
+    ap.add_argument("--accept-changes", action="store_true",
+                    help="显式放行数据 vintage 推进导致的产物数值差异（默认阻断；差异仍逐条写入报告）")
     args = ap.parse_args(argv)
 
     root = ROOT
@@ -1134,7 +1296,10 @@ def main(argv=None) -> int:
                 if not cp or cp.get("status") not in ("PASS", "SKIPPED_DRY_RUN"):
                     raise StepError("--from-step %s 需要前序步骤已完成：%s 状态=%s"
                                     % (args.from_step, step, (cp or {}).get("status")))
-        ctx = {"root": root, "cfg": cfg, "run": run, "as_of": args.as_of or run.doc.get("as_of") or ""}
+        ctx = {"root": root, "cfg": cfg, "run": run, "as_of": args.as_of or run.doc.get("as_of") or "",
+               "accept_changes": bool(args.accept_changes)}
+        if args.accept_changes:
+            run.doc["accept_changes"] = True
         # 恢复前序上下文
         if run.doc.get("params_effective"):
             pe = Path(run.doc["params_effective"])

@@ -1,0 +1,77 @@
+{
+  "availability": "AVAILABLE",
+  "backup_location": null,
+  "content": {
+    "as_of": "20261230",
+    "bytes": 1717960704,
+    "concept_basket_policy": "ABSENT",
+    "db_path": "research/database/history_scan.db",
+    "db_sha256": "f5cc5eb7d69fd071cb9dd33de2a9375e94dcb351b3d56f39d4247bb04ae44a48",
+    "ingest": {
+      "appended_rows_by_kind": {
+        "index": 52,
+        "industry_board": 2777,
+        "stock": 72459
+      },
+      "calendar_new_dates": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "cutoff": "2026-12-11",
+      "fetched_at": "2026-12-30T23:08:12+08:00",
+      "meta_key": "incremental_update_2026-12-11",
+      "script": "scripts/fetch_history_scan_incremental_v0_1.py",
+      "sources": {
+        "index": {
+          "api": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=<symbol>&scale=240&ma=no&datalen=<n>",
+          "note": "新浪指数日线（未复权）",
+          "provider": "sina"
+        },
+        "industry_board": {
+          "api": "http://d.10jqka.com.cn/v6/line/bk_<code>/01/<year>.js",
+          "note": "同花顺行业板块按年日线（未复权），字段 date,open,high,low,close,volume,...",
+          "provider": "ths"
+        },
+        "stock": {
+          "api": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=<symbol>&scale=240&ma=no&datalen=<n>",
+          "note": "新浪日线（未复权），字段 day/open/high/low/close/volume",
+          "provider": "sina"
+        }
+      }
+    },
+    "label": "V3 · 增量更新口径（2026-12-30；基于 HS-2026-12-11 追加 13 交易日）",
+    "manifest_sha256": "aeef7131a6a613f95128d69b2c1a4e21ba283580f1332747f12c96cdae061355",
+    "series_counts": {
+      "concept_basket": 0,
+      "index": 4,
+      "industry_board": 218,
+      "stock": 5582
+    }
+  },
+  "limitations": [
+    "仅对既有 5,582 只个股 / 218 个行业板块 / 4 个指数追加 2026-12-12~2026-12-30 新交易日；期间新上市或已退市股票不在库内，存在幸存者偏差",
+    "概念篮子 CPT_* 仍为 0 条；概念相关历史统计不可在本 vintage 复现",
+    "全库 price_type='raw'，无复权因子；除权嫌疑仅事后检测排除",
+    "行业板块：4 个旧板块（BK884125/884140/884147/884157）无重叠未填；5 个板块缺 2026-12-30（BK884176/884178/884180/884181/884184）",
+    "V3 与 V2 结论不可直接拼接或相减（截止日不同）"
+  ],
+  "prev_event_sha256": "7b24463c9b5dbdf79db8eb27e27964f4355051cabbc9c997458ff4ca4242bc2f",
+  "recorded_at": "2026-12-31",
+  "seq": 559,
+  "source": "contracts/data_vintages.json",
+  "ts": "2026-12-30T16:16:35Z",
+  "type": "VINTAGE_REGISTERED",
+  "verified_at": null,
+  "vintage_id": "HS-2026-12-30"
+}

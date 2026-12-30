@@ -40,6 +40,9 @@ VINTAGES_REL = "contracts/data_vintages.json"
 SEED_TS = "2026-12-25T00:00:00Z"
 DECIDED_AT = "2026-12-25"
 GATE_RUN = "stage_c_seed_equivalence"
+# 种子前缀不可变：只 seed 当时已登记的 2 个 vintage；后续新登记 vintage 只能
+# 通过追加 VINTAGE_REGISTERED 事件入账，不得进入 seed 重算（否则会回溯改写 seq 1..428）。
+SEED_VINTAGE_IDS = ("HS-2026-12-11", "HS-LEGACY-2026-12-03")
 
 
 def _build_alias_plan():
@@ -95,8 +98,8 @@ def build_events():
         out.append((L.event_filename(seq, typ), raw, ev))
         prev = L.sha256_bytes(raw)
 
-    # 1) VINTAGE_REGISTERED
-    for vid in sorted(vintages):
+    # 1) VINTAGE_REGISTERED（仅 seed 期已登记的两个；后续 vintage 追加事件入账）
+    for vid in sorted(SEED_VINTAGE_IDS):
         v = vintages[vid]
         add("VINTAGE_REGISTERED",
             vintage_id=vid,

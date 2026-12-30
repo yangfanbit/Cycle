@@ -1,0 +1,38 @@
+{
+  "actor": "pipeline:update_pipeline",
+  "artifact_id": "month_theme_gantt",
+  "builder": {
+    "script": "research/scripts/build_month_theme_gantt_v0_3.py",
+    "sha256": "673fbc5f6bea70b0836baa2189ab719840e8faf9a0626f0f92c9a473bb5972ac"
+  },
+  "bytes": 1959677,
+  "claims_ref": null,
+  "confidence_summary": {
+    "COMPLETE": 801,
+    "PARTIAL": 111,
+    "UNKNOWN": 31,
+    "layer": "HISTORICAL_DESCRIPTION",
+    "rows": 943
+  },
+  "data_vintage": "HS-2026-12-30",
+  "embedded_version": null,
+  "family": "month_theme_gantt",
+  "inputs_declared": [],
+  "inputs_observed_ref": "research/ledger/observed/000540.json",
+  "kind": "HISTORICAL_DESCRIPTION",
+  "label": "v0_4",
+  "layer": "HISTORICAL_DESCRIPTION",
+  "observed_status": "COLLECTED",
+  "params_hash": "3ca9d2711d80e3b664aed00bd312be3d288e3d4ceac0bc904f7c89e4a1b8910a",
+  "path": "research/artifacts/month_theme_gantt/ca9e8704af9a55694bc75ecc32fa0ea15923311816e37a41c6d38b4dc1f6cb99.json",
+  "prev_event_sha256": "4d1b8782a956228df39b781bcec2410650402060f640a561f43d849a71048d26",
+  "reproducibility": "STRUCTURE_ONLY",
+  "seq": 540,
+  "sha256": "ca9e8704af9a55694bc75ecc32fa0ea15923311816e37a41c6d38b4dc1f6cb99",
+  "ts": "2026-12-30T15:38:55Z",
+  "type": "ARTIFACT_PUBLISHED",
+  "unverified_observed": [],
+  "verification": "PROVISIONAL",
+  "version_id": "sha256:ca9e8704af9a55694bc75ecc32fa0ea15923311816e37a41c6d38b4dc1f6cb99",
+  "vintage_state": "EMBEDDED_DATA_VINTAGE"
+}
