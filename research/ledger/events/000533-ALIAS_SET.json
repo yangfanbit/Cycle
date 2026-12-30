@@ -1,0 +1,14 @@
+{
+  "alias": "current",
+  "artifact_id": "stage_replay_year_2020",
+  "decided_at": "2026-12-30",
+  "decided_by": "pipeline:switch_pointer",
+  "gate_run": "switch_pointer",
+  "label": "v0_2",
+  "prev_event_sha256": "30c9500a1354444795cd083e4b3081fdeeb32a0d62b22b38f825f59a40b0a1b0",
+  "previous": "v0_1",
+  "reason": "人工确认后切换 current 指针（update_pipeline）",
+  "seq": 533,
+  "ts": "2026-12-30T13:43:01Z",
+  "type": "ALIAS_SET"
+}

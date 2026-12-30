@@ -8377,15 +8377,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_2",
+          "gate_run": "switch_pointer",
+          "label": "v0_3",
           "owner": null,
-          "previous": "v0_1",
-          "reason": "run_builder 发布并切换别名",
-          "seq": 464
+          "previous": "v0_2",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 521
         }
       },
       "artifact_id": "month_theme_gantt",
@@ -12387,15 +12387,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 467
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 522
         }
       },
       "artifact_id": "stage_replay_index",
@@ -12511,15 +12511,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 469
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 523
         }
       },
       "artifact_id": "stage_replay_year_2010",
@@ -12635,15 +12635,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 471
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 524
         }
       },
       "artifact_id": "stage_replay_year_2011",
@@ -12759,15 +12759,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 473
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 525
         }
       },
       "artifact_id": "stage_replay_year_2012",
@@ -12879,15 +12879,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 475
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 526
         }
       },
       "artifact_id": "stage_replay_year_2013",
@@ -12999,15 +12999,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 477
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 527
         }
       },
       "artifact_id": "stage_replay_year_2014",
@@ -13119,15 +13119,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 479
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 528
         }
       },
       "artifact_id": "stage_replay_year_2015",
@@ -13239,15 +13239,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 481
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 529
         }
       },
       "artifact_id": "stage_replay_year_2016",
@@ -13359,15 +13359,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 483
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 530
         }
       },
       "artifact_id": "stage_replay_year_2017",
@@ -13479,15 +13479,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 485
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 531
         }
       },
       "artifact_id": "stage_replay_year_2018",
@@ -13599,15 +13599,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 487
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 532
         }
       },
       "artifact_id": "stage_replay_year_2019",
@@ -13719,15 +13719,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 489
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 533
         }
       },
       "artifact_id": "stage_replay_year_2020",
@@ -13839,15 +13839,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 491
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 534
         }
       },
       "artifact_id": "stage_replay_year_2021",
@@ -13959,15 +13959,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 493
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 535
         }
       },
       "artifact_id": "stage_replay_year_2022",
@@ -14079,15 +14079,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 495
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 536
         }
       },
       "artifact_id": "stage_replay_year_2023",
@@ -14199,15 +14199,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 497
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 537
         }
       },
       "artifact_id": "stage_replay_year_2024",
@@ -14319,15 +14319,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 499
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 538
         }
       },
       "artifact_id": "stage_replay_year_2025",
@@ -14439,15 +14439,15 @@
       "aliases": {
         "current": {
           "alias": "current",
-          "decided_at": "2026-12-29",
-          "decided_by": "governance:run_builder",
+          "decided_at": "2026-12-30",
+          "decided_by": "pipeline:switch_pointer",
           "expires_on": null,
-          "gate_run": "run_builder",
-          "label": "v0_1",
+          "gate_run": "switch_pointer",
+          "label": "v0_2",
           "owner": null,
-          "previous": null,
-          "reason": "run_builder 发布并切换别名",
-          "seq": 501
+          "previous": "v0_1",
+          "reason": "人工确认后切换 current 指针（update_pipeline）",
+          "seq": 539
         }
       },
       "artifact_id": "stage_replay_year_2026",
@@ -17043,12 +17043,12 @@
       }
     }
   },
-  "event_count": 520,
+  "event_count": 539,
   "generated_by": "research/governance/build_registry.py",
-  "head_event_sha256": "048e5308a187c21a50a16028669e7c14b6f7b6c4199816a3399fae1286bc34eb",
-  "projection_sha256": "e24360344d2faa046365dc1077807f3d81e3599a1b06191bea3a99e48a0bce38",
+  "head_event_sha256": "4d1b8782a956228df39b781bcec2410650402060f640a561f43d849a71048d26",
+  "projection_sha256": "1a33980ddf377f4c2f6954d07f6046a95af7510028fab0b4609ab474c737c2d2",
   "schema_version": "v0_1",
-  "through_seq": 520,
+  "through_seq": 539,
   "vintages": {
     "HS-2026-12-11": {
       "availability": "AVAILABLE",
