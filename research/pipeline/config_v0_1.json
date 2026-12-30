@@ -76,7 +76,8 @@
     ["python", "research/scripts/audit_consumption_refs.py", "--write"],
     ["python", "research/governance/build_consumption_map.py", "--write"],
     ["python", "research/governance/build_registry.py", "--write", "--full"],
-    ["python", "research/governance/check_consumption_boundary.py", "--write"]
+    ["python", "research/governance/check_consumption_boundary.py", "--write"],
+    ["python", "research/scripts/build_vintage_mapping_v0_1.py", "--write"]
   ],
   "frontend_build_command": ["npm", "run", "build"]
 }
